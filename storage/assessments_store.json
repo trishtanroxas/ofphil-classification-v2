@@ -15150,7 +15150,7 @@
     "encounter_no": "ENC-M26-11-000002",
     "interview_date": "2026-11-28",
     "source_of_referral": "CLINICAL REFERRAL: Dr. Roberto Reyes, MD",
-    "active_stage": 3,
+    "active_stage": 2,
     "workflow_status": "PENDING_MSW_REVIEW",
     "is_initial_load": true,
     "stage1_data": {
@@ -15239,7 +15239,7 @@
       },
       "admitting_diagnosis": "Cataract",
       "final_diagnosis": "Cataract",
-      "treatment_plan": "tanggalin mo na yang mata mo"
+      "treatment_plan": "tanggalin mo na yang mata m"
     },
     "stage2_data": {
       "interview_answers": [
@@ -15378,7 +15378,7 @@
         {
           "question_key": "domain_environment",
           "question_text": "IX. Environment & Basic Needs",
-          "patient_answer": "Congested rental room with communal water facility.",
+          "patient_answer": "Congested rental room with communal water facilit",
           "msw_observation": "Substandard dwelling conditions with high vulnerability to economic shocks."
         }
       ],
@@ -15411,9 +15411,9 @@
       "medical_difficulties": {
         "medical_condition_summary": "Mature cataract with near-total visual acuity loss in operative eye; secondary glare",
         "medical_condition_obs": "Clinical referral confirms urgent surgical necessity to prevent bilateral blindness",
-        "problem_duration": "2 years progressive visual deterioration with significant functional impairment",
+        "problem_duration": "2 years progressive visual deterioration with signif;ant functional impairment",
         "previous_treatments": "Over-the-counter lubricant eyedrops; optical consultation with local optometrist",
-        "recommended_procedure": "tanggalin mo na yang mata mo",
+        "recommended_procedure": "tanggalin mo na yang mata m",
         "estimated_treatment_expenses": 10000000,
         "financial_barriers": "Inability to afford hospital surgical package, intraocular lens, and post-op medication",
         "financial_barriers_obs": "Procedure quotation represents over 100% of entire monthly family earnings",
@@ -15463,7 +15463,7 @@
       "safety_msw_observation": "Home environment lacks handrails and adequate task lighting.",
       "roles_patient_reported": "Unable to work or guide children safely.",
       "roles_msw_observation": "Breadwinner role strain; spouse forced into informal work.",
-      "environment_patient_reported": "Congested rental room with communal water facility.",
+      "environment_patient_reported": "Congested rental room with communal water facilit",
       "environment_msw_observation": "Substandard dwelling conditions with high vulnerability to economic shocks."
     },
     "stage3_documents": [
@@ -15538,7 +15538,7 @@
     "institutional_approval": null,
     "created_by": "msw_lead",
     "created_at": "2026-11-28T10:13:08.535111+00:00",
-    "updated_at": "2026-11-28T10:23:04.997326+00:00",
+    "updated_at": "2026-11-28T15:54:21.469522+00:00",
     "history": [
       {
         "timestamp": "2026-11-28T10:13:08.535185+00:00",
@@ -15601,6 +15601,36 @@
           "financial_classification": "INDIGENT",
           "msw_classification": "MANUAL_MSW_DECISION_REQUIRED",
           "discrepancy_detected": false
+        }
+      },
+      {
+        "timestamp": "2026-11-28T15:50:33.027642+00:00",
+        "event": "DRAFT_SAVED",
+        "actor_id": "msw_lead",
+        "role": "msw",
+        "workflow_status": "PENDING_MSW_REVIEW",
+        "details": {
+          "active_stage": 2
+        }
+      },
+      {
+        "timestamp": "2026-11-28T15:50:34.416169+00:00",
+        "event": "DRAFT_SAVED",
+        "actor_id": "msw_lead",
+        "role": "msw",
+        "workflow_status": "PENDING_MSW_REVIEW",
+        "details": {
+          "active_stage": 2
+        }
+      },
+      {
+        "timestamp": "2026-11-28T15:54:21.469542+00:00",
+        "event": "DRAFT_SAVED",
+        "actor_id": "msw_lead",
+        "role": "msw",
+        "workflow_status": "PENDING_MSW_REVIEW",
+        "details": {
+          "active_stage": 2
         }
       }
     ]

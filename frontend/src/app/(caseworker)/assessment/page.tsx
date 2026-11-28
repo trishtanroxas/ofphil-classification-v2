@@ -186,6 +186,42 @@ function resolveDocAuthenticity(docOrAuth: any): {
   };
 }
 
+// ---------------------------------------------------------------------------
+// Household income helpers (Stage 1)
+// ---------------------------------------------------------------------------
+type FundsPeriod = 'per day' | 'per week' | 'per month' | 'irregular';
+const DEFAULT_WORKING_DAYS_PER_MONTH = 26;
+const WEEKS_PER_MONTH = 4.33;
+const SPOUSE_RELATION_RE = /\b(spouse|husband|wife|partner|asawa|live-?in)\b/i;
+
+type FamilyMemberRow = {
+  id: string;
+  name: string;
+  relationship: string;
+  age: string;
+  civilStatus: string;
+  education: string;
+  occupation: string;
+  income: string;
+};
+
+/** Monthly equivalent of a source-of-funds rate; null when it cannot be computed (blank / irregular). */
+function monthlyFromSourceOfFunds(rate: string, period: FundsPeriod, workingDays: number): number | null {
+  const r = Number(rate || 0);
+  if (!rate || !Number.isFinite(r) || r <= 0 || period === 'irregular') return null;
+  const monthly = period === 'per day' ? r * workingDays : period === 'per week' ? r * WEEKS_PER_MONTH : r;
+  return Math.round(monthly * 100) / 100;
+}
+
+function sourceOfFundsFormula(rate: string, period: FundsPeriod, workingDays: number): string {
+  const r = Number(rate || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
+  if (period === 'per day') return `₱${r} × ${workingDays} working days`;
+  if (period === 'per week') return `₱${r} × ${WEEKS_PER_MONTH} weeks`;
+  return `₱${r} per month`;
+}
+
+const peso = (n: number) => `₱${n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
 function MSWAssessmentContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -641,6 +677,23 @@ function MSWAssessmentContent() {
   const [spouseSourceOfFundsRate, setSpouseSourceOfFundsRate] = useState('');
   const [spouseSourceOfFundsPeriod, setSpouseSourceOfFundsPeriod] = useState<'per day' | 'per week' | 'per month' | 'irregular'>('per day');
 
+  // Working days used to convert a daily rate into monthly income (Admin → Settings → Appointments & Queue).
+  const [workingDaysPerMonth, setWorkingDaysPerMonth] = useState<number>(DEFAULT_WORKING_DAYS_PER_MONTH);
+  useEffect(() => {
+    let cancelled = false;
+    fetchApi('/admin/settings/queue', { headers: { 'x-user-role': 'msw', 'x-user-id': 'msw_lead' } })
+      .then((q: any) => {
+        const d = Number(q?.income_working_days_per_month);
+        if (!cancelled && Number.isFinite(d) && d >= 1 && d <= 31) setWorkingDaysPerMonth(d);
+      })
+      .catch(() => {
+        /* keep default of 26 */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const [govAssistanceEnrolled, setGovAssistanceEnrolled] = useState<'No' | 'Yes'>('No');
   const [govAssistancePrograms, setGovAssistancePrograms] = useState('');
 
@@ -697,18 +750,7 @@ function MSWAssessmentContent() {
   });
 
   // Family Composition Table State
-  const [familyMembers, setFamilyMembers] = useState<
-    Array<{
-      id: string;
-      name: string;
-      relationship: string;
-      age: string;
-      civilStatus: string;
-      education: string;
-      occupation: string;
-      income: string;
-    }>
-  >([]);
+  const [familyMembers, setFamilyMembers] = useState<FamilyMemberRow[]>([]);
 
   const handleAddFamilyRow = () => {
     setFamilyMembers([
@@ -724,6 +766,10 @@ function MSWAssessmentContent() {
         income: '0.00',
       },
     ]);
+  };
+
+  const updateFamilyMember = (id: string, patch: Partial<FamilyMemberRow>) => {
+    setFamilyMembers((prev) => prev.map((f) => (f.id === id ? { ...f, ...patch } : f)));
   };
 
   const handleRemoveFamilyRow = (id: string) => {
@@ -844,11 +890,65 @@ function MSWAssessmentContent() {
   const [mswSubsidyPct, setMswSubsidyPct] = useState<number>(100);
   const [mswDecisionTouched, setMswDecisionTouched] = useState<boolean>(false);
 
-  // Total Household Income (Derived from Stage 1 Informant + Patient + Family Members; prevents double-count when Informant is Patient)
-  const totalHouseholdIncome =
-    (isInformantPatient ? 0 : Number(infIncome || 0)) +
-    Number(patIncome || 0) +
-    familyMembers.reduce((acc, f) => acc + (Number(f.income) || 0), 0);
+  // ---- Source of funds → monthly income (one number per earner, no double counting) ----
+  const patSourceMonthly = monthlyFromSourceOfFunds(patSourceOfFundsRate, patSourceOfFundsPeriod, workingDaysPerMonth);
+  const spouseSourceMonthly = spouseSourceNotApplicable
+    ? null
+    : monthlyFromSourceOfFunds(spouseSourceOfFundsRate, spouseSourceOfFundsPeriod, workingDaysPerMonth);
+  const patIncomeDerived = patSourceMonthly !== null;
+  const spouseIsInformant = !isInformantPatient && SPOUSE_RELATION_RE.test(infRelation || '');
+  const spouseFamilyIdx = familyMembers.findIndex((f) => SPOUSE_RELATION_RE.test(f.relationship || ''));
+  const spouseIncomeDerived = spouseSourceMonthly !== null;
+
+  // Patient's monthly income follows the source-of-funds rate whenever it can be computed.
+  useEffect(() => {
+    if (patSourceMonthly === null) return;
+    const v = patSourceMonthly.toFixed(2);
+    if (Number(patIncome || 0) !== patSourceMonthly) setPatIncome(v);
+    if (isInformantPatient && Number(infIncome || 0) !== patSourceMonthly) setInfIncome(v);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [patSourceMonthly, isInformantPatient]);
+
+  // Spouse's monthly income goes to the informant (if the spouse is the informant) or the spouse's family row.
+  useEffect(() => {
+    if (spouseSourceMonthly === null) return;
+    const v = spouseSourceMonthly.toFixed(2);
+    if (spouseIsInformant) {
+      if (Number(infIncome || 0) !== spouseSourceMonthly) setInfIncome(v);
+      return;
+    }
+    setFamilyMembers((prev) => {
+      const i = prev.findIndex((f) => SPOUSE_RELATION_RE.test(f.relationship || ''));
+      if (i < 0 || Number(prev[i].income || 0) === spouseSourceMonthly) return prev;
+      const next = [...prev];
+      next[i] = { ...next[i], income: v };
+      return next;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spouseSourceMonthly, spouseIsInformant, spouseFamilyIdx]);
+
+  const handleAddSpouseFromSourceOfFunds = () => {
+    setFamilyMembers((prev) => [
+      ...prev,
+      {
+        id: `fam-${Date.now()}`,
+        name: '',
+        relationship: 'Spouse',
+        age: '',
+        civilStatus: 'Married',
+        education: 'High School',
+        occupation: spouseSourceOfFundsDetail || 'Worker',
+        income: spouseSourceMonthly !== null ? spouseSourceMonthly.toFixed(2) : '0.00',
+      },
+    ]);
+  };
+
+  const informantIncomeCounted = isInformantPatient ? 0 : Number(infIncome || 0);
+  const patientIncomeCounted = Number(patIncome || 0);
+  const familyIncomeAll = familyMembers.reduce((acc, f) => acc + (Number(f.income) || 0), 0);
+
+  // Total Household Income: Informant (unless Informant is Patient) + Patient + Family Members.
+  const totalHouseholdIncome = informantIncomeCounted + patientIncomeCounted + familyIncomeAll;
 
   // Total Monthly Expenses (Derived from Stage 1 Socio-Economic & Monthly Expenses)
   const otherMedicalExpensesSubtotal = otherMedicalExpenses.reduce(
@@ -871,6 +971,13 @@ function MSWAssessmentContent() {
   }, [activeStage, interviewAssessment, patientLoadStatus]);
   const householdSizeCount = Math.max(1, familyMembers.length + 1);
   const stage1PerCapita = totalHouseholdIncome / householdSizeCount;
+
+  // Net income is informational (flags expense burden); the tier stays on per-capita income per OFPHIL brackets.
+  const netMonthlyIncome = totalHouseholdIncome - totalMonthlyExpenses;
+  const expenseBurdenPct =
+    totalHouseholdIncome > 0 ? (totalMonthlyExpenses / totalHouseholdIncome) * 100 : totalMonthlyExpenses > 0 ? null : 0;
+  const netIncomeFlag: 'DEFICIT' | 'HIGH_BURDEN' | 'NONE' =
+    netMonthlyIncome < 0 ? 'DEFICIT' : expenseBurdenPct !== null && expenseBurdenPct >= 75 ? 'HIGH_BURDEN' : 'NONE';
   const stage1FinancialClass =
     stage1PerCapita <= 4715.76
       ? 'INDIGENT'
@@ -895,6 +1002,26 @@ function MSWAssessmentContent() {
       : stage1FinancialClass === 'FINANCIALLY_INCAPACITATED_B2'
       ? 50
       : 0;
+
+  // Auditable record of how the Stage 1 tier was reached (saved with the assessment).
+  const householdIncomeBreakdown = {
+    working_days_per_month: workingDaysPerMonth,
+    weeks_per_month: WEEKS_PER_MONTH,
+    patient_source_monthly: patSourceMonthly,
+    spouse_source_monthly: spouseSourceMonthly,
+    informant_income_counted: informantIncomeCounted,
+    patient_income: patientIncomeCounted,
+    family_income_all_members: familyIncomeAll,
+    total_household_income: totalHouseholdIncome,
+    household_members: householdSizeCount,
+    per_capita_income: Math.round(stage1PerCapita * 100) / 100,
+    financial_class: stage1FinancialClass,
+    total_monthly_expenses: totalMonthlyExpenses,
+    net_monthly_income: netMonthlyIncome,
+    expense_burden_pct: expenseBurdenPct === null ? null : Math.round(expenseBurdenPct * 10) / 10,
+    net_income_flag: netIncomeFlag,
+    net_income_used_for_tier: false,
+  };
   const bannerColor =
     mswDecision === 'DECLINED'
       ? 'bg-[#F1F5F9] border-[#CBD5E1]'
@@ -1572,13 +1699,17 @@ function MSWAssessmentContent() {
       patient_education: patEducation,
       sectoral,
       sectoral_others: sectoralOthers,
-      household_size: Math.max(1, familyMembers.length + 1),
+      household_size: householdSizeCount,
       total_household_income: Math.max(0, totalHouseholdIncome),
       family_members: familyMembers,
+      household_income_breakdown: householdIncomeBreakdown,
       socio_economic_expenses: {
         patient_source_detail: patSourceOfFundsDetail,
         patient_source_rate: patSourceOfFundsRate,
         patient_source_period: patSourceOfFundsPeriod,
+        patient_source_monthly: patSourceMonthly,
+        spouse_source_monthly: spouseSourceMonthly,
+        working_days_per_month: workingDaysPerMonth,
         spouse_not_applicable: spouseSourceNotApplicable,
         spouse_source_detail: spouseSourceNotApplicable ? 'Not Applicable' : spouseSourceOfFundsDetail,
         spouse_source_rate: spouseSourceNotApplicable ? '' : spouseSourceOfFundsRate,
@@ -1594,6 +1725,9 @@ function MSWAssessmentContent() {
         other_medical_expenses: otherMedicalExpenses,
         eye_maintenance_amount: Number(eyeMaintenanceExpense || 0),
         total_monthly_expenses: totalMonthlyExpenses,
+        net_monthly_income: netMonthlyIncome,
+        expense_burden_pct: householdIncomeBreakdown.expense_burden_pct,
+        net_income_flag: netIncomeFlag,
         first_consultation_date: firstConsultationDate,
       },
       admitting_diagnosis: admittingDiagnosis,
@@ -2486,12 +2620,25 @@ function MSWAssessmentContent() {
                       <NumericInput
                         mode="currency"
                         value={infIncome}
+                        readOnly={(isInformantPatient && patIncomeDerived) || (spouseIsInformant && spouseIncomeDerived)}
+                        title={
+                          (isInformantPatient && patIncomeDerived) || (spouseIsInformant && spouseIncomeDerived)
+                            ? 'Computed from Source of Funds (Section II)'
+                            : undefined
+                        }
                         onValueChange={(v) => {
                           setInfIncome(v);
                           if (isInformantPatient) setPatIncome(v);
                         }}
-                        className="w-full h-9 px-3 border border-[#CBD5E1] rounded-lg text-xs bg-white focus:outline-none focus:border-[#0B6B3A]"
+                        className={`w-full h-9 px-3 border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A] ${
+                          (isInformantPatient && patIncomeDerived) || (spouseIsInformant && spouseIncomeDerived)
+                            ? 'bg-[#F0FDF4] text-[#0B6B3A] font-semibold cursor-not-allowed'
+                            : 'bg-white'
+                        }`}
                       />
+                      {((isInformantPatient && patIncomeDerived) || (spouseIsInformant && spouseIncomeDerived)) && (
+                        <p className="text-[10px] text-[#0B6B3A] mt-1 mb-0">Computed from Source of Funds (Section II).</p>
+                      )}
                     </div>
                   </div>
 
@@ -2777,13 +2924,24 @@ function MSWAssessmentContent() {
                         <NumericInput
                           mode="currency"
                           value={patIncome}
+                          readOnly={patIncomeDerived}
+                          title={patIncomeDerived ? 'Computed from Patient Source of Funds (Section II)' : undefined}
                           onValueChange={(v) => setPatIncome(v)}
                           className={`w-full h-9 px-3 border rounded-lg text-xs focus:outline-none ${
                             isInformantPatient
                               ? 'bg-slate-100 text-slate-600 border-slate-200 cursor-not-allowed'
+                              : patIncomeDerived
+                              ? 'bg-[#F0FDF4] text-[#0B6B3A] font-semibold border-[#BBF7D0] cursor-not-allowed'
                               : 'bg-white border-[#CBD5E1] focus:border-[#0B6B3A]'
                           }`}
                         />
+                        <p className="text-[10px] mt-1 mb-0 text-[#64748B]">
+                          {patIncomeDerived
+                            ? `Computed from Source of Funds: ${sourceOfFundsFormula(patSourceOfFundsRate, patSourceOfFundsPeriod, workingDaysPerMonth)}.`
+                            : patSourceOfFundsPeriod === 'irregular' && patSourceOfFundsRate
+                            ? 'Irregular income: enter the MSW-estimated monthly average.'
+                            : 'Or enter a rate in Source of Funds (Section II) to compute it.'}
+                        </p>
                       </div>
                     </div>
 
@@ -2980,6 +3138,18 @@ function MSWAssessmentContent() {
                         {patSourceOfFundsRate ? ` – Php ${Number(patSourceOfFundsRate).toLocaleString()} ${patSourceOfFundsPeriod}` : ''}
                       </div>
                     )}
+                    {patSourceMonthly !== null && (
+                      <div className="text-[10.5px] px-2.5 py-1.5 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] text-[#0B6B3A]">
+                        Monthly equivalent: {sourceOfFundsFormula(patSourceOfFundsRate, patSourceOfFundsPeriod, workingDaysPerMonth)} ={' '}
+                        <strong>{peso(patSourceMonthly)}</strong> → auto-filled in the Patient&apos;s Monthly Income.
+                      </div>
+                    )}
+                    {patSourceOfFundsPeriod === 'irregular' && patSourceOfFundsRate && (
+                      <div className="text-[10.5px] px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800">
+                        Irregular / seasonal income is not converted automatically. Enter the MSW-estimated monthly average in the
+                        Patient&apos;s Monthly Income field.
+                      </div>
+                    )}
                   </div>
 
                   {/* 2. Spouse Source of Funds */}
@@ -3045,6 +3215,36 @@ function MSWAssessmentContent() {
                         </select>
                       </div>
                     </div>
+                    {spouseSourceMonthly !== null && (
+                      <div className="text-[10.5px] px-2.5 py-1.5 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] text-[#0B6B3A] space-y-1">
+                        <div>
+                          Monthly equivalent: {sourceOfFundsFormula(spouseSourceOfFundsRate, spouseSourceOfFundsPeriod, workingDaysPerMonth)} ={' '}
+                          <strong>{peso(spouseSourceMonthly)}</strong>
+                        </div>
+                        {spouseIsInformant ? (
+                          <div>→ auto-filled in the Informant&apos;s Monthly Income (the informant is the spouse).</div>
+                        ) : spouseFamilyIdx >= 0 ? (
+                          <div>→ auto-filled in Family Composition, row {spouseFamilyIdx + 1} ({familyMembers[spouseFamilyIdx]?.relationship}).</div>
+                        ) : (
+                          <div className="flex flex-wrap items-center gap-2 text-amber-800">
+                            <span>Not counted yet: the spouse is not listed in Family Composition.</span>
+                            <button
+                              type="button"
+                              onClick={handleAddSpouseFromSourceOfFunds}
+                              className="px-2 py-0.5 rounded-md bg-[#0B6B3A] text-white text-[10px] font-bold border-0 cursor-pointer"
+                            >
+                              + Add spouse to Family Composition
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                    {!spouseSourceNotApplicable && spouseSourceOfFundsPeriod === 'irregular' && spouseSourceOfFundsRate && (
+                      <div className="text-[10.5px] px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800">
+                        Irregular / seasonal income is not converted automatically. Enter the MSW-estimated monthly average in the
+                        spouse&apos;s Family Composition row.
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -3559,16 +3759,23 @@ function MSWAssessmentContent() {
                               />
                             </td>
                             <td className="py-2 px-3">
-                              <NumericInput
-                                mode="currency"
-                                value={fam.income}
-                                onValueChange={(v) => {
-                                  const updated = [...familyMembers];
-                                  updated[idx].income = v;
-                                  setFamilyMembers(updated);
-                                }}
-                                className="w-24 h-8 px-2 border border-[#CBD5E1] rounded text-xs"
-                              />
+                              {(() => {
+                                const derived = idx === spouseFamilyIdx && spouseIncomeDerived && !spouseIsInformant;
+                                return (
+                                  <NumericInput
+                                    mode="currency"
+                                    value={fam.income}
+                                    readOnly={derived}
+                                    title={derived ? 'Computed from Spouse Source of Funds (Section II)' : undefined}
+                                    onValueChange={(v) => updateFamilyMember(fam.id, { income: v })}
+                                    className={`w-24 h-8 px-2 border rounded text-xs ${
+                                      derived
+                                        ? 'bg-[#F0FDF4] text-[#0B6B3A] font-semibold border-[#BBF7D0] cursor-not-allowed'
+                                        : 'border-[#CBD5E1]'
+                                    }`}
+                                  />
+                                );
+                              })()}
                             </td>
                             <td className="py-2 px-3 text-center">
                               <button
@@ -3584,6 +3791,36 @@ function MSWAssessmentContent() {
                       )}
                     </tbody>
                   </table>
+                </div>
+
+                {/* Household income breakdown: income ÷ members → tier, plus net income */}
+                <div className="mt-4 p-3.5 rounded-xl border border-[#E2E8F0] bg-[#FAFBF8] space-y-2 text-xs">
+                  <div className="font-bold text-[11px] uppercase tracking-wide text-[#0B6B3A]">
+                    Household Income Computation
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1 text-[#334155]">
+                    <div className="flex justify-between font-semibold text-[#10241A]"><span>Total household income (informant, patient &amp; family members)</span><span className="font-mono">{peso(totalHouseholdIncome)}</span></div>
+                    <div className="flex justify-between"><span>÷ Household members (incl. patient)</span><span className="font-mono">{householdSizeCount}</span></div>
+                    <div className="flex justify-between font-semibold text-[#10241A]"><span>= Monthly per capita income</span><span className="font-mono">{peso(stage1PerCapita)}</span></div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#EEF2EF]">
+                    <span className="text-[#475569]">Stage 1 tier:</span>
+                    <strong className="text-[#10241A]">{stage1FinancialLabel}</strong>
+                    <span className="text-[#94A3B8]">&bull;</span>
+                    <span className="text-[#475569]">
+                      Net monthly income (household income − expenses): <strong className="font-mono">{peso(netMonthlyIncome)}</strong>
+                      {expenseBurdenPct !== null && totalHouseholdIncome > 0 ? ` (expenses ${expenseBurdenPct.toFixed(0)}% of income)` : ''}
+                    </span>
+                    {netIncomeFlag === 'DEFICIT' && (
+                      <span className="px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-bold">DEFICIT</span>
+                    )}
+                    {netIncomeFlag === 'HIGH_BURDEN' && (
+                      <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold">HIGH EXPENSE BURDEN</span>
+                    )}
+                  </div>
+                  <p className="text-[10px] text-[#64748B] m-0">
+                    The tier uses per capita income (OFPHIL brackets). Net income is shown for the MSW&apos;s Stage 4 decision and is not used in the tier.
+                  </p>
                 </div>
               </div>
             </div>
@@ -4967,6 +5204,19 @@ function MSWAssessmentContent() {
                     <div className="text-[11px] text-[#475569]">
                       Total Household Income: ₱{totalHouseholdIncome.toLocaleString()} &bull; Monthly Expenses: ₱{totalMonthlyExpenses.toLocaleString()}
                     </div>
+                    <div className="text-[11px] text-[#475569] flex flex-wrap items-center gap-1.5">
+                      <span>Net Monthly Income: <strong className="font-mono">{peso(netMonthlyIncome)}</strong></span>
+                      {netIncomeFlag === 'DEFICIT' && (
+                        <span className="px-1.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[9.5px] font-bold">
+                          DEFICIT — expenses exceed income
+                        </span>
+                      )}
+                      {netIncomeFlag === 'HIGH_BURDEN' && (
+                        <span className="px-1.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[9.5px] font-bold">
+                          HIGH EXPENSE BURDEN ({expenseBurdenPct?.toFixed(0)}%)
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <div className="p-4 rounded-xl bg-white border border-[#CBD5E1] space-y-1.5">
@@ -5312,7 +5562,7 @@ function MSWAssessmentContent() {
                         interview_date: interviewDate,
                         socioeconomic_data: {
                           monthly_income: totalHouseholdIncome,
-                          household_size: familyMembers.length + 1,
+                          household_size: householdSizeCount,
                           dependents: familyMembers.length,
                           housing_type: 'Rented',
                           philhealth_category: 'Indigent',
@@ -5864,7 +6114,7 @@ function MSWAssessmentContent() {
               <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
                 <div><strong>Diagnosis:</strong> {finalDiagnosis || admittingDiagnosis}</div>
                 <div><strong>Treatment Plan:</strong> {presentTreatmentPlan}</div>
-                <div><strong>Household Income:</strong> ₱{totalHouseholdIncome.toLocaleString()} ({familyMembers.length + 1} members)</div>
+                <div><strong>Household Income:</strong> ₱{totalHouseholdIncome.toLocaleString()} ({householdSizeCount} members)</div>
               </div>
               <div className="font-bold text-[#10241A]">Workflow History ({assessmentHistory.length})</div>
               {assessmentHistory.length === 0 ? (

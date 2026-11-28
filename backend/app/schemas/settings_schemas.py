@@ -118,6 +118,8 @@ class QueueSettings(BaseModel):
     operating_end_time: str = "16:00"
     cancellation_cutoff_hours: int = Field(24, ge=1, le=72)
     appointment_reminder_lead_hours: int = Field(24, ge=1, le=72)
+    # Stage 1 income conversion: a daily rate is multiplied by this many working days to get monthly income.
+    income_working_days_per_month: int = Field(26, ge=1, le=31)
 
 
 # ==============================================================================

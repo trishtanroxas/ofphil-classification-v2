@@ -71,6 +71,7 @@ export default function AdminSettingsPage() {
   const [operatingEndTime, setOperatingEndTime] = useState('16:00');
   const [cancellationCutoffHours, setCancellationCutoffHours] = useState('24');
   const [reminderLeadHours, setReminderLeadHours] = useState('24');
+  const [incomeWorkingDays, setIncomeWorkingDays] = useState('26');
 
   // ---------------------------------------------------------------------------
   // Tab 5: Notifications State
@@ -280,6 +281,7 @@ export default function AdminSettingsPage() {
             setOperatingEndTime(q.operating_end_time || '16:00');
             setCancellationCutoffHours(String(q.cancellation_cutoff_hours || 24));
             setReminderLeadHours(String(q.appointment_reminder_lead_hours || 24));
+            setIncomeWorkingDays(String(q.income_working_days_per_month || 26));
           }
         } catch (e) {
           console.warn('Failed loading queue settings:', e);
@@ -515,6 +517,7 @@ export default function AdminSettingsPage() {
         operating_end_time: operatingEndTime,
         cancellation_cutoff_hours: parseInt(cancellationCutoffHours, 10) || 24,
         appointment_reminder_lead_hours: parseInt(reminderLeadHours, 10) || 24,
+        income_working_days_per_month: parseInt(incomeWorkingDays, 10) || 26,
       };
 
       const res = await fetchApi('/admin/settings/queue', {
@@ -1515,6 +1518,29 @@ export default function AdminSettingsPage() {
                       />
                       <span>Permit Unscheduled Walk-In Patients for Priority Ophthalmic Triage</span>
                     </label>
+                  </div>
+
+                  <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                    <div>
+                      <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+                        Working Days per Month (Income Conversion)
+                      </label>
+                      <p className="text-[11px] text-[#64748B] leading-snug">
+                        Used in the Stage 1 assessment to convert a daily rate (source of funds) into monthly income:
+                        daily rate &times; working days. Weekly rates use &times; 4.33.
+                      </p>
+                    </div>
+                    <NumericInput
+                      mode="integer"
+                      min={1}
+                      max={31}
+                      value={incomeWorkingDays}
+                      onValueChange={(v) => {
+                        setIncomeWorkingDays(v);
+                        markDirty('queue');
+                      }}
+                      className="w-full h-12 px-4 border border-[#CBD5E1] rounded-xl text-sm bg-white text-[#10241A] focus:outline-none focus:border-[#0B6B3A]"
+                    />
                   </div>
 
                   <div className="flex justify-end pt-4 border-t border-[#EEF2EF]">
