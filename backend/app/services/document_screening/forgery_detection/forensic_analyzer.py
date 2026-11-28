@@ -452,3 +452,128 @@ class DocumentForensicAnalyzer:
                 "duplicated_pairs_count": pair_count,
             },
         }
+
+    def generate_forensic_artifacts(
+        self,
+        raw_bytes: bytes,
+        output_dir: Any,
+        max_dim: int = 1024,
+    ) -> Dict[str, Any]:
+        """
+        Generates real visual forensic artifacts from compatible spatial outputs:
+        - ela.png: Error Level Analysis amplified difference map
+        - laplacian.png: Laplacian noise/sharpness residual map
+        - orb_copy_move.png: ORB keypoints and candidate copy-move match lines
+        - edge_gradient.png: Sobel/Canny edge gradient magnitude visualization
+        - anomaly_heatmap.png: Combined spatial anomaly heatmap (ELA + Laplacian + Edge Gradient)
+        - anomaly_overlay.png: Blended original + anomaly heatmap overlay
+
+        Metadata analysis is non-spatial and is never invented as a spatial map.
+        """
+        from pathlib import Path
+
+        out_path = Path(output_dir)
+        out_path.mkdir(parents=True, exist_ok=True)
+        artifacts: Dict[str, str] = {}
+
+        try:
+            pil_img = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
+            w, h = pil_img.size
+            scale = min(1.0, max_dim / max(1, max(w, h)))
+            if scale < 1.0:
+                pil_img = pil_img.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.Resampling.LANCZOS)
+
+            rgb_np = np.array(pil_img)
+            bgr_np = cv2.cvtColor(rgb_np, cv2.COLOR_RGB2BGR)
+            gray = cv2.cvtColor(bgr_np, cv2.COLOR_BGR2GRAY)
+
+            # 1. ELA visual artifact
+            buf = io.BytesIO()
+            pil_img.save(buf, format="JPEG", quality=self.ela_quality)
+            buf.seek(0)
+            recomp = np.array(Image.open(buf).convert("RGB"))
+            ela_diff = np.abs(rgb_np.astype(np.float32) - recomp.astype(np.float32))
+            ela_gray = np.mean(ela_diff, axis=2)
+            ela_max = float(np.percentile(ela_gray, 99.5)) if ela_gray.size > 0 else 1.0
+            ela_norm = np.clip(ela_gray / max(ela_max, 1.0), 0.0, 1.0)
+            ela_vis = cv2.applyColorMap((ela_norm * 255).astype(np.uint8), cv2.COLORMAP_INFERNO)
+            ela_file = out_path / "ela.png"
+            cv2.imwrite(str(ela_file), ela_vis)
+            artifacts["ela"] = str(ela_file)
+
+            # 2. Laplacian noise residual visual artifact
+            lap = np.abs(cv2.Laplacian(gray, cv2.CV_32F, ksize=3))
+            lap_p99 = float(np.percentile(lap, 99.0)) if lap.size > 0 else 1.0
+            lap_norm = np.clip(lap / max(lap_p99, 1.0), 0.0, 1.0)
+            lap_vis = cv2.applyColorMap((lap_norm * 255).astype(np.uint8), cv2.COLORMAP_VIRIDIS)
+            lap_file = out_path / "laplacian.png"
+            cv2.imwrite(str(lap_file), lap_vis)
+            artifacts["laplacian"] = str(lap_file)
+
+            # 3. Edge Gradient visual artifact
+            sobel_x = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
+            sobel_y = cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3)
+            grad_mag = np.sqrt(sobel_x ** 2 + sobel_y ** 2)
+            grad_p99 = float(np.percentile(grad_mag, 99.0)) if grad_mag.size > 0 else 1.0
+            grad_norm = np.clip(grad_mag / max(grad_p99, 1.0), 0.0, 1.0)
+            edge_vis = cv2.applyColorMap((grad_norm * 255).astype(np.uint8), cv2.COLORMAP_MAGMA)
+            edge_file = out_path / "edge_gradient.png"
+            cv2.imwrite(str(edge_file), edge_vis)
+            artifacts["edge_gradient"] = str(edge_file)
+
+            # 4. ORB Copy-Move visual artifact
+            orb_vis = bgr_np.copy()
+            orb = cv2.ORB_create(nfeatures=1000)
+            kp, des = orb.detectAndCompute(gray, None)
+            if kp:
+                for p in kp[:300]:
+                    x, y = int(p.pt[0]), int(p.pt[1])
+                    cv2.circle(orb_vis, (x, y), 2, (0, 200, 100), -1)
+            if des is not None and len(des) >= 15:
+                bf = cv2.BFMatcher(cv2.NORM_HAMMING)
+                matches = bf.knnMatch(des, des, k=3)
+                for match in matches:
+                    if len(match) > 1:
+                        m = match[1]
+                        pt1 = (int(kp[m.queryIdx].pt[0]), int(kp[m.queryIdx].pt[1]))
+                        pt2 = (int(kp[m.trainIdx].pt[0]), int(kp[m.trainIdx].pt[1]))
+                        dist = math.hypot(pt1[0] - pt2[0], pt1[1] - pt2[1])
+                        if dist > 30.0 and m.distance < 25:
+                            cv2.line(orb_vis, pt1, pt2, (0, 0, 255), 2)
+                            cv2.circle(orb_vis, pt1, 4, (0, 0, 255), -1)
+                            cv2.circle(orb_vis, pt2, 4, (0, 0, 255), -1)
+            orb_file = out_path / "orb_copy_move.png"
+            cv2.imwrite(str(orb_file), orb_vis)
+            artifacts["orb_copy_move"] = str(orb_file)
+
+            # 5. Combined Forensic Anomaly Heatmap (ELA 50% + Laplacian 25% + Edge Gradient 25%)
+            combined = np.clip(0.50 * ela_norm + 0.25 * lap_norm + 0.25 * grad_norm, 0.0, 1.0)
+            combined_smooth = cv2.GaussianBlur(combined, (15, 15), 0)
+            c_max = float(np.max(combined_smooth)) if combined_smooth.size > 0 else 1.0
+            if c_max > 0:
+                combined_smooth = combined_smooth / c_max
+            heatmap_bgr = cv2.applyColorMap((combined_smooth * 255).astype(np.uint8), cv2.COLORMAP_JET)
+            heatmap_file = out_path / "anomaly_heatmap.png"
+            cv2.imwrite(str(heatmap_file), heatmap_bgr)
+            artifacts["anomaly_heatmap"] = str(heatmap_file)
+
+            # 6. Overlay comparison (55% original + 45% heatmap)
+            overlay_bgr = cv2.addWeighted(bgr_np, 0.55, heatmap_bgr, 0.45, 0)
+            overlay_file = out_path / "anomaly_overlay.png"
+            cv2.imwrite(str(overlay_file), overlay_bgr)
+            artifacts["anomaly_overlay"] = str(overlay_file)
+
+            return {
+                "available": True,
+                "artifacts": artifacts,
+                "spatial_sources": ["Error Level Analysis (ELA)", "Laplacian Noise Residual", "Edge Gradient Magnitude"],
+                "note": "Combined spatial anomaly heatmap derived from compatible forensic maps. Advisory visualization only; not an independent forgery detector.",
+            }
+        except Exception as e:
+            logger.error(f"Failed to generate forensic visual artifacts: {e}")
+            return {
+                "available": False,
+                "artifacts": {},
+                "spatial_sources": [],
+                "note": f"Forensic visual artifact generation unavailable ({type(e).__name__}).",
+            }

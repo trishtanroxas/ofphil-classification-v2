@@ -22,14 +22,20 @@ from pydantic import BaseModel, Field
 
 
 class ScreeningAssessment(BaseModel):
-    status: str  # NO_SUSPICIOUS_INDICATORS | NEEDS_VERIFICATION | FLAGGED_FOR_MANUAL_REVIEW | INSUFFICIENT_IMAGE_QUALITY
+    status: str  # Internal workflow status: NO_SUSPICIOUS_INDICATORS | NEEDS_VERIFICATION | FLAGGED_FOR_MANUAL_REVIEW | INSUFFICIENT_IMAGE_QUALITY
+    assessment_result: str = "INCONCLUSIVE"  # User-facing: AUTHENTIC | COUNTERFEIT | INCONCLUSIVE | NEEDS_VERIFICATION
+    assessment_explanation: str = ""
+    evidence_table: List[Dict[str, Any]] = Field(default_factory=list)
+    passed_checks: List[str] = Field(default_factory=list)
+    suspicious_findings: List[str] = Field(default_factory=list)
+    unevaluated_checks: List[str] = Field(default_factory=list)
     tamper_risk: str  # LOW | MEDIUM | HIGH | UNDETERMINED
     document_integrity_screening_score: float = Field(
         default=100.0,
-        description="Document Integrity Screening Score (0.0% to 100.0%). Evidence-based screening index, not a mathematical probability of authenticity."
+        description="Experimental evidence-based screening concern index (0.0% to 100.0%). NOT an authenticity probability."
     )
     score_interpretation: str = Field(
-        default="High Integrity Indicator",
+        default="Experimental Screening Concern Index",
         description="Explains what the screening score indicates."
     )
     score_contributors: List[str] = Field(
@@ -42,14 +48,14 @@ class ScreeningAssessment(BaseModel):
     confidence_assessment: str
     disclaimer: str = (
         "Automated forensic screening provides evidence of integrity or anomalies. "
-        "It does NOT definitively prove authenticity or replace certified MSW document validation."
+        "It does NOT establish government issuing-authority verification or replace certified MSW document validation."
     )
 
 
 class EvidenceAggregationEngine:
     """
     Consolidates forensic findings, signature detection, stamp presence,
-    and OCR signals into a defensible evidential screening decision.
+    classification, EdgeDoc, and OCR signals into a defensible evidential assessment.
     """
 
     def aggregate(
@@ -59,6 +65,8 @@ class EvidenceAggregationEngine:
         stamp_result: Dict[str, Any],
         ocr_result: Dict[str, Any],
         document_type: str = "general",
+        classification_result: Optional[Dict[str, Any]] = None,
+        edgedoc_result: Optional[Dict[str, Any]] = None,
     ) -> ScreeningAssessment:
         supporting_evidence: List[str] = []
         suspicious_modules: List[str] = []
@@ -193,8 +201,123 @@ class EvidenceAggregationEngine:
             screening_score = 96.0
             score_interpretation = "High Integrity Indicator (Zero Forensic Anomalies Detected)"
 
+        # Map to meaningful user-facing Document Assessment Result
+        # Never classify as COUNTERFEIT from a single isolated abnormal metric.
+        if final_status == "INSUFFICIENT_IMAGE_QUALITY":
+            assessment_result = "INCONCLUSIVE"
+        elif len(suspicious_modules) >= 3:
+            assessment_result = "COUNTERFEIT"
+        elif len(suspicious_modules) == 2:
+            assessment_result = "NEEDS_VERIFICATION"
+        elif len(suspicious_modules) == 1:
+            assessment_result = "INCONCLUSIVE"
+        elif final_status == "NEEDS_VERIFICATION" or len(not_evaluated_modules) >= 1:
+            assessment_result = "NEEDS_VERIFICATION"
+        elif len(passed_modules) >= 4 and len(suspicious_modules) == 0 and len(insufficient_modules) == 0:
+            assessment_result = "AUTHENTIC"
+        else:
+            assessment_result = "INCONCLUSIVE"
+
+        # Build structured 10-row Evidence Table from actual backend outputs
+        cls = classification_result or {}
+        ed = edgedoc_result or {}
+        ela = forensic_results.get("ela_analysis", {})
+        noise = forensic_results.get("noise_analysis", {})
+        orb = forensic_results.get("copy_move_analysis", {})
+        edge = forensic_results.get("edge_analysis", {})
+        meta = forensic_results.get("metadata_analysis", {})
+
+        evidence_table = [
+            {
+                "check": "Document Classification (ResNet-50)",
+                "result": cls.get("model_loading_status") or cls.get("classification_status") or "NOT_EVALUATED",
+                "finding": cls.get("category_name") or cls.get("reason") or "Not evaluated",
+                "artifact": None,
+            },
+            {
+                "check": "OCR & Extracted Information (PaddleOCR)",
+                "result": ocr_result.get("status", "NOT_EVALUATED"),
+                "finding": f"Extracted text ({len(ocr_text)} chars)" if ocr_text else (ocr_result.get("unavailable_reason") or "No text extracted"),
+                "artifact": None,
+            },
+            {
+                "check": "ID Forgery Detection (EdgeDoc)",
+                "result": ed.get("status", "NOT_EVALUATED"),
+                "finding": ed.get("predicted_classification") or ed.get("details") or "Not evaluated",
+                "artifact": ed.get("localization_artifact"),
+            },
+            {
+                "check": "Signature Screening",
+                "result": signature_result.get("signature_status", "NOT_EVALUATED"),
+                "finding": signature_result.get("details", "Not evaluated"),
+                "artifact": (signature_result.get("crop_artifacts") or [None])[0],
+            },
+            {
+                "check": "Stamp & Seal Screening",
+                "result": stamp_result.get("stamp_status", "NOT_EVALUATED"),
+                "finding": stamp_result.get("details", "Not evaluated"),
+                "artifact": (stamp_result.get("crop_artifacts") or [None])[0],
+            },
+            {
+                "check": "Error Level Analysis (ELA)",
+                "result": ela.get("status", "NOT_EVALUATED"),
+                "finding": ela.get("details", "Not evaluated"),
+                "artifact": "ela",
+            },
+            {
+                "check": "Laplacian Noise Analysis",
+                "result": noise.get("status", "NOT_EVALUATED"),
+                "finding": noise.get("details", "Not evaluated"),
+                "artifact": "laplacian",
+            },
+            {
+                "check": "ORB Copy-Move Detection",
+                "result": orb.get("status", "NOT_EVALUATED"),
+                "finding": orb.get("details", "Not evaluated"),
+                "artifact": "orb_copy_move",
+            },
+            {
+                "check": "Edge Gradient Analysis",
+                "result": edge.get("status", "NOT_EVALUATED"),
+                "finding": edge.get("details", "Not evaluated"),
+                "artifact": "edge_gradient",
+            },
+            {
+                "check": "Metadata Analysis",
+                "result": meta.get("status", "NOT_EVALUATED"),
+                "finding": meta.get("details", "Not evaluated"),
+                "artifact": None,
+            },
+        ]
+
+        # Concise evidence-grounded explanation
+        exp_parts = [f"Document assessment: {assessment_result}."]
+        if cls.get("category_name"):
+            exp_parts.append(f"Classified as {cls['category_name']}.")
+        elif cls.get("model_loading_status") == "MODEL_NOT_CONFIGURED":
+            exp_parts.append("ResNet-50 classification weights are not configured.")
+        if ocr_text:
+            exp_parts.append("OCR extracted readable text from the document.")
+        if signature_result.get("presence"):
+            exp_parts.append(f"{signature_result.get('signatures_detected_count', 0)} signature region(s) detected (reference matching: {signature_result.get('reference_matching', {}).get('status', 'NOT_EVALUATED')}).")
+        if stamp_result.get("presence"):
+            exp_parts.append(f"{stamp_result.get('stamps_detected_count', 0)} stamp/seal region(s) detected (reference matching: {stamp_result.get('reference_matching', {}).get('status', 'NOT_EVALUATED')}).")
+        if suspicious_modules:
+            exp_parts.append(f"Suspicious indicators were observed in {', '.join(suspicious_modules)}.")
+            if len(suspicious_modules) == 1:
+                exp_parts.append("An isolated forensic indicator alone is insufficient to establish document counterfeiting.")
+        elif assessment_result == "AUTHENTIC":
+            exp_parts.append("All evaluated checks passed without suspicious indicators (does not constitute issuing-authority verification).")
+        assessment_explanation = " ".join(exp_parts)
+
         return ScreeningAssessment(
             status=final_status,
+            assessment_result=assessment_result,
+            assessment_explanation=assessment_explanation,
+            evidence_table=evidence_table,
+            passed_checks=passed_modules,
+            suspicious_findings=suspicious_modules,
+            unevaluated_checks=not_evaluated_modules + insufficient_modules,
             tamper_risk=tamper_risk,
             document_integrity_screening_score=screening_score,
             score_interpretation=score_interpretation,

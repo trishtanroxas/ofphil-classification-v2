@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     default: 'OFPHIL — Ophthalmological Foundation of the Philippines',
     template: '%s · OFPHIL',
   },
-  description: 'Ophthalmological Foundation of the Philippines — Patient Master Registry & Clinical Directory',
+  description: 'OFPHIL — A Multimodal Machine Learning Approach Integrating CNN and Transformer Architectures for Charity Patient Eligibility Classification',
 };
 
 export default function RootLayout({

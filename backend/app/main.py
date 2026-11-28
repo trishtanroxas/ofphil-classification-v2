@@ -7,7 +7,7 @@ settings = get_settings()
 
 app = FastAPI(
     title=settings.APP_NAME,
-    description="OFPHIL Classification V2 - Clinical Decision Support & AI Experimentation API",
+    description="OFPHIL Classification V2 — A Multimodal Machine Learning Approach Integrating CNN and Transformer Architectures for Charity Patient Eligibility Classification",
     version="2.0.0",
     docs_url="/docs",
     redoc_url="/redoc",

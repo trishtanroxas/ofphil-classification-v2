@@ -1,6 +1,8 @@
 # OFPHIL Classification V2 — Backend API
 
-FastAPI REST backend supporting the OFPHIL Classification V2 research and experimental framework for ophthalmological charity assistance eligibility.
+**Official Thesis Title:** *A Multimodal Machine Learning Approach Integrating CNN and Transformer Architectures for Charity Patient Eligibility Classification*
+
+FastAPI REST backend supporting the OFPHIL Classification V2 clinical decision-support framework across three independently operated pipelines (Pipeline 1: ResNet-50 CNN Document Processing & Forensics; Pipeline 2: Qwen3-4B-Instruct-2507 Transformer LLM-Assisted Interview; Pipeline 3: Logistic Regression, CatBoost, EBM, and Soft Voting Ensemble with SHAP on 27 approved tabular predictors), consolidated without Multimodal Late Fusion.
 
 ## Features
 

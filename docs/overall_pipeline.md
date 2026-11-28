@@ -1,43 +1,52 @@
 # OFPHIL Overall Integrated Data Pipeline
 
-## 1. End-to-End Multimodal Integration Workflow
+**Official Thesis Title:**  
+*A Multimodal Machine Learning Approach Integrating CNN and Transformer Architectures for Charity Patient Eligibility Classification*
 
-The OFPHIL architecture couples document screening, structured conversational intake, and tabular eligibility modeling via an explicit data validation barrier.
+---
+
+## 1. End-to-End Multimodal Workflow (Independent Pipelines + Centralized Consolidation)
+
+The OFPHIL framework processes three distinct modalities—**document images** (CNN: ResNet-50), **patient interview text** (Transformer: Qwen3-4B-Instruct-2507), and **structured tabular predictors** (Conventional ML: LR, CatBoost, EBM, Soft Voting Ensemble)—through three **independently operated pipelines**. Their outputs are consolidated through the centralized **Patient Data Consolidation and Verification** layer without Multimodal Late Fusion or cross-pipeline meta-classification.
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor Patient as Patient / Applicant
     actor MSW as Medical Social Worker
-    participant TrackA as Track A: Document Fraud Screening
-    participant TrackB as Track B: Interview Assistant
-    participant Barrier as Validation Barrier & Patient Record
-    participant TrackC as Track C: Eligibility Classification
+    participant P1 as Pipeline 1: Document Processing & Screening
+    participant P2 as Pipeline 2: LLM-Assisted Interview (Qwen3-4B)
+    participant P3 as Pipeline 3: ML Eligibility Classification
+    participant Cons as Patient Data Consolidation & Verification
     actor Admin as Hospital Approving Authority
 
-    %% Track A Flow
-    Patient->>TrackA: Upload Document (Indigency Cert, Quotation, ID)
-    TrackA->>TrackA: OpenCV Enhance & Deskew
-    TrackA->>TrackA: YOLO11s Detect Regions (Fields, Stamps, Signatures)
-    TrackA->>TrackA: PaddleOCR Extract Text & Values
-    TrackA->>TrackA: ORB/SIFT & CMFD Screen for Splicing/Copy-Move
-    TrackA->>MSW: Deliver Document Screening Report (Flags & OCR Text)
-    MSW->>Barrier: Confirm / Authorize Verified Document Data
+    %% Pipeline 1 Flow
+    Patient->>P1: Upload Supporting Documents (Indigency, Quotation, ID)
+    P1->>P1: 1. Upload & Preprocessing
+    P1->>P1: 2. Document Classification (ResNet-50 CNN)
+    P1->>P1: 3. OCR & Text Extraction (PaddleOCR PP-OCRv6)
+    P1->>P1: 4. ID Forgery Detection & Localization (EdgeDoc)
+    P1->>P1: 5. Signature & Stamp Screening
+    P1->>P1: 6. Digital Image Forensics (ELA, Laplacian, ORB, Edge Gradient, Metadata, Heatmap)
+    P1->>P1: 7. Deterministic Rule-Based Evidence Aggregation
+    P1->>Cons: Deliver Document Integrity Screening Summary
 
-    %% Track B Flow
-    Patient->>MSW: Patient Intake Dialogue (Filipino / English)
-    MSW->>TrackB: Interactive Dialogue & Responses
-    TrackB->>TrackB: Qwen3-4B Formulate Follow-ups & Extract Structured JSON
-    TrackB->>MSW: Review Structured Household & Income Profile
-    MSW->>Barrier: Confirm & Commit Patient Assessment Record
+    %% Pipeline 2 Flow
+    Patient->>MSW: Structured Patient Intake Interview
+    MSW->>P2: Submit Interview Responses
+    P2->>P2: Qwen3-4B-Instruct-2507 (Transformer): Extraction, Completeness, Consistency & Follow-up
+    P2->>P2: Compute Interview Consistency Score (35% Info / 25% Comp / 25% Cross-Field / 15% Clarification)
+    P2->>Cons: Deliver Structured Interview Findings & Consistency Score
 
-    %% Track C Flow
-    Barrier->>TrackC: Feed Validated Assessment Features
-    TrackC->>TrackC: Preprocessing Pipeline & Calibration
-    TrackC->>TrackC: Predict Grant Tier (RF, CatBoost, EBM)
-    TrackC->>TrackC: Generate EBM Feature Importance & Explanations
-    TrackC->>MSW: Present Decision-Support Tier & Explanations
-    MSW->>Admin: Submit Final Assessment Recommendation
+    %% Pipeline 3 Flow
+    MSW->>P3: Submit 27 Approved Tabular Predictors
+    P3->>P3: Run LR, CatBoost, EBM & Soft Voting Ensemble (Stratified 5-Fold CV)
+    P3->>P3: Generate SHAP Explanations
+    P3->>Cons: Deliver Eligibility Prediction & SHAP Attribution
+
+    %% Centralized Consolidation & Verification (No Late Fusion)
+    Cons->>MSW: Present Consolidated Evidence (No Late Fusion / No Meta-Classifier)
+    MSW->>Admin: Submit Verified MSW Recommendation
     Admin->>Patient: Issue Authorized Charity Grant Decision
 ```
 
@@ -45,14 +54,15 @@ sequenceDiagram
 
 ## 2. Information Exchange Boundaries
 
-1. **Document Screening $\rightarrow$ Assessment Record:**
-   - Visual inspection flags (e.g. high CMFD score, missing stamp) do not abort the intake. They are logged as inspection indicators for the MSW to review original hard copies.
-   - Verified quotation totals, endorsing doctor names, and barangay details populate the pending assessment record once confirmed.
+1. **Pipeline 1 (Document Processing) $\rightarrow$ Consolidation Layer:**
+   - Screening flags (e.g., ELA anomaly, ORB copy-move indicator, EdgeDoc ID forgery localization, missing stamp/signature) are logged for MSW visual inspection and never automatically disqualify a patient.
+   - Deterministic rule-based evidence aggregation summarizes document integrity findings transparently.
 
-2. **Patient Interview $\rightarrow$ Assessment Record:**
-   - Raw chat transcripts are converted to standardized JSON schemas (household size, total monthly income, dependents, housing type).
-   - The MSW reviews and commits the data. Unconfirmed LLM output is never forwarded directly to Track C.
+2. **Pipeline 2 (LLM-Assisted Interview) $\rightarrow$ Consolidation Layer:**
+   - Qwen3-4B-Instruct-2507 extracts structured fields, assesses completeness and consistency, and generates clarification prompts.
+   - The Interview Consistency Score uses the approved provisional weights (Information Consistency 35%, Response Completeness 25%, Cross-Field Consistency 25%, Clarification Resolution 15%).
+   - Unverified LLM outputs never directly determine eligibility.
 
-3. **Assessment Record $\rightarrow$ Eligibility Classification:**
-   - Track C receives normalized numerical and categorical vectors.
-   - Classification output (Eligible/Ineligible, Subsidy Tier 25%-100%) and feature explanations are provided as decision aids.
+3. **Pipeline 3 (ML Eligibility Classification) $\rightarrow$ Consolidation Layer:**
+   - Operates strictly on the **27 approved tabular predictors** using Logistic Regression, CatBoost, EBM, and the Soft Voting Ensemble, accompanied by **SHAP** explanations.
+   - Outputs are non-binding decision support; final authority remains with the licensed MSW and hospital approving authority.

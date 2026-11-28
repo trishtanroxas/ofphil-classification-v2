@@ -1,5 +1,11 @@
 # OFPHIL V2 — Model Manifest & Reuse Specification
 
+**Official Thesis Title:**  
+*A Multimodal Machine Learning Approach Integrating CNN and Transformer Architectures for Charity Patient Eligibility Classification*
+
+> [!NOTE]
+> This file preserves the original V2-draft storage/checksum reuse manifest (`v2.0.0-draft`). For the **finalized thesis model inventory and 3-pipeline architecture** (ResNet-50 CNN, Qwen3-4B-Instruct-2507 Transformer, and Pipeline 3 Eligibility Classifiers: Logistic Regression, CatBoost, EBM, Soft Voting Ensemble, and SHAP on 27 predictors with Stratified 5-Fold CV—without Multimodal Late Fusion), refer to [docs/system_architecture.md](system_architecture.md), [docs/model_inventory.md](model_inventory.md), and [docs/implementation_status.md](implementation_status.md).
+
 **Version:** 2.0.0-draft  
 **Target Repository:** `ofphil-classification-v2`  
 **Reference Source:** `dss-charity-eligibity-classification`  

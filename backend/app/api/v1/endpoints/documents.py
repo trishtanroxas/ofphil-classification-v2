@@ -221,6 +221,48 @@ def get_processing_status(
     return DocumentProcessingStatusResponse(document_id=document_id, **state)
 
 
+@router.get("/{document_id}/progress")
+def get_pipeline_progress(
+    document_id: str,
+    role: UserRole = Depends(require_roles([UserRole.ADMIN, UserRole.MSW])),
+):
+    doc = document_authenticity_service.get_document(document_id)
+    if not doc:
+        raise HTTPException(status_code=404, detail="Document not found")
+    return {
+        "document_id": document_id,
+        "processing_state": doc.get("processing_state") or {"processing_status": "UPLOADED"},
+        "pipeline_progress": doc.get("pipeline_progress"),
+        "edgedoc_result": doc.get("edgedoc_result"),
+        "forensic_artifacts": doc.get("forensic_artifacts"),
+    }
+
+
+@router.get("/{document_id}/artifacts/{artifact_name}")
+def get_forensic_artifact(
+    document_id: str,
+    artifact_name: str,
+    x_user_role: str = Header(default="msw"),
+):
+    role_norm = (x_user_role or "msw").strip().lower()
+    if role_norm not in {UserRole.ADMIN.value, UserRole.MSW.value}:
+        raise HTTPException(status_code=403, detail="Access forbidden")
+    allowed = {
+        "ela", "laplacian", "orb_copy_move", "edge_gradient",
+        "anomaly_heatmap", "anomaly_overlay",
+        "signature_annotated", "stamp_annotated",
+        "signature_crop_1", "signature_crop_2", "signature_crop_3", "signature_crop_4", "signature_crop_5",
+        "stamp_crop_1", "stamp_crop_2", "stamp_crop_3", "stamp_crop_4", "stamp_crop_5",
+    }
+    if artifact_name not in allowed:
+        raise HTTPException(status_code=400, detail="Unsupported artifact name")
+    from app.services.document_authenticity_service import FORENSICS_DIR
+    artifact_path = FORENSICS_DIR / document_id / f"{artifact_name}.png"
+    if not artifact_path.exists():
+        raise HTTPException(status_code=404, detail="Forensic artifact not generated for this document")
+    return FileResponse(path=str(artifact_path), media_type="image/png", content_disposition_type="inline")
+
+
 @router.get("/{document_id}/ocr", response_model=DocumentOCRResultResponse)
 @router.get("/{document_id}/ocr-results", response_model=DocumentOCRResultResponse)
 def get_ocr_results(

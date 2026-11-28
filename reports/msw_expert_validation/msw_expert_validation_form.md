@@ -1,5 +1,5 @@
 # Subject Matter Expert (RSW) Validation & Certification Form
-**Study Title:** *OFPHIL Charity Patient Eligibility Classification & Medical Social Work Decision Support System*  
+**Study Title:** *A Multimodal Machine Learning Approach Integrating CNN and Transformer Architectures for Charity Patient Eligibility Classification*  
 **Validation Scope:** Face-Validity, Clinical Realism, and Socioeconomic Label Agreement Audit of Calibrated Synthetic Tabular Patient Profiles ($n = 25$ Stratified Sample from $N = 1,000$ Synthetic Cohort)
 
 ---

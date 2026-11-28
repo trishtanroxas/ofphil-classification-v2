@@ -266,7 +266,7 @@ export default function PrototypeDemoPage() {
   return (
     <DashboardLayout
       title="OFPHIL System Architecture Prototype"
-      subtitle="Interactive demonstration of the approved 3-pipeline architecture, centralized consolidation, and MSW verification."
+      subtitle="A Multimodal Machine Learning Approach Integrating CNN and Transformer Architectures for Charity Patient Eligibility Classification — 3 Independent Pipelines & Centralized Consolidation."
     >
       <div className="space-y-6 text-xs font-sans pb-12">
         {/* Environment Isolation Warning Banner */}
@@ -346,7 +346,7 @@ export default function PrototypeDemoPage() {
                     <span>Pipeline 1: Document Processing & Authenticity Screening</span>
                   </h3>
                   <p className="text-xs text-[#5A7466] m-0 mt-0.5">
-                    ResNet-50 5-class categorization, PaddleOCR text extraction, signature/stamp screening, 5 forensic analyzers, and deterministic rule-based aggregation.
+                    ResNet-50 (CNN) document classification, PaddleOCR PP-OCRv6 text extraction, EdgeDoc ID forgery localization (proposed), signature/stamp screening, digital image forensics (ELA, Laplacian, ORB Copy-Move, Edge Gradient, Metadata, Heatmap), and deterministic rule-based aggregation.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">

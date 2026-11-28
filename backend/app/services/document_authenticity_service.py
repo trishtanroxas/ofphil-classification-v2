@@ -39,6 +39,7 @@ from app.core.paths import STORAGE_DIR, UPLOAD_STORAGE_DIR
 from app.services.file_security import sanitize_filename, validate_file_upload
 from app.services.mock_store import db_store
 from app.services.document_screening.forgery_detection.forensic_analyzer import DocumentForensicAnalyzer
+from app.services.document_screening.forgery_detection.edgedoc_service import edgedoc_forgery_service
 from app.services.document_screening.validation.evidence_aggregation import (
     evidence_aggregation_engine,
     ScreeningAssessment,
@@ -55,6 +56,8 @@ settings = get_settings()
 
 ORIGINALS_DIR = UPLOAD_STORAGE_DIR / "originals"
 ORIGINALS_DIR.mkdir(parents=True, exist_ok=True)
+FORENSICS_DIR = UPLOAD_STORAGE_DIR / "forensics"
+FORENSICS_DIR.mkdir(parents=True, exist_ok=True)
 REGISTRY_FILE = STORAGE_DIR / "documents_registry.json"
 
 YOLO_WEIGHTS_PATH = Path("backend/models/trained/yolo/ofphil_yolo_detector-2/weights/best.pt")
@@ -72,6 +75,7 @@ class DocumentAuthenticityService:
         self.forensic_analyzer = DocumentForensicAnalyzer()
         self.aggregation_engine = evidence_aggregation_engine
         self.resnet_classifier = resnet50_classifier
+        self.edgedoc_service = edgedoc_forgery_service
         self.signature_screener = signature_screening_service
         self.stamp_screener = stamp_seal_screening_service
         self._paddle_ocr = None
@@ -382,6 +386,78 @@ class DocumentAuthenticityService:
         db_store.documents.insert(0, record)
         return record
 
+    def _init_pipeline_progress(self, job_id: str) -> Dict[str, Any]:
+        stage_defs = [
+            ("preprocessing", "Initial Step — Document Upload & Preprocessing"),
+            ("classification", "Stage 1 — Document Classification (ResNet-50)"),
+            ("ocr", "Stage 2 — OCR & Text Extraction (PaddleOCR PP-OCRv6)"),
+            ("edgedoc", "Stage 3 — ID Forgery Detection & Localization (EdgeDoc)"),
+            ("signature_stamp", "Stage 4 — Signature & Stamp Screening"),
+            ("forensics", "Stage 5 — Digital Image Forensics & Anomaly Heatmap"),
+            ("evidence_aggregation", "Stage 6 — Evidence Aggregation (Deterministic Rule-Based)"),
+        ]
+        return {
+            "job_id": job_id,
+            "current_stage": "preprocessing",
+            "overall_status": "QUEUED",
+            "completed_stages": 0,
+            "total_stages": len(stage_defs),
+            "overall_progress_pct": 0.0,
+            "last_updated": _utc_now_iso(),
+            "stages": [
+                {
+                    "key": key,
+                    "label": label,
+                    "status": "PENDING",
+                    "started_at": None,
+                    "completed_at": None,
+                    "duration_ms": None,
+                    "details": None,
+                    "error": None,
+                }
+                for key, label in stage_defs
+            ],
+        }
+
+    def _update_stage(
+        self,
+        doc: Dict[str, Any],
+        stage_key: str,
+        status: str,
+        details: Optional[str] = None,
+        error: Optional[str] = None,
+        duration_ms: Optional[float] = None,
+    ) -> None:
+        progress = doc.get("pipeline_progress")
+        if not progress or "stages" not in progress:
+            return
+        now = _utc_now_iso()
+        terminal_statuses = {"COMPLETED", "SKIPPED", "NOT_CONFIGURED", "FAILED"}
+        for st in progress["stages"]:
+            if st["key"] == stage_key:
+                st["status"] = status
+                if status == "PROCESSING" and not st.get("started_at"):
+                    st["started_at"] = now
+                if status in terminal_statuses:
+                    if not st.get("started_at"):
+                        st["started_at"] = now
+                    st["completed_at"] = now
+                if duration_ms is not None:
+                    st["duration_ms"] = round(duration_ms, 2)
+                if details is not None:
+                    st["details"] = details
+                if error is not None:
+                    st["error"] = error
+                break
+        done_count = sum(1 for s in progress["stages"] if s["status"] in terminal_statuses)
+        progress["completed_stages"] = done_count
+        progress["overall_progress_pct"] = round((done_count / max(1, progress["total_stages"])) * 100.0, 1)
+        progress["current_stage"] = stage_key
+        progress["last_updated"] = now
+        if status == "PROCESSING":
+            progress["overall_status"] = "PROCESSING"
+        self._save_registry()
+
     def queue_processing(self, document_id: str, assessment_id: Optional[str] = None) -> Dict[str, Any]:
         doc = self._records.get(document_id)
         if not doc:
@@ -399,6 +475,7 @@ class DocumentAuthenticityService:
             "unavailable_checks": [],
             "error_message": None,
         }
+        doc["pipeline_progress"] = self._init_pipeline_progress(job_id)
         doc["status"] = "QUEUED"
         doc["processing_status"] = "QUEUED"
         self._save_registry()
@@ -435,6 +512,9 @@ class DocumentAuthenticityService:
             )
         except Exception as exc:
             elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+            if doc.get("pipeline_progress"):
+                doc["pipeline_progress"]["overall_status"] = "FAILED"
+                doc["pipeline_progress"]["last_updated"] = _utc_now_iso()
             doc["processing_state"]["processing_status"] = "FAILED"
             doc["processing_state"]["completed_at"] = _utc_now_iso()
             doc["processing_state"]["processing_time_ms"] = elapsed_ms
@@ -472,24 +552,46 @@ class DocumentAuthenticityService:
         is_pdf = ext == ".pdf" or raw_bytes.startswith(b"%PDF")
 
         unavailable_checks: List[str] = []
+        if not doc.get("pipeline_progress"):
+            doc["pipeline_progress"] = self._init_pipeline_progress(job_id)
 
-        # 1. Image Preprocessing & Conversion
+        # Initial Step: Document Upload & Preprocessing
+        s_t0 = time.perf_counter()
+        self._update_stage(doc, "preprocessing", "PROCESSING", details="Validating file format, decoding image, and preparing preprocessing pipeline.")
         img_bgr: Optional[np.ndarray] = None
         if not is_pdf:
             try:
                 img_bgr = cv2.imdecode(np.frombuffer(raw_bytes, np.uint8), cv2.IMREAD_COLOR)
             except Exception:
                 img_bgr = None
+        pre_ms = (time.perf_counter() - s_t0) * 1000.0
+        if not is_pdf and img_bgr is None:
+            self._update_stage(doc, "preprocessing", "FAILED", details="Failed to decode image payload.", error="Image decode failed.", duration_ms=pre_ms)
+        else:
+            dims = f"{img_bgr.shape[1]}x{img_bgr.shape[0]} px" if img_bgr is not None else "PDF document"
+            self._update_stage(doc, "preprocessing", "COMPLETED", details=f"File validated and decoded ({dims}).", duration_ms=pre_ms)
 
-        # 2. ResNet-50 Document Classification / Category Mapping
+        # Stage 1: ResNet-50 Document Classification (CNN)
+        s_t0 = time.perf_counter()
+        self._update_stage(doc, "classification", "PROCESSING", details="Running ResNet-50 (CNN) document category classification.")
         classification_result = self.resnet_classifier.classify_image(
             image_bytes=raw_bytes if not is_pdf else (raw_bytes[:4096]),
             claimed_document_type=doc.get("document_type", "certificate_of_indigency")
         )
         doc["classification_result"] = classification_result
         doc_category = classification_result.get("predicted_category") or doc.get("document_type", "certificate_of_indigency")
+        cls_ms = (time.perf_counter() - s_t0) * 1000.0
+        self._update_stage(
+            doc,
+            "classification",
+            "COMPLETED",
+            details=f"Predicted: {classification_result.get('category_name') or doc_category}",
+            duration_ms=cls_ms,
+        )
 
-        # 3. PaddleOCR PP-OCRv6 Text Extraction
+        # Stage 2: PaddleOCR PP-OCRv6 Text Extraction
+        s_t0 = time.perf_counter()
+        self._update_stage(doc, "ocr", "PROCESSING", details="Running PaddleOCR PP-OCRv6 text detection, recognition, and field extraction.")
         extracted_text: Optional[str] = None
         ocr_confidence: Optional[float] = None
         ocr_status = "NOT_EVALUATED"
@@ -551,8 +653,43 @@ class DocumentAuthenticityService:
             "missing_information": [] if extracted_text else ["No machine-readable text extracted"],
             "unavailable_reason": ocr_unavailable_reason,
         }
+        ocr_ms = (time.perf_counter() - s_t0) * 1000.0
+        self._update_stage(
+            doc,
+            "ocr",
+            "COMPLETED" if ocr_status == "COMPLETED" else "COMPLETED",
+            details=f"Engine: {engine_used}; status: {ocr_status}.",
+            error=ocr_unavailable_reason,
+            duration_ms=ocr_ms,
+        )
 
-        # 4. Signature & Stamp/Seal Screening (Dedicated CV & Morphological Screening)
+        # Stage 3: ID Forgery Detection & Localization (EdgeDoc)
+        s_t0 = time.perf_counter()
+        self._update_stage(doc, "edgedoc", "PROCESSING", details="Checking EdgeDoc ID forgery detection & localization.")
+        edgedoc_result = self.edgedoc_service.analyze_id_document(
+            raw_bytes=raw_bytes,
+            claimed_document_type=doc.get("document_type", ""),
+            predicted_category=doc_category,
+            is_pdf=is_pdf,
+        )
+        doc["edgedoc_result"] = edgedoc_result
+        ed_status = edgedoc_result.get("status", "MODEL_NOT_CONFIGURED")
+        ed_stage_status = (
+            "SKIPPED" if ed_status == "SKIPPED"
+            else "NOT_CONFIGURED" if ed_status in {"MODEL_NOT_CONFIGURED", "MODEL_NOT_AVAILABLE", "NOT_EVALUATED"}
+            else "COMPLETED"
+        )
+        self._update_stage(
+            doc,
+            "edgedoc",
+            ed_stage_status,
+            details=edgedoc_result.get("details"),
+            duration_ms=(time.perf_counter() - s_t0) * 1000.0,
+        )
+
+        # Stage 4: Signature & Stamp/Seal Screening (Dedicated CV & Morphological Screening)
+        s_t0 = time.perf_counter()
+        self._update_stage(doc, "signature_stamp", "PROCESSING", details="Running signature morphological screening and stamp/seal contour analysis.")
         if is_pdf or img_bgr is None:
             sig_result = {
                 "status": "NOT_EVALUATED",
@@ -575,21 +712,35 @@ class DocumentAuthenticityService:
                 "disclaimer": "Stamp/seal screening only; does not establish official issuing authority legitimacy.",
             }
         else:
-            sig_result = self.signature_screener.screen(img_bgr)
-            stamp_result = self.stamp_screener.screen(img_bgr)
+            sig_stamp_dir = FORENSICS_DIR / doc["id"]
+            sig_result = self.signature_screener.screen(img_bgr, output_dir=sig_stamp_dir)
+            stamp_result = self.stamp_screener.screen(img_bgr, output_dir=sig_stamp_dir)
 
         doc["signature_result"] = sig_result
         doc["signature_status"] = sig_result["signature_status"]
         doc["stamp_result"] = stamp_result
         doc["stamp_status"] = stamp_result["stamp_status"]
         doc["seal_detected"] = stamp_result["presence"]
+        self._update_stage(
+            doc,
+            "signature_stamp",
+            "SKIPPED" if (is_pdf or img_bgr is None) else "COMPLETED",
+            details=f"Signature: {sig_result['signature_status']}; Stamp/Seal: {stamp_result['stamp_status']}.",
+            duration_ms=(time.perf_counter() - s_t0) * 1000.0,
+        )
 
-        # 5. Digital Image Forensics (ELA, Noise, Chromatic, ORB CMFD, Edge, Metadata, Resolution)
+        # Stage 5: Digital Image Forensics (ELA, Laplacian Noise, ORB CMFD, Edge Gradient, Metadata, Anomaly Heatmap)
+        s_t0 = time.perf_counter()
+        self._update_stage(doc, "forensics", "PROCESSING", details="Running ELA, Laplacian Noise, ORB Copy-Move, Edge Gradient, Metadata, and Anomaly Heatmap.")
+        forensic_artifacts_meta: Dict[str, Any] = {"available": False, "artifacts": {}, "spatial_sources": [], "note": "Not generated."}
         if run_forensics and not is_pdf:
             forensics_data = self.forensic_analyzer.analyze(raw_bytes, doc.get("filename", ""))
+            artifact_dir = FORENSICS_DIR / doc["id"]
+            forensic_artifacts_meta = self.forensic_analyzer.generate_forensic_artifacts(raw_bytes, artifact_dir)
         elif run_forensics and is_pdf:
             forensics_data = self._analyze_pdf_structure(raw_bytes)
             unavailable_checks.append("image_raster_forensics")
+            forensic_artifacts_meta["note"] = "Raster forensic visualizations are unavailable for PDF documents."
         else:
             forensics_data = {
                 k: {"status": "NOT_EVALUATED", "details": "Forensic screening was disabled."}
@@ -597,17 +748,37 @@ class DocumentAuthenticityService:
             }
 
         doc["forensics_result"] = forensics_data
+        doc["forensic_artifacts"] = {
+            "available": forensic_artifacts_meta.get("available", False),
+            "artifact_keys": list((forensic_artifacts_meta.get("artifacts") or {}).keys()),
+            "spatial_sources": forensic_artifacts_meta.get("spatial_sources", []),
+            "note": forensic_artifacts_meta.get("note", ""),
+        }
+        self._update_stage(
+            doc,
+            "forensics",
+            "COMPLETED" if run_forensics else "SKIPPED",
+            details=f"Forensic checks completed; visual artifacts available: {forensic_artifacts_meta.get('available', False)}.",
+            duration_ms=(time.perf_counter() - s_t0) * 1000.0,
+        )
 
-        # 6. Evidence Aggregation Engine
+        # Stage 6: Evidence Aggregation Engine (Deterministic Rule-Based)
+        s_t0 = time.perf_counter()
+        self._update_stage(doc, "evidence_aggregation", "PROCESSING", details="Running deterministic rule-based evidence aggregation.")
         assessment: ScreeningAssessment = self.aggregation_engine.aggregate(
             forensic_results=forensics_data,
             signature_result=sig_result,
             stamp_result=stamp_result,
             ocr_result=doc["ocr_result"],
             document_type=doc_category,
+            classification_result=doc.get("classification_result"),
+            edgedoc_result=doc.get("edgedoc_result"),
         )
 
         doc["screening_status"] = assessment.status
+        doc["assessment_result"] = assessment.assessment_result
+        doc["assessment_explanation"] = assessment.assessment_explanation
+        doc["evidence_table"] = assessment.evidence_table
         doc["authenticity_classification"] = assessment.status
         doc["tamper_risk"] = assessment.tamper_risk
         doc["authenticity_summary"] = assessment.summary
@@ -618,6 +789,12 @@ class DocumentAuthenticityService:
         doc["authenticity_result"] = {
             "status": assessment.status,
             "screening_status": assessment.status,
+            "assessment_result": assessment.assessment_result,
+            "assessment_explanation": assessment.assessment_explanation,
+            "evidence_table": assessment.evidence_table,
+            "passed_checks": assessment.passed_checks,
+            "suspicious_findings": assessment.suspicious_findings,
+            "unevaluated_checks": assessment.unevaluated_checks,
             "authenticity_classification": assessment.status,
             "tamper_risk": assessment.tamper_risk,
             "tamper_risk_level": assessment.tamper_risk,
@@ -635,6 +812,17 @@ class DocumentAuthenticityService:
             "engine_version": "ofphil-docproc-v2.0",
             "disclaimer": assessment.disclaimer,
         }
+
+        self._update_stage(
+            doc,
+            "evidence_aggregation",
+            "COMPLETED",
+            details=f"Verdict: {assessment.status}; Screening Score: {assessment.document_integrity_screening_score:.1f}%.",
+            duration_ms=(time.perf_counter() - s_t0) * 1000.0,
+        )
+        if doc.get("pipeline_progress"):
+            doc["pipeline_progress"]["overall_status"] = "COMPLETED"
+            doc["pipeline_progress"]["last_updated"] = _utc_now_iso()
 
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         doc["processing_state"] = {
