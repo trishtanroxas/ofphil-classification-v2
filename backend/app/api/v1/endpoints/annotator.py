@@ -2,7 +2,7 @@
 
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
@@ -77,6 +77,22 @@ def get_box_types():
 def save_box_types(payload: BoxTypesPayload):
     svc.save_json_list(svc.BOX_TYPES_CONFIG, payload.box_types)
     return {"status": "ok", "box_types": payload.box_types}
+
+
+@router.get("/categories")
+def get_categories():
+    return {"categories": svc.list_categories()}
+
+
+@router.post("/upload")
+async def upload_image(
+    file: UploadFile = File(...),
+    category: str = Form("authentic/certificate_of_indigency"),
+):
+    if not file.filename:
+        raise HTTPException(status_code=400, detail="No file uploaded.")
+    contents = await file.read()
+    return svc.upload_image(file_bytes=contents, filename=file.filename, category=category)
 
 
 @router.get("/images")

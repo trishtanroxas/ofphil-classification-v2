@@ -176,33 +176,111 @@ def get_annotated_file_stats(target_csv: Optional[Path] = None) -> Dict[str, int
     return stats
 
 
+def list_categories() -> List[str]:
+    """Scan DOC_DIR dynamically and return all existing category and subcategory folders.
+    Supports arbitrarily deep sub-folders such as:
+    authentic/government_id/license, authentic/government_id/passport, etc.
+    """
+    scan_root = DOC_DIR
+    categories = set()
+    if scan_root.exists():
+        for p in scan_root.rglob("*"):
+            if p.is_dir():
+                try:
+                    rel = p.relative_to(scan_root)
+                    parts = rel.parts
+                    if len(parts) >= 2:
+                        # Full relative subfolder path (e.g. authentic/government_id/license)
+                        categories.add("/".join(parts).replace("\\", "/"))
+                    elif len(parts) == 1 and not any(p.iterdir()):
+                        categories.add(parts[0])
+                except Exception:
+                    pass
+    return sorted(list(categories))
+
+
+def upload_image(file_bytes: bytes, filename: str, category: str) -> Dict[str, Any]:
+    """Save an uploaded image into DOC_DIR under the designated category or sub-category."""
+    clean_filename = Path(filename).name
+    ext = Path(clean_filename).suffix.lower()
+    if ext not in ALLOWED_IMAGE_EXTS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported file extension '{ext}'. Allowed: {', '.join(ALLOWED_IMAGE_EXTS)}",
+        )
+
+    cat_clean = category.strip().replace("\\", "/").strip("/")
+    if not cat_clean or cat_clean.lower() == "all":
+        cat_clean = "authentic/certificate_of_indigency"
+
+    target_dir = DOC_DIR / Path(cat_clean)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target_path = target_dir / clean_filename
+
+    target_path.write_bytes(file_bytes)
+
+    rel_project = str(target_path.relative_to(PROJECT_ROOT)).replace("\\", "/")
+    return {
+        "status": "ok",
+        "file_name": clean_filename,
+        "relative_path": rel_project,
+        "category": cat_clean,
+        "message": f"Successfully uploaded '{clean_filename}' to '{cat_clean}'.",
+    }
+
+
 def list_images(category: Optional[str] = None) -> Dict[str, Any]:
     scan_root = DOC_DIR
     stats = get_annotated_file_stats()
     images: List[Dict[str, Any]] = []
+    discovered_categories = list_categories()
+
     if scan_root.exists():
         for p in sorted(scan_root.rglob("*")):
             if p.is_file() and p.suffix.lower() in ALLOWED_IMAGE_EXTS:
                 rel = p.relative_to(DOC_DIR) if DOC_DIR in p.parents else p.relative_to(scan_root)
-                if len(rel.parts) > 2:
-                    cat = f"{rel.parts[0]}/{rel.parts[1]}"
-                elif len(rel.parts) > 1:
-                    cat = rel.parts[0]
+                parts = rel.parts
+                # Exact parent relative directory becomes the category
+                if len(parts) > 1:
+                    cat = "/".join(parts[:-1]).replace("\\", "/")
                 else:
                     cat = "general"
-                if category and category.lower() != "all" and cat.lower() != category.lower():
-                    continue
+
+                # Also track any category that has files
+                if cat not in discovered_categories:
+                    discovered_categories.append(cat)
+                    discovered_categories.sort()
+
+                # Filter matching: matches exact category or any subcategory
+                # e.g., if category='authentic/government_id', also match 'authentic/government_id/license'
+                if category and category.lower() != "all":
+                    req_cat = category.lower().strip("/")
+                    cat_lower = cat.lower()
+                    if cat_lower != req_cat and not cat_lower.startswith(f"{req_cat}/"):
+                        continue
+
                 fname = p.name
                 box_count = stats.get(fname, 0)
                 images.append({
                     "file_name": fname,
                     "relative_path": str(p.relative_to(PROJECT_ROOT)).replace("\\", "/"),
                     "category": cat,
-                    "mode": rel.parts[0] if len(rel.parts) > 1 else "authentic",
+                    "mode": parts[0] if len(parts) > 1 else "authentic",
                     "is_annotated": box_count > 0,
                     "box_count": box_count,
                 })
-    return {"images": images, "total": len(images)}
+
+    return {
+        "images": images,
+        "total": len(images),
+        "categories": discovered_categories,
+    }
+
+    return {
+        "images": images,
+        "total": len(images),
+        "categories": discovered_categories,
+    }
 
 
 def get_boxes(file_name: str, csv_path: Optional[Path] = None, ocr_csv_path: Optional[Path] = None) -> Dict[str, Any]:
