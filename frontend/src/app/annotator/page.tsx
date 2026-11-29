@@ -115,7 +115,6 @@ export default function DocumentAnnotatorPage() {
   const [imageQualityLabel, setImageQualityLabel] = useState<ImageQualityLabel>('');
   const [authenticityLabel, setAuthenticityLabel] = useState<AuthenticityLabel>('');
   const [verificationStatus, setVerificationStatus] = useState<VerificationStatus>('UNVERIFIED');
-  const [metaAnnotator, setMetaAnnotator] = useState<string>('');
   const [metaNotes, setMetaNotes] = useState<string>('');
   const [metaTimestamp, setMetaTimestamp] = useState<string>('');
   const [metaDirty, setMetaDirty] = useState<boolean>(false);
@@ -295,7 +294,6 @@ export default function DocumentAnnotatorPage() {
             setImageQualityLabel((m.image_quality_label || '') as ImageQualityLabel);
             setAuthenticityLabel((m.authenticity_label || '') as AuthenticityLabel);
             setVerificationStatus((m.verification_status || 'UNVERIFIED') as VerificationStatus);
-            if (m.annotator) setMetaAnnotator(m.annotator);
             setMetaNotes(m.notes || '');
             setMetaTimestamp(m.annotation_timestamp || '');
           }
@@ -866,7 +864,6 @@ export default function DocumentAnnotatorPage() {
             image_quality_label: imageQualityLabel,
             authenticity_label: authenticityLabel,
             verification_status: verificationStatus,
-            annotator: metaAnnotator,
             notes: metaNotes,
           }),
         });
@@ -931,7 +928,6 @@ export default function DocumentAnnotatorPage() {
                 setImageQualityLabel((m.image_quality_label || '') as ImageQualityLabel);
                 setAuthenticityLabel((m.authenticity_label || '') as AuthenticityLabel);
                 setVerificationStatus((m.verification_status || 'UNVERIFIED') as VerificationStatus);
-                if (m.annotator) setMetaAnnotator(m.annotator);
                 setMetaNotes(m.notes || '');
                 setMetaTimestamp(m.annotation_timestamp || '');
                 setMetaDirty(false);
@@ -1162,15 +1158,21 @@ export default function DocumentAnnotatorPage() {
     }, [isDirty]);
 
     const categories = Array.from(new Set([...serverCategories, ...images.map((i) => i.category)])).filter(Boolean).sort();
-    const categoryStats = images.reduce<Record<string, { saved: number; total: number }>>((acc, im) => {
-      if (!acc[im.category]) acc[im.category] = { saved: 0, total: 0 };
+    const categoryStats = images.reduce<Record<string, { saved: number; quality: number; auth: number; total: number }>>((acc, im) => {
+      if (!acc[im.category]) acc[im.category] = { saved: 0, quality: 0, auth: 0, total: 0 };
       acc[im.category].total += 1;
       if (im.is_annotated) acc[im.category].saved += 1;
+      if (im.image_quality_label) acc[im.category].quality += 1;
+      if (im.authenticity_label) acc[im.category].auth += 1;
       return acc;
     }, {});
     const totalSavedCount = images.filter((im) => im.is_annotated).length;
+    const totalQualityCount = images.filter((im) => Boolean(im.image_quality_label)).length;
+    const totalAuthCount = images.filter((im) => Boolean(im.authenticity_label)).length;
     const catImages = images.filter((im) => categoryFilter === 'All' || im.category === categoryFilter);
     const savedCount = catImages.filter((im) => im.is_annotated).length;
+    const catQualityCount = catImages.filter((im) => Boolean(im.image_quality_label)).length;
+    const catAuthCount = catImages.filter((im) => Boolean(im.authenticity_label)).length;
     const pendingCount = catImages.length - savedCount;
 
     const filteredImages = catImages.filter((im) => {
@@ -1247,16 +1249,22 @@ export default function DocumentAnnotatorPage() {
                 </div>
               </div>
               <select value={categoryFilter} onChange={(e) => { const val = e.target.value; guardUnsavedChanges(() => setCategoryFilter(val)); }} className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs">
-                <option value="All">All Categories ({totalSavedCount}/{images.length})</option>
+                <option value="All">
+                  All Categories ({totalSavedCount}/{images.length} | Q:{totalQualityCount}/{images.length} | Auth:{totalAuthCount}/{images.length})
+                </option>
                 {categories.map((c) => {
-                  const stat = categoryStats[c] || { saved: 0, total: 0 };
+                  const stat = categoryStats[c] || { saved: 0, quality: 0, auth: 0, total: 0 };
                   return (
                     <option key={c} value={c}>
-                      {c} ({stat.saved}/{stat.total})
+                      {c} ({stat.saved}/{stat.total} | Q:{stat.quality}/{stat.total} | Auth:{stat.auth}/{stat.total})
                     </option>
                   );
                 })}
               </select>
+              <div className="flex items-center justify-between text-[10px] text-slate-400 px-0.5">
+                <span>Quality: <strong className="text-sky-400">{catQualityCount}/{catImages.length}</strong></span>
+                <span>Authenticity: <strong className="text-emerald-400">{catAuthCount}/{catImages.length}</strong></span>
+              </div>
               <div className="grid grid-cols-3 gap-1">
                 <button onClick={() => guardUnsavedChanges(() => setStatusFilter('all'))} className={`py-1 rounded text-[11px] border ${statusFilter === 'all' ? 'bg-emerald-700 border-emerald-500 text-white' : 'bg-slate-950 border-slate-800 text-slate-400'}`}>
                   All ({catImages.length})
@@ -1381,40 +1389,24 @@ export default function DocumentAnnotatorPage() {
                   </option>
                 ))}
               </select>
-              <div className="grid grid-cols-2 gap-1">
-                <div>
-                  <label className="block text-[9px] uppercase text-slate-500 mb-0.5">Verification</label>
-                  <select
-                    aria-label="Verification Status"
-                    disabled={!selectedImage}
-                    value={verificationStatus}
-                    onChange={(e) => {
-                      setVerificationStatus(e.target.value as VerificationStatus);
-                      setMetaDirty(true);
-                    }}
-                    className="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-[11px]"
-                  >
-                    {VERIFICATION_STATUS_OPTIONS.map((st) => (
-                      <option key={st} value={st}>
-                        {st}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-[9px] uppercase text-slate-500 mb-0.5">Annotator</label>
-                  <input
-                    type="text"
-                    disabled={!selectedImage}
-                    value={metaAnnotator}
-                    onChange={(e) => {
-                      setMetaAnnotator(e.target.value);
-                      setMetaDirty(true);
-                    }}
-                    placeholder="Your name..."
-                    className="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-[11px]"
-                  />
-                </div>
+              <div>
+                <label className="block text-[9px] uppercase text-slate-500 mb-0.5">Verification Status</label>
+                <select
+                  aria-label="Verification Status"
+                  disabled={!selectedImage}
+                  value={verificationStatus}
+                  onChange={(e) => {
+                    setVerificationStatus(e.target.value as VerificationStatus);
+                    setMetaDirty(true);
+                  }}
+                  className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs"
+                >
+                  {VERIFICATION_STATUS_OPTIONS.map((st) => (
+                    <option key={st} value={st}>
+                      {st}
+                    </option>
+                  ))}
+                </select>
               </div>
               <textarea
                 disabled={!selectedImage}
