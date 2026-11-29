@@ -4,7 +4,7 @@
 *A Multimodal Machine Learning Approach Integrating CNN and Transformer Architectures for Charity Patient Eligibility Classification*
 
 > [!NOTE]
-> This file preserves the original V2-draft storage/checksum reuse manifest (`v2.0.0-draft`). For the **finalized thesis model inventory and 3-pipeline architecture** (ResNet-50 CNN, Qwen3-4B-Instruct-2507 Transformer, and Pipeline 3 Eligibility Classifiers: Logistic Regression, CatBoost, EBM, Soft Voting Ensemble, and SHAP on 27 predictors with Stratified 5-Fold CV—without Multimodal Late Fusion), refer to [docs/system_architecture.md](system_architecture.md), [docs/model_inventory.md](model_inventory.md), and [docs/implementation_status.md](implementation_status.md).
+> This file preserves the original V2-draft storage/checksum reuse manifest (`v2.0.0-draft`). For the **locked final thesis model inventory and 3-pipeline architecture** (ResNet-50 CNN, EdgeDoc-inspired EdgeNeXt-XXS + NoisePrint++, Mask R-CNN ResNet-50-FPN, Qwen3-4B-Instruct-2507 Transformer, and Pipeline 3 Eligibility Classifiers: Logistic Regression, CatBoost, EBM, Soft Voting Ensemble, and SHAP on 27 predictors with 10-Fold StratifiedGroupKFold CV—without Multimodal Late Fusion), refer to [docs/system_architecture.md](system_architecture.md), [docs/model_inventory.md](model_inventory.md), and [docs/OFPHIL_NOTEBOOK_AND_PYTHON_EXECUTION_GUIDE.md](OFPHIL_NOTEBOOK_AND_PYTHON_EXECUTION_GUIDE.md).
 
 **Version:** 2.0.0-draft  
 **Target Repository:** `ofphil-classification-v2`  

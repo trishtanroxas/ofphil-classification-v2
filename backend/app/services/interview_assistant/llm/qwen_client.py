@@ -19,7 +19,8 @@ from app.shared.logging.logger import get_logger
 logger = get_logger("QwenClient")
 
 DEFAULT_OLLAMA_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
-DEFAULT_QWEN_MODEL = os.environ.get("QWEN_MODEL_TAG", "qwen3:4b-instruct-2507")
+# Previous default before Option 1 approval: "qwen3:4b-instruct-2507"
+DEFAULT_QWEN_MODEL = os.environ.get("QWEN_MODEL_TAG", "qwen3:4b-instruct-2507-q4_K_M")
 
 SYSTEM_PROMPT = (
     "You are an intake interview assistant for the Ophthalmological Foundation of the Philippines (OFPHIL) "

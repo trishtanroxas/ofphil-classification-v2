@@ -651,16 +651,35 @@ def get_ocr_reader():
     return _OCR_READER if _OCR_READER is not False else None
 
 
+def _run_easyocr_on_crop(reader, img_crop) -> Tuple[str, float, int]:
+    """Run EasyOCR on a single orientation crop and return (text, avg_conf, line_count)."""
+    ch, cw = img_crop.shape[:2]
+    work = img_crop
+    if ch < 32:
+        scale = 32.0 / max(1, ch)
+        work = cv2.resize(work, (max(1, int(cw * scale)), 32), interpolation=cv2.INTER_CUBIC)
+    results = reader.readtext(work)
+    texts = []
+    confs = []
+    for item in results:
+        t = str(item[1]).strip()
+        if t:
+            texts.append(t)
+            confs.append(float(item[2]))
+    combined = " ".join(texts)
+    avg_conf = float(sum(confs) / len(confs)) if confs else 0.0
+    return combined, avg_conf, len(texts)
+
+
 def ocr_extract_box(rel_path: str, x: int, y: int, w: int, h: int) -> Dict[str, Any]:
-    """Crops the specified ROI from the image and runs OCR to extract text in real time."""
+    """Crops the specified ROI from the image and runs orientation-aware OCR (0°, 90° CW, 270° CCW)."""
     img_path = safe_resolve_under(DOC_DIR, rel_path)
     img = cv2.imread(str(img_path))
     if img is None:
         raise HTTPException(status_code=404, detail="Unable to load image for OCR extraction.")
 
     img_h, img_w = img.shape[:2]
-    # Bound crop coordinates with small 2px padding for better boundary recognition
-    pad = 2
+    pad = 4
     x1 = max(0, int(x) - pad)
     y1 = max(0, int(y) - pad)
     x2 = min(img_w, int(x + w) + pad)
@@ -670,34 +689,49 @@ def ocr_extract_box(rel_path: str, x: int, y: int, w: int, h: int) -> Dict[str, 
         return {"status": "ok", "text": "", "confidence": 0.0}
 
     crop = img[y1:y2, x1:x2]
-
-    # Preprocess crop: slight upscale if small for better character clarity
-    crop_h, crop_w = crop.shape[:2]
-    if crop_h < 32:
-        scale = 32.0 / crop_h
-        crop = cv2.resize(crop, (int(crop_w * scale), 32), interpolation=cv2.INTER_CUBIC)
-
     reader = get_ocr_reader()
     if reader is None:
         return {"status": "warning", "text": "", "confidence": 0.0, "message": "OCR reader unavailable."}
 
     try:
-        results = reader.readtext(crop)
-        texts = []
-        confs = []
-        for item in results:
-            # item format: (bbox, text, prob)
-            t = str(item[1]).strip()
-            if t:
-                texts.append(t)
-                confs.append(float(item[2]))
-        combined_text = " ".join(texts)
-        avg_conf = float(sum(confs) / len(confs)) if confs else 0.0
+        crop_h, crop_w = crop.shape[:2]
+        is_vertical = crop_h > int(crop_w * 1.25)
+
+        candidates = []
+        if is_vertical:
+            # Vertical / sideways text: test 90° CW (reading upward) and 90° CCW (reading downward) first, plus 0°
+            orientations = [
+                ("90_cw", cv2.rotate(crop, cv2.ROTATE_90_CLOCKWISE)),
+                ("90_ccw", cv2.rotate(crop, cv2.ROTATE_90_COUNTERCLOCKWISE)),
+                ("0", crop),
+            ]
+        else:
+            orientations = [("0", crop)]
+
+        for orient_name, orient_img in orientations:
+            txt, conf, n_lines = _run_easyocr_on_crop(reader, orient_img)
+            score = conf * (1.0 + min(len(txt), 40) / 40.0) if txt else 0.0
+            candidates.append((score, txt, conf, n_lines, orient_name))
+
+        # Fallback: if horizontal crop produced weak/empty text, also check rotated orientations
+        best = max(candidates, key=lambda c: c[0])
+        if not is_vertical and (not best[1] or best[2] < 0.45):
+            for orient_name, orient_img in [
+                ("90_cw", cv2.rotate(crop, cv2.ROTATE_90_CLOCKWISE)),
+                ("90_ccw", cv2.rotate(crop, cv2.ROTATE_90_COUNTERCLOCKWISE)),
+            ]:
+                txt, conf, n_lines = _run_easyocr_on_crop(reader, orient_img)
+                score = conf * (1.0 + min(len(txt), 40) / 40.0) if txt else 0.0
+                candidates.append((score, txt, conf, n_lines, orient_name))
+            best = max(candidates, key=lambda c: c[0])
+
+        _, combined_text, avg_conf, line_count, best_orient = best
         return {
             "status": "ok",
             "text": combined_text,
             "confidence": round(avg_conf, 4),
-            "line_count": len(texts),
+            "line_count": line_count,
+            "orientation_used": best_orient,
         }
     except Exception as exc:
         logger.warning(f"OCR crop extraction failed: {exc}")

@@ -25,10 +25,10 @@ sequenceDiagram
     P1->>P1: 1. Upload & Preprocessing
     P1->>P1: 2. Document Classification (ResNet-50 CNN)
     P1->>P1: 3. OCR & Text Extraction (PaddleOCR PP-OCRv6)
-    P1->>P1: 4. ID Forgery Detection & Localization (EdgeDoc)
-    P1->>P1: 5. Signature & Stamp Screening
-    P1->>P1: 6. Digital Image Forensics (ELA, Laplacian, ORB, Edge Gradient, Metadata, Heatmap)
-    P1->>P1: 7. Deterministic Rule-Based Evidence Aggregation
+    P1->>P1: 4. EdgeDoc-Inspired ID Forgery Detection (PyTorch: EdgeNeXt-XXS + NoisePrint++)
+    P1->>P1: 5. Signature & Stamp Localization (Mask R-CNN ResNet-50-FPN)
+    P1->>P1: 6. Digital Image Forensics (ELA, Laplacian, ORB Copy-Move, Edge Gradient, Metadata, Anomaly Heatmap & Overlay)
+    P1->>P1: 7. Stage 6 Deterministic Evidence Aggregation (AUTHENTIC / COUNTERFEIT / INCONCLUSIVE / NEEDS_VERIFICATION)
     P1->>Cons: Deliver Document Integrity Screening Summary
 
     %% Pipeline 2 Flow
@@ -40,7 +40,7 @@ sequenceDiagram
 
     %% Pipeline 3 Flow
     MSW->>P3: Submit 27 Approved Tabular Predictors
-    P3->>P3: Run LR, CatBoost, EBM & Soft Voting Ensemble (Stratified 5-Fold CV)
+    P3->>P3: Run LR, CatBoost, EBM & Soft Voting Ensemble (10-Fold StratifiedGroupKFold CV)
     P3->>P3: Generate SHAP Explanations
     P3->>Cons: Deliver Eligibility Prediction & SHAP Attribution
 

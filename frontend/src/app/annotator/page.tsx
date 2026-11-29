@@ -395,6 +395,14 @@ export default function DocumentAnnotatorPage() {
           handleRedo();
           return;
         }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          if (boxes.length > 0) {
+            setSelectedIndices(boxes.map((_, i) => i));
+            setStatusMsg(`Selected all ${boxes.length} box(es) — press Ctrl+C to copy`);
+          }
+          return;
+        }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
           e.preventDefault();
           handleCopy();

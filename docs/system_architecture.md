@@ -24,10 +24,10 @@ flowchart TD
     subgraph P1["Pipeline 1: Document Processing & Authenticity Screening (Image Modality)"]
         D1["1. Document Upload & Preprocessing"] --> D2["2. Document Classification\nResNet-50 (CNN)"]
         D2 --> D3["3. OCR & Text Extraction\nPaddleOCR PP-OCRv6"]
-        D2 --> D4["4. ID Forgery Detection & Localization\nEdgeDoc"]
-        D2 --> D5["5. Signature & Stamp Screening"]
-        D2 --> D6["6. Digital Image Forensics\n(ELA, Laplacian, ORB Copy-Move,\nEdge Gradient, Metadata, Heatmap)"]
-        D3 --> D7["7. Evidence Aggregation\n(Deterministic Rule-Based)"]
+        D2 --> D4["4. EdgeDoc-Inspired ID Forgery Detection\nPyTorch | EdgeNeXt-XXS + NoisePrint++"]
+        D2 --> D5["5. Signature & Stamp Localization\nMask R-CNN (ResNet-50-FPN)"]
+        D2 --> D6["6. Digital Image Forensics\n(ELA, Laplacian, ORB Copy-Move,\nEdge Gradient, Metadata, Anomaly Heatmap & Overlay)"]
+        D3 --> D7["7. Stage 6: Deterministic Evidence Aggregation\n(AUTHENTIC | COUNTERFEIT | INCONCLUSIVE | NEEDS_VERIFICATION)"]
         D4 --> D7
         D5 --> D7
         D6 --> D7
@@ -40,7 +40,7 @@ flowchart TD
     end
 
     subgraph P3["Pipeline 3: ML Eligibility Classification (Tabular Modality)"]
-        T1["27 Approved Tabular Predictors\n(Stratified 5-Fold CV)"] --> M1["Logistic Regression (LR)"]
+        T1["27 Approved Tabular Predictors\n(10-Fold StratifiedGroupKFold CV)"] --> M1["Logistic Regression (LR)"]
         T1 --> M2["CatBoost"]
         T1 --> M3["Explainable Boosting Machine (EBM)"]
         M1 --> ENS["Soft Voting Ensemble\n(LR + CatBoost + EBM)"]
@@ -67,7 +67,7 @@ flowchart TD
 | **CNN Architecture** | **ResNet-50** | Pipeline 1 — Document Classification (image modality) |
 | **Transformer Architecture** | **Qwen3-4B-Instruct-2507** | Pipeline 2 — LLM-Assisted Patient Interview Processing, Structured Information Extraction, and Consistency Assessment (text modality) |
 | **Conventional / Tabular ML Classifiers** | **Logistic Regression (LR)**, **CatBoost**, **Explainable Boosting Machine (EBM)**, **Soft Voting Ensemble (LR + CatBoost + EBM)** | Pipeline 3 — Charity Patient Eligibility Classification on 27 approved tabular predictors with **SHAP** explainability |
-| **OCR & Document Forensics** | **PaddleOCR PP-OCRv6**, **EdgeDoc**, OpenCV Forensics (ELA, Laplacian, ORB, Edge Gradient, Metadata, Heatmap) | Pipeline 1 — Text extraction, ID forgery localization, signature/stamp screening, and digital image forensics |
+| **OCR & Document Forensics** | **PaddleOCR PP-OCRv6**, **EdgeDoc-Inspired (`EdgeNeXt-XXS` + `NoisePrint++`, PyTorch)**, **Mask R-CNN (`ResNet-50-FPN`)**, Digital Image Forensics (ELA, Laplacian, ORB Copy-Move, Edge Gradient, Metadata, Anomaly Heatmap & Overlay) | Pipeline 1 — Text extraction, ID forgery detection/localization, signature/stamp localization, and digital image forensics |
 
 ---
 
@@ -77,17 +77,17 @@ flowchart TD
 1. **Document Upload and Preprocessing:** Image normalization, deskewing, denoising, and format validation.
 2. **Document Classification — ResNet-50 (CNN):** Classifies uploaded patient documents into approved document categories.
 3. **OCR and Text Extraction — PaddleOCR PP-OCRv6:** Extracts printed text, bounding boxes, and confidence scores.
-4. **ID Forgery Detection and Localization — EdgeDoc:** Screens government-issued IDs for localized tampering/forgery indicators.
-5. **Signature and Stamp Screening:** Screens for expected signature and official stamp presence.
+4. **EdgeDoc-Inspired ID Forgery Detection (PyTorch):** Backbone **EdgeNeXt-XXS** with **NoisePrint++** forensic feature extractor (inspired by the Idiap Research Institute EdgeDoc framework) for ID tampering detection and localization.
+5. **Signature and Stamp Localization — Mask R-CNN (`ResNet-50-FPN`):** Localizes signature and official stamp regions.
 6. **Digital Image Forensics:**
    - Error Level Analysis (ELA)
    - Laplacian Noise Analysis
    - ORB Copy-Move Detection
    - Edge Gradient Analysis
    - Metadata Analysis
-   - Forensic Anomaly Heatmap
-7. **Evidence Aggregation — Deterministic Rule-Based:** Combines screening signals into a transparent, rule-based document integrity summary for MSW inspection.
-- **Safety Boundary:** Screening flags are advisory only and never automatically disqualify a patient.
+   - Anomaly Heatmap and Overlay
+7. **Stage 6 — Deterministic Evidence Aggregation:** Combines screening signals into four approved outcomes: `AUTHENTIC`, `COUNTERFEIT`, `INCONCLUSIVE`, and `NEEDS_VERIFICATION`.
+- **Safety Boundary:** A single anomaly is never treated as proof of forgery. Missing reference specimens never automatically mean mismatch. No automatic patient rejection.
 
 ### Pipeline 2 — LLM-Assisted Patient Interview
 - **Model:** **Qwen3-4B-Instruct-2507** (Transformer-based local open-weights LLM).
@@ -113,5 +113,5 @@ flowchart TD
   - **Soft Voting Ensemble (LR + CatBoost + EBM)**
 - **Explainability:** **SHAP** (SHapley Additive exPlanations) for local and global feature attribution.
 - **Feature Scope:** Exactly **27 approved tabular predictors**.
-- **Validation Protocol:** **Stratified 5-Fold Cross-Validation**.
+- **Validation Protocol:** **10-Fold StratifiedGroupKFold (Patient-Grouped) Cross-Validation**.
 - **Safety Boundary:** Eligibility predictions and SHAP explanations are non-binding decision support for licensed MSWs and authorized hospital officers.
