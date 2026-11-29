@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Tuple
 import cv2
 import numpy as np
 import pandas as pd
+from PIL import Image, ImageOps
 import torch
 from torch.utils.data import Dataset, DataLoader
 import torchvision
@@ -28,6 +29,7 @@ from torchvision.models.detection.mask_rcnn import MaskRCNNPredictor
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 GT_CSV = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations" / "text_detection_annotations.csv"
+MANIFEST_PATH = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations" / "group_split_manifest_maskrcnn.csv"
 DOC_DIR = PROJECT_ROOT / "data" / "raw" / "supporting document" / "supporting_docu"
 OUT_DIR = PROJECT_ROOT / "models" / "phase_04" / "maskrcnn"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -57,8 +59,10 @@ class SigStampDataset(Dataset):
 
     def __getitem__(self, idx: int):
         rec = self.records[idx]
-        img = cv2.imread(str(rec["path"]))
-        img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+        # EXIF-aware loading: browser/annotator records coordinates in EXIF-transposed orientation
+        with Image.open(rec["path"]) as raw_img:
+            pil_img = ImageOps.exif_transpose(raw_img).convert("RGB")
+        img = np.array(pil_img)
         h, w = img.shape[:2]
         scale = min(1.0, self.max_dim / float(max(h, w)))
         if scale < 1.0:
@@ -154,19 +158,27 @@ def evaluate_split(model, dataset: SigStampDataset, device, score_thresh: float 
     return report
 
 
-def main():
-    t0 = time.time()
-    torch.manual_seed(42)
-    np.random.seed(42)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"[Mask R-CNN] Using device: {device}")
+def load_manifest_splits(
+    manifest_path: Path = MANIFEST_PATH,
+    gt_csv: Path = GT_CSV,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Load explicit leakage-safe group splits from group_split_manifest_maskrcnn.csv."""
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Mask R-CNN group split manifest not found: {manifest_path}")
+    m_df = pd.read_csv(manifest_path)
+    df = pd.read_csv(gt_csv)
 
-    df = pd.read_csv(GT_CSV)
-    disk_files = {p.name: p for p in DOC_DIR.rglob("*") if p.is_file()}
-    all_files = sorted([f for f in df["file_name"].unique() if f in disk_files])
+    splits: Dict[str, List[Dict[str, Any]]] = {"train": [], "val": [], "test": []}
+    missing: List[str] = []
 
-    records_by_file: Dict[str, Dict[str, Any]] = {}
-    for fname in all_files:
+    for _, mrow in m_df.iterrows():
+        rel_p = str(mrow["relative_path"]).strip()
+        fname = str(mrow["file_name"]).strip()
+        sp = str(mrow["split"]).strip().lower()
+        abs_p = PROJECT_ROOT / rel_p
+        if not abs_p.is_file():
+            missing.append(rel_p)
+            continue
         grp = df[(df["file_name"] == fname) & (df["box_type"].isin(["SIGNATURE", "STAMP_OR_SEAL"]))]
         boxes = [
             {
@@ -178,16 +190,25 @@ def main():
             }
             for _, r in grp.iterrows()
         ]
-        records_by_file[fname] = {"file_name": fname, "path": disk_files[fname], "boxes": boxes}
+        rec = {"file_name": fname, "path": abs_p, "boxes": boxes}
+        if sp == "train" and not boxes:
+            continue
+        splits[sp].append(rec)
 
-    rng = np.random.default_rng(42)
-    perm = rng.permutation(len(all_files))
-    n_train = int(0.70 * len(all_files))
-    n_val = int(0.15 * len(all_files))
-    train_recs = [records_by_file[all_files[i]] for i in perm[:n_train] if records_by_file[all_files[i]]["boxes"]]
-    val_recs = [records_by_file[all_files[i]] for i in perm[n_train : n_train + n_val]]
-    test_recs = [records_by_file[all_files[i]] for i in perm[n_train + n_val :]]
-    print(f"[Mask R-CNN] Train(annotated)={len(train_recs)} | Val={len(val_recs)} | Held-out Test={len(test_recs)}")
+    if missing:
+        raise FileNotFoundError(f"{len(missing)} Mask R-CNN manifest image(s) missing on disk: {missing[:5]}")
+    return splits["train"], splits["val"], splits["test"]
+
+
+def main():
+    t0 = time.time()
+    torch.manual_seed(42)
+    np.random.seed(42)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"[Mask R-CNN] Using device: {device}")
+
+    train_recs, val_recs, test_recs = load_manifest_splits(MANIFEST_PATH, GT_CSV)
+    print(f"[Mask R-CNN] Manifest={MANIFEST_PATH.name} | Train(annotated)={len(train_recs)} | Val={len(val_recs)} | Held-out Test={len(test_recs)}")
 
     train_ds = SigStampDataset(train_recs, max_dim=800)
     val_ds = SigStampDataset(val_recs, max_dim=800)

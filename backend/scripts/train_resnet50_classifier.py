@@ -18,7 +18,8 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 import numpy as np
-from PIL import Image
+import pandas as pd
+from PIL import Image, ImageOps
 import torch
 import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader
@@ -28,6 +29,7 @@ from sklearn.metrics import accuracy_score, f1_score, classification_report
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DOC_DIR = PROJECT_ROOT / "data" / "raw" / "supporting document" / "supporting_docu"
+MANIFEST_PATH = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations" / "group_split_manifest_resnet50.csv"
 OUT_DIR = PROJECT_ROOT / "models" / "phase_04" / "resnet50"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -72,6 +74,42 @@ def stratified_split(
     return train, val, test
 
 
+def load_manifest_splits(
+    manifest_path: Path = MANIFEST_PATH,
+) -> Tuple[List[Tuple[Path, int]], List[Tuple[Path, int]], List[Tuple[Path, int]], Dict[str, Dict[str, int]]]:
+    """Load explicit leakage-safe group splits from group_split_manifest_resnet50.csv.
+    Verifies every manifest path exists on disk (never silently omits unresolved images).
+    """
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"ResNet-50 group split manifest not found: {manifest_path}")
+    df = pd.read_csv(manifest_path)
+    cat_to_idx = {c: i for i, c in enumerate(DOCUMENT_CATEGORIES)}
+    splits: Dict[str, List[Tuple[Path, int]]] = {"train": [], "val": [], "test": []}
+    class_dist: Dict[str, Dict[str, int]] = {
+        sp: {c: 0 for c in DOCUMENT_CATEGORIES} for sp in ("train", "val", "test")
+    }
+    missing: List[str] = []
+
+    for _, row in df.iterrows():
+        rel_p = str(row["relative_path"]).strip()
+        sp = str(row["split"]).strip().lower()
+        cat = str(row["document_category"]).strip().lower()
+        if cat not in cat_to_idx:
+            raise ValueError(f"Unknown document_category '{cat}' in manifest.")
+        if sp not in splits:
+            raise ValueError(f"Unknown split '{sp}' in manifest.")
+        abs_p = PROJECT_ROOT / rel_p
+        if not abs_p.is_file():
+            missing.append(rel_p)
+            continue
+        splits[sp].append((abs_p, cat_to_idx[cat]))
+        class_dist[sp][cat] += 1
+
+    if missing:
+        raise FileNotFoundError(f"{len(missing)} manifest image(s) missing on disk, e.g.: {missing[:5]}")
+    return splits["train"], splits["val"], splits["test"], class_dist
+
+
 class DocDataset(Dataset):
     def __init__(self, samples: List[Tuple[Path, int]], transform=None):
         self.samples = samples
@@ -82,7 +120,8 @@ class DocDataset(Dataset):
 
     def __getitem__(self, idx: int):
         path, label = self.samples[idx]
-        img = Image.open(path).convert("RGB")
+        with Image.open(path) as raw_img:
+            img = ImageOps.exif_transpose(raw_img).convert("RGB")
         if self.transform:
             img = self.transform(img)
         return img, label
@@ -95,9 +134,10 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"[ResNet-50] Using device: {device}")
 
-    samples = collect_samples()
-    train_s, val_s, test_s = stratified_split(samples, seed=42)
-    print(f"[ResNet-50] Total={len(samples)} | Train={len(train_s)} | Val={len(val_s)} | Held-out Test={len(test_s)}")
+    train_s, val_s, test_s, class_dist = load_manifest_splits(MANIFEST_PATH)
+    total_n = len(train_s) + len(val_s) + len(test_s)
+    print(f"[ResNet-50] Manifest={MANIFEST_PATH.name} | Total={total_n} | Train={len(train_s)} | Val={len(val_s)} | Held-out Test={len(test_s)}")
+    print(f"[ResNet-50] Class distributions: {json.dumps(class_dist)}")
 
     train_tf = transforms.Compose([
         transforms.Resize((256, 256)),

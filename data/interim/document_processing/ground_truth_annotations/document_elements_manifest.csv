@@ -1,9 +1,9 @@
 crop_id,document_id,image_filename,image_path,element_type,bounding_box,document_type,routing_status
-ELEM_0001,DOC_13E37C59,id_p_003.jpg,data/raw/supporting document/supporting_docu/authentic/government_id/id_p_003.jpg,THUMBMARK,"[866, 1056, 442, 111]",government_id,ROUTED_TO_DOCUMENT_ELEMENTS
-ELEM_0002,DOC_EB668E33,id_p_006.jpeg,data/raw/supporting document/supporting_docu/authentic/government_id/id_p_006.jpeg,THUMBMARK,"[1122, 1916, 295, 374]",government_id,ROUTED_TO_DOCUMENT_ELEMENTS
-ELEM_0003,DOC_8D3DF5F1,id_p_015.jpeg,data/raw/supporting document/supporting_docu/authentic/government_id/id_p_015.jpeg,THUMBMARK,"[1006, 554, 44, 64]",government_id,ROUTED_TO_DOCUMENT_ELEMENTS
-ELEM_0004,DOC_B8B9759C,id_p_032.jpeg,data/raw/supporting document/supporting_docu/authentic/government_id/id_p_032.jpeg,THUMBMARK,"[900, 878, 319, 321]",government_id,ROUTED_TO_DOCUMENT_ELEMENTS
-ELEM_0005,DOC_EAB96499,id_p_035.jpg,data/raw/supporting document/supporting_docu/authentic/government_id/id_p_035.jpg,THUMBMARK,"[1002, 1640, 189, 72]",government_id,ROUTED_TO_DOCUMENT_ELEMENTS
+ELEM_0001,DOC_13E37C59,id_p_003.jpg,data/raw/supporting document/supporting_docu/authentic/government_id/photocopy/id_p_003.jpg,THUMBMARK,"[866, 1056, 442, 111]",government_id,ROUTED_TO_DOCUMENT_ELEMENTS
+ELEM_0002,DOC_EB668E33,id_p_006.jpeg,data/raw/supporting document/supporting_docu/authentic/government_id/photocopy/id_p_006.jpeg,THUMBMARK,"[1122, 1916, 295, 374]",government_id,ROUTED_TO_DOCUMENT_ELEMENTS
+ELEM_0003,DOC_8D3DF5F1,id_p_015.jpeg,data/raw/supporting document/supporting_docu/authentic/government_id/photocopy/id_p_015.jpeg,THUMBMARK,"[1006, 554, 44, 64]",government_id,ROUTED_TO_DOCUMENT_ELEMENTS
+ELEM_0004,DOC_B8B9759C,id_p_032.jpeg,data/raw/supporting document/supporting_docu/authentic/government_id/photocopy/id_p_032.jpeg,THUMBMARK,"[900, 878, 319, 321]",government_id,ROUTED_TO_DOCUMENT_ELEMENTS
+ELEM_0005,DOC_EAB96499,id_p_035.jpg,data/raw/supporting document/supporting_docu/authentic/government_id/photocopy/id_p_035.jpg,THUMBMARK,"[1002, 1640, 189, 72]",government_id,ROUTED_TO_DOCUMENT_ELEMENTS
 ELEM_0006,DOC_B32463A3,ind_p_001.jpeg,data/raw/supporting document/supporting_docu/authentic/certificate_of_indigency/ind_p_001.jpeg,SEAL,"[180, 2727, 940, 708]",certificate_of_indigency,ROUTED_TO_DOCUMENT_ELEMENTS
 ELEM_0007,DOC_916A8F9D,ind_p_007.jpeg,data/raw/supporting document/supporting_docu/authentic/certificate_of_indigency/ind_p_007.jpeg,SEAL,"[2252, 2797, 713, 633]",certificate_of_indigency,ROUTED_TO_DOCUMENT_ELEMENTS
 ELEM_0008,DOC_99785000,ind_p_008.jpeg,data/raw/supporting document/supporting_docu/authentic/certificate_of_indigency/ind_p_008.jpeg,SEAL,"[2186, 3120, 719, 632]",certificate_of_indigency,ROUTED_TO_DOCUMENT_ELEMENTS

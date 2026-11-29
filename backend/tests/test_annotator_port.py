@@ -256,3 +256,27 @@ def test_metadata_validation_and_csv_export_import(tmp_path: Path):
     df_re = pd.read_csv(reimport_csv)
     assert len(df_re) == 1
     assert df_re.iloc[0]["image_filename"] == "ok.jpg"
+
+
+def test_save_metadata_without_annotator_name(tmp_path: Path):
+    meta_csv = tmp_path / "image_quality_authenticity_annotations.csv"
+    res = svc.save_image_metadata(
+        file_name="no_annotator.jpg",
+        rel_path="data/raw/supporting document/supporting_docu/authentic/water_bill/no_annotator.jpg",
+        image_quality_label="CLEAR",
+        authenticity_label="AUTHENTIC",
+        verification_status="VERIFIED",
+        notes="verified without annotator name",
+        metadata_csv_path=meta_csv,
+    )
+    assert res["status"] == "ok"
+    assert res["metadata"]["annotator"] == ""
+    assert res["metadata"]["annotation_timestamp"] != ""
+    loaded = svc.get_image_metadata(
+        "no_annotator.jpg",
+        "data/raw/supporting document/supporting_docu/authentic/water_bill/no_annotator.jpg",
+        metadata_csv_path=meta_csv,
+    )
+    assert loaded["found"] is True
+    assert loaded["metadata"]["authenticity_label"] == "AUTHENTIC"
+    assert loaded["metadata"]["verification_status"] == "VERIFIED"
