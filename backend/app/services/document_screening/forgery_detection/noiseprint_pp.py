@@ -29,7 +29,7 @@ import torch
 import torch.nn as nn
 
 DEFAULT_TRUFOR_CHECKPOINT = (
-    Path(__file__).resolve().parents[4] / "models" / "phase_04" / "trufor" / "trufor.pth.tar"
+    Path(__file__).resolve().parents[5] / "models" / "phase_04" / "trufor" / "trufor.pth.tar"
 )
 
 
@@ -202,10 +202,15 @@ class NoisePrintPlusPlusExtractor:
         state_dict: Dict[str, torch.Tensor] = raw["state_dict"]
         dncnn_sd: Dict[str, torch.Tensor] = {}
         for k, v in state_dict.items():
+            sub_k: Optional[str] = None
             if k.startswith("dncnn."):
-                dncnn_sd[k[len("dncnn."):]] = v
+                sub_k = k[len("dncnn."):]
             elif k.startswith("module.dncnn."):
-                dncnn_sd[k[len("module.dncnn."):]] = v
+                sub_k = k[len("module.dncnn."):]
+            if sub_k is not None:
+                if not sub_k.startswith("layers."):
+                    sub_k = f"layers.{sub_k}"
+                dncnn_sd[sub_k] = v
 
         if not dncnn_sd:
             raise KeyError(

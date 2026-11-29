@@ -499,13 +499,16 @@ export default function DocumentAnnotatorPage() {
     };
 
     const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
-      if (spaceHeldRef.current && mainRef.current) {
+      // Allow hold-drag panning via Space+Left-click, Middle-click, or Right-click
+      if ((spaceHeldRef.current || e.button === 1 || e.button === 2) && mainRef.current) {
+        e.preventDefault();
         panStartRef.current = {
           x: e.clientX,
           y: e.clientY,
           scrollLeft: mainRef.current.scrollLeft,
           scrollTop: mainRef.current.scrollTop,
         };
+        setCanvasCursor('grabbing');
         return;
       }
       const { cx, cy } = getCanvasCoords(e);
@@ -1324,7 +1327,38 @@ export default function DocumentAnnotatorPage() {
           {/* Central Canvas */}
           <main
             ref={mainRef}
-            className={`flex-1 bg-[#060913] overflow-auto flex items-center justify-center p-4 ${spaceHeld ? 'cursor-grab' : ''}`}
+            onMouseDown={(e) => {
+              if ((spaceHeldRef.current || e.button === 1 || e.button === 2) && mainRef.current && e.target === mainRef.current) {
+                e.preventDefault();
+                panStartRef.current = {
+                  x: e.clientX,
+                  y: e.clientY,
+                  scrollLeft: mainRef.current.scrollLeft,
+                  scrollTop: mainRef.current.scrollTop,
+                };
+                setCanvasCursor('grabbing');
+              }
+            }}
+            onMouseMove={(e) => {
+              if (panStartRef.current && mainRef.current) {
+                mainRef.current.scrollLeft = panStartRef.current.scrollLeft - (e.clientX - panStartRef.current.x);
+                mainRef.current.scrollTop = panStartRef.current.scrollTop - (e.clientY - panStartRef.current.y);
+              }
+            }}
+            onMouseUp={() => {
+              if (panStartRef.current) {
+                panStartRef.current = null;
+                setCanvasCursor(spaceHeldRef.current ? 'grab' : mode === 'draw' ? 'crosshair' : 'default');
+              }
+            }}
+            onMouseLeave={() => {
+              if (panStartRef.current) {
+                panStartRef.current = null;
+                setCanvasCursor(spaceHeldRef.current ? 'grab' : mode === 'draw' ? 'crosshair' : 'default');
+              }
+            }}
+            onContextMenu={(e) => e.preventDefault()}
+            className={`flex-1 bg-[#060913] overflow-auto flex p-4 ${spaceHeld ? 'cursor-grab' : ''}`}
           >
             {selectedImage ? (
               <>
@@ -1346,12 +1380,13 @@ export default function DocumentAnnotatorPage() {
                   onMouseDown={handleMouseDown}
                   onMouseMove={handleMouseMove}
                   onMouseUp={handleMouseUp}
+                  onContextMenu={(e) => e.preventDefault()}
                   style={{ cursor: spaceHeld ? 'grab' : canvasCursor }}
-                  className="shadow-2xl border border-slate-800 bg-black"
+                  className="m-auto shrink-0 shadow-2xl border border-slate-800 bg-black"
                 />
               </>
             ) : (
-              <div className="text-slate-500">Select a document image from the left sidebar.</div>
+              <div className="m-auto text-slate-500">Select a document image from the left sidebar.</div>
             )}
           </main>
 
