@@ -67,17 +67,24 @@ models:
   supporting_digital_image_forensics:
     type: "deterministic_supporting_methods"
     techniques:
-      - Error Level Analysis (ELA)
-      - Laplacian Noise Analysis
       - ORB Copy-Move Detection
-      - Edge Gradient Analysis
       - Metadata Analysis
-      - Anomaly Heatmap/Overlay
+      - Error Level Analysis (ELA) - optional diagnostic
     service_module: "backend/app/services/document_screening/forgery_detection/forensic_analyzer.py"
     status: "IMPLEMENTED"
 
   evidence_aggregation:
-    outcomes: [AUTHENTIC, COUNTERFEIT, INCONCLUSIVE, NEEDS_VERIFICATION]
+    module: "experiments/scripts/pipeline_1_document_processing/evidence_aggregation/weighted_aggregator.py"
+    initial_weights:
+      edgenext_xxs: 0.25
+      trufor: 0.35
+      orb_copy_move: 0.15
+      ela: 0.10
+      metadata_analysis: 0.15
+    provisional_thresholds:
+      authentic_max: 24.0
+      needs_verification_max: 74.0
+    automated_outcomes: [AUTHENTIC, NEEDS_VERIFICATION, COUNTERFEIT CANDIDATE, INCONCLUSIVE]
+    human_verification_outcomes: [CONFIRMED_AUTHENTIC, CONFIRMED_COUNTERFEIT, UNABLE_TO_DETERMINE]
     human_review_final_authority: true
-    service_module: "backend/app/services/document_screening/validation/evidence_aggregation.py"
     status: "IMPLEMENTED"

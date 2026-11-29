@@ -72,6 +72,30 @@ def consolidate_record(
     return feature_record, provenance
 
 
+def validate_consolidated_record(feature_record: Dict[str, Any]) -> Dict[str, Any]:
+    """Validate incomplete and conflicting fields without altering the 27-predictor schema."""
+    conflicts: list = []
+    missing_fields = [k for k, v in feature_record.items() if v is None or v == "UNRECORDED"]
+
+    age = feature_record.get("age")
+    if age is not None and (age < 0 or age > 120):
+        conflicts.append(f"Out-of-range age: {age}")
+    inc = feature_record.get("monthly_family_income")
+    if inc is not None and inc < 0:
+        conflicts.append(f"Negative monthly_family_income: {inc}")
+    hh = feature_record.get("household_size")
+    dep = feature_record.get("number_of_dependents")
+    if hh is not None and dep is not None and dep >= hh:
+        conflicts.append(f"Conflict: number_of_dependents ({dep}) >= household_size ({hh})")
+
+    return {
+        "is_valid": len(conflicts) == 0,
+        "conflicts": conflicts,
+        "missing_count": len(missing_fields),
+        "missing_fields": missing_fields,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Centralized Data Integration Layer (P1 + P2 -> P3 27 Predictors)")
     parser.add_argument("--demo", action="store_true", help="Run validation smoke test with sample structured inputs")
