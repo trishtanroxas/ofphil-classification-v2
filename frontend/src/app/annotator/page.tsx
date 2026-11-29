@@ -499,6 +499,15 @@ export default function DocumentAnnotatorPage() {
     };
 
     const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
+      // Ctrl + Right-click drag: marquee multi-select only the boxes inside the dragged region (works in any mode)
+      if ((e.ctrlKey || e.metaKey) && e.button === 2) {
+        e.preventDefault();
+        const { cx, cy } = getCanvasCoords(e);
+        if (!e.shiftKey) setSelectedIndices([]);
+        marqueeRef.current = { startX: cx, startY: cy, curX: cx, curY: cy };
+        setCanvasCursor('crosshair');
+        return;
+      }
       // Allow hold-drag panning via Space+Left-click, Middle-click, or Right-click
       if ((spaceHeldRef.current || e.button === 1 || e.button === 2) && mainRef.current) {
         e.preventDefault();
