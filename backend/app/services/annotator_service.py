@@ -647,7 +647,7 @@ def get_ocr_reader():
     global _OCR_READER, _OCR_BACKEND
     if _OCR_READER is None:
         try:
-            import easyocr
+            import easyocr  # type: ignore[import-not-found]
             _OCR_READER = easyocr.Reader(["en"], gpu=False, verbose=False)
             _OCR_BACKEND = "easyocr"
         except Exception as easy_exc:
