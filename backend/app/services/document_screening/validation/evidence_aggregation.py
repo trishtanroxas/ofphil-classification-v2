@@ -94,20 +94,32 @@ class EvidenceAggregationEngine:
         # Audit Signature
         sig_status = signature_result.get("status", "NOT_EVALUATED")
         sig_presence = signature_result.get("presence", False)
+        doc_type_upper = document_type.upper()
+        sig_not_required = any(k in doc_type_upper for k in ("ELECTRICITY", "WATER", "UTILITY", "BILL"))
         if sig_status == "SUSPICIOUS":
             suspicious_modules.append("signature_screening")
             supporting_evidence.append(f"[SIGNATURE] Suspicious: {signature_result.get('details', '')}")
         elif sig_status == "NOT_EVALUATED":
-            not_evaluated_modules.append("signature_screening")
+            if not sig_not_required:
+                not_evaluated_modules.append("signature_screening")
         elif sig_status == "INSUFFICIENT_EVIDENCE":
             insufficient_modules.append("signature_screening")
         elif sig_presence:
             passed_modules.append("signature_presence")
             supporting_evidence.append("[SIGNATURE] Presence detected (does not verify signer identity).")
         else:
-            doc_type_upper = document_type.upper()
             if any(k in doc_type_upper for k in ("INDIGENCY", "CERTIFICATE", "SIGNED")):
                 supporting_evidence.append("[SIGNATURE] Missing expected handwritten signature in target credential.")
+
+        # Audit Classification (ResNet-50) & ID Forgery (EdgeDoc) availability
+        if classification_result:
+            cls_load = str(classification_result.get("model_loading_status", "")).upper()
+            if cls_load in ("MODEL_NOT_CONFIGURED", "MODEL_NOT_AVAILABLE", "NOT_LOADED"):
+                not_evaluated_modules.append("resnet50_classification")
+        if edgedoc_result:
+            ed_stat = str(edgedoc_result.get("status", "")).upper()
+            if ed_stat in ("MODEL_NOT_CONFIGURED", "MODEL_NOT_AVAILABLE", "NOT_EVALUATED"):
+                not_evaluated_modules.append("edgedoc_id_forgery")
 
         # Audit Stamp / Seal
         stamp_status = stamp_result.get("status", "NOT_EVALUATED")

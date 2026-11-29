@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { resolveEssentialOcrFields } from '@/lib/ocrFields';
+import { DocumentAuthenticityModal } from '@/components/DocumentAuthenticityModal';
 
 interface ClinicalDocument {
   id: string;
@@ -89,6 +90,7 @@ export default function DocumentManagementPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [selectedDoc, setSelectedDoc] = useState<ClinicalDocument | null>(null);
+  const [visualModalDoc, setVisualModalDoc] = useState<ClinicalDocument | null>(null);
   const [activeAuditTab, setActiveAuditTab] = useState<'info' | 'resnet' | 'ocr' | 'forensics' | 'signature' | 'stamp' | 'aggregation' | 'msw'>('info');
 
   // Upload modal state
@@ -1058,16 +1060,34 @@ export default function DocumentManagementPage() {
                 >
                   <Trash2 size={13} /> Delete Record
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedDoc(null)}
-                  className="px-4 py-2 bg-[#0B6B3A] text-white text-xs font-semibold rounded-xl hover:bg-[#064826] cursor-pointer"
-                >
-                  Close Audit
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setVisualModalDoc(selectedDoc)}
+                    className="px-3.5 py-2 bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-semibold rounded-xl hover:bg-emerald-100 cursor-pointer"
+                  >
+                    Open 6-Tab Forensic Gallery &amp; Lightbox
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedDoc(null)}
+                    className="px-4 py-2 bg-[#0B6B3A] text-white text-xs font-semibold rounded-xl hover:bg-[#064826] cursor-pointer"
+                  >
+                    Close Audit
+                  </button>
+                </div>
               </div>
             </div>
           </div>
+        )}
+
+        {/* 6-Tab Document Authenticity & Forensic Gallery Modal */}
+        {visualModalDoc && (
+          <DocumentAuthenticityModal
+            doc={visualModalDoc}
+            apiBase={API_BASE}
+            onClose={() => setVisualModalDoc(null)}
+          />
         )}
       </div>
     </DashboardLayout>

@@ -86,30 +86,37 @@ class StampSealScreeningService:
                         "_rank_score": float(area) * (1.0 + circularity),
                     })
 
-        # 2. Tightened Circular Hough Transform (high accumulator threshold to avoid false circles)
+        # 2. Tightened Circular Hough Transform (high accumulator threshold + ink/position guard to avoid decorative logos)
         blurred = cv2.GaussianBlur(gray, (9, 9), 2)
         circles = cv2.HoughCircles(
             blurred,
             cv2.HOUGH_GRADIENT,
             dp=1.2,
-            minDist=80,
-            param1=120,
-            param2=65,
+            minDist=90,
+            param1=130,
+            param2=80,
             minRadius=self.min_radius,
             maxRadius=min(self.max_radius, min(h, w) // 3),
         )
         if circles is not None:
             edges = cv2.Canny(blurred, 50, 150)
-            for circle in np.uint16(np.around(circles))[0, :15]:
+            hsv_img = cv2.cvtColor(image_np, cv2.COLOR_BGR2HSV) if len(image_np.shape) == 3 else None
+            for circle in np.uint16(np.around(circles))[0, :10]:
                 cx, cy, r = int(circle[0]), int(circle[1]), int(circle[2])
                 x1, y1 = max(0, cx - r), max(0, cy - r)
                 x2, y2 = min(w, cx + r), min(h, cy + r)
-                if (x2 - x1) < 40 or (y2 - y1) < 40:
+                if (x2 - x1) < 50 or (y2 - y1) < 50:
                     continue
                 patch_edges = edges[y1:y2, x1:x2]
                 edge_density = float(np.count_nonzero(patch_edges)) / float(max(1, patch_edges.size))
-                if edge_density < 0.03:
+                if edge_density < 0.05:
                     continue
+                # Suppress monochrome decorative circular logos in the top letterhead band (top 25% of page)
+                if hsv_img is not None:
+                    sat_patch = hsv_img[y1:y2, x1:x2, 1]
+                    colored_ratio = float(np.count_nonzero(sat_patch > 55)) / float(max(1, sat_patch.size))
+                    if cy < int(h * 0.25) and colored_ratio < 0.04:
+                        continue
                 raw_candidates.append({
                     "geometry_type": "CIRCULAR_SEAL",
                     "bounding_box": [x1, y1, x2, y2],
