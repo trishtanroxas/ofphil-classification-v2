@@ -26,12 +26,37 @@ CAPTURE_DIR = DOC_DIR / "capture"
 GROUND_TRUTH_DIR = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations"
 DEFAULT_CSV = GROUND_TRUTH_DIR / "text_detection_annotations.csv"
 DEFAULT_OCR_CSV = GROUND_TRUTH_DIR / "ocr_transcription_annotations.csv"
+DEFAULT_IMAGE_METADATA_CSV = GROUND_TRUTH_DIR / "image_quality_authenticity_annotations.csv"
 DEFAULT_VIS_DIR = PROJECT_ROOT / "data" / "interim" / "document_processing" / "bounding_box_visualizations"
 BACKUP_DIR = GROUND_TRUTH_DIR / "backups"
 LABELS_CONFIG = PROJECT_ROOT / "data" / "interim" / "document_processing" / "annotation_label_classes.json"
 BOX_TYPES_CONFIG = PROJECT_ROOT / "data" / "interim" / "document_processing" / "annotation_box_types.json"
 
 ALLOWED_IMAGE_EXTS = {".jpg", ".jpeg", ".png"}
+
+IMAGE_METADATA_COLUMNS = [
+    "image_filename",
+    "image_path",
+    "document_type",
+    "image_quality_label",
+    "authenticity_label",
+    "verification_status",
+    "annotator",
+    "annotation_timestamp",
+    "notes",
+]
+
+VALID_IMAGE_QUALITY_LABELS = ("CLEAR", "BLURRED", "LOW_RESOLUTION")
+VALID_AUTHENTICITY_LABELS = (
+    "AUTHENTIC",
+    "COUNTERFEIT",
+    "SYNTHETIC_AUTHENTIC",
+    "SYNTHETIC_MANIPULATED",
+    "UNVERIFIED",
+    "NEEDS_VERIFICATION",
+)
+VALID_VERIFICATION_STATUSES = ("VERIFIED", "UNVERIFIED", "NEEDS_VERIFICATION", "PENDING")
+VERIFIED_ONLY_AUTHENTICITY_LABELS = ("AUTHENTIC", "COUNTERFEIT")
 
 VALID_BOX_TYPES = {
     "FORM_SECTION",
@@ -235,6 +260,7 @@ def upload_image(file_bytes: bytes, filename: str, category: str) -> Dict[str, A
 def list_images(category: Optional[str] = None) -> Dict[str, Any]:
     scan_root = DOC_DIR
     stats = get_annotated_file_stats()
+    meta_map = load_image_metadata_map()
     images: List[Dict[str, Any]] = []
     discovered_categories = list_categories()
 
@@ -263,14 +289,19 @@ def list_images(category: Optional[str] = None) -> Dict[str, Any]:
                         continue
 
                 fname = p.name
+                rel_proj = str(p.relative_to(PROJECT_ROOT)).replace("\\", "/")
                 box_count = stats.get(fname, 0)
+                meta = meta_map.get(rel_proj) or meta_map.get(fname) or {}
                 images.append({
                     "file_name": fname,
-                    "relative_path": str(p.relative_to(PROJECT_ROOT)).replace("\\", "/"),
+                    "relative_path": rel_proj,
                     "category": cat,
                     "mode": parts[0] if len(parts) > 1 else "authentic",
                     "is_annotated": box_count > 0,
                     "box_count": box_count,
+                    "image_quality_label": str(meta.get("image_quality_label", "") or ""),
+                    "authenticity_label": str(meta.get("authenticity_label", "") or ""),
+                    "verification_status": str(meta.get("verification_status", "") or ""),
                 })
 
     return {
@@ -997,4 +1028,336 @@ def batch_copy_counterparts(
         "transferred_files": transferred,
         "skipped_files": skipped,
         "errors": errors,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Image-Level Quality & Authenticity Ground-Truth Metadata
+# ---------------------------------------------------------------------------
+
+def _normalize_path(p: str) -> str:
+    return str(p or "").strip().replace("\\", "/")
+
+
+def ensure_image_metadata_csv(metadata_csv_path: Optional[Path] = None) -> Path:
+    target = metadata_csv_path or DEFAULT_IMAGE_METADATA_CSV
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if not target.exists() or target.stat().st_size == 0:
+        pd.DataFrame(columns=IMAGE_METADATA_COLUMNS).to_csv(target, index=False)
+    return target
+
+
+def load_image_metadata_map(metadata_csv_path: Optional[Path] = None) -> Dict[str, Dict[str, str]]:
+    target = metadata_csv_path or DEFAULT_IMAGE_METADATA_CSV
+    result: Dict[str, Dict[str, str]] = {}
+    if not target.exists() or target.stat().st_size == 0:
+        return result
+    try:
+        df = pd.read_csv(target, dtype=str).fillna("")
+        for _, row in df.iterrows():
+            rec = {col: str(row.get(col, "") or "").strip() for col in IMAGE_METADATA_COLUMNS}
+            ipath = _normalize_path(rec["image_path"])
+            fname = rec["image_filename"]
+            if ipath:
+                result[ipath] = rec
+            if fname and fname not in result:
+                result[fname] = rec
+    except Exception as exc:
+        logger.warning(f"Failed to load image metadata CSV {target}: {exc}")
+    return result
+
+
+def validate_image_metadata_record(record: Dict[str, Any]) -> List[str]:
+    """Validate a single image-level metadata record against all quality/authenticity rules."""
+    errors: List[str] = []
+    image_path = _normalize_path(record.get("image_path", ""))
+    image_filename = str(record.get("image_filename", "") or "").strip()
+    quality = str(record.get("image_quality_label", "") or "").strip()
+    auth = str(record.get("authenticity_label", "") or "").strip()
+    vstatus = str(record.get("verification_status", "") or "").strip()
+
+    if not image_filename:
+        errors.append("Missing image_filename.")
+    if not image_path:
+        errors.append("Missing image_path.")
+    if quality and quality not in VALID_IMAGE_QUALITY_LABELS:
+        errors.append(f"Invalid image_quality_label '{quality}'. Must be one of: {', '.join(VALID_IMAGE_QUALITY_LABELS)}.")
+    if auth and auth not in VALID_AUTHENTICITY_LABELS:
+        errors.append(f"Invalid authenticity_label '{auth}'. Must be one of: {', '.join(VALID_AUTHENTICITY_LABELS)}.")
+    if vstatus and vstatus not in VALID_VERIFICATION_STATUSES:
+        errors.append(f"Invalid verification_status '{vstatus}'. Must be one of: {', '.join(VALID_VERIFICATION_STATUSES)}.")
+
+    # Rule: Unverified samples must NOT be marked as AUTHENTIC or COUNTERFEIT
+    if auth in VERIFIED_ONLY_AUTHENTICITY_LABELS and vstatus != "VERIFIED":
+        errors.append(
+            f"Unverified sample cannot be marked as '{auth}'. "
+            f"Human verification_status must be 'VERIFIED' (got '{vstatus or 'EMPTY'}')."
+        )
+    return errors
+
+
+def get_image_metadata(
+    file_name: str,
+    rel_path: str = "",
+    metadata_csv_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Retrieve saved image-level metadata for a single image without inferring labels from folder."""
+    target = metadata_csv_path or DEFAULT_IMAGE_METADATA_CSV
+    norm_path = _normalize_path(rel_path)
+    clean_name = str(file_name or "").strip()
+
+    default_rec = {
+        "image_filename": clean_name,
+        "image_path": norm_path,
+        "document_type": _infer_doc_category(norm_path) if norm_path else "",
+        "image_quality_label": "",
+        "authenticity_label": "",
+        "verification_status": "UNVERIFIED",
+        "annotator": "",
+        "annotation_timestamp": "",
+        "notes": "",
+    }
+
+    if not target.exists() or target.stat().st_size == 0:
+        return {"found": False, "metadata": default_rec}
+
+    try:
+        df = pd.read_csv(target, dtype=str).fillna("")
+        match = pd.DataFrame()
+        if norm_path and "image_path" in df.columns:
+            match = df[df["image_path"].astype(str).map(_normalize_path) == norm_path]
+        if match.empty and clean_name and "image_filename" in df.columns:
+            match = df[df["image_filename"].astype(str).str.strip() == clean_name]
+        if not match.empty:
+            row = match.iloc[-1]
+            rec = {col: str(row.get(col, "") or "").strip() for col in IMAGE_METADATA_COLUMNS}
+            if not rec["document_type"] and norm_path:
+                rec["document_type"] = _infer_doc_category(norm_path)
+            return {"found": True, "metadata": rec}
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Failed to read image metadata CSV: {exc}")
+
+    return {"found": False, "metadata": default_rec}
+
+
+def save_image_metadata(
+    file_name: str,
+    rel_path: str,
+    document_type: str = "",
+    image_quality_label: str = "",
+    authenticity_label: str = "",
+    verification_status: str = "",
+    annotator: str = "",
+    notes: str = "",
+    metadata_csv_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Validate and upsert a single image's quality & authenticity metadata into CSV."""
+    target = metadata_csv_path or DEFAULT_IMAGE_METADATA_CSV
+    norm_path = _normalize_path(rel_path)
+    clean_name = str(file_name or "").strip()
+    quality = str(image_quality_label or "").strip()
+    auth = str(authenticity_label or "").strip()
+    vstatus = str(verification_status or "").strip()
+    clean_annotator = str(annotator or "").strip()
+    clean_notes = str(notes or "").strip()
+    doc_type = str(document_type or "").strip() or (_infer_doc_category(norm_path) if norm_path else "")
+
+    # Never automatically promote UNVERIFIED to VERIFIED
+    if not vstatus:
+        if auth in ("UNVERIFIED", "NEEDS_VERIFICATION"):
+            vstatus = auth
+        else:
+            vstatus = "UNVERIFIED"
+
+    record = {
+        "image_filename": clean_name,
+        "image_path": norm_path,
+        "document_type": doc_type,
+        "image_quality_label": quality,
+        "authenticity_label": auth,
+        "verification_status": vstatus,
+        "annotator": clean_annotator,
+        "annotation_timestamp": datetime.now().isoformat(timespec="seconds"),
+        "notes": clean_notes,
+    }
+
+    errors = validate_image_metadata_record(record)
+    if errors:
+        raise HTTPException(status_code=400, detail=" ".join(errors))
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    _create_backup(target)
+
+    if target.exists() and target.stat().st_size > 0:
+        try:
+            df = pd.read_csv(target, dtype=str).fillna("")
+            for col in IMAGE_METADATA_COLUMNS:
+                if col not in df.columns:
+                    df[col] = ""
+            df = df[IMAGE_METADATA_COLUMNS]
+            # Remove any existing row matching the same image_path (prevents duplicates)
+            df = df[df["image_path"].astype(str).map(_normalize_path) != norm_path]
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail=f"Failed to read existing image metadata CSV: {exc}")
+    else:
+        df = pd.DataFrame(columns=IMAGE_METADATA_COLUMNS)
+
+    df = pd.concat([df, pd.DataFrame([record])], ignore_index=True)
+
+    try:
+        df.to_csv(target, index=False)
+    except PermissionError:
+        fallback_csv = target.parent / f"{target.stem}_saved_{int(time.time())}.csv"
+        df.to_csv(fallback_csv, index=False)
+        return {
+            "status": "warning",
+            "message": f"Metadata CSV is locked by Excel! Saved to backup: {fallback_csv.name}. Please close Excel.",
+            "saved_path": str(fallback_csv),
+            "metadata": record,
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Image Metadata CSV Save Error: {exc}")
+
+    return {
+        "status": "ok",
+        "metadata": record,
+        "csv_path": str(target),
+    }
+
+
+def validate_image_metadata_csv(
+    metadata_csv_path: Optional[Path] = None,
+    include_dataset_images: bool = True,
+) -> Dict[str, Any]:
+    """Run comprehensive validation checks across image_quality_authenticity_annotations.csv."""
+    target = metadata_csv_path or DEFAULT_IMAGE_METADATA_CSV
+    issues: Dict[str, List[str]] = {
+        "missing_quality_label": [],
+        "missing_authenticity_label": [],
+        "invalid_label_values": [],
+        "missing_image_path": [],
+        "duplicate_records": [],
+        "unverified_marked_verified_label": [],
+    }
+
+    records: List[Dict[str, str]] = []
+    if target.exists() and target.stat().st_size > 0:
+        df = pd.read_csv(target, dtype=str).fillna("")
+        seen_paths: set = set()
+        for idx, row in df.iterrows():
+            rec = {col: str(row.get(col, "") or "").strip() for col in IMAGE_METADATA_COLUMNS}
+            records.append(rec)
+            ipath = _normalize_path(rec["image_path"])
+            fname = rec["image_filename"] or f"row_{idx + 1}"
+            quality = rec["image_quality_label"]
+            auth = rec["authenticity_label"]
+            vstatus = rec["verification_status"]
+
+            if not ipath:
+                issues["missing_image_path"].append(fname)
+            elif ipath in seen_paths:
+                issues["duplicate_records"].append(ipath)
+            else:
+                seen_paths.add(ipath)
+
+            if not quality:
+                issues["missing_quality_label"].append(ipath or fname)
+            elif quality not in VALID_IMAGE_QUALITY_LABELS:
+                issues["invalid_label_values"].append(f"{ipath or fname}: quality={quality}")
+
+            if not auth:
+                issues["missing_authenticity_label"].append(ipath or fname)
+            elif auth not in VALID_AUTHENTICITY_LABELS:
+                issues["invalid_label_values"].append(f"{ipath or fname}: authenticity={auth}")
+
+            if vstatus and vstatus not in VALID_VERIFICATION_STATUSES:
+                issues["invalid_label_values"].append(f"{ipath or fname}: verification_status={vstatus}")
+
+            if auth in VERIFIED_ONLY_AUTHENTICITY_LABELS and vstatus != "VERIFIED":
+                issues["unverified_marked_verified_label"].append(f"{ipath or fname}: {auth} (status={vstatus or 'EMPTY'})")
+
+    with_quality = sum(1 for r in records if r["image_quality_label"] in VALID_IMAGE_QUALITY_LABELS)
+    with_authenticity = sum(1 for r in records if r["authenticity_label"] in VALID_AUTHENTICITY_LABELS)
+
+    total_dataset_images = len(records)
+    if include_dataset_images:
+        dataset_imgs = list_images()["images"]
+        total_dataset_images = len(dataset_imgs)
+        annotated_paths = {_normalize_path(r["image_path"]) for r in records if r["image_path"]}
+        for im in dataset_imgs:
+            p = _normalize_path(im["relative_path"])
+            if p not in annotated_paths:
+                issues["missing_quality_label"].append(p)
+                issues["missing_authenticity_label"].append(p)
+
+    return {
+        "total_images": total_dataset_images,
+        "recorded_rows": len(records),
+        "with_quality_label": with_quality,
+        "with_authenticity_label": with_authenticity,
+        "missing_quality_count": len(issues["missing_quality_label"]),
+        "missing_authenticity_count": len(issues["missing_authenticity_label"]),
+        "issue_counts": {k: len(v) for k, v in issues.items()},
+        "issues_preview": {k: v[:20] for k, v in issues.items()},
+    }
+
+
+def import_image_metadata_csv(
+    csv_bytes: bytes,
+    metadata_csv_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Validate and import/merge records from an uploaded CSV into image_quality_authenticity_annotations.csv."""
+    import io
+
+    target = metadata_csv_path or DEFAULT_IMAGE_METADATA_CSV
+    try:
+        in_df = pd.read_csv(io.BytesIO(csv_bytes), dtype=str).fillna("")
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Invalid CSV file: {exc}")
+
+    missing_cols = [c for c in ("image_filename", "image_path") if c not in in_df.columns]
+    if missing_cols:
+        raise HTTPException(status_code=400, detail=f"CSV missing required columns: {', '.join(missing_cols)}")
+
+    valid_rows: List[Dict[str, str]] = []
+    rejected_rows: List[str] = []
+    seen_paths: set = set()
+
+    for idx, row in in_df.iterrows():
+        rec = {col: str(row.get(col, "") or "").strip() for col in IMAGE_METADATA_COLUMNS}
+        rec["image_path"] = _normalize_path(rec["image_path"])
+        if rec["image_path"] in seen_paths:
+            rejected_rows.append(f"Row {idx + 1}: duplicate image_path '{rec['image_path']}'")
+            continue
+        errs = validate_image_metadata_record(rec)
+        if errs:
+            rejected_rows.append(f"Row {idx + 1} ({rec['image_filename'] or 'unknown'}): {' '.join(errs)}")
+            continue
+        seen_paths.add(rec["image_path"])
+        if not rec["annotation_timestamp"]:
+            rec["annotation_timestamp"] = datetime.now().isoformat(timespec="seconds")
+        valid_rows.append(rec)
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    _create_backup(target)
+
+    if target.exists() and target.stat().st_size > 0:
+        existing_df = pd.read_csv(target, dtype=str).fillna("")
+        for col in IMAGE_METADATA_COLUMNS:
+            if col not in existing_df.columns:
+                existing_df[col] = ""
+        existing_df = existing_df[IMAGE_METADATA_COLUMNS]
+        existing_df = existing_df[~existing_df["image_path"].astype(str).map(_normalize_path).isin(seen_paths)]
+    else:
+        existing_df = pd.DataFrame(columns=IMAGE_METADATA_COLUMNS)
+
+    merged_df = pd.concat([existing_df, pd.DataFrame(valid_rows, columns=IMAGE_METADATA_COLUMNS)], ignore_index=True)
+    merged_df.to_csv(target, index=False)
+
+    return {
+        "status": "ok" if not rejected_rows else "partial",
+        "imported_count": len(valid_rows),
+        "rejected_count": len(rejected_rows),
+        "rejected_details": rejected_rows[:20],
+        "total_records": len(merged_df),
     }

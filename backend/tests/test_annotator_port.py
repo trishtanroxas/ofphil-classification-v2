@@ -113,3 +113,146 @@ def test_counterpart_scaling():
     )
     b = res["boxes"][0]
     assert (b["x"], b["y"], b["w"], b["h"]) == (200, 400, 600, 100)
+
+
+def test_image_quality_labels_save_and_restore(tmp_path: Path):
+    meta_csv = tmp_path / "image_quality_authenticity_annotations.csv"
+    for idx, q_label in enumerate(("CLEAR", "BLURRED", "LOW_RESOLUTION"), start=1):
+        fname = f"doc_{idx}.jpg"
+        rpath = f"data/raw/supporting document/supporting_docu/authentic/government_id/{fname}"
+        res = svc.save_image_metadata(
+            file_name=fname,
+            rel_path=rpath,
+            image_quality_label=q_label,
+            authenticity_label="UNVERIFIED",
+            verification_status="UNVERIFIED",
+            annotator="tester",
+            notes=f"quality={q_label}",
+            metadata_csv_path=meta_csv,
+        )
+        assert res["status"] == "ok"
+        loaded = svc.get_image_metadata(fname, rpath, metadata_csv_path=meta_csv)
+        assert loaded["found"] is True
+        assert loaded["metadata"]["image_quality_label"] == q_label
+
+
+def test_authenticity_labels_and_unverified_guard(tmp_path: Path):
+    meta_csv = tmp_path / "image_quality_authenticity_annotations.csv"
+    all_labels = [
+        ("AUTHENTIC", "VERIFIED"),
+        ("COUNTERFEIT", "VERIFIED"),
+        ("SYNTHETIC_AUTHENTIC", "VERIFIED"),
+        ("SYNTHETIC_MANIPULATED", "VERIFIED"),
+        ("UNVERIFIED", "UNVERIFIED"),
+        ("NEEDS_VERIFICATION", "NEEDS_VERIFICATION"),
+    ]
+    for idx, (auth_lbl, vstatus) in enumerate(all_labels, start=1):
+        fname = f"auth_{idx}.jpg"
+        rpath = f"data/raw/supporting document/supporting_docu/fake/water_bill/{fname}"
+        res = svc.save_image_metadata(
+            file_name=fname,
+            rel_path=rpath,
+            image_quality_label="CLEAR",
+            authenticity_label=auth_lbl,
+            verification_status=vstatus,
+            annotator="reviewer_1",
+            metadata_csv_path=meta_csv,
+        )
+        assert res["status"] == "ok"
+        loaded = svc.get_image_metadata(fname, rpath, metadata_csv_path=meta_csv)
+        assert loaded["metadata"]["authenticity_label"] == auth_lbl
+        assert loaded["metadata"]["verification_status"] == vstatus
+
+    # Unverified sample must NOT be marked as AUTHENTIC or COUNTERFEIT
+    from fastapi import HTTPException
+    for forbidden in ("AUTHENTIC", "COUNTERFEIT"):
+        with pytest.raises(HTTPException) as exc_info:
+            svc.save_image_metadata(
+                file_name="bad.jpg",
+                rel_path="data/raw/supporting document/supporting_docu/authentic/water_bill/bad.jpg",
+                image_quality_label="CLEAR",
+                authenticity_label=forbidden,
+                verification_status="UNVERIFIED",
+                metadata_csv_path=meta_csv,
+            )
+        assert exc_info.value.status_code == 400
+
+
+def test_no_leakage_between_images_and_no_folder_auto_label(tmp_path: Path):
+    meta_csv = tmp_path / "image_quality_authenticity_annotations.csv"
+    svc.save_image_metadata(
+        file_name="img_a.jpg",
+        rel_path="data/raw/supporting document/supporting_docu/authentic/water_bill/img_a.jpg",
+        image_quality_label="BLURRED",
+        authenticity_label="AUTHENTIC",
+        verification_status="VERIFIED",
+        annotator="reviewer_a",
+        notes="confirmed",
+        metadata_csv_path=meta_csv,
+    )
+    # Navigating to an unannotated image in authentic/ folder must NOT inherit img_a or folder label
+    other = svc.get_image_metadata(
+        "img_b.jpg",
+        "data/raw/supporting document/supporting_docu/authentic/water_bill/img_b.jpg",
+        metadata_csv_path=meta_csv,
+    )
+    assert other["found"] is False
+    assert other["metadata"]["image_quality_label"] == ""
+    assert other["metadata"]["authenticity_label"] == ""
+    assert other["metadata"]["verification_status"] == "UNVERIFIED"
+
+
+def test_metadata_validation_and_csv_export_import(tmp_path: Path):
+    meta_csv = tmp_path / "image_quality_authenticity_annotations.csv"
+    # Write a CSV with intentional validation issues
+    pd.DataFrame([
+        {
+            "image_filename": "ok.jpg",
+            "image_path": "data/raw/supporting document/supporting_docu/authentic/water_bill/ok.jpg",
+            "document_type": "water_bill",
+            "image_quality_label": "CLEAR",
+            "authenticity_label": "AUTHENTIC",
+            "verification_status": "VERIFIED",
+            "annotator": "a1",
+            "annotation_timestamp": "2026-11-29T18:00:00",
+            "notes": "",
+        },
+        {
+            "image_filename": "ok.jpg",
+            "image_path": "data/raw/supporting document/supporting_docu/authentic/water_bill/ok.jpg",
+            "document_type": "water_bill",
+            "image_quality_label": "INVALID_Q",
+            "authenticity_label": "INVALID_A",
+            "verification_status": "UNVERIFIED",
+            "annotator": "a1",
+            "annotation_timestamp": "",
+            "notes": "",
+        },
+        {
+            "image_filename": "no_path.jpg",
+            "image_path": "",
+            "document_type": "water_bill",
+            "image_quality_label": "",
+            "authenticity_label": "COUNTERFEIT",
+            "verification_status": "UNVERIFIED",
+            "annotator": "",
+            "annotation_timestamp": "",
+            "notes": "",
+        },
+    ]).to_csv(meta_csv, index=False)
+
+    report = svc.validate_image_metadata_csv(metadata_csv_path=meta_csv, include_dataset_images=False)
+    assert report["issue_counts"]["duplicate_records"] == 1
+    assert report["issue_counts"]["invalid_label_values"] == 2
+    assert report["issue_counts"]["missing_image_path"] == 1
+    assert report["issue_counts"]["missing_quality_label"] == 1
+    assert report["issue_counts"]["unverified_marked_verified_label"] == 1
+
+    # Export and re-import into a fresh CSV
+    reimport_csv = tmp_path / "reimported.csv"
+    imp = svc.import_image_metadata_csv(meta_csv.read_bytes(), metadata_csv_path=reimport_csv)
+    assert imp["imported_count"] == 1
+    assert imp["rejected_count"] == 2
+    df_re = pd.read_csv(reimport_csv)
+    assert len(df_re) == 1
+    assert df_re.iloc[0]["image_filename"] == "ok.jpg"

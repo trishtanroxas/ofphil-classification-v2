@@ -23,7 +23,43 @@ interface ImageItem {
   mode: string;
   is_annotated: boolean;
   box_count: number;
+  image_quality_label?: string;
+  authenticity_label?: string;
+  verification_status?: string;
 }
+
+type ImageQualityLabel = '' | 'CLEAR' | 'BLURRED' | 'LOW_RESOLUTION';
+type AuthenticityLabel =
+  | ''
+  | 'AUTHENTIC'
+  | 'COUNTERFEIT'
+  | 'SYNTHETIC_AUTHENTIC'
+  | 'SYNTHETIC_MANIPULATED'
+  | 'UNVERIFIED'
+  | 'NEEDS_VERIFICATION';
+type VerificationStatus = 'UNVERIFIED' | 'NEEDS_VERIFICATION' | 'VERIFIED' | 'PENDING';
+
+const IMAGE_QUALITY_OPTIONS: { value: Exclude<ImageQualityLabel, ''>; label: string }[] = [
+  { value: 'CLEAR', label: 'CLEAR' },
+  { value: 'BLURRED', label: 'BLURRED' },
+  { value: 'LOW_RESOLUTION', label: 'LOW_RES' },
+];
+
+const AUTHENTICITY_OPTIONS: Exclude<AuthenticityLabel, ''>[] = [
+  'AUTHENTIC',
+  'COUNTERFEIT',
+  'SYNTHETIC_AUTHENTIC',
+  'SYNTHETIC_MANIPULATED',
+  'UNVERIFIED',
+  'NEEDS_VERIFICATION',
+];
+
+const VERIFICATION_STATUS_OPTIONS: VerificationStatus[] = [
+  'UNVERIFIED',
+  'NEEDS_VERIFICATION',
+  'VERIFIED',
+  'PENDING',
+];
 
 interface CounterpartInfo {
   has_counterpart: boolean;
@@ -74,6 +110,17 @@ export default function DocumentAnnotatorPage() {
   const [boxes, setBoxes] = useState<BoxItem[]>([]);
   const [selectedIndices, setSelectedIndices] = useState<number[]>([]);
   const [isDirty, setIsDirty] = useState(false);
+
+  // Image-level Quality & Authenticity Ground-Truth state
+  const [imageQualityLabel, setImageQualityLabel] = useState<ImageQualityLabel>('');
+  const [authenticityLabel, setAuthenticityLabel] = useState<AuthenticityLabel>('');
+  const [verificationStatus, setVerificationStatus] = useState<VerificationStatus>('UNVERIFIED');
+  const [metaAnnotator, setMetaAnnotator] = useState<string>('');
+  const [metaNotes, setMetaNotes] = useState<string>('');
+  const [metaTimestamp, setMetaTimestamp] = useState<string>('');
+  const [metaDirty, setMetaDirty] = useState<boolean>(false);
+  const [isSavingMeta, setIsSavingMeta] = useState<boolean>(false);
+  const importMetaInputRef = useRef<HTMLInputElement | null>(null);
 
   const [activeLabel, setActiveLabel] = useState('patient_name');
   const [activeBoxType, setActiveBoxType] = useState('FORM_SECTION');
@@ -216,6 +263,14 @@ export default function DocumentAnnotatorPage() {
       if (!selectedImage) return;
       setStatusMsg(`Loading ${selectedImage.file_name}...`);
       setIsDirty(false);
+      setMetaDirty(false);
+      // Immediately clear previous image's metadata to prevent leakage between records
+      setImageQualityLabel('');
+      setAuthenticityLabel('');
+      setVerificationStatus('UNVERIFIED');
+      setMetaNotes('');
+      setMetaTimestamp('');
+
       fetch(`${API_BASE}/annotator/boxes?file_name=${encodeURIComponent(selectedImage.file_name)}`)
         .then((r) => r.json())
         .then((d) => {
@@ -228,6 +283,25 @@ export default function DocumentAnnotatorPage() {
         .catch(() => {
           setBoxes([]);
           setStatusMsg(`Error loading boxes for ${selectedImage.file_name}`);
+        });
+
+      fetch(
+        `${API_BASE}/annotator/image_metadata?file_name=${encodeURIComponent(selectedImage.file_name)}&path=${encodeURIComponent(selectedImage.relative_path)}`
+      )
+        .then((r) => r.json())
+        .then((d) => {
+          const m = d?.metadata;
+          if (m) {
+            setImageQualityLabel((m.image_quality_label || '') as ImageQualityLabel);
+            setAuthenticityLabel((m.authenticity_label || '') as AuthenticityLabel);
+            setVerificationStatus((m.verification_status || 'UNVERIFIED') as VerificationStatus);
+            if (m.annotator) setMetaAnnotator(m.annotator);
+            setMetaNotes(m.notes || '');
+            setMetaTimestamp(m.annotation_timestamp || '');
+          }
+        })
+        .catch(() => {
+          // Keep cleared pending state on fetch error
         });
 
       fetch(`${API_BASE}/annotator/counterpart_info?path=${encodeURIComponent(selectedImage.relative_path)}`)
@@ -760,8 +834,128 @@ export default function DocumentAnnotatorPage() {
       }
     };
 
+    const getMetadataValidationError = (): string | null => {
+      if (!selectedImage) return 'No image selected.';
+      if (!selectedImage.relative_path) return 'Missing image path.';
+      if (
+        (authenticityLabel === 'AUTHENTIC' || authenticityLabel === 'COUNTERFEIT') &&
+        verificationStatus !== 'VERIFIED'
+      ) {
+        return `Cannot mark '${authenticityLabel}' while status is '${verificationStatus}'. Set Verification Status to VERIFIED after human review.`;
+      }
+      return null;
+    };
+
+    const handleSaveMetadata = async (silent = false): Promise<boolean> => {
+      if (!selectedImage) return false;
+      const validationErr = getMetadataValidationError();
+      if (validationErr) {
+        toast.error(validationErr, { duration: 4500 });
+        setStatusMsg(`Metadata validation error: ${validationErr}`);
+        return false;
+      }
+      setIsSavingMeta(true);
+      try {
+        const res = await fetch(`${API_BASE}/annotator/image_metadata`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            image_filename: selectedImage.file_name,
+            image_path: selectedImage.relative_path,
+            document_type: selectedImage.category,
+            image_quality_label: imageQualityLabel,
+            authenticity_label: authenticityLabel,
+            verification_status: verificationStatus,
+            annotator: metaAnnotator,
+            notes: metaNotes,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          const errMsg = data.detail || 'Failed to save image metadata.';
+          toast.error(errMsg);
+          setStatusMsg(`Metadata save failed: ${errMsg}`);
+          return false;
+        }
+        if (data.status === 'warning') {
+          toast.warning(data.message, { duration: 5000 });
+          setStatusMsg(data.message);
+          return false;
+        }
+        setMetaDirty(false);
+        if (data.metadata?.annotation_timestamp) {
+          setMetaTimestamp(data.metadata.annotation_timestamp);
+        }
+        if (!silent) {
+          toast.success(`Saved image quality & authenticity labels for ${selectedImage.file_name}`);
+          setStatusMsg(`Saved image metadata for ${selectedImage.file_name}`);
+          refreshImages();
+        }
+        return true;
+      } catch {
+        toast.error('Network failure while saving image metadata.');
+        return false;
+      } finally {
+        setIsSavingMeta(false);
+      }
+    };
+
+    const handleImportMetadataCsv = async (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const formData = new FormData();
+      formData.append('file', file);
+      const toastId = toast.loading(`Importing ${file.name}...`);
+      try {
+        const res = await fetch(`${API_BASE}/annotator/image_metadata/import`, {
+          method: 'POST',
+          body: formData,
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || 'Import failed');
+        }
+        toast.success(
+          `Imported ${data.imported_count} record(s)${data.rejected_count ? ` (${data.rejected_count} rejected)` : ''}.`,
+          { id: toastId }
+        );
+        refreshImages();
+        if (selectedImage) {
+          fetch(
+            `${API_BASE}/annotator/image_metadata?file_name=${encodeURIComponent(selectedImage.file_name)}&path=${encodeURIComponent(selectedImage.relative_path)}`
+          )
+            .then((r) => r.json())
+            .then((d) => {
+              const m = d?.metadata;
+              if (m) {
+                setImageQualityLabel((m.image_quality_label || '') as ImageQualityLabel);
+                setAuthenticityLabel((m.authenticity_label || '') as AuthenticityLabel);
+                setVerificationStatus((m.verification_status || 'UNVERIFIED') as VerificationStatus);
+                if (m.annotator) setMetaAnnotator(m.annotator);
+                setMetaNotes(m.notes || '');
+                setMetaTimestamp(m.annotation_timestamp || '');
+                setMetaDirty(false);
+              }
+            })
+            .catch(() => {});
+        }
+      } catch (err: any) {
+        toast.error(err.message || 'CSV import failed.', { id: toastId });
+      } finally {
+        if (importMetaInputRef.current) importMetaInputRef.current.value = '';
+      }
+    };
+
     const handleSave = async (): Promise<boolean> => {
       if (!selectedImage) return false;
+      if (metaDirty || imageQualityLabel || authenticityLabel) {
+        const metaErr = getMetadataValidationError();
+        if (metaErr) {
+          toast.error(metaErr, { duration: 4500 });
+          setStatusMsg(`Validation blocked save: ${metaErr}`);
+          return false;
+        }
+      }
       setStatusMsg('Saving annotations & exporting CSV...');
       const toastId = toast.loading(`Saving annotations for ${selectedImage.file_name}...`);
       try {
@@ -788,6 +982,13 @@ export default function DocumentAnnotatorPage() {
           setStatusMsg(data.message);
           toast.warning(data.message, { id: toastId, duration: 5000 });
           return false;
+        }
+        if (metaDirty || imageQualityLabel || authenticityLabel) {
+          const metaOk = await handleSaveMetadata(true);
+          if (!metaOk) {
+            toast.dismiss(toastId);
+            return false;
+          }
         }
         setIsDirty(false);
         const msg = `Saved ${data.saved_boxes} boxes successfully!`;
@@ -936,7 +1137,7 @@ export default function DocumentAnnotatorPage() {
     };
 
     const guardUnsavedChanges = (action: () => void) => {
-      if (isDirty) {
+      if (isDirty || metaDirty) {
         setPendingNavAction(() => action);
         return;
       }
@@ -961,6 +1162,13 @@ export default function DocumentAnnotatorPage() {
     }, [isDirty]);
 
     const categories = Array.from(new Set([...serverCategories, ...images.map((i) => i.category)])).filter(Boolean).sort();
+    const categoryStats = images.reduce<Record<string, { saved: number; total: number }>>((acc, im) => {
+      if (!acc[im.category]) acc[im.category] = { saved: 0, total: 0 };
+      acc[im.category].total += 1;
+      if (im.is_annotated) acc[im.category].saved += 1;
+      return acc;
+    }, {});
+    const totalSavedCount = images.filter((im) => im.is_annotated).length;
     const catImages = images.filter((im) => categoryFilter === 'All' || im.category === categoryFilter);
     const savedCount = catImages.filter((im) => im.is_annotated).length;
     const pendingCount = catImages.length - savedCount;
@@ -1039,11 +1247,15 @@ export default function DocumentAnnotatorPage() {
                 </div>
               </div>
               <select value={categoryFilter} onChange={(e) => { const val = e.target.value; guardUnsavedChanges(() => setCategoryFilter(val)); }} className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs">
-                <option value="All">All Categories</option>
-                <option value="All">All Categories ({categories.length})</option>
-                {categories.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
+                <option value="All">All Categories ({totalSavedCount}/{images.length})</option>
+                {categories.map((c) => {
+                  const stat = categoryStats[c] || { saved: 0, total: 0 };
+                  return (
+                    <option key={c} value={c}>
+                      {c} ({stat.saved}/{stat.total})
+                    </option>
+                  );
+                })}
               </select>
               <div className="grid grid-cols-3 gap-1">
                 <button onClick={() => guardUnsavedChanges(() => setStatusFilter('all'))} className={`py-1 rounded text-[11px] border ${statusFilter === 'all' ? 'bg-emerald-700 border-emerald-500 text-white' : 'bg-slate-950 border-slate-800 text-slate-400'}`}>
@@ -1073,6 +1285,166 @@ export default function DocumentAnnotatorPage() {
               <div className="grid grid-cols-2 gap-1">
                 <button onClick={goPrev} className="py-1 bg-slate-800 hover:bg-slate-700 rounded">← Prev</button>
                 <button onClick={goNext} className="py-1 bg-slate-800 hover:bg-slate-700 rounded">Next →</button>
+              </div>
+            </div>
+
+            {/* IMAGE QUALITY */}
+            <div className="space-y-1.5 bg-slate-900/70 p-2 rounded border border-slate-800">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] uppercase font-bold text-slate-400">IMAGE QUALITY</span>
+                <span
+                  className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
+                    imageQualityLabel
+                      ? 'bg-emerald-950/70 text-emerald-400 border border-emerald-800/80'
+                      : 'bg-amber-950/70 text-amber-400 border border-amber-800/80'
+                  }`}
+                >
+                  {imageQualityLabel ? 'Complete' : 'Pending'}
+                </span>
+              </div>
+              <div role="radiogroup" aria-label="Image Quality" className="grid grid-cols-3 gap-1">
+                {IMAGE_QUALITY_OPTIONS.map((opt) => {
+                  const active = imageQualityLabel === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      disabled={!selectedImage}
+                      onClick={() => {
+                        setImageQualityLabel(opt.value);
+                        setMetaDirty(true);
+                      }}
+                      className={`py-1 px-1 rounded text-[10px] font-semibold border transition ${
+                        active
+                          ? 'bg-sky-600 border-sky-400 text-white'
+                          : 'bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+              {imageQualityLabel && (
+                <div className="flex items-center justify-between text-[10px] text-slate-400">
+                  <span>Selected: <strong className="text-sky-300">{imageQualityLabel}</strong></span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setImageQualityLabel('');
+                      setMetaDirty(true);
+                    }}
+                    className="text-slate-500 hover:text-slate-300 underline"
+                  >
+                    Clear
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* AUTHENTICITY GROUND TRUTH */}
+            <div className="space-y-1.5 bg-slate-900/70 p-2 rounded border border-slate-800">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] uppercase font-bold text-slate-400">AUTHENTICITY GROUND TRUTH</span>
+                <span
+                  className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
+                    authenticityLabel
+                      ? 'bg-emerald-950/70 text-emerald-400 border border-emerald-800/80'
+                      : 'bg-amber-950/70 text-amber-400 border border-amber-800/80'
+                  }`}
+                >
+                  {authenticityLabel ? 'Complete' : 'Pending'}
+                </span>
+              </div>
+              {selectedImage && (
+                <div className="text-[10px] text-slate-500 truncate" title={selectedImage.category}>
+                  Folder: <span className="font-mono text-slate-400">{selectedImage.category}</span> (not auto-verified)
+                </div>
+              )}
+              <select
+                aria-label="Authenticity Ground Truth Label"
+                disabled={!selectedImage}
+                value={authenticityLabel}
+                onChange={(e) => {
+                  const val = e.target.value as AuthenticityLabel;
+                  setAuthenticityLabel(val);
+                  setMetaDirty(true);
+                }}
+                className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs"
+              >
+                <option value="">-- Select Authenticity Label --</option>
+                {AUTHENTICITY_OPTIONS.map((lbl) => (
+                  <option key={lbl} value={lbl}>
+                    {lbl}
+                  </option>
+                ))}
+              </select>
+              <div className="grid grid-cols-2 gap-1">
+                <div>
+                  <label className="block text-[9px] uppercase text-slate-500 mb-0.5">Verification</label>
+                  <select
+                    aria-label="Verification Status"
+                    disabled={!selectedImage}
+                    value={verificationStatus}
+                    onChange={(e) => {
+                      setVerificationStatus(e.target.value as VerificationStatus);
+                      setMetaDirty(true);
+                    }}
+                    className="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-[11px]"
+                  >
+                    {VERIFICATION_STATUS_OPTIONS.map((st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[9px] uppercase text-slate-500 mb-0.5">Annotator</label>
+                  <input
+                    type="text"
+                    disabled={!selectedImage}
+                    value={metaAnnotator}
+                    onChange={(e) => {
+                      setMetaAnnotator(e.target.value);
+                      setMetaDirty(true);
+                    }}
+                    placeholder="Your name..."
+                    className="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-[11px]"
+                  />
+                </div>
+              </div>
+              <textarea
+                disabled={!selectedImage}
+                value={metaNotes}
+                onChange={(e) => {
+                  setMetaNotes(e.target.value);
+                  setMetaDirty(true);
+                }}
+                placeholder="Verification / quality notes (optional)..."
+                rows={2}
+                className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-[11px]"
+              />
+              {(authenticityLabel === 'AUTHENTIC' || authenticityLabel === 'COUNTERFEIT') &&
+                verificationStatus !== 'VERIFIED' && (
+                  <div className="text-[10px] text-amber-300 bg-amber-950/60 border border-amber-700/70 rounded px-2 py-1">
+                    Requires human confirmation: set Verification to <strong>VERIFIED</strong> to save {authenticityLabel}.
+                  </div>
+                )}
+              <div className="flex items-center justify-between gap-1.5 pt-0.5">
+                <span className="text-[9px] text-slate-500 font-mono truncate">
+                  {metaTimestamp ? `Saved: ${metaTimestamp}` : 'Not saved yet'}
+                </span>
+                <button
+                  type="button"
+                  disabled={!selectedImage || isSavingMeta}
+                  onClick={() => handleSaveMetadata(false)}
+                  className="px-2 py-1 rounded bg-sky-700 hover:bg-sky-600 disabled:opacity-50 text-white text-[10px] font-semibold shrink-0"
+                >
+                  {isSavingMeta ? 'Saving...' : metaDirty ? 'Save Labels *' : 'Save Labels'}
+                </button>
               </div>
             </div>
 
@@ -1280,6 +1652,35 @@ export default function DocumentAnnotatorPage() {
                     data/interim/document_processing/bounding_box_visualizations
                   </div>
                 </div>
+                <div>
+                  <div className="text-slate-500">Quality &amp; Authenticity CSV:</div>
+                  <div className="bg-slate-950 border border-slate-800 rounded px-1.5 py-0.5 font-mono truncate" title="data/interim/document_processing/ground_truth_annotations/image_quality_authenticity_annotations.csv">
+                    data/interim/document_processing/ground_truth_annotations/image_quality_authenticity_annotations.csv
+                  </div>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-1 pt-1">
+                <a
+                  href={`${API_BASE}/annotator/image_metadata/export`}
+                  download="image_quality_authenticity_annotations.csv"
+                  className="py-1 text-center bg-slate-800 hover:bg-slate-700 text-slate-200 rounded text-[10px] font-semibold"
+                >
+                  Export Labels CSV
+                </a>
+                <button
+                  type="button"
+                  onClick={() => importMetaInputRef.current?.click()}
+                  className="py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded text-[10px] font-semibold"
+                >
+                  Import Labels CSV
+                </button>
+                <input
+                  ref={importMetaInputRef}
+                  type="file"
+                  accept=".csv,text/csv"
+                  className="hidden"
+                  onChange={handleImportMetadataCsv}
+                />
               </div>
               <button onClick={handleSave} className="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded">
                 Save & Export [Ctrl+S]
@@ -1329,7 +1730,7 @@ export default function DocumentAnnotatorPage() {
             </button>
             <button onClick={handleAiDetect} className="px-2.5 py-1 bg-amber-600 hover:bg-amber-500 text-white rounded font-semibold">AI Detect</button>
             <button onClick={handleSave} className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded font-semibold">
-              {isDirty ? 'Save *' : 'Save'}
+              {isDirty || metaDirty ? 'Save *' : 'Save'}
             </button>
           </header>
 
@@ -1491,6 +1892,7 @@ export default function DocumentAnnotatorPage() {
                     const act = pendingNavAction;
                     setPendingNavAction(null);
                     setIsDirty(false);
+                    setMetaDirty(false);
                     act();
                   }}
                   className="px-3 py-1.5 bg-red-700 hover:bg-red-600 text-white rounded text-xs font-semibold"

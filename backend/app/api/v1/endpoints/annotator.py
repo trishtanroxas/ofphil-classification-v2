@@ -57,6 +57,17 @@ class BatchCopyCounterpartPayload(BaseModel):
     export_img: bool = True
 
 
+class SaveImageMetadataPayload(BaseModel):
+    image_filename: str
+    image_path: str
+    document_type: str = ""
+    image_quality_label: str = ""
+    authenticity_label: str = ""
+    verification_status: str = ""
+    annotator: str = ""
+    notes: str = ""
+
+
 @router.get("/labels")
 def get_labels():
     return {"labels": svc.load_json_list(svc.LABELS_CONFIG, svc.DEFAULT_LABELS)}
@@ -185,3 +196,48 @@ def batch_copy_counterparts(payload: BatchCopyCounterpartPayload):
         overwrite=payload.overwrite,
         export_img=payload.export_img,
     )
+
+
+@router.get("/image_metadata")
+def get_image_metadata(
+    file_name: str = Query(...),
+    path: str = Query(default=""),
+):
+    return svc.get_image_metadata(file_name=file_name, rel_path=path)
+
+
+@router.post("/image_metadata")
+def save_image_metadata(payload: SaveImageMetadataPayload):
+    return svc.save_image_metadata(
+        file_name=payload.image_filename,
+        rel_path=payload.image_path,
+        document_type=payload.document_type,
+        image_quality_label=payload.image_quality_label,
+        authenticity_label=payload.authenticity_label,
+        verification_status=payload.verification_status,
+        annotator=payload.annotator,
+        notes=payload.notes,
+    )
+
+
+@router.get("/image_metadata/summary")
+def get_image_metadata_summary():
+    return svc.validate_image_metadata_csv(include_dataset_images=True)
+
+
+@router.get("/image_metadata/export")
+def export_image_metadata_csv():
+    csv_path = svc.ensure_image_metadata_csv()
+    return FileResponse(
+        str(csv_path),
+        media_type="text/csv",
+        filename="image_quality_authenticity_annotations.csv",
+    )
+
+
+@router.post("/image_metadata/import")
+async def import_image_metadata_csv(file: UploadFile = File(...)):
+    if not file.filename:
+        raise HTTPException(status_code=400, detail="No CSV file uploaded.")
+    contents = await file.read()
+    return svc.import_image_metadata_csv(csv_bytes=contents)
