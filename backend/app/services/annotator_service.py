@@ -6,6 +6,7 @@ and visualization directory structure.
 """
 
 import json
+import logging
 import shutil
 import time
 from datetime import datetime
@@ -17,6 +18,8 @@ import pandas as pd
 from fastapi import HTTPException
 
 from app.core.paths import PROJECT_ROOT
+
+logger = logging.getLogger(__name__)
 
 DOC_DIR = PROJECT_ROOT / "data" / "raw" / "supporting document" / "supporting_docu"
 CAPTURE_DIR = DOC_DIR / "capture"
@@ -637,18 +640,25 @@ def ai_detect_boxes(rel_path: str, active_label: str = "auto_detected") -> Dict[
 
 # Global lazy-loaded OCR reader for fast crop text extraction
 _OCR_READER = None
+_OCR_BACKEND: Optional[str] = None
 
 
 def get_ocr_reader():
-    global _OCR_READER
+    global _OCR_READER, _OCR_BACKEND
     if _OCR_READER is None:
         try:
             import easyocr
             _OCR_READER = easyocr.Reader(["en"], gpu=False, verbose=False)
-        except Exception as exc:
-            logger.warning(f"EasyOCR reader init failed: {exc}")
-            _OCR_READER = False
-    return _OCR_READER if _OCR_READER is not False else None
+            _OCR_BACKEND = "easyocr"
+        except Exception as easy_exc:
+            try:
+                from rapidocr_onnxruntime import RapidOCR
+                _OCR_READER = RapidOCR()
+                _OCR_BACKEND = "rapidocr"
+            except Exception as rapid_exc:
+                logger.warning(f"OCR reader init failed (easyocr: {easy_exc}; rapidocr: {rapid_exc})")
+                return None
+    return _OCR_READER
 
 
 def _run_easyocr_on_crop(reader, img_crop) -> Tuple[str, float, int]:
@@ -696,36 +706,63 @@ def ocr_extract_box(rel_path: str, x: int, y: int, w: int, h: int) -> Dict[str, 
     try:
         crop_h, crop_w = crop.shape[:2]
         is_vertical = crop_h > int(crop_w * 1.25)
+        line_count = 0
+        best_orient = "0"
 
-        candidates = []
-        if is_vertical:
-            # Vertical / sideways text: test 90° CW (reading upward) and 90° CCW (reading downward) first, plus 0°
-            orientations = [
-                ("90_cw", cv2.rotate(crop, cv2.ROTATE_90_CLOCKWISE)),
-                ("90_ccw", cv2.rotate(crop, cv2.ROTATE_90_COUNTERCLOCKWISE)),
-                ("0", crop),
-            ]
+        if _OCR_BACKEND == "rapidocr":
+            # RapidOCR path: add border padding, fallback to rec-only for narrow crops
+            padded = cv2.copyMakeBorder(crop, 10, 10, 10, 10, cv2.BORDER_REPLICATE)
+            results, _ = reader(padded)
+            texts: List[str] = []
+            confs: List[float] = []
+            if results:
+                for item in results:
+                    t = str(item[1]).strip()
+                    if t:
+                        texts.append(t)
+                        confs.append(float(item[2]))
+            else:
+                rec_results, _ = reader(crop, use_det=False, use_cls=False, use_rec=True)
+                if rec_results:
+                    for item in rec_results:
+                        t = str(item[0]).strip()
+                        if t:
+                            texts.append(t)
+                            confs.append(float(item[1]))
+            combined_text = " ".join(texts)
+            avg_conf = float(sum(confs) / len(confs)) if confs else 0.0
+            line_count = len(texts)
         else:
-            orientations = [("0", crop)]
+            # EasyOCR path: orientation-aware (0°, 90° CW, 90° CCW)
+            candidates = []
+            if is_vertical:
+                # Vertical / sideways text: test 90° CW (reading upward) and 90° CCW (reading downward) first, plus 0°
+                orientations = [
+                    ("90_cw", cv2.rotate(crop, cv2.ROTATE_90_CLOCKWISE)),
+                    ("90_ccw", cv2.rotate(crop, cv2.ROTATE_90_COUNTERCLOCKWISE)),
+                    ("0", crop),
+                ]
+            else:
+                orientations = [("0", crop)]
 
-        for orient_name, orient_img in orientations:
-            txt, conf, n_lines = _run_easyocr_on_crop(reader, orient_img)
-            score = conf * (1.0 + min(len(txt), 40) / 40.0) if txt else 0.0
-            candidates.append((score, txt, conf, n_lines, orient_name))
-
-        # Fallback: if horizontal crop produced weak/empty text, also check rotated orientations
-        best = max(candidates, key=lambda c: c[0])
-        if not is_vertical and (not best[1] or best[2] < 0.45):
-            for orient_name, orient_img in [
-                ("90_cw", cv2.rotate(crop, cv2.ROTATE_90_CLOCKWISE)),
-                ("90_ccw", cv2.rotate(crop, cv2.ROTATE_90_COUNTERCLOCKWISE)),
-            ]:
+            for orient_name, orient_img in orientations:
                 txt, conf, n_lines = _run_easyocr_on_crop(reader, orient_img)
                 score = conf * (1.0 + min(len(txt), 40) / 40.0) if txt else 0.0
                 candidates.append((score, txt, conf, n_lines, orient_name))
-            best = max(candidates, key=lambda c: c[0])
 
-        _, combined_text, avg_conf, line_count, best_orient = best
+            # Fallback: if horizontal crop produced weak/empty text, also check rotated orientations
+            best = max(candidates, key=lambda c: c[0])
+            if not is_vertical and (not best[1] or best[2] < 0.45):
+                for orient_name, orient_img in [
+                    ("90_cw", cv2.rotate(crop, cv2.ROTATE_90_CLOCKWISE)),
+                    ("90_ccw", cv2.rotate(crop, cv2.ROTATE_90_COUNTERCLOCKWISE)),
+                ]:
+                    txt, conf, n_lines = _run_easyocr_on_crop(reader, orient_img)
+                    score = conf * (1.0 + min(len(txt), 40) / 40.0) if txt else 0.0
+                    candidates.append((score, txt, conf, n_lines, orient_name))
+                best = max(candidates, key=lambda c: c[0])
+
+            _, combined_text, avg_conf, line_count, best_orient = best
         return {
             "status": "ok",
             "text": combined_text,
