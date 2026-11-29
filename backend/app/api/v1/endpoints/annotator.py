@@ -36,10 +36,10 @@ class AiDetectPayload(BaseModel):
 
 class OcrExtractBoxPayload(BaseModel):
     relative_path: str
-    x: int
-    y: int
-    w: int
-    h: int
+    x: float
+    y: float
+    w: float
+    h: float
 
 
 class CopyCounterpartPayload(BaseModel):

@@ -816,7 +816,19 @@ export default function DocumentAnnotatorPage() {
           }),
         });
         const data = await res.json();
-        if (res.ok && data.status === 'ok' && data.text) {
+        if (!res.ok) {
+          const msg = typeof data?.detail === 'string' ? data.detail : 'OCR extraction failed.';
+          setStatusMsg(msg);
+          toast.error(msg);
+          return;
+        }
+        if (data.status === 'error' || data.status === 'warning') {
+          const msg = data.message || 'OCR extraction failed.';
+          setStatusMsg(msg);
+          toast.error(msg);
+          return;
+        }
+        if (data.status === 'ok' && data.text) {
           setBoxes((prev) =>
             prev.map((b, i) => (i === targetIdx ? { ...b, text: data.text } : b))
           );

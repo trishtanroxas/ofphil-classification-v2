@@ -78,12 +78,20 @@ DEFAULT_BOX_TYPES = [
 
 DEFAULT_LABELS = [
     "msws_no", "clinic_no", "referred_by", "surname", "first_name", "middle_name",
-    "sex", "marital_status", "address", "place_of_birth", "religion", "educational_attainment",
-    "source_of_income", "occupation", "philhealth_membership",
+    "middle_initial", "sex", "marital_status", "address", "place_of_birth",
+    "nationality", "date_of_birth", "age", "contact_no", "religion",
+    "educational_attainment", "source_of_income", "occupation", "philhealth_membership",
     "housing_condition", "water_source", "total_family_income", "per_capita_income",
-    "total_amount_billed", "diagnosis", "doctor_signature", "barangay_seal", "hospital_stamp",
-    "prescription_date", "patient_name", "medication_name", "dosage_instructions",
-    "doctor_name", "license_no", "ptr_no",
+    "total_amount_billed", "amount_granted", "account_number", "diagnosis",
+    "findings_or_diagnosis", "procedure", "laterality", "admission_date",
+    "discharge_date", "hospital_name", "doctor_signature", "barangay_seal",
+    "hospital_stamp", "prescription_date", "patient_name", "medication_name",
+    "dosage_instructions", "doctor_name", "license_no", "ptr_no",
+    "issuing_authority", "purpose", "date_issue", "barangay_signature",
+    "document_number", "document_title", "signatory_sign", "signatory_name",
+    "designation", "evaluator_signature", "recipient", "remarks",
+    "sector_verification", "thumbmark", "family_member_name", "relationship",
+    "charity_classification",
 ]
 
 PALETTE_BGR = [
@@ -712,7 +720,7 @@ def _run_easyocr_on_crop(reader, img_crop) -> Tuple[str, float, int]:
     return combined, avg_conf, len(texts)
 
 
-def ocr_extract_box(rel_path: str, x: int, y: int, w: int, h: int) -> Dict[str, Any]:
+def ocr_extract_box(rel_path: str, x: float, y: float, w: float, h: float) -> Dict[str, Any]:
     """Crops the specified ROI from the image and runs orientation-aware OCR (0°, 90° CW, 270° CCW)."""
     img_path = safe_resolve_under(DOC_DIR, rel_path)
     img = cv2.imread(str(img_path))
@@ -721,10 +729,10 @@ def ocr_extract_box(rel_path: str, x: int, y: int, w: int, h: int) -> Dict[str, 
 
     img_h, img_w = img.shape[:2]
     pad = 4
-    x1 = max(0, int(x) - pad)
-    y1 = max(0, int(y) - pad)
-    x2 = min(img_w, int(x + w) + pad)
-    y2 = min(img_h, int(y + h) + pad)
+    x1 = max(0, int(round(x)) - pad)
+    y1 = max(0, int(round(y)) - pad)
+    x2 = min(img_w, int(round(x + w)) + pad)
+    y2 = min(img_h, int(round(y + h)) + pad)
 
     if x2 <= x1 or y2 <= y1 or (x2 - x1) < 4 or (y2 - y1) < 4:
         return {"status": "ok", "text": "", "confidence": 0.0}
