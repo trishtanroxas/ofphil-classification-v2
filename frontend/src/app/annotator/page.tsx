@@ -1590,7 +1590,7 @@ export default function DocumentAnnotatorPage() {
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-1">
-                  {['[✓]', '[ ]', '[signature]', '[seal]'].map((tok) => (
+                  {['[✓]', '[ ]', '[signature]', '[seal]', '[stamp]'].map((tok) => (
                     <button
                       key={tok}
                       onClick={() => {
