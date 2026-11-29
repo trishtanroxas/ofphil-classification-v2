@@ -24,7 +24,7 @@ flowchart TD
     subgraph P1["Pipeline 1: Document Processing & Authenticity Screening (Image Modality)"]
         D1["1. Document Upload & Preprocessing"] --> D2["2. Document Classification\nResNet-50 (CNN)"]
         D2 --> D3["3. OCR & Text Extraction\nPaddleOCR PP-OCRv6"]
-        D2 --> D4["4. EdgeDoc-Inspired ID Forgery Detection\nPyTorch | EdgeNeXt-XXS + NoisePrint++"]
+        D2 --> D4["4. ID Forgery Detection\nPrimary: EdgeNeXt-XXS | Supporting: NoisePrint++"]
         D2 --> D5["5. Signature & Stamp Localization\nMask R-CNN (ResNet-50-FPN)"]
         D2 --> D6["6. Digital Image Forensics\n(ELA, Laplacian, ORB Copy-Move,\nEdge Gradient, Metadata, Anomaly Heatmap & Overlay)"]
         D3 --> D7["7. Stage 6: Deterministic Evidence Aggregation\n(AUTHENTIC | COUNTERFEIT | INCONCLUSIVE | NEEDS_VERIFICATION)"]
@@ -67,7 +67,7 @@ flowchart TD
 | **CNN Architecture** | **ResNet-50** | Pipeline 1 — Document Classification (image modality) |
 | **Transformer Architecture** | **Qwen3-4B-Instruct-2507** | Pipeline 2 — LLM-Assisted Patient Interview Processing, Structured Information Extraction, and Consistency Assessment (text modality) |
 | **Conventional / Tabular ML Classifiers** | **Logistic Regression (LR)**, **CatBoost**, **Explainable Boosting Machine (EBM)**, **Soft Voting Ensemble (LR + CatBoost + EBM)** | Pipeline 3 — Charity Patient Eligibility Classification on 27 approved tabular predictors with **SHAP** explainability |
-| **OCR & Document Forensics** | **PaddleOCR PP-OCRv6**, **EdgeDoc-Inspired (`EdgeNeXt-XXS` + `NoisePrint++`, PyTorch)**, **Mask R-CNN (`ResNet-50-FPN`)**, Digital Image Forensics (ELA, Laplacian, ORB Copy-Move, Edge Gradient, Metadata, Anomaly Heatmap & Overlay) | Pipeline 1 — Text extraction, ID forgery detection/localization, signature/stamp localization, and digital image forensics |
+| **OCR & Document Forensics** | **PaddleOCR (`PP-OCRv6_medium_det` + `PP-OCRv6_medium_rec`)**, **ID Forgery Detection (Primary: `EdgeNeXt-XXS`, Supporting: `NoisePrint++`)**, **Mask R-CNN (`ResNet-50-FPN`)**, Digital Image Forensics (ELA, Laplacian, ORB Copy-Move, Edge Gradient, Metadata, Anomaly Heatmap & Overlay) | Pipeline 1 — Text extraction, ID forgery detection, signature/stamp localization, and digital image forensics |
 
 ---
 
@@ -77,7 +77,7 @@ flowchart TD
 1. **Document Upload and Preprocessing:** Image normalization, deskewing, denoising, and format validation.
 2. **Document Classification — ResNet-50 (CNN):** Classifies uploaded patient documents into approved document categories.
 3. **OCR and Text Extraction — PaddleOCR PP-OCRv6:** Extracts printed text, bounding boxes, and confidence scores.
-4. **EdgeDoc-Inspired ID Forgery Detection (PyTorch):** Backbone **EdgeNeXt-XXS** with **NoisePrint++** forensic feature extractor (inspired by the Idiap Research Institute EdgeDoc framework) for ID tampering detection and localization.
+4. **ID Forgery Detection (PyTorch):** Primary model **EdgeNeXt-XXS** with **NoisePrint++** as supporting forensic component (EdgeDoc cited as research reference only, not the implemented model) for detecting manipulation, tampering, and forgery indicators in submitted identification documents.
 5. **Signature and Stamp Localization — Mask R-CNN (`ResNet-50-FPN`):** Localizes signature and official stamp regions.
 6. **Digital Image Forensics:**
    - Error Level Analysis (ELA)

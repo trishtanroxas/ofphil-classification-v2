@@ -1,0 +1,83 @@
+# Pipeline 1 — Document Processing Configuration (Final Approved Architecture)
+pipeline: pipeline_1_document_processing
+device: auto  # cuda if available (RTX 3050 4GB VRAM), else cpu; load/unload sequentially to avoid OOM
+
+paths:
+  raw_documents_dir: "data/raw/supporting document/supporting_docu"
+  ground_truth_dir: "data/interim/document_processing/ground_truth_annotations"
+  text_detection_csv: "data/interim/document_processing/ground_truth_annotations/text_detection_annotations.csv"
+  ocr_transcription_csv: "data/interim/document_processing/ground_truth_annotations/ocr_transcription_annotations.csv"
+  image_quality_authenticity_csv: "data/interim/document_processing/ground_truth_annotations/image_quality_authenticity_annotations.csv"
+  authenticity_ground_truth_csv: "data/interim/document_processing/ground_truth_annotations/authenticity_ground_truth.csv"
+  duplicate_report_csv: "data/interim/document_processing/ground_truth_annotations/dataset_duplicate_report.csv"
+  paddleocr_dataset_dir: "data/interim/document_processing/paddleocr_dataset"
+
+models:
+  resnet50_classification:
+    architecture: "ResNet-50 (torchvision)"
+    classes:
+      - certificate_of_indigency
+      - water_bill
+      - government_id
+      - electricity_bill
+      - medical_certificate
+    checkpoint: "models/phase_04/resnet50/best_model.pt"
+    status: "TRAINED"
+    input_size: [224, 224]
+    batch_size: 16
+    seed: 42
+
+  paddleocr_detection:
+    architecture: "PP-OCRv6_medium_det (DBNet)"
+    status: "IMPLEMENTED"
+    mode: "inference_only"
+
+  paddleocr_recognition:
+    architecture: "PP-OCRv6_medium_rec (SVTR)"
+    config: "models/phase_04/paddleocr_recognition/config.yaml"
+    status: "CONFIGURED"
+
+  maskrcnn_localization:
+    architecture: "Mask R-CNN (ResNet-50-FPN)"
+    classes: {0: background, 1: SIGNATURE, 2: STAMP_OR_SEAL}
+    checkpoint: "models/phase_04/maskrcnn/maskrcnn_sig_stamp_best.pt"
+    supervision: "Weak rectangular box-derived masks (not polygon masks)"
+    status: "TRAINED"
+    max_dim: 800
+    batch_size: 2
+    seed: 42
+
+  id_forgery_detection:
+    primary_model: "EdgeNeXt-XXS"
+    target_documents: ["government_id"]
+    status: "BLOCKED"
+    exclude_unverified_from_training: true
+
+  document_forgery_detection:
+    primary_model: "TruFor"
+    integrated_supporting_component: "NoisePrint++ (integrated inside TruFor, not counted separately)"
+    target_documents:
+      - certificate_of_indigency
+      - electricity_bill
+      - water_bill
+      - medical_certificate
+    checkpoint: "models/phase_04/trufor/trufor.pth.tar"
+    status: "CONFIGURED"
+
+  supporting_digital_image_forensics:
+    type: "deterministic_supporting_methods"
+    techniques:
+      - Error Level Analysis (ELA)
+      - Laplacian Noise Analysis
+      - ORB Copy-Move Detection
+      - Edge Gradient Analysis
+      - Metadata Analysis
+      - Anomaly Heatmap/Overlay
+    service_module: "backend/app/services/document_screening/forgery_detection/forensic_analyzer.py"
+    status: "IMPLEMENTED"
+
+  evidence_aggregation:
+    outcomes: [AUTHENTIC, COUNTERFEIT, INCONCLUSIVE, NEEDS_VERIFICATION]
+    human_review_final_authority: true
+    service_module: "backend/app/services/document_screening/validation/evidence_aggregation.py"
+    status: "IMPLEMENTED"

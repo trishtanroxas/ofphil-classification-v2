@@ -1,0 +1,20 @@
+# Pipeline 2 — Interview LLM Configuration (Verified Local Runtime)
+pipeline: pipeline_2_interview_llm
+mode: inference_only  # Pretrained quantized inference; not custom fine-tuned
+
+llm:
+  runtime: "Ollama"
+  endpoint_url: "http://localhost:11434"
+  model_tag: "qwen3:4b-instruct-2507-q4_K_M"
+  temperature: 0.2
+  stream: false
+  timeout_seconds: 30
+  client_module: "backend/app/services/interview_assistant/llm/qwen_client.py"
+
+interview_scoring:
+  provisional_weights:
+    information_consistency: 0.35
+    response_completeness: 0.25
+    cross_field_consistency: 0.25
+    clarification_resolution: 0.15
+  validator_module: "backend/app/services/interview_assistant/validation/assessment_validator.py"

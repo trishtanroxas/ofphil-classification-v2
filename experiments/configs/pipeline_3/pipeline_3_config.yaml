@@ -1,0 +1,45 @@
+# Pipeline 3 — ML Eligibility Classification Configuration (Final Approved Architecture)
+# Active Models: CatBoost, Explainable Boosting Machine (EBM), Equal Soft Voting Ensemble (CatBoost + EBM).
+# Note: Logistic Regression is removed from the active architecture; historical LR artifacts are preserved for traceability only.
+pipeline: pipeline_3_ml_eligibility
+
+data:
+  authentic_patients_csv: "data/processed/tabular/ofphil_authentic_patients.csv"
+  synthetic_augmentation_csv: "data/processed/tabular/ofphil_synthetic_augmentation.csv"
+  split_and_schema_json: "models/phase_05/phase05_split_and_schema.json"
+  n_predictors: 27
+  cv_protocol: "10-Fold StratifiedGroupKFold"
+  random_seed: 42
+
+active_models:
+  catboost:
+    checkpoint: "models/trained/gradient_boosting/catboost_model.joblib"
+    oof_probs: "models/phase_05/cb_oof_probs.npy"
+    iterations: 250
+    depth: 4
+    learning_rate: 0.04
+    l2_leaf_reg: 5
+    auto_class_weights: "Balanced"
+    status: "TRAINED"
+
+  ebm:
+    checkpoint: "models/trained/interpretable/ebm_model.joblib"
+    oof_probs: "models/phase_05/ebm_oof_probs.npy"
+    learning_rate: 0.02
+    max_leaves: 2
+    interactions: 3
+    outer_bags: 4
+    early_stopping_rounds: 100
+    status: "TRAINED"
+
+  equal_soft_voting_ensemble:
+    members: ["catboost", "ebm"]
+    weights: [0.5, 0.5]
+    explainability: "SHAP (0.54.1)"
+    status: "IMPLEMENTED"
+
+historical_reference_only:
+  logistic_regression:
+    checkpoint: "models/phase_05/logistic_regression_baseline.joblib"
+    oof_probs: "models/phase_05/lr_oof_probs.npy"
+    status: "REMOVED_FROM_ACTIVE_ARCHITECTURE_PRESERVED_FOR_TRACEABILITY"

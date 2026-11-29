@@ -13,20 +13,21 @@ This project implements a multimodal clinical decision-support framework for Oph
 
 1. **Pipeline 1 — Document Processing and Authenticity Screening (Image Modality):**
    - Document Upload and Preprocessing
-   - Document Classification — **ResNet-50 (CNN Architecture)**
-   - OCR and Text Extraction — **PaddleOCR PP-OCRv6**
-   - ID Forgery Detection and Localization — **EdgeDoc**
-   - Signature and Stamp Screening
-   - Digital Image Forensics (ELA, Laplacian Noise Analysis, ORB Copy-Move Detection, Edge Gradient Analysis, Metadata Analysis, Forensic Anomaly Heatmap)
-   - Evidence Aggregation — Deterministic Rule-Based
+   - Document Classification — **ResNet-50 (CNN Architecture)** (`government_id`, `certificate_of_indigency`, `electricity_bill`, `water_bill`, `medical_certificate`)
+   - OCR Detection and Recognition — **PaddleOCR** (`PP-OCRv6_medium_det` DBNet + `PP-OCRv6_medium_rec` SVTR)
+   - Signature and Stamp Localization — **Mask R-CNN (ResNet-50-FPN)**
+   - ID Forgery Detection — **EdgeNeXt-XXS** (government-issued IDs)
+   - Document Forgery Detection — **TruFor** (with integrated **NoisePrint++**; Certificates of Indigency, Electricity Bills, Water Bills, Medical Certificates)
+   - Supporting Digital Image Forensics (ELA, Laplacian Noise Analysis, ORB Copy-Move Detection, Edge Gradient Analysis, Metadata Analysis, Anomaly Heatmap/Overlay)
+   - Evidence Aggregation and Verification — Deterministic Rule-Based (`AUTHENTIC`, `COUNTERFEIT`, `INCONCLUSIVE`, `NEEDS_VERIFICATION`; human review final authority)
 2. **Pipeline 2 — LLM-Assisted Patient Interview (Text/Conversational Modality):**
-   - **Qwen3-4B-Instruct-2507 (Transformer Architecture)**
+   - **Qwen3-4B-Instruct-2507 (Transformer Architecture)** via Ollama (`qwen3:4b-instruct-2507-q4_K_M`)
    - Structured patient interview, structured information extraction, response completeness assessment, information consistency assessment, cross-field consistency assessment, and clarification/follow-up
    - Interview Consistency Score (Provisional Weights: Information Consistency 35%, Response Completeness 25%, Cross-Field Consistency 25%, Clarification Resolution 15%)
 3. **Pipeline 3 — Machine Learning Eligibility Classification (Structured Tabular Modality):**
-   - Conventional / Tabular ML Classifiers: **Logistic Regression (LR)**, **CatBoost**, **Explainable Boosting Machine (EBM)**, and **Soft Voting Ensemble (LR + CatBoost + EBM)**
+   - Active Tabular ML Classifiers: **CatBoost**, **Explainable Boosting Machine (EBM)**, and **Equal Soft Voting Ensemble (CatBoost + EBM)** *(historical Logistic Regression baseline artifacts preserved for research traceability only)*
    - **SHAP** for model explainability
-   - Exactly **27 approved tabular predictors** evaluated under **Stratified 5-Fold Cross-Validation**
+   - Exactly **27 approved tabular predictors** evaluated under **10-Fold StratifiedGroupKFold Cross-Validation**
 
 See [docs/system_architecture.md](docs/system_architecture.md) and [docs/overall_pipeline.md](docs/overall_pipeline.md) for detailed architecture diagrams and component implementation statuses.
 
