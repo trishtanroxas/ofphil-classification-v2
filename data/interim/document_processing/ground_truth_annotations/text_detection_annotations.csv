@@ -6529,7 +6529,6 @@ annotation_id,file_name,relative_path,document_category,box_id,bbox_x,bbox_y,bbo
 6535,lic_f_100.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_100.png,government_id,10.0,105.0,615.0,175.0,65.0,FORM_SECTION,,VERIFIED,signatory_sign,lic_f_100.png,1774.0,887.0
 6536,lic_f_100.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_100.png,government_id,11.0,662.0,590.0,171.0,68.0,FORM_SECTION,,VERIFIED,signatory_sign,lic_f_100.png,1774.0,887.0
 6537,lic_f_100.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_100.png,government_id,12.0,610.0,646.0,255.0,32.0,FORM_SECTION,,VERIFIED,signatory_name,lic_f_100.png,1774.0,887.0
-<<<<<<< HEAD
 DET_lic_f_009_01,lic_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_009.png,government_id,1.0,80.0,621.0,186.0,50.0,FORM_SECTION,,VERIFIED,signatory_sign,lic_f_009.png,1774.0,887.0
 DET_lic_f_009_02,lic_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_009.png,government_id,2.0,342.0,550.0,378.0,50.0,FORM_SECTION,,VERIFIED,address,lic_f_009.png,1774.0,887.0
 DET_lic_f_009_03,lic_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_009.png,government_id,3.0,342.0,488.0,62.0,42.0,FORM_SECTION,,VERIFIED,sex,lic_f_009.png,1774.0,887.0
@@ -6537,7 +6536,6 @@ DET_lic_f_009_04,lic_f_009.png,data/raw/supporting document/supporting_docu/fake
 DET_lic_f_009_05,lic_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_009.png,government_id,5.0,332.0,359.0,160.0,37.0,FORM_SECTION,,VERIFIED,surname,lic_f_009.png,1774.0,887.0
 DET_lic_f_009_06,lic_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_009.png,government_id,6.0,502.0,354.0,270.0,45.0,FORM_SECTION,,VERIFIED,first_name,lic_f_009.png,1774.0,887.0
 DET_lic_f_009_07,lic_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_009.png,government_id,7.0,775.0,352.0,28.0,45.0,FORM_SECTION,,VERIFIED,middle_initial,lic_f_009.png,1774.0,887.0
-=======
 DET_pass_f_001_01,pass_f_001.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_001.png,government_id,1.0,303.0,603.0,118.0,24.0,FORM_SECTION,,VERIFIED,document_number,pass_f_001.png,846.0,1024.0
 DET_pass_f_001_02,pass_f_001.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_001.png,government_id,2.0,308.0,656.0,90.0,24.0,FORM_SECTION,,VERIFIED,surname,pass_f_001.png,846.0,1024.0
 DET_pass_f_001_03,pass_f_001.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_001.png,government_id,3.0,310.0,708.0,126.0,24.0,FORM_SECTION,,VERIFIED,first_name,pass_f_001.png,846.0,1024.0
@@ -8582,4 +8580,3 @@ DET_water_f_100_07,water_f_100.jpg,data/raw/supporting document/supporting_docu/
 DET_water_f_100_08,water_f_100.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_100.jpg,water_bill,8.0,691.0,283.0,101.0,23.0,FORM_SECTION,,VERIFIED,date_issue,water_f_100.jpg,850.0,1134.0
 DET_water_f_100_09,water_f_100.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_100.jpg,water_bill,9.0,234.0,329.0,122.0,19.0,FORM_SECTION,,VERIFIED,document_number,water_f_100.jpg,850.0,1134.0
 DET_water_f_100_10,water_f_100.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_100.jpg,water_bill,10.0,235.0,346.0,68.0,17.0,FORM_SECTION,,VERIFIED,date_issue,water_f_100.jpg,850.0,1134.0
->>>>>>> 37821d1e469704d2b0274bcbb37807da5d21b9a4

@@ -6547,7 +6547,6 @@ LIC # 127596",,,True,Manual human ground truth,20.0,doctor_name,FORM_SECTION,,Tr
 6535,lic_f_100.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_100.png,government_id,printed,,[signature],,,True,Manual human ground truth,10.0,signatory_sign,FORM_SECTION,,True,completed,
 6536,lic_f_100.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_100.png,government_id,printed,,[signature],,,True,Manual human ground truth,11.0,signatory_sign,FORM_SECTION,,True,completed,
 6537,lic_f_100.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_100.png,government_id,printed,,ATTY. LORENZO D. MANALO,,,True,Manual human ground truth,12.0,signatory_name,FORM_SECTION,,True,completed,
-<<<<<<< HEAD
 TRN_lic_f_009_01,lic_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_009.png,government_id,printed,,[signature],,,True,Manual human ground truth,1.0,signatory_sign,FORM_SECTION,,True,completed,
 TRN_lic_f_009_02,lic_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_009.png,government_id,printed,,"123 Sunridge Ave., Maple District, Riverdale City, Fictivia 1001",,,True,Manual human ground truth,2.0,address,FORM_SECTION,,True,completed,
 TRN_lic_f_009_03,lic_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_009.png,government_id,printed,,Male,,,True,Manual human ground truth,3.0,sex,FORM_SECTION,,True,completed,
@@ -6555,7 +6554,6 @@ TRN_lic_f_009_04,lic_f_009.png,data/raw/supporting document/supporting_docu/fake
 TRN_lic_f_009_05,lic_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_009.png,government_id,printed,,SANTIAGO,,,True,Manual human ground truth,5.0,surname,FORM_SECTION,,True,completed,
 TRN_lic_f_009_06,lic_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_009.png,government_id,printed,,LORENZO MIGUEL,,,True,Manual human ground truth,6.0,first_name,FORM_SECTION,,True,completed,
 TRN_lic_f_009_07,lic_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_009.png,government_id,printed,,R,,,True,Manual human ground truth,7.0,middle_initial,FORM_SECTION,,True,completed,
-=======
 TRN_pass_f_001_01,pass_f_001.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_001.png,government_id,printed,,NV-784521,,,True,Manual human ground truth,1.0,document_number,FORM_SECTION,,True,completed,
 TRN_pass_f_001_02,pass_f_001.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_001.png,government_id,printed,,CARTER,,,True,Manual human ground truth,2.0,surname,FORM_SECTION,,True,completed,
 TRN_pass_f_001_03,pass_f_001.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_001.png,government_id,printed,,ELIAS RENE,,,True,Manual human ground truth,3.0,first_name,FORM_SECTION,,True,completed,
@@ -8600,4 +8598,3 @@ TRN_water_f_100_07,water_f_100.jpg,data/raw/supporting document/supporting_docu/
 TRN_water_f_100_08,water_f_100.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_100.jpg,water_bill,printed,,20 Jan 2025,,,True,Manual human ground truth,8.0,date_issue,FORM_SECTION,,True,completed,
 TRN_water_f_100_09,water_f_100.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_100.jpg,water_bill,printed,,PAS2501-9876543210,,,True,Manual human ground truth,9.0,document_number,FORM_SECTION,,True,completed,
 TRN_water_f_100_10,water_f_100.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_100.jpg,water_bill,printed,,05 Jan 2025,,,True,Manual human ground truth,10.0,date_issue,FORM_SECTION,,True,completed,
->>>>>>> 37821d1e469704d2b0274bcbb37807da5d21b9a4
