@@ -1207,6 +1207,22 @@ export default function DocumentAnnotatorPage() {
     const goPrev = () => currentImgIdx > 0 && navigateToImage(filteredImages[currentImgIdx - 1]);
     const goNext = () => currentImgIdx >= 0 && currentImgIdx < filteredImages.length - 1 && navigateToImage(filteredImages[currentImgIdx + 1]);
 
+    // Ctrl+S: Auto-save labels (and boxes if dirty), then automatically advance to Next image
+    useEffect(() => {
+      const onSaveShortcut = async (e: KeyboardEvent) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          if (!selectedImage) return;
+          const ok = isDirty ? await handleSave() : await handleSaveMetadata(false);
+          if (ok && currentImgIdx >= 0 && currentImgIdx < filteredImages.length - 1) {
+            setSelectedImage(filteredImages[currentImgIdx + 1]);
+          }
+        }
+      };
+      window.addEventListener('keydown', onSaveShortcut);
+      return () => window.removeEventListener('keydown', onSaveShortcut);
+    }, [selectedImage, isDirty, currentImgIdx, filteredImages, handleSave, handleSaveMetadata]);
+
     const filteredLabels = labels.filter((l) => l.toLowerCase().includes(classSearch.toLowerCase()));
 
     return (
@@ -1590,12 +1606,25 @@ export default function DocumentAnnotatorPage() {
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-1">
-                  {['[✓]', '[ ]', '[signature]', '[seal]', '[stamp]'].map((tok) => (
+                  {['[✓]', '[ ]', '[signature]', '[seal]', '[stamp]', '[thumbmark]'].map((tok) => (
                     <button
                       key={tok}
                       onClick={() => {
-                        setIsDirty(true);
-                        setBoxes(boxes.map((b, i) => (i === primaryIdx ? { ...b, text: tok } : b)));
+                        const tokenBoxTypeMap: Record<string, string> = {
+                          '[signature]': 'SIGNATURE',
+                          '[seal]': 'STAMP_OR_SEAL',
+                          '[stamp]': 'STAMP_OR_SEAL',
+                          '[✓]': 'CHECKMARK_OR_CHECKBOX',
+                          '[ ]': 'CHECKMARK_OR_CHECKBOX',
+                        };
+                        const nextBoxType = tokenBoxTypeMap[tok];
+                        pushHistory(
+                          boxes.map((b, i) =>
+                            i === primaryIdx
+                              ? { ...b, text: tok, ...(nextBoxType ? { box_type: nextBoxType } : {}) }
+                              : b
+                          )
+                        );
                       }}
                       className="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-[10px]"
                     >

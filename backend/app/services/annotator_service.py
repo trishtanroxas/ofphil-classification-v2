@@ -64,6 +64,7 @@ VALID_BOX_TYPES = {
     "CHECKMARK_OR_CHECKBOX",
     "SIGNATURE",
     "STAMP_OR_SEAL",
+    "THUMBMARK",
     "TABLE_CELL",
 }
 
@@ -73,6 +74,7 @@ DEFAULT_BOX_TYPES = [
     {"id": "FORM_SECTION", "label": "Printed Form Section"},
     {"id": "SIGNATURE", "label": "Signature"},
     {"id": "STAMP_OR_SEAL", "label": "Official Stamp / Seal"},
+    {"id": "THUMBMARK", "label": "Thumbmark"},
     {"id": "TABLE_CELL", "label": "Table Cell"},
 ]
 
