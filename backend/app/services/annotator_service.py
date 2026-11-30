@@ -63,19 +63,24 @@ VALID_BOX_TYPES = {
     "HANDWRITTEN_ENTRY",
     "CHECKMARK_OR_CHECKBOX",
     "SIGNATURE",
+    "SEAL",
+    "STAMP",
+    "LOGO",
     "STAMP_OR_SEAL",
     "THUMBMARK",
     "TABLE_CELL",
 }
 
 DEFAULT_BOX_TYPES = [
-    {"id": "CHECKMARK_OR_CHECKBOX", "label": "Checkmark / Checkbox"},
-    {"id": "HANDWRITTEN_ENTRY", "label": "Handwritten Entry"},
-    {"id": "FORM_SECTION", "label": "Printed Form Section"},
-    {"id": "SIGNATURE", "label": "Signature"},
-    {"id": "STAMP_OR_SEAL", "label": "Official Stamp / Seal"},
-    {"id": "THUMBMARK", "label": "Thumbmark"},
-    {"id": "TABLE_CELL", "label": "Table Cell"},
+    {"id": "FORM_SECTION", "label": "📋 Printed Form Section / Text"},
+    {"id": "HANDWRITTEN_ENTRY", "label": "✍️ Handwritten Entry"},
+    {"id": "SIGNATURE", "label": "✒️ Signature"},
+    {"id": "SEAL", "label": "🔘 Official Seal"},
+    {"id": "STAMP", "label": "🪧 Official Stamp"},
+    {"id": "LOGO", "label": "🖼️ Logo"},
+    {"id": "TABLE_CELL", "label": "📊 Table Cell"},
+    {"id": "CHECKMARK_OR_CHECKBOX", "label": "☑️ Checkmark / Checkbox"},
+    {"id": "THUMBMARK", "label": "👍 Thumbmark"},
 ]
 
 DEFAULT_LABELS = [

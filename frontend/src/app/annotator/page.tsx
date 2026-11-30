@@ -1505,9 +1505,29 @@ export default function DocumentAnnotatorPage() {
                   <button
                     key={lbl}
                     onClick={() => {
+                      const low = lbl.toLowerCase();
+                      const inferredBoxType =
+                        low.includes('thumbmark') || low.includes('fingerprint')
+                          ? 'THUMBMARK'
+                          : low.includes('seal')
+                            ? 'SEAL'
+                            : low.includes('stamp')
+                              ? 'STAMP'
+                              : low.includes('logo')
+                                ? 'LOGO'
+                                : low.includes('signature') || low.endsWith('_sign') || low.startsWith('sign_') || low === 'sign'
+                                  ? 'SIGNATURE'
+                                  : 'FORM_SECTION';
                       setActiveLabel(lbl);
+                      setActiveBoxType(inferredBoxType);
                       if (selectedIndices.length > 0) {
-                        pushHistory(boxes.map((b, i) => (selectedIndices.includes(i) ? { ...b, label: lbl } : b)));
+                        pushHistory(
+                          boxes.map((b, i) =>
+                            selectedIndices.includes(i)
+                              ? { ...b, label: lbl, box_type: inferredBoxType }
+                              : b
+                          )
+                        );
                       }
                     }}
                     className={`px-1.5 py-0.5 rounded text-[10px] border ${activeLabel === lbl ? 'bg-emerald-600 border-emerald-400 text-white font-semibold' : 'bg-slate-950 border-slate-800 text-slate-300'}`}
@@ -1558,7 +1578,27 @@ export default function DocumentAnnotatorPage() {
                     value={selectedBox.label}
                     onChange={(e) => {
                       const val = e.target.value;
-                      pushHistory(boxes.map((b, i) => (i === primaryIdx ? { ...b, label: val } : b)));
+                      const low = val.toLowerCase();
+                      const inferredBoxType =
+                        low.includes('thumbmark') || low.includes('fingerprint')
+                          ? 'THUMBMARK'
+                          : low.includes('seal')
+                            ? 'SEAL'
+                            : low.includes('stamp')
+                              ? 'STAMP'
+                              : low.includes('logo')
+                                ? 'LOGO'
+                                : low.includes('signature') || low.endsWith('_sign') || low.startsWith('sign_') || low === 'sign'
+                                  ? 'SIGNATURE'
+                                  : 'FORM_SECTION';
+                      setActiveBoxType(inferredBoxType);
+                      pushHistory(
+                        boxes.map((b, i) =>
+                          i === primaryIdx
+                            ? { ...b, label: val, box_type: inferredBoxType }
+                            : b
+                        )
+                      );
                     }}
                     className="bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-[11px]"
                   >
@@ -1606,14 +1646,16 @@ export default function DocumentAnnotatorPage() {
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-1">
-                  {['[✓]', '[ ]', '[signature]', '[seal]', '[stamp]', '[thumbmark]'].map((tok) => (
+                  {['[✓]', '[ ]', '[signature]', '[seal]', '[stamp]', '[thumbmark]', '[logo]'].map((tok) => (
                     <button
                       key={tok}
                       onClick={() => {
                         const tokenBoxTypeMap: Record<string, string> = {
                           '[signature]': 'SIGNATURE',
-                          '[seal]': 'STAMP_OR_SEAL',
-                          '[stamp]': 'STAMP_OR_SEAL',
+                          '[seal]': 'SEAL',
+                          '[stamp]': 'STAMP',
+                          '[thumbmark]': 'THUMBMARK',
+                          '[logo]': 'LOGO',
                           '[✓]': 'CHECKMARK_OR_CHECKBOX',
                           '[ ]': 'CHECKMARK_OR_CHECKBOX',
                         };
