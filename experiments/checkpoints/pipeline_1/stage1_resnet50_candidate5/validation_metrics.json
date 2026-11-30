@@ -1,0 +1,89 @@
+{
+  "best_epoch": 6,
+  "val_loss": 0.0685,
+  "val_accuracy": 0.9843,
+  "val_macro_f1": 0.9408,
+  "confusion_matrix": [
+    [
+      28,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      19,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      58,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      17
+    ]
+  ],
+  "classification_report": {
+    "certificate_of_indigency": {
+      "precision": 0.9655172413793104,
+      "recall": 1.0,
+      "f1-score": 0.9824561403508771,
+      "support": 28.0
+    },
+    "electricity_bill": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "government_id": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 58.0
+    },
+    "medical_certificate": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 4.0
+    },
+    "water_bill": {
+      "precision": 1.0,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.9714285714285714,
+      "support": 18.0
+    },
+    "accuracy": 0.984251968503937,
+    "macro avg": {
+      "precision": 0.9431034482758621,
+      "recall": 0.9388888888888889,
+      "f1-score": 0.9407769423558896,
+      "support": 127.0
+    },
+    "weighted avg": {
+      "precision": 0.984523486288352,
+      "recall": 0.984251968503937,
+      "f1-score": 0.9842085528782586,
+      "support": 127.0
+    }
+  },
+  "best_model_sha256": "f0c334c05338b3cefd1cc0dd295ec67de5d3a3a5b6be124a028df98d780bff9c"
+}

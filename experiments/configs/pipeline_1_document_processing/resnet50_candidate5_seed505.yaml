@@ -26,7 +26,7 @@ preprocessing:
     color_jitter_contrast: 0.15
 
 training:
-  epochs: 20
+  epochs: 10
   early_stopping_patience: 5
   batch_size: 16
   grad_accum_steps: 1

@@ -1,0 +1,28 @@
+{
+  "checkpoint_path": "experiments/checkpoints/pipeline_1/stage1_resnet50_candidate5/best_model.pth",
+  "checkpoint_sha256": "f0c334c05338b3cefd1cc0dd295ec67de5d3a3a5b6be124a028df98d780bff9c",
+  "checkpoint_size_mb": 90.02,
+  "metadata": {
+    "classes": [
+      "certificate_of_indigency",
+      "electricity_bill",
+      "government_id",
+      "medical_certificate",
+      "water_bill"
+    ],
+    "epoch": 6,
+    "val_macro_f1": 0.9408,
+    "seed": 505
+  },
+  "strict_load_missing_keys": [],
+  "strict_load_unexpected_keys": [],
+  "total_params": 23518277,
+  "env": {
+    "python": "3.12.10",
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "cuda_available": true,
+    "cuda_version": "12.1",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  }
+}

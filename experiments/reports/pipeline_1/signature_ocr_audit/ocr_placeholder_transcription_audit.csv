@@ -1,0 +1,11 @@
+transcription_text,occurrence_count,document_count,authentic_count,synthetic_count,other_domain_count,associated_classes,recommended_category
+[SIGNATURE],387,151,387,0,0,signatory_sign:272; barangay_signature:80; doctor_signature:34; evaluator_signature:1,Non-text visual object (object annotation only; empty OCR)
+[signature],370,241,68,302,0,signatory_sign:245; barangay_signature:57; signature:31; doctor_signature:26; patient_name:5,Non-text visual object (object annotation only; empty OCR)
+[stamp],82,54,6,76,0,hospital_stamp:78; barangay_seal:4,Non-text visual object (object annotation only; empty OCR)
+[SEAL],43,37,43,0,0,barangay_seal:25; hospital_stamp:18,Non-text visual object (object annotation only; empty OCR)
+[seal],27,27,11,16,0,barangay_seal:27,Non-text visual object (object annotation only; empty OCR)
+[thumbmark],10,7,10,0,0,thumbmark:8; signatory_sign:2,Non-text visual object (object annotation only; empty OCR)
+[THUMBMARK],7,6,7,0,0,thumbmark:7,Non-text visual object (object annotation only; empty OCR)
+[CHECKMARK],3,2,3,0,0,remarks:3,Review required (bracketed token or mixed text)
+[CHECKMARK] Internal Medicine,2,1,2,0,0,remarks:2,Review required (bracketed token or mixed text)
+NONE,1,1,1,0,0,remarks:1,Review required (bracketed token or mixed text)

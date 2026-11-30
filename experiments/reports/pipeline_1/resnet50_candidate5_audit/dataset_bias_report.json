@@ -1,0 +1,41 @@
+{
+  "ext_by_class": {
+    ".jpeg": {
+      "certificate_of_indigency": 16,
+      "electricity_bill": 3,
+      "government_id": 17,
+      "medical_certificate": 5,
+      "water_bill": 4
+    },
+    ".jpg": {
+      "certificate_of_indigency": 144,
+      "electricity_bill": 95,
+      "government_id": 73,
+      "medical_certificate": 22,
+      "water_bill": 124
+    },
+    ".png": {
+      "certificate_of_indigency": 0,
+      "electricity_bill": 40,
+      "government_id": 281,
+      "medical_certificate": 0,
+      "water_bill": 0
+    }
+  },
+  "domain_by_class": {
+    "authentic": {
+      "certificate_of_indigency": 60,
+      "electricity_bill": 38,
+      "government_id": 82,
+      "medical_certificate": 27,
+      "water_bill": 28
+    },
+    "fake": {
+      "certificate_of_indigency": 100,
+      "electricity_bill": 100,
+      "government_id": 289,
+      "medical_certificate": 0,
+      "water_bill": 100
+    }
+  }
+}

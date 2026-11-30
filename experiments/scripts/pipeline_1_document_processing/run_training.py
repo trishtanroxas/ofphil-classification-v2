@@ -15,11 +15,11 @@ ROOT = next(p for p in Path(__file__).resolve().parents if (p / "data").is_dir()
 
 STAGES = {
     "stage1": {
-        "name": "Stage 1 — ResNet-50 Document Classification",
+        "name": "Stage 1 — ResNet-50 Document Classification (Candidate 5: seed=505, dHash<=2)",
         "status": "READY",
         "script": "experiments/scripts/pipeline_1_document_processing/classification/train_resnet50.py",
-        "config": "experiments/configs/pipeline_1_document_processing/resnet50.yaml",
-        "checkpoint_dir": "experiments/checkpoints/pipeline_1/stage1_resnet50",
+        "config": "experiments/configs/pipeline_1_document_processing/resnet50_candidate5_seed505.yaml",
+        "checkpoint_dir": "experiments/checkpoints/pipeline_1/stage1_resnet50_candidate5",
     },
     "stage2a": {
         "name": "Stage 2A — PaddleOCR Detection",

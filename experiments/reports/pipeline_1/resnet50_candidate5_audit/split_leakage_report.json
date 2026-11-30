@@ -1,0 +1,7 @@
+{
+  "sha256_train_val": 0,
+  "sha256_train_test": 0,
+  "sha256_val_test": 0,
+  "dhash_le2_cross_split": 33,
+  "residual_dhash_3_to_6_cross_split": 302
+}

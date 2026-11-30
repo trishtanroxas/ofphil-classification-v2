@@ -1,0 +1,104 @@
+{
+  "n_samples": 127,
+  "accuracy": 0.9843,
+  "macro_precision": 0.9431,
+  "macro_recall": 0.9389,
+  "macro_f1": 0.9408,
+  "weighted_f1": 0.9842,
+  "confusion_matrix": [
+    [
+      28,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      19,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      58,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      17
+    ]
+  ],
+  "per_class": {
+    "certificate_of_indigency": {
+      "precision": 0.9655172413793104,
+      "recall": 1.0,
+      "f1-score": 0.9824561403508771,
+      "support": 28.0
+    },
+    "electricity_bill": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "government_id": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 58.0
+    },
+    "medical_certificate": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 4.0
+    },
+    "water_bill": {
+      "precision": 1.0,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.9714285714285714,
+      "support": 18.0
+    },
+    "accuracy": 0.984251968503937,
+    "macro avg": {
+      "precision": 0.9431034482758621,
+      "recall": 0.9388888888888889,
+      "f1-score": 0.9407769423558896,
+      "support": 127.0
+    },
+    "weighted avg": {
+      "precision": 0.984523486288352,
+      "recall": 0.984251968503937,
+      "f1-score": 0.9842085528782586,
+      "support": 127.0
+    }
+  },
+  "misclassified": [
+    {
+      "file": "data/raw/supporting document/supporting_docu/authentic/medical_certificate/med_p_016.jpg",
+      "true": "medical_certificate",
+      "pred": "certificate_of_indigency",
+      "conf": 0.3991
+    },
+    {
+      "file": "data/raw/supporting document/supporting_docu/authentic/water_bill/water_p_017.jpg",
+      "true": "water_bill",
+      "pred": "medical_certificate",
+      "conf": 0.6101
+    }
+  ]
+}
