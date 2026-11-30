@@ -21,7 +21,7 @@ from app.core.paths import PROJECT_ROOT
 
 logger = logging.getLogger(__name__)
 
-DOC_DIR = PROJECT_ROOT / "data" / "raw" / "supporting document" / "supporting_docu"
+DOC_DIR = PROJECT_ROOT / "data" / "raw" / "supporting document"
 CAPTURE_DIR = DOC_DIR / "capture"
 GROUND_TRUTH_DIR = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations"
 DEFAULT_CSV = GROUND_TRUTH_DIR / "text_detection_annotations.csv"
@@ -453,6 +453,9 @@ def _render_visualization(img_path: Path, rel_path: str, file_name: str, boxes: 
         p_parts = list(Path(rel_path).parts)
         if "supporting_docu" in p_parts:
             idx = p_parts.index("supporting_docu")
+            sub_parts = p_parts[idx + 1:-1]
+        elif "supporting document" in p_parts:
+            idx = p_parts.index("supporting document")
             sub_parts = p_parts[idx + 1:-1]
         else:
             sub_parts = [p_parts[-3], p_parts[-2]] if len(p_parts) >= 3 else [doc_category]
