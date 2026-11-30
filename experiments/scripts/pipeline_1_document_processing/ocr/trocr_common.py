@@ -182,3 +182,214 @@ def split_by_document(rows: List[Dict[str, object]], seed: int = 42) -> Tuple[Li
         [r for r in rows if r["file_name"] in va_d],
         [r for r in rows if r["file_name"] in te_d],
     )
+
+
+def _crop_pil(r: Dict[str, object]) -> Image.Image:
+    with Image.open(r["img_path"]) as im:
+        img = ImageOps.exif_transpose(im).convert("RGB")
+        w, h = img.size
+        x1 = max(0, min(w - 1, int(r["x1"])))
+        y1 = max(0, min(h - 1, int(r["y1"])))
+        x2 = max(x1 + 1, min(w, int(r["x2"])))
+        y2 = max(y1 + 1, min(h, int(r["y2"])))
+        return img.crop((x1, y1, x2, y2))
+
+
+class TrOCRCropDataset(Dataset):
+    def __init__(self, rows: List[Dict[str, object]], processor, max_target_len: int = 48):
+        self.rows = rows
+        self.processor = processor
+        self.max_target_len = max_target_len
+
+    def __len__(self) -> int:
+        return len(self.rows)
+
+    def __getitem__(self, idx: int):
+        r = self.rows[idx]
+        img = _crop_pil(r)
+        pv = self.processor(img, return_tensors="pt").pixel_values.squeeze(0)
+        labels = self.processor.tokenizer(
+            str(r["text"]), padding="max_length", max_length=self.max_target_len, truncation=True
+        ).input_ids
+        labels = [l if l != self.processor.tokenizer.pad_token_id else -100 for l in labels]
+        return {"pixel_values": pv, "labels": torch.tensor(labels, dtype=torch.long)}
+
+
+def run_trocr_training(cfg: Dict[str, object], category: str, smoke_test: bool = False) -> Dict[str, object]:
+    """VRAM-safe sequential TrOCR fine-tuning loop with per-epoch Character Accuracy & early stopping."""
+    import json, math, time
+    from torch.utils.data import DataLoader
+    from transformers import TrOCRProcessor, VisionEncoderDecoderModel, get_linear_schedule_with_warmup
+
+    tcfg = cfg["training"]
+    seed = int(tcfg.get("seed", 42))
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    rows = load_verified_ocr_crops(category, ROOT / cfg["dataset"]["ocr_csv"], ROOT / cfg["dataset"]["det_csv"])
+    tr_rows, va_rows, te_rows = split_by_document(rows, seed=seed)
+    if smoke_test:
+        tr_rows = tr_rows[:32]
+        va_rows = va_rows[:16]
+
+    model_id = str(cfg["model_id"])
+    processor = TrOCRProcessor.from_pretrained(model_id, use_fast=False)
+    model = VisionEncoderDecoderModel.from_pretrained(model_id).to(device)
+    model.config.decoder_start_token_id = processor.tokenizer.cls_token_id
+    model.config.pad_token_id = processor.tokenizer.pad_token_id
+    model.config.vocab_size = model.config.decoder.vocab_size
+
+    if bool(cfg.get("freeze_encoder", True)):
+        for p in model.encoder.parameters():
+            p.requires_grad = False
+    if hasattr(model.decoder, "gradient_checkpointing_enable"):
+        model.decoder.gradient_checkpointing_enable()
+
+    bs = int(tcfg.get("batch_size", 1))
+    accum = int(tcfg.get("grad_accum_steps", 8))
+    max_epochs = 1 if smoke_test else int(tcfg.get("epochs", 20))
+    patience = int(tcfg.get("early_stopping_patience", 5))
+    max_len = int(tcfg.get("max_target_len", 48))
+
+    tr_loader = DataLoader(TrOCRCropDataset(tr_rows, processor, max_len), batch_size=bs, shuffle=True)
+    opt = torch.optim.AdamW(
+        [p for p in model.parameters() if p.requires_grad],
+        lr=float(tcfg.get("learning_rate", 5e-6)),
+        weight_decay=float(tcfg.get("weight_decay", 1e-4)),
+    )
+    steps_per_epoch = max(1, math.ceil(len(tr_loader) / accum))
+    total_steps = max(1, steps_per_epoch * max_epochs)
+    sched = get_linear_schedule_with_warmup(
+        opt, num_warmup_steps=max(1, int(float(tcfg.get("warmup_ratio", 0.2)) * total_steps)), num_training_steps=total_steps
+    )
+    use_amp = bool(tcfg.get("mixed_precision", True)) and device.type == "cuda"
+    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+
+    out_dir = ROOT / (cfg["outputs"]["smoke_checkpoint_dir"] if smoke_test else cfg["outputs"]["checkpoint_dir"])
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    history = []
+    best_acc = -1.0
+    best_ckpt_sha256 = ""
+    no_improve = 0
+    oom_events = 0
+
+    def _checkpoint_sha256(ckpt_dir: Path) -> str:
+        import hashlib
+        for name in ("model.safetensors", "pytorch_model.bin"):
+            cand = ckpt_dir / name
+            if cand.is_file():
+                h = hashlib.sha256()
+                with cand.open("rb") as f:
+                    for chunk in iter(lambda: f.read(65536), b""):
+                        h.update(chunk)
+                return h.hexdigest()
+        return ""
+
+    va_loader = DataLoader(TrOCRCropDataset(va_rows[:128] if len(va_rows) > 128 and not smoke_test else va_rows, processor, max_len), batch_size=bs, shuffle=False)
+    log_interval = max(1, len(tr_loader) // 4)
+
+    for epoch in range(1, max_epochs + 1):
+        t0 = time.perf_counter()
+        if torch.cuda.is_available():
+            torch.cuda.reset_peak_memory_stats()
+        model.train()
+        opt.zero_grad(set_to_none=True)
+        tr_losses = []
+        for step, batch in enumerate(tr_loader, 1):
+            pv = batch["pixel_values"].to(device)
+            lbl = batch["labels"].to(device)
+            try:
+                with torch.amp.autocast("cuda", enabled=use_amp):
+                    loss = model(pixel_values=pv, labels=lbl).loss / accum
+                scaler.scale(loss).backward()
+                tr_losses.append(float(loss.item() * accum))
+                if step % accum == 0 or step == len(tr_loader):
+                    scaler.unscale_(opt)
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), float(tcfg.get("grad_clip_norm", 1.0)))
+                    old_scale = scaler.get_scale() if use_amp else 1.0
+                    scaler.step(opt)
+                    scaler.update()
+                    opt.zero_grad(set_to_none=True)
+                    if (not use_amp) or (scaler.get_scale() >= old_scale):
+                        sched.step()
+            except torch.cuda.OutOfMemoryError:
+                oom_events += 1
+                opt.zero_grad(set_to_none=True)
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+                print(f"[OOM Warning] Epoch {epoch} step {step}/{len(tr_loader)}: skipped batch (oom_events={oom_events})", flush=True)
+                continue
+            if step % log_interval == 0 or step == len(tr_loader):
+                cur_lr = float(opt.param_groups[0]["lr"])
+                print(f"  [Epoch {epoch}/{max_epochs} | step {step}/{len(tr_loader)}] running_train_loss={np.mean(tr_losses):.4f} | lr={cur_lr:.2e}", flush=True)
+
+        # Validation: Val Loss + Character Accuracy, CER, WER, Exact Match
+        model.eval()
+        va_losses = []
+        with torch.no_grad():
+            for vbatch in va_loader:
+                vpv = vbatch["pixel_values"].to(device)
+                vlbl = vbatch["labels"].to(device)
+                va_losses.append(float(model(pixel_values=vpv, labels=vlbl).loss.item()))
+
+        hyps, refs = [], []
+        eval_rows = va_rows[:128] if len(va_rows) > 128 and not smoke_test else va_rows
+        with torch.no_grad():
+            for r in eval_rows:
+                pv = processor(images=_crop_pil(r), return_tensors="pt").pixel_values.to(device)
+                ids = model.generate(pv, max_new_tokens=max_len)
+                hyps.append(processor.batch_decode(ids, skip_special_tokens=True)[0])
+                refs.append(str(r["text"]))
+        val_m = compute_ocr_metrics(refs, hyps)
+        gpu_snap = get_gpu_memory_snapshot()
+        cur_lr = float(opt.param_groups[0]["lr"])
+        elapsed = round(time.perf_counter() - t0, 2)
+
+        ep_rec = {
+            "epoch": epoch,
+            "total_epochs": max_epochs,
+            "train_loss": round(float(np.mean(tr_losses)), 4) if tr_losses else None,
+            "val_loss": round(float(np.mean(va_losses)), 4) if va_losses else None,
+            "learning_rate": cur_lr,
+            "val_char_acc_pct": val_m["character_accuracy_pct"],
+            "val_cer": val_m["cer"],
+            "val_wer": val_m["wer"],
+            "val_exact_match_pct": val_m["exact_match_accuracy_pct"],
+            "elapsed_s": elapsed,
+            "batch_size": bs,
+            "oom_events": oom_events,
+            "gpu": gpu_snap,
+        }
+        history.append(ep_rec)
+        print(
+            f"[Epoch {epoch}/{max_epochs}] train_loss={ep_rec['train_loss']} | val_loss={ep_rec['val_loss']} | "
+            f"lr={cur_lr:.2e} | CharAcc={ep_rec['val_char_acc_pct']}% | CER={ep_rec['val_cer']} | "
+            f"WER={ep_rec['val_wer']} | Exact={ep_rec['val_exact_match_pct']}% | {elapsed}s | "
+            f"VRAM_alloc={gpu_snap.get('pytorch_peak_allocated_mb', 0)}MB / res={gpu_snap.get('pytorch_peak_reserved_mb', 0)}MB",
+            flush=True,
+        )
+
+        if float(val_m["character_accuracy_pct"]) > best_acc:
+            best_acc = float(val_m["character_accuracy_pct"])
+            no_improve = 0
+            best_dir = out_dir / "best_model"
+            model.save_pretrained(str(best_dir))
+            processor.save_pretrained(str(best_dir))
+            best_ckpt_sha256 = _checkpoint_sha256(best_dir)
+            ep_rec["best_checkpoint_sha256"] = best_ckpt_sha256
+        else:
+            no_improve += 1
+            if no_improve >= patience:
+                print(f"[EarlyStopping] No val_char_acc improvement for {patience} epochs. Stopping at epoch {epoch}.", flush=True)
+                break
+
+    (out_dir / "training_history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
+    return {
+        "stage": cfg["stage"],
+        "best_val_char_acc_pct": best_acc,
+        "best_checkpoint_sha256": best_ckpt_sha256,
+        "epochs_completed": len(history),
+        "oom_events": oom_events,
+        "checkpoint_dir": str(out_dir),
+    }

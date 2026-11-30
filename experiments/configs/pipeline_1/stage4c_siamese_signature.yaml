@@ -1,0 +1,42 @@
+# Pipeline 1 — Stage 4C: Siamese Signature Verification Configuration
+stage: STAGE_4C_SIAMESE_SIGNATURE_VERIFICATION
+
+architecture:
+  backbone: resnet18
+  pretrained: true
+  input_size: [224, 224]
+  input_channels: 1
+  shared_encoder_weights: true
+  embedding_dim: 128
+  distance_metric: euclidean
+  loss: contrastive_loss
+  contrastive_margin: 1.0
+
+training:
+  batch_size: 8
+  gradient_accumulation_steps: 2
+  max_epochs: 30
+  backbone_learning_rate: 1.0e-5
+  embedding_head_learning_rate: 1.0e-4
+  optimizer: AdamW
+  weight_decay: 1.0e-4
+  scheduler: ReduceLROnPlateau
+  early_stopping_patience: 5
+  checkpoint_metric: val_eer
+  default_precision: FP32
+  optional_amp: false
+  seed: 42
+
+dataset:
+  require_verified_signatory_identity: true
+  require_signer_disjoint_splits: true
+  allow_unverified_pairs: false
+  supported_pair_types:
+    - genuine_same_signer
+    - genuine_different_signer
+    - verified_genuine_forgery
+    - verified_skilled_forgery
+
+outputs:
+  checkpoint_dir: experiments/checkpoints/pipeline_1/stage4c_siamese_signature
+  report_dir: experiments/reports/pipeline_1/stage4c_siamese

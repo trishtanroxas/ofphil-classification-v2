@@ -101,3 +101,8 @@ experiments/checkpoints/**/*.bin
 storage/secure_processing_tmp/
 experiments/reports/pipeline_1/signature_audit/crops/
 
+
+# Temporary smoke-test and diagnostic checkpoints
+experiments/checkpoints/pipeline_1/smoke_test/
+experiments/checkpoints/pipeline_1/diagnostic_improvements/
+

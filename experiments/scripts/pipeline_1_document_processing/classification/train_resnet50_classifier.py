@@ -127,8 +127,15 @@ class DocDataset(Dataset):
 
     def __getitem__(self, idx: int):
         path, label = self.samples[idx]
-        with Image.open(path) as raw_img:
-            img = ImageOps.exif_transpose(raw_img).convert("RGB")
+        try:
+            with Image.open(path) as raw_img:
+                img = ImageOps.exif_transpose(raw_img).convert("RGB")
+                img.load()
+        except Exception as exc:
+            raise RuntimeError(
+                f"Failed to load/decode image (idx={idx}, label={label}, path='{path}'): "
+                f"{type(exc).__name__}: {exc}"
+            ) from exc
         if self.transform:
             img = self.transform(img)
         return img, label

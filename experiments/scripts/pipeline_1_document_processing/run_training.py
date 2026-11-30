@@ -75,12 +75,17 @@ STAGES = {
 
 READY_ORDER = ["stage4b", "stage4a", "stage1", "stage3"]
 
+def _get_python_exe() -> str:
+    venv_py = ROOT / "venv312" / "Scripts" / "python.exe"
+    return str(venv_py) if venv_py.exists() else sys.executable
+
+
 def run_stage(stage_id: str, dry_run: bool) -> None:
     info = STAGES[stage_id]
     if info["status"] == "BLOCKED" and not dry_run:
         print(f"[SKIPPED - BLOCKED] {stage_id}: {info.get('reason', '')}")
         sys.exit(2)
-    cmd = [sys.executable, str(ROOT / info["script"]), "--config", str(ROOT / info["config"])]
+    cmd = [_get_python_exe(), str(ROOT / info["script"]), "--config", str(ROOT / info["config"])]
     if dry_run:
         cmd.append("--dry-run")
     print(f"\n>>> Running {stage_id} ({info['name']}) | dry_run={dry_run}")

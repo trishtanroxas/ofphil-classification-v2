@@ -11,8 +11,9 @@ classes:
   - water_bill
 
 dataset:
-  manifest_csv: data/interim/document_processing/ground_truth_annotations/group_split_manifest_resnet50.csv
-  split_counts: {train: 570, val: 123, test: 132}
+  manifest_csv: data/interim/document_processing/ground_truth_annotations/group_split_manifest_resnet50_cleaned.csv
+  split_counts: {train: 569, val: 123, test: 132}
+  excluded_corrupted_train_files: [lic_f_098.png]
   held_out_test_used_for_selection: false
 
 preprocessing:
