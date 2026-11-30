@@ -88,3 +88,11 @@ out/
 # OS
 .DS_Store
 Thumbs.db
+
+# Large experiment checkpoint binaries (kept locally, excluded from git push)
+experiments/checkpoints/**/*.pth
+experiments/checkpoints/**/*.pt
+experiments/checkpoints/**/*.safetensors
+experiments/checkpoints/**/*.pdparams
+experiments/checkpoints/**/*.bin
+
