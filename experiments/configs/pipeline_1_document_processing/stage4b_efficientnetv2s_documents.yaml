@@ -1,0 +1,50 @@
+# Pipeline 1 — Stage 4B: EfficientNetV2-S Supporting Document Manipulation Classification
+stage: STAGE_4B_DOCUMENT_MANIPULATION
+architecture: efficientnet_v2_s
+pretrained: true
+num_classes: 2
+class_map:
+  0: AUTHENTIC
+  1: SYNTHETIC_MANIPULATED
+
+dataset:
+  metadata_csv: data/interim/document_processing/ground_truth_annotations/image_quality_authenticity_annotations.csv
+  grouped_split_manifest: data/interim/document_processing/ground_truth_annotations/group_split_manifest_stage4b_corrected.csv
+  scope: supporting_documents_non_id
+  document_categories:
+    - certificate_of_indigency
+    - electricity_bill
+    - water_bill
+    - medical_certificate
+  exclude_unverified: true
+  verified_authentic_expected: 153
+  verified_synthetic_manipulated_expected: 371
+  grouping_strategy: sha256_and_dhash_connected_components
+  training_granularity: full_document_primary
+
+preprocessing:
+  mode: rgb
+  in_channels: 3
+  image_size: 384
+  exif_transpose: true
+
+training:
+  epochs: 20
+  batch_size: 2
+  grad_accum_steps: 4
+  mixed_precision: true
+  optimizer: AdamW
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  scheduler: CosineAnnealingLR
+  grad_clip_norm: 1.0
+  dropout: 0.3
+  loss: CrossEntropyLoss
+  early_stopping_patience: 5
+  selection_metric: val_macro_f1
+  seed: 42
+  oom_fallback_batch_size: 1
+
+outputs:
+  checkpoint_dir: experiments/checkpoints/pipeline_1/stage4b_efficientnetv2s_documents
+  report_dir: experiments/reports/pipeline_1/training

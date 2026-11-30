@@ -1,0 +1,17 @@
+# Pipeline 1 — Stage 2A: PaddleOCR Detection (PP-OCRv6_medium_det / DBNet)
+stage: stage2_paddleocr_detection
+architecture: PP-OCRv6_medium_det (DBNet)
+status: BLOCKED
+blocker_reason: "No full-page detection polygon manifest and no standalone PaddleOCR training runner (tools/train.py) installed."
+
+training:
+  epochs: 20
+  early_stopping_patience: 5
+  optimizer: native_paddleocr
+  scheduler: native_paddleocr
+  loss: native_dbnet_loss
+  seed: 42
+
+outputs:
+  checkpoint_dir: experiments/checkpoints/pipeline_1/stage2_paddleocr_detection
+  report_dir: experiments/reports/pipeline_1/training/stage2_paddleocr_detection

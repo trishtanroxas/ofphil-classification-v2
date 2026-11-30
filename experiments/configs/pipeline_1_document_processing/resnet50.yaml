@@ -1,0 +1,37 @@
+# Pipeline 1 — Stage 1: ResNet-50 Document Classification
+stage: stage1_resnet50
+architecture: resnet50
+pretrained: true
+num_classes: 5
+classes:
+  - certificate_of_indigency
+  - electricity_bill
+  - government_id
+  - medical_certificate
+  - water_bill
+
+dataset:
+  manifest_csv: data/interim/document_processing/ground_truth_annotations/group_split_manifest_resnet50.csv
+  split_counts: {train: 570, val: 123, test: 132}
+  held_out_test_used_for_selection: false
+
+preprocessing:
+  image_size: 224
+  exif_transpose: true
+
+training:
+  epochs: 20
+  early_stopping_patience: 5
+  batch_size: 16
+  optimizer: AdamW
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  scheduler: CosineAnnealingLR
+  loss: ClassWeightedCrossEntropyLoss
+  mixed_precision: true
+  selection_metric: val_macro_f1
+  seed: 42
+
+outputs:
+  checkpoint_dir: experiments/checkpoints/pipeline_1/stage1_resnet50
+  report_dir: experiments/reports/pipeline_1/training/stage1_resnet50

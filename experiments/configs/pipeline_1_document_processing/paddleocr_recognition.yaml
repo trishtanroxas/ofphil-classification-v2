@@ -1,0 +1,33 @@
+# Pipeline 1 — Stage 2B: PaddleOCR Recognition (PP-OCRv6_medium_rec / LCNetV4 + SVTR + CTC)
+stage: stage2_paddleocr_recognition
+architecture: PP-OCRv6_medium_rec (LCNetV4 + EncoderWithLightSVTR + CTC)
+status: BLOCKED
+blocker_reason: "No standalone PaddleOCR training runner (tools/train.py) installed in repository; dataset crops are ready."
+native_config_reference: models/phase_04/paddleocr_recognition/config.yaml
+
+dataset:
+  dataset_dir: data/interim/document_processing/paddleocr_dataset
+  train_crops: 15043
+  val_crops: 3536
+  test_crops: 2778
+  vocab_size: 114
+
+training:
+  epochs: 20
+  early_stopping_patience: 5
+  batch_size: 8
+  eval_batch_size: 16
+  learning_rate: 0.00005
+  min_learning_rate: 0.000001
+  weight_decay: 0.0001
+  grad_clip_norm: 5.0
+  img_height: 48
+  img_width: 640
+  optimizer: native_paddleocr
+  scheduler: native_paddleocr
+  loss: native_ctc_loss
+  seed: 42
+
+outputs:
+  checkpoint_dir: experiments/checkpoints/pipeline_1/stage2_paddleocr_recognition
+  report_dir: experiments/reports/pipeline_1/training/stage2_paddleocr_recognition

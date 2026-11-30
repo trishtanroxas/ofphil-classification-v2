@@ -1,0 +1,35 @@
+# Pipeline 1 — Stage 3: Mask R-CNN + ResNet-50-FPN (Signature & Stamp Localization)
+stage: stage3_maskrcnn
+architecture: maskrcnn_resnet50_fpn
+annotation_mode: OBJECT_DETECTION_BBOX_ONLY
+classes:
+  1: SIGNATURE
+  2: STAMP_OR_SEAL
+
+dataset:
+  manifest_csv: data/interim/document_processing/ground_truth_annotations/group_split_manifest_maskrcnn.csv
+  held_out_test_used_for_selection: false
+
+preprocessing:
+  max_dim: 800
+  exif_transpose: true
+
+training:
+  epochs: 20
+  early_stopping_patience: 5
+  batch_size: 2
+  oom_fallback_batch_size: 1
+  optimizer: SGD
+  learning_rate: 0.005
+  momentum: 0.9
+  weight_decay: 0.0001
+  scheduler: StepLR
+  step_size: 7
+  gamma: 0.1
+  mixed_precision: false
+  selection_metric: val_macro_f1_at_0.50
+  seed: 42
+
+outputs:
+  checkpoint_dir: experiments/checkpoints/pipeline_1/stage3_maskrcnn
+  report_dir: experiments/reports/pipeline_1/training/stage3_maskrcnn

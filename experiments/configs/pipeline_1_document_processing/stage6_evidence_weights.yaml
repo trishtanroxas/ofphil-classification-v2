@@ -1,0 +1,43 @@
+# Pipeline 1 — Stage 6 Weighted Evidence Aggregation Configuration
+# Formula: R = sum(w_i * s_i for i in A) / sum(w_i for i in A)
+# Only applicable & successfully evaluated evidence sources (A) are included.
+
+legacy_reference_weights:
+  edgenext_id: 0.25
+  trufor_doc: 0.35
+  orb: 0.15
+  ela: 0.10
+  metadata: 0.15
+
+revised_architecture_weights:
+  government_id_workflow:
+    stage4a_efficientnetv2s_id: 0.40
+    noiseprint_pp: 0.15
+    orb_ransac: 0.15
+    ela: 0.15
+    metadata: 0.15
+  supporting_document_workflow:
+    stage4b_efficientnetv2s_document: 0.40
+    noiseprint_pp: 0.15
+    orb_ransac: 0.15
+    ela: 0.15
+    metadata: 0.15
+
+missing_modality_policy:
+  missing_metadata: NOT_APPLICABLE
+  stripped_exif: NOT_APPLICABLE
+  unsuitable_ela_input: NOT_APPLICABLE
+  noiseprint_failure: UNAVAILABLE
+  model_inference_failure: UNAVAILABLE
+  treat_unavailable_as_zero_risk: false
+  min_applicable_weight_for_decision: 0.40
+
+provisional_risk_thresholds:
+  low_risk_max: 0.35
+  medium_risk_max: 0.65
+  high_risk_min: 0.65
+
+human_verification_labels:
+  - CONFIRMED_AUTHENTIC
+  - CONFIRMED_COUNTERFEIT
+  - UNABLE_TO_DETERMINE

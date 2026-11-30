@@ -868,11 +868,6 @@ water_f_096.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/wat
 water_f_097.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_097.jpg,fake/water_bill,CLEAR,SYNTHETIC_MANIPULATED,VERIFIED,,2026-11-30T00:33:31,"AI-generated synthetic bill (marked SAMPLE / NOT A REAL BILL). Quality: 850x1134px, sharpness (Laplacian var @1000px) 1839; text legible."
 water_f_098.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_098.jpg,fake/water_bill,CLEAR,SYNTHETIC_MANIPULATED,VERIFIED,,2026-11-30T00:33:32,"AI-generated synthetic bill (marked SAMPLE / NOT A REAL BILL). Quality: 850x1134px, sharpness (Laplacian var @1000px) 1990; text legible."
 water_f_099.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_099.jpg,fake/water_bill,CLEAR,SYNTHETIC_MANIPULATED,VERIFIED,,2026-11-30T00:33:33,"AI-generated synthetic bill (marked SAMPLE / NOT A REAL BILL). Quality: 850x1134px, sharpness (Laplacian var @1000px) 1404; text legible."
-elec_p_005.jpg,data/raw/supporting document/supporting_docu/authentic/electricity_bill/elec_p_005.jpg,authentic/electricity_bill,CLEAR,,UNVERIFIED,,2026-11-30T00:34:06,
-elec_p_006.jpg,data/raw/supporting document/supporting_docu/authentic/electricity_bill/elec_p_006.jpg,authentic/electricity_bill,CLEAR,,UNVERIFIED,,2026-11-30T00:34:06,
-elec_p_007.jpeg,data/raw/supporting document/supporting_docu/authentic/electricity_bill/elec_p_007.jpeg,authentic/electricity_bill,CLEAR,,UNVERIFIED,,2026-11-30T00:34:08,
-elec_p_008.jpg,data/raw/supporting document/supporting_docu/authentic/electricity_bill/elec_p_008.jpg,authentic/electricity_bill,CLEAR,,UNVERIFIED,,2026-11-30T00:34:09,
-ind_p_008.jpeg,data/raw/supporting document/supporting_docu/authentic/certificate_of_indigency/ind_p_008.jpeg,authentic/certificate_of_indigency,CLEAR,,UNVERIFIED,,2026-11-30T00:34:40,
 ind_p_051.jpg,data/raw/supporting document/supporting_docu/authentic/certificate_of_indigency/ind_p_051.jpg,authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T00:35:12,
 ind_p_052.jpg,data/raw/supporting document/supporting_docu/authentic/certificate_of_indigency/ind_p_052.jpg,authentic/certificate_of_indigency,LOW_RESOLUTION,AUTHENTIC,VERIFIED,,2026-11-30T00:35:13,
 ind_p_053.jpg,data/raw/supporting document/supporting_docu/authentic/certificate_of_indigency/ind_p_053.jpg,authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T00:35:17,
@@ -899,3 +894,8 @@ ind_f_083.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_i
 ind_f_092.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_092.jpg,fake/certificate_of_indigency,LOW_RESOLUTION,SYNTHETIC_MANIPULATED,VERIFIED,,2026-11-30T00:40:10,
 ind_f_093.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_093.jpg,fake/certificate_of_indigency,LOW_RESOLUTION,SYNTHETIC_MANIPULATED,VERIFIED,,2026-11-30T00:40:11,
 med_f_008.jpg,data/raw/supporting document/supporting_docu/fake/medical_certificate/med_f_008.jpg,fake/medical_certificate,CLEAR,SYNTHETIC_MANIPULATED,VERIFIED,,2026-11-30T00:40:13,
+ind_p_008.jpeg,data/raw/supporting document/supporting_docu/authentic/certificate_of_indigency/ind_p_008.jpeg,authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T01:41:20,
+elec_p_005.jpg,data/raw/supporting document/supporting_docu/authentic/electricity_bill/elec_p_005.jpg,authentic/electricity_bill,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T01:41:35,
+elec_p_006.jpg,data/raw/supporting document/supporting_docu/authentic/electricity_bill/elec_p_006.jpg,authentic/electricity_bill,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T01:42:45,
+elec_p_007.jpeg,data/raw/supporting document/supporting_docu/authentic/electricity_bill/elec_p_007.jpeg,authentic/electricity_bill,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T01:42:50,
+elec_p_008.jpg,data/raw/supporting document/supporting_docu/authentic/electricity_bill/elec_p_008.jpg,authentic/electricity_bill,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T01:42:54,

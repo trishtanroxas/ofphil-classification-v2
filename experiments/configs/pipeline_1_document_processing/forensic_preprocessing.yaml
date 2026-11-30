@@ -1,0 +1,24 @@
+# Pipeline 1 — Forensic Preprocessing Ablation Configuration
+ablation_experiments:
+  rgb_baseline:
+    mode: rgb
+    in_channels: 3
+    description: "Primary baseline: EXIF-transposed RGB EfficientNetV2-S"
+  rgb_ela:
+    mode: rgb_ela
+    in_channels: 4
+    ela_jpeg_quality: 90
+    ela_scale_factor: 15.0
+    description: "RGB + Error Level Analysis (PNG lossless recompression documented)"
+  rgb_noiseprint:
+    mode: rgb_noiseprint
+    in_channels: 4
+    description: "RGB + NoisePrint++ DnCNN residual channel"
+  rgb_combined:
+    mode: rgb_combined
+    in_channels: 5
+    description: "RGB + ELA + NoisePrint++ combined forensic ablation"
+
+image_size: 384
+exif_transpose: true
+record_source_format: true

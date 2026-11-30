@@ -47,40 +47,40 @@ models:
     batch_size: 2
     seed: 42
 
-  id_forgery_detection:
-    primary_model: "EdgeNeXt-XXS"
+  stage4a_id_forgery_classification:
+    primary_model: "EfficientNetV2-S (torchvision)"
+    config: "experiments/configs/pipeline_1_document_processing/stage4a_efficientnetv2s_id.yaml"
+    checkpoint_dir: "experiments/checkpoints/pipeline_1/stage4a_efficientnetv2s_id"
     target_documents: ["government_id"]
-    status: "BLOCKED"
+    classes: {0: AUTHENTIC, 1: SYNTHETIC_MANIPULATED}
+    status: "IMPLEMENTED_NOT_TRAINED"
     exclude_unverified_from_training: true
 
-  document_forgery_detection:
-    primary_model: "TruFor"
-    integrated_supporting_component: "NoisePrint++ (integrated inside TruFor, not counted separately)"
+  stage4b_document_manipulation_classification:
+    primary_model: "EfficientNetV2-S (torchvision)"
+    config: "experiments/configs/pipeline_1_document_processing/stage4b_efficientnetv2s_documents.yaml"
+    checkpoint_dir: "experiments/checkpoints/pipeline_1/stage4b_efficientnetv2s_documents"
     target_documents:
       - certificate_of_indigency
       - electricity_bill
       - water_bill
       - medical_certificate
-    checkpoint: "models/phase_04/trufor/trufor.pth.tar"
-    status: "CONFIGURED"
+    classes: {0: AUTHENTIC, 1: SYNTHETIC_MANIPULATED}
+    status: "IMPLEMENTED_NOT_TRAINED"
 
   supporting_digital_image_forensics:
-    type: "deterministic_supporting_methods"
+    type: "stage5_supporting_forensic_methods"
     techniques:
-      - ORB Copy-Move Detection
+      - NoisePrint++ (independent DnCNN residual extractor; uses models/phase_04/trufor/trufor.pth.tar)
+      - ORB + RANSAC Copy-Move Detection
       - Metadata Analysis
-      - Error Level Analysis (ELA) - optional diagnostic
+      - Error Level Analysis (ELA) - format-aware diagnostic
     service_module: "backend/app/services/document_screening/forgery_detection/forensic_analyzer.py"
     status: "IMPLEMENTED"
 
   evidence_aggregation:
-    module: "experiments/scripts/pipeline_1_document_processing/evidence_aggregation/weighted_aggregator.py"
-    initial_weights:
-      edgenext_xxs: 0.25
-      trufor: 0.35
-      orb_copy_move: 0.15
-      ela: 0.10
-      metadata_analysis: 0.15
+    module: "experiments/scripts/pipeline_1_document_processing/evaluation/evaluate_stage6.py"
+    weights_config: "experiments/configs/pipeline_1_document_processing/stage6_evidence_weights.yaml"
     provisional_thresholds:
       authentic_max: 24.0
       needs_verification_max: 74.0
