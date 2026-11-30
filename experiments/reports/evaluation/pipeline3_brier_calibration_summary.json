@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T21:39:57",
+  "timestamp": "2026-11-30T23:21:29",
   "evaluation_set": "10-Fold StratifiedGroupKFold OOF (Authentic Train/Dev Cohort; Held-out Test Untouched)",
   "brier_formula": "mean((predicted_probability - actual_label) ** 2)",
   "metrics": [
