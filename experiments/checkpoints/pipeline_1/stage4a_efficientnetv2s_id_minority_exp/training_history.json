@@ -1,0 +1,244 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.44332,
+    "val_loss": 0.22267,
+    "val_acc": 0.925373,
+    "val_balanced_acc": 0.891304,
+    "val_macro_f1": 0.912143,
+    "val_auth_f1": 0.878049,
+    "val_synth_f1": 0.946237,
+    "val_cm": [
+      [
+        18,
+        5
+      ],
+      [
+        0,
+        44
+      ]
+    ],
+    "elapsed_s": 61.46,
+    "is_best": true
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.221598,
+    "val_loss": 0.260107,
+    "val_acc": 0.925373,
+    "val_balanced_acc": 0.891304,
+    "val_macro_f1": 0.912143,
+    "val_auth_f1": 0.878049,
+    "val_synth_f1": 0.946237,
+    "val_cm": [
+      [
+        18,
+        5
+      ],
+      [
+        0,
+        44
+      ]
+    ],
+    "elapsed_s": 59.09,
+    "is_best": false
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.10307,
+    "val_loss": 0.181997,
+    "val_acc": 0.940299,
+    "val_balanced_acc": 0.913043,
+    "val_macro_f1": 0.930642,
+    "val_auth_f1": 0.904762,
+    "val_synth_f1": 0.956522,
+    "val_cm": [
+      [
+        19,
+        4
+      ],
+      [
+        0,
+        44
+      ]
+    ],
+    "elapsed_s": 59.57,
+    "is_best": true
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.089896,
+    "val_loss": 0.206635,
+    "val_acc": 0.925373,
+    "val_balanced_acc": 0.891304,
+    "val_macro_f1": 0.912143,
+    "val_auth_f1": 0.878049,
+    "val_synth_f1": 0.946237,
+    "val_cm": [
+      [
+        18,
+        5
+      ],
+      [
+        0,
+        44
+      ]
+    ],
+    "elapsed_s": 60.77,
+    "is_best": false
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.089349,
+    "val_loss": 0.168323,
+    "val_acc": 0.955224,
+    "val_balanced_acc": 0.934783,
+    "val_macro_f1": 0.948633,
+    "val_auth_f1": 0.930233,
+    "val_synth_f1": 0.967033,
+    "val_cm": [
+      [
+        20,
+        3
+      ],
+      [
+        0,
+        44
+      ]
+    ],
+    "elapsed_s": 59.1,
+    "is_best": true
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.08493,
+    "val_loss": 0.114225,
+    "val_acc": 0.985075,
+    "val_balanced_acc": 0.978261,
+    "val_macro_f1": 0.983271,
+    "val_auth_f1": 0.977778,
+    "val_synth_f1": 0.988764,
+    "val_cm": [
+      [
+        22,
+        1
+      ],
+      [
+        0,
+        44
+      ]
+    ],
+    "elapsed_s": 58.32,
+    "is_best": true
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.085818,
+    "val_loss": 0.202195,
+    "val_acc": 0.940299,
+    "val_balanced_acc": 0.913043,
+    "val_macro_f1": 0.930642,
+    "val_auth_f1": 0.904762,
+    "val_synth_f1": 0.956522,
+    "val_cm": [
+      [
+        19,
+        4
+      ],
+      [
+        0,
+        44
+      ]
+    ],
+    "elapsed_s": 58.02,
+    "is_best": false
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.084937,
+    "val_loss": 0.197436,
+    "val_acc": 0.940299,
+    "val_balanced_acc": 0.913043,
+    "val_macro_f1": 0.930642,
+    "val_auth_f1": 0.904762,
+    "val_synth_f1": 0.956522,
+    "val_cm": [
+      [
+        19,
+        4
+      ],
+      [
+        0,
+        44
+      ]
+    ],
+    "elapsed_s": 57.3,
+    "is_best": false
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.08378,
+    "val_loss": 0.194581,
+    "val_acc": 0.940299,
+    "val_balanced_acc": 0.913043,
+    "val_macro_f1": 0.930642,
+    "val_auth_f1": 0.904762,
+    "val_synth_f1": 0.956522,
+    "val_cm": [
+      [
+        19,
+        4
+      ],
+      [
+        0,
+        44
+      ]
+    ],
+    "elapsed_s": 58.48,
+    "is_best": false
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.082115,
+    "val_loss": 0.209951,
+    "val_acc": 0.940299,
+    "val_balanced_acc": 0.913043,
+    "val_macro_f1": 0.930642,
+    "val_auth_f1": 0.904762,
+    "val_synth_f1": 0.956522,
+    "val_cm": [
+      [
+        19,
+        4
+      ],
+      [
+        0,
+        44
+      ]
+    ],
+    "elapsed_s": 59.27,
+    "is_best": false
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.081921,
+    "val_loss": 0.182409,
+    "val_acc": 0.940299,
+    "val_balanced_acc": 0.913043,
+    "val_macro_f1": 0.930642,
+    "val_auth_f1": 0.904762,
+    "val_synth_f1": 0.956522,
+    "val_cm": [
+      [
+        19,
+        4
+      ],
+      [
+        0,
+        44
+      ]
+    ],
+    "elapsed_s": 59.31,
+    "is_best": false
+  }
+]

@@ -1,0 +1,65 @@
+# Pipeline 1 — Stage 4B Experiment A: Augmentation + Class-Weighted Loss (Natural Sampling)
+stage: STAGE_4B_EXP_A_AUG_CLASS_WEIGHT
+architecture: efficientnet_v2_s
+pretrained: true
+num_classes: 2
+class_map:
+  0: AUTHENTIC
+  1: SYNTHETIC_MANIPULATED
+
+dataset:
+  manifest_csv: data/interim/document_processing/ground_truth_annotations/group_split_manifest_stage4b_corrected.csv
+  expected_total: 670
+  expected_train: { AUTHENTIC: 209, SYNTHETIC_MANIPULATED: 260 }
+  expected_val: { AUTHENTIC: 45, SYNTHETIC_MANIPULATED: 56 }
+  expected_test_untouched: { AUTHENTIC: 45, SYNTHETIC_MANIPULATED: 55 }
+
+preprocessing:
+  mode: rgb
+  in_channels: 3
+  image_size: 384
+  exif_transpose: true
+
+augmentation_train_only:
+  enabled: true
+  rotation_degrees: 4.0
+  perspective_distortion: 0.06
+  perspective_p: 0.25
+  color_jitter:
+    brightness: 0.15
+    contrast: 0.15
+    saturation: 0.10
+    hue: 0.01
+  gaussian_blur_p: 0.20
+  gaussian_blur_sigma: [0.1, 0.8]
+  jpeg_compression_p: 0.25
+  jpeg_quality_range: [70, 95]
+  resolution_jitter_p: 0.20
+  resolution_scale_range: [0.85, 1.0]
+  horizontal_flip: false
+  vertical_flip: false
+
+imbalance_handling:
+  sampler_enabled: false
+  loss_weight_enabled: true
+  loss_weight_power: 1.0
+  label_smoothing: 0.03
+
+training:
+  epochs: 20
+  batch_size: 2
+  grad_accum_steps: 4
+  mixed_precision: true
+  optimizer: AdamW
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  scheduler: CosineAnnealingLR
+  grad_clip_norm: 1.0
+  dropout: 0.3
+  early_stopping_patience: 5
+  selection_metric: val_macro_f1
+  seed: 42
+
+outputs:
+  checkpoint_dir: experiments/checkpoints/pipeline_1/stage4b_expA_aug_class_weight
+  report_dir: experiments/reports/pipeline_1/training

@@ -30,12 +30,12 @@ import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 GT_CSV = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations" / "text_detection_annotations.csv"
-MANIFEST_PATH = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations" / "group_split_manifest_maskrcnn.csv"
+MANIFEST_PATH = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations" / "group_split_manifest_maskrcnn_corrected.csv"
 OUT_DIR = PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "test_training" / "maskrcnn"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-CLASS_MAP = {"SIGNATURE": 1, "STAMP_OR_SEAL": 2}
-INV_CLASS_MAP = {1: "SIGNATURE", 2: "STAMP_OR_SEAL"}
+CLASS_MAP = {"SIGNATURE": 1, "SEAL": 2, "STAMP": 2, "STAMP_OR_SEAL": 2, "LOGO": 3}
+INV_CLASS_MAP = {1: "SIGNATURE", 2: "SEAL_OR_STAMP", 3: "LOGO"}
 
 CONFIG = {
     "model": "Mask R-CNN + ResNet-50-FPN",

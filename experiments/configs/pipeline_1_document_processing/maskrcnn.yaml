@@ -4,10 +4,18 @@ architecture: maskrcnn_resnet50_fpn
 annotation_mode: OBJECT_DETECTION_BBOX_ONLY
 classes:
   1: SIGNATURE
-  2: STAMP_OR_SEAL
+  2: SEAL_OR_STAMP
+  3: LOGO
+
+box_type_to_class_id:
+  SIGNATURE: 1
+  SEAL: 2
+  STAMP: 2
+  STAMP_OR_SEAL: 2
+  LOGO: 3
 
 dataset:
-  manifest_csv: data/interim/document_processing/ground_truth_annotations/group_split_manifest_maskrcnn.csv
+  manifest_csv: data/interim/document_processing/ground_truth_annotations/group_split_manifest_maskrcnn_corrected.csv
   held_out_test_used_for_selection: false
 
 preprocessing:
