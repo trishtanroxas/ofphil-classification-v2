@@ -29,9 +29,11 @@ from torchvision.models.detection.mask_rcnn import MaskRCNNPredictor
 import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
+YAML_CFG_PATH = PROJECT_ROOT / "experiments" / "configs" / "pipeline_1_document_processing" / "maskrcnn.yaml"
+_YCFG = yaml.safe_load(YAML_CFG_PATH.read_text(encoding="utf-8")) if YAML_CFG_PATH.exists() else {}
 GT_CSV = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations" / "text_detection_annotations.csv"
-MANIFEST_PATH = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations" / "group_split_manifest_maskrcnn_corrected.csv"
-OUT_DIR = PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "test_training" / "maskrcnn"
+MANIFEST_PATH = PROJECT_ROOT / _YCFG.get("dataset", {}).get("manifest_csv", "experiments/reports/pipeline_1_document_processing/maskrcnn_remediation/mask_rcnn_grouped_split_manifest.csv")
+OUT_DIR = PROJECT_ROOT / _YCFG.get("outputs", {}).get("checkpoint_dir", "experiments/checkpoints/pipeline_1/stage3_maskrcnn")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 CLASS_MAP = {"SIGNATURE": 1, "SEAL": 2, "STAMP": 2, "STAMP_OR_SEAL": 2, "LOGO": 3}
@@ -39,19 +41,19 @@ INV_CLASS_MAP = {1: "SIGNATURE", 2: "SEAL_OR_STAMP", 3: "LOGO"}
 
 CONFIG = {
     "model": "Mask R-CNN + ResNet-50-FPN",
-    "run_type": "SHORT_EXPERIMENTAL_DETECTION_RUN",
+    "run_type": "STAGE3_DETECTION_RUN",
     "architecture": "torchvision.models.detection.maskrcnn_resnet50_fpn",
     "pretrained_source": "MaskRCNN_ResNet50_FPN_Weights.DEFAULT",
     "manifest": str(MANIFEST_PATH.relative_to(PROJECT_ROOT)).replace("\\", "/"),
-    "epochs": 5,
-    "reference_full_epochs": 30,
-    "batch_size": 1,
+    "epochs": int(_YCFG.get("training", {}).get("epochs", 20)),
+    "reference_full_epochs": 20,
+    "batch_size": int(_YCFG.get("training", {}).get("batch_size", 2)),
     "optimizer": "SGD",
-    "learning_rate": 0.0025,
-    "momentum": 0.9,
-    "weight_decay": 0.0001,
-    "max_dim": 800,
-    "seed": 42,
+    "learning_rate": float(_YCFG.get("training", {}).get("learning_rate", 0.005)),
+    "momentum": float(_YCFG.get("training", {}).get("momentum", 0.9)),
+    "weight_decay": float(_YCFG.get("training", {}).get("weight_decay", 0.0001)),
+    "max_dim": int(_YCFG.get("preprocessing", {}).get("max_dim", 800)),
+    "seed": int(_YCFG.get("training", {}).get("seed", 42)),
     "supervision_note": "Bounding-box detection experiment with weak rectangular masks; pixel-accurate Mask AP not evaluated.",
 }
 
@@ -135,16 +137,17 @@ def build_model():
     model = torchvision.models.detection.maskrcnn_resnet50_fpn(
         weights=torchvision.models.detection.MaskRCNN_ResNet50_FPN_Weights.DEFAULT
     )
+    num_classes = len(INV_CLASS_MAP) + 1
     in_f = model.roi_heads.box_predictor.cls_score.in_features
-    model.roi_heads.box_predictor = FastRCNNPredictor(in_f, 3)
+    model.roi_heads.box_predictor = FastRCNNPredictor(in_f, num_classes)
     in_m = model.roi_heads.mask_predictor.conv5_mask.in_channels
-    model.roi_heads.mask_predictor = MaskRCNNPredictor(in_m, 256, 3)
+    model.roi_heads.mask_predictor = MaskRCNNPredictor(in_m, 256, num_classes)
     return model
 
 
 def eval_val(model, ds, device, score_thresh=0.5, iou_thresh=0.5):
     model.eval()
-    stats = {1: {"tp": 0, "fp": 0, "fn": 0, "ious": []}, 2: {"tp": 0, "fp": 0, "fn": 0, "ious": []}}
+    stats = {cid: {"tp": 0, "fp": 0, "fn": 0, "ious": []} for cid in INV_CLASS_MAP}
     with torch.no_grad():
         for i in range(len(ds)):
             img_t, tgt = ds[i]
@@ -154,7 +157,7 @@ def eval_val(model, ds, device, score_thresh=0.5, iou_thresh=0.5):
             ps = out["scores"].cpu().numpy().tolist()
             gb = tgt["boxes"].numpy().tolist()
             gl = tgt["labels"].numpy().tolist()
-            for cid in (1, 2):
+            for cid in INV_CLASS_MAP:
                 preds = [b for b, l, s in zip(pb, pl, ps) if l == cid and s >= score_thresh]
                 gts = [b for b, l in zip(gb, gl) if l == cid]
                 matched = set()
@@ -232,11 +235,13 @@ def main():
     best_path = OUT_DIR / "best_model.pth"
     last_path = OUT_DIR / "last_model.pth"
 
+    print(f"[Mask R-CNN] Starting | device={device} | train={len(train_ds)} | val={len(val_ds)} | epochs={CONFIG['epochs']} | bs={CONFIG['batch_size']}", flush=True)
+    log_every = max(1, len(train_loader) // 8)
     for ep in range(1, CONFIG["epochs"] + 1):
         ep_t0 = time.time()
         model.train()
         ep_loss = 0.0
-        for imgs, targets in train_loader:
+        for step, (imgs, targets) in enumerate(train_loader, 1):
             imgs = [im.to(device) for im in imgs]
             targets = [{k: v.to(device) for k, v in t.items()} for t in targets]
             loss_dict = model(imgs, targets)
@@ -245,20 +250,31 @@ def main():
             loss.backward()
             optimizer.step()
             ep_loss += float(loss.item())
+            if step % log_every == 0 or step == len(train_loader):
+                print(f"  [Ep {ep:02d}/{CONFIG['epochs']:02d} | step {step}/{len(train_loader)}] running_loss={ep_loss/step:.4f}", flush=True)
         ep_loss /= max(1, len(train_loader))
 
         val_rep = eval_val(model, val_ds, device, score_thresh=0.5, iou_thresh=0.5)
-        macro_f1 = round((val_rep["SIGNATURE"]["f1"] + val_rep["STAMP_OR_SEAL"]["f1"]) / 2.0, 4)
+        sig_f1 = val_rep["SIGNATURE"]["f1"]
+        seal_f1 = val_rep["SEAL_OR_STAMP"]["f1"]
+        logo_f1 = val_rep["LOGO"]["f1"]
+        macro_f1 = round((sig_f1 + seal_f1 + logo_f1) / 3.0, 4)
         ep_sec = round(time.time() - ep_t0, 2)
         history.append({
             "epoch": ep,
             "train_loss": round(ep_loss, 4),
-            "val_sig_f1_iou50": val_rep["SIGNATURE"]["f1"],
-            "val_stamp_f1_iou50": val_rep["STAMP_OR_SEAL"]["f1"],
+            "val_sig_f1_iou50": sig_f1,
+            "val_seal_stamp_f1_iou50": seal_f1,
+            "val_logo_f1_iou50": logo_f1,
             "val_macro_f1_iou50": macro_f1,
             "epoch_seconds": ep_sec,
         })
-        print(f"[Mask R-CNN] Ep {ep}/{CONFIG['epochs']} | loss={ep_loss:.4f} | val_sig_f1={val_rep['SIGNATURE']['f1']:.4f} | val_stamp_f1={val_rep['STAMP_OR_SEAL']['f1']:.4f} ({ep_sec}s)", flush=True)
+        print(
+            f"[Mask R-CNN] Ep {ep:02d}/{CONFIG['epochs']:02d} | train_loss={ep_loss:.4f} | "
+            f"sig_f1={sig_f1:.4f} | seal_stamp_f1={seal_f1:.4f} | logo_f1={logo_f1:.4f} | "
+            f"macro_f1={macro_f1:.4f} ({ep_sec}s)",
+            flush=True,
+        )
 
         ckpt_obj = {"model_state_dict": model.state_dict(), "classes": INV_CLASS_MAP, "epoch": ep, "val_report_iou50": val_rep}
         torch.save(ckpt_obj, last_path)

@@ -1,0 +1,55 @@
+{
+  "canonical_classes": {
+    "1": "SIGNATURE",
+    "2": "SEAL_OR_STAMP",
+    "3": "LOGO"
+  },
+  "original_box_type_counts": {
+    "SIGNATURE": 811,
+    "STAMP": 141,
+    "LOGO": 271,
+    "SEAL": 277
+  },
+  "canonical_instance_counts": {
+    "SIGNATURE": 811,
+    "SEAL_OR_STAMP": 418,
+    "LOGO": 271
+  },
+  "mapping_rules": [
+    {
+      "original": "SIGNATURE",
+      "canonical": "SIGNATURE",
+      "class_id": 1,
+      "instances": 811,
+      "rationale": "Direct 1:1 mapping from verified signature annotations."
+    },
+    {
+      "original": "SEAL",
+      "canonical": "SEAL_OR_STAMP",
+      "class_id": 2,
+      "instances": 277,
+      "rationale": "Unified official seal/stamp class per maskrcnn.yaml."
+    },
+    {
+      "original": "STAMP",
+      "canonical": "SEAL_OR_STAMP",
+      "class_id": 2,
+      "instances": 141,
+      "rationale": "Unified official seal/stamp class per maskrcnn.yaml."
+    },
+    {
+      "original": "STAMP_OR_SEAL",
+      "canonical": "SEAL_OR_STAMP",
+      "class_id": 2,
+      "instances": 0,
+      "rationale": "0 remaining in live CSV after prior split into SEAL/STAMP; kept in map for backward compatibility."
+    },
+    {
+      "original": "LOGO",
+      "canonical": "LOGO",
+      "class_id": 3,
+      "instances": 271,
+      "rationale": "Direct 1:1 mapping from existing verified LOGO annotations (not fabricated)."
+    }
+  ]
+}

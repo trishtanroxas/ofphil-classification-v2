@@ -1,0 +1,8 @@
+{
+  "annotation_mode": "OBJECT_DETECTION_BBOX_ONLY",
+  "polygon_masks_available": 0,
+  "pixel_level_masks_available": 0,
+  "mask_type": "RECTANGULAR_BOX_DERIVED_WEAK_MASKS",
+  "box_to_mask_alignment": "100% deterministic binary rectangle derived from validated (x1, y1, x2, y2) bounding boxes",
+  "research_disclosure": "No genuine pixel-level or polygon segmentation masks exist in text_detection_annotations.csv. Mask R-CNN operates in OBJECT_DETECTION_BBOX_ONLY mode using rectangular box-derived weak masks. Reported metrics must evaluate bounding-box localization (Precision, Recall, F1, mAP@0.50) and must NOT claim validated pixel-level segmentation performance."
+}

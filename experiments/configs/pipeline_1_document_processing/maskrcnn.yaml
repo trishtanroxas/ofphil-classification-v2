@@ -15,7 +15,7 @@ box_type_to_class_id:
   LOGO: 3
 
 dataset:
-  manifest_csv: data/interim/document_processing/ground_truth_annotations/group_split_manifest_maskrcnn_corrected.csv
+  manifest_csv: experiments/reports/pipeline_1_document_processing/maskrcnn_remediation/mask_rcnn_grouped_split_manifest.csv
   held_out_test_used_for_selection: false
 
 preprocessing:

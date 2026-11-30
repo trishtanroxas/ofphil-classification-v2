@@ -1,0 +1,45 @@
+{
+  "original_manifest_rows": 475,
+  "original_manifest_valid_as_written": 0,
+  "original_manifest_resolvable_after_prefix_fix": 475,
+  "rebuilt_total_images": 586,
+  "rebuilt_unique_groups": 412,
+  "unresolved_files": [
+    "ind_f_006.png",
+    "ind_f_007.png",
+    "indigency_001.jpg",
+    "indigency_023.jpg",
+    "med_f_030.png"
+  ],
+  "total_valid_boxes": 1500,
+  "invalid_zero_area_boxes": 0,
+  "clamped_oob_boxes": 2,
+  "splits_images": {
+    "train": 394,
+    "test": 100,
+    "val": 92
+  },
+  "class_distribution_per_split": {
+    "train": {
+      "LOGO": 172,
+      "SIGNATURE": 543,
+      "SEAL_OR_STAMP": 302
+    },
+    "val": {
+      "LOGO": 42,
+      "SIGNATURE": 122,
+      "SEAL_OR_STAMP": 47
+    },
+    "test": {
+      "LOGO": 57,
+      "SIGNATURE": 146,
+      "SEAL_OR_STAMP": 69
+    }
+  },
+  "leakage_verification": {
+    "cross_split_exact_duplicates": 0,
+    "cross_split_near_duplicates_dhash_le_2": 0,
+    "cross_split_document_group_overlap": 0,
+    "cross_split_p_s_stem_overlap": 0
+  }
+}

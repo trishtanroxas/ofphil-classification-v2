@@ -1,14 +1,19 @@
-# Pipeline 3 — ML Eligibility Classification Configuration (Final Approved Architecture)
+# Pipeline 3 — Synthetic-Augmented Machine Learning Model Configuration (Consolidated Primary Experiment)
 # Active Models: CatBoost, Explainable Boosting Machine (EBM), Equal Soft Voting Ensemble (CatBoost + EBM).
 # Note: Logistic Regression is removed from the active architecture; historical LR artifacts are preserved for traceability only.
 pipeline: pipeline_3_ml_eligibility
+experiment_name: "Synthetic-Augmented Machine Learning Model"
 
 data:
   authentic_patients_csv: "data/processed/tabular/ofphil_authentic_patients.csv"
   synthetic_augmentation_csv: "data/processed/tabular/ofphil_synthetic_augmentation.csv"
+  synthetic_train_eligible_dedup_csv: "data/processed/tabular/ofphil_synthetic_train_eligible_dedup.csv"
   split_and_schema_json: "models/phase_05/phase05_split_and_schema.json"
+  training_dataset_label: "Synthetic-Augmented Training Dataset"
+  validation_dataset_label: "Authentic-Only Validation Dataset"
+  test_dataset_label: "Authentic-Only Held-Out Test Dataset"
   n_predictors: 27
-  cv_protocol: "10-Fold StratifiedGroupKFold"
+  cv_protocol: "10-Fold StratifiedGroupKFold (Strict Patient-Group Containment)"
   random_seed: 42
 
 active_models:

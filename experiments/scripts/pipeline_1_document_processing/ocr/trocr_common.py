@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import gc
 import random
+import re
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -171,12 +172,94 @@ def load_verified_ocr_crops(category: str, ocr_csv: Path, det_csv: Path) -> List
     return rows
 
 
-def split_by_document(rows: List[Dict[str, object]], seed: int = 42) -> Tuple[List[dict], List[dict], List[dict]]:
-    docs = sorted({r["file_name"] for r in rows})
-    rng = random.Random(seed); rng.shuffle(docs)
-    n_tr = max(1, int(0.70 * len(docs)))
-    n_va = max(1, int(0.15 * len(docs)))
-    tr_d, va_d, te_d = set(docs[:n_tr]), set(docs[n_tr : n_tr + n_va]), set(docs[n_tr + n_va :])
+def _parent_document_stem(file_name: str) -> str:
+    """Group physical (_p_) and scan (_s_) counterparts under the same parent document stem."""
+    return re.sub(r"_[ps]_", "_", Path(str(file_name)).stem.lower())
+
+
+def _compute_exif_dhash(img_path: Path, hash_size: int = 8) -> int:
+    with Image.open(img_path) as im:
+        im = ImageOps.exif_transpose(im).convert("L").resize((hash_size + 1, hash_size), Image.Resampling.LANCZOS)
+        arr = np.asarray(im, dtype=np.int16)
+        diff = arr[:, 1:] > arr[:, :-1]
+        bits = 0
+        for b in diff.flatten():
+            bits = (bits << 1) | int(b)
+        return bits
+
+
+def split_by_document(rows: List[Dict[str, object]], seed: int = 42, dhash_threshold: int = 2) -> Tuple[List[dict], List[dict], List[dict]]:
+    """Leakage-free 70/15/15 split using connected components of (_p_/_s_ stem, SHA-256, EXIF dHash <= 2)."""
+    import hashlib
+
+    doc_to_path: Dict[str, Path] = {}
+    for r in rows:
+        fn = str(r["file_name"])
+        if fn not in doc_to_path:
+            doc_to_path[fn] = Path(r["img_path"])
+    docs = sorted(doc_to_path.keys())
+
+    # Union-Find over unique source documents
+    parent = {d: d for d in docs}
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a: str, b: str) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            if ra < rb:
+                parent[rb] = ra
+            else:
+                parent[ra] = rb
+
+    # 1. Union by _p_/_s_ parent document stem
+    by_stem: Dict[str, str] = {}
+    for d in docs:
+        st = _parent_document_stem(d)
+        if st in by_stem:
+            union(d, by_stem[st])
+        else:
+            by_stem[st] = d
+
+    # 2. Union by exact SHA-256 and compute EXIF dHash
+    by_sha: Dict[str, str] = {}
+    dhashes: Dict[str, int] = {}
+    for d in docs:
+        p = doc_to_path[d]
+        if p.exists():
+            sha = hashlib.sha256(p.read_bytes()).hexdigest()
+            if sha in by_sha:
+                union(d, by_sha[sha])
+            else:
+                by_sha[sha] = d
+            try:
+                dhashes[d] = _compute_exif_dhash(p)
+            except Exception:
+                pass
+
+    # 3. Union by EXIF dHash <= dhash_threshold
+    dh_docs = sorted(dhashes.keys())
+    for i in range(len(dh_docs)):
+        d1 = dh_docs[i]
+        h1 = dhashes[d1]
+        for j in range(i + 1, len(dh_docs)):
+            d2 = dh_docs[j]
+            if (h1 ^ dhashes[d2]).bit_count() <= dhash_threshold:
+                union(d1, d2)
+
+    # Split connected components 70 / 15 / 15
+    comp_ids = sorted({find(d) for d in docs})
+    rng = random.Random(seed); rng.shuffle(comp_ids)
+    n_tr = max(1, int(0.70 * len(comp_ids)))
+    n_va = max(1, int(0.15 * len(comp_ids)))
+    tr_c, va_c, te_c = set(comp_ids[:n_tr]), set(comp_ids[n_tr : n_tr + n_va]), set(comp_ids[n_tr + n_va :])
+    tr_d = {d for d in docs if find(d) in tr_c}
+    va_d = {d for d in docs if find(d) in va_c}
+    te_d = {d for d in docs if find(d) in te_c}
     return (
         [r for r in rows if r["file_name"] in tr_d],
         [r for r in rows if r["file_name"] in va_d],
@@ -226,13 +309,16 @@ def run_trocr_training(cfg: Dict[str, object], category: str, smoke_test: bool =
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
+    print(f"[TrOCR {category}] Loading verified OCR crops and building leakage-free splits...", flush=True)
     rows = load_verified_ocr_crops(category, ROOT / cfg["dataset"]["ocr_csv"], ROOT / cfg["dataset"]["det_csv"])
     tr_rows, va_rows, te_rows = split_by_document(rows, seed=seed)
     if smoke_test:
         tr_rows = tr_rows[:32]
         va_rows = va_rows[:16]
+    print(f"[TrOCR {category}] Splits ready | train={len(tr_rows)} | val={len(va_rows)} | test(untouched)={len(te_rows)}", flush=True)
 
     model_id = str(cfg["model_id"])
+    print(f"[TrOCR {category}] Loading pretrained model {model_id} onto {device}...", flush=True)
     processor = TrOCRProcessor.from_pretrained(model_id, use_fast=False)
     model = VisionEncoderDecoderModel.from_pretrained(model_id).to(device)
     model.config.decoder_start_token_id = processor.tokenizer.cls_token_id
@@ -287,7 +373,8 @@ def run_trocr_training(cfg: Dict[str, object], category: str, smoke_test: bool =
         return ""
 
     va_loader = DataLoader(TrOCRCropDataset(va_rows[:128] if len(va_rows) > 128 and not smoke_test else va_rows, processor, max_len), batch_size=bs, shuffle=False)
-    log_interval = max(1, len(tr_loader) // 4)
+    log_interval = min(100, max(1, len(tr_loader) // 4))
+    print(f"[TrOCR {category}] Starting training | epochs={max_epochs} | steps/epoch={len(tr_loader)} | log_every={log_interval} steps", flush=True)
 
     for epoch in range(1, max_epochs + 1):
         t0 = time.perf_counter()
@@ -381,8 +468,10 @@ def run_trocr_training(cfg: Dict[str, object], category: str, smoke_test: bool =
         else:
             no_improve += 1
             if no_improve >= patience:
+                (out_dir / "training_history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
                 print(f"[EarlyStopping] No val_char_acc improvement for {patience} epochs. Stopping at epoch {epoch}.", flush=True)
                 break
+        (out_dir / "training_history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
 
     (out_dir / "training_history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
     return {

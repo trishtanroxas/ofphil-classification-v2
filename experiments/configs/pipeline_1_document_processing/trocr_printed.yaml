@@ -8,21 +8,21 @@ dataset:
   ocr_csv: data/interim/document_processing/ground_truth_annotations/ocr_transcription_annotations.csv
   det_csv: data/interim/document_processing/ground_truth_annotations/text_detection_annotations.csv
   box_types: [FORM_SECTION, TABLE_CELL]
-  split_by: file_name
+  split_by: parent_document_stem
   held_out_test_used_for_selection: false
 
 training:
-  epochs: 20
+  epochs: 50
   smoke_test_epochs: 1
   batch_size: 1
   grad_accum_steps: 8
-  early_stopping_patience: 5
-  learning_rate: 0.000005
-  weight_decay: 0.0001
-  warmup_ratio: 0.20
+  early_stopping_patience: 10
+  learning_rate: 0.000015
+  weight_decay: 0.01
+  warmup_ratio: 0.10
   grad_clip_norm: 1.0
   mixed_precision: true
-  max_target_len: 48
+  max_target_len: 64
   seed: 42
 
 outputs:

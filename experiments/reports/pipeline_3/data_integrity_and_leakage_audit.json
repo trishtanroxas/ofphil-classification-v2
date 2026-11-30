@@ -1,0 +1,103 @@
+{
+  "authentic_total": 119,
+  "authentic_train_dev": 95,
+  "authentic_held_out_test": 24,
+  "synthetic_total": 840,
+  "synthetic_train_eligible_dedup": 658,
+  "feature_count": 27,
+  "auth_train_vs_test_patient_overlap": 0,
+  "syn_dedup_vs_test_patient_overlap": 0,
+  "strict_containment_verified": true,
+  "fold_containment": [
+    {
+      "fold": 1,
+      "auth_train_n": 85,
+      "auth_val_n": 10,
+      "auth_train_val_patient_overlap": 0,
+      "syn_allowed_train_n": 569,
+      "syn_excluded_due_to_val_group": 89,
+      "test_patient_leakage": 0
+    },
+    {
+      "fold": 2,
+      "auth_train_n": 85,
+      "auth_val_n": 10,
+      "auth_train_val_patient_overlap": 0,
+      "syn_allowed_train_n": 608,
+      "syn_excluded_due_to_val_group": 50,
+      "test_patient_leakage": 0
+    },
+    {
+      "fold": 3,
+      "auth_train_n": 85,
+      "auth_val_n": 10,
+      "auth_train_val_patient_overlap": 0,
+      "syn_allowed_train_n": 612,
+      "syn_excluded_due_to_val_group": 46,
+      "test_patient_leakage": 0
+    },
+    {
+      "fold": 4,
+      "auth_train_n": 86,
+      "auth_val_n": 9,
+      "auth_train_val_patient_overlap": 0,
+      "syn_allowed_train_n": 597,
+      "syn_excluded_due_to_val_group": 61,
+      "test_patient_leakage": 0
+    },
+    {
+      "fold": 5,
+      "auth_train_n": 86,
+      "auth_val_n": 9,
+      "auth_train_val_patient_overlap": 0,
+      "syn_allowed_train_n": 604,
+      "syn_excluded_due_to_val_group": 54,
+      "test_patient_leakage": 0
+    },
+    {
+      "fold": 6,
+      "auth_train_n": 86,
+      "auth_val_n": 9,
+      "auth_train_val_patient_overlap": 0,
+      "syn_allowed_train_n": 585,
+      "syn_excluded_due_to_val_group": 73,
+      "test_patient_leakage": 0
+    },
+    {
+      "fold": 7,
+      "auth_train_n": 85,
+      "auth_val_n": 10,
+      "auth_train_val_patient_overlap": 0,
+      "syn_allowed_train_n": 576,
+      "syn_excluded_due_to_val_group": 82,
+      "test_patient_leakage": 0
+    },
+    {
+      "fold": 8,
+      "auth_train_n": 85,
+      "auth_val_n": 10,
+      "auth_train_val_patient_overlap": 0,
+      "syn_allowed_train_n": 587,
+      "syn_excluded_due_to_val_group": 71,
+      "test_patient_leakage": 0
+    },
+    {
+      "fold": 9,
+      "auth_train_n": 86,
+      "auth_val_n": 9,
+      "auth_train_val_patient_overlap": 0,
+      "syn_allowed_train_n": 592,
+      "syn_excluded_due_to_val_group": 66,
+      "test_patient_leakage": 0
+    },
+    {
+      "fold": 10,
+      "auth_train_n": 86,
+      "auth_val_n": 9,
+      "auth_train_val_patient_overlap": 0,
+      "syn_allowed_train_n": 597,
+      "syn_excluded_due_to_val_group": 61,
+      "test_patient_leakage": 0
+    }
+  ]
+}
