@@ -96,3 +96,8 @@ experiments/checkpoints/**/*.safetensors
 experiments/checkpoints/**/*.pdparams
 experiments/checkpoints/**/*.bin
 
+
+# Temporary secure processing & diagnostic crop artifacts
+storage/secure_processing_tmp/
+experiments/reports/pipeline_1/signature_audit/crops/
+
