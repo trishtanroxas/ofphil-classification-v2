@@ -1,0 +1,34 @@
+# Pipeline 1 — Stage 2B Handwritten TrOCR Domain-Specific Fine-Tuning (v2 Optimization)
+stage: trocr_handwritten_v2_opt
+category: handwritten
+base_model_id: microsoft/trocr-base-handwritten
+
+dataset:
+  ocr_csv: data/interim/document_processing/ground_truth_annotations/ocr_transcription_annotations.csv
+  det_csv: data/interim/document_processing/ground_truth_annotations/text_detection_annotations.csv
+  split_by: parent_document_stem
+  held_out_test_used_for_selection: false
+
+model_adaptation:
+  unfreeze_top_encoder_layers: 4   # ViT encoder layers 8..11 + layernorm
+  gradient_checkpointing: true
+  encoder_learning_rate: 0.00001
+  decoder_learning_rate: 0.00003
+
+training:
+  epochs: 10
+  early_stopping_patience: 3
+  batch_size: 1
+  grad_accum_steps: 8
+  weight_decay: 0.01
+  warmup_ratio: 0.10
+  grad_clip_norm: 1.0
+  mixed_precision: true
+  max_target_len: 96
+  gen_num_beams: 4
+  seed: 42
+  save_every_steps: 250
+
+outputs:
+  output_dir: experiments/checkpoints/pipeline_1/stage2_trocr_handwritten_v2_opt
+  report_dir: experiments/reports/pipeline_1_document_processing/trocr_handwritten_v2_opt

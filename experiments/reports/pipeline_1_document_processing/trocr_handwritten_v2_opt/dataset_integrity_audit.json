@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "train": 496,
+    "val": 85,
+    "held_out_test": 99,
+    "total": 680
+  },
+  "unique_documents": {
+    "train": 71,
+    "val": 15,
+    "held_out_test": 18
+  },
+  "doc_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "train_val_token_lengths": {
+    "max": 108,
+    "p95": 26,
+    "exceeding_64": 2,
+    "exceeding_96": 2
+  }
+}

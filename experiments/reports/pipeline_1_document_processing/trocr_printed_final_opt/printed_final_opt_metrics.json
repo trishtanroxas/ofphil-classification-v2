@@ -1,0 +1,96 @@
+{
+  "model_id": "microsoft/trocr-base-printed",
+  "val_evaluated": 200,
+  "held_out_test_untouched": 1523,
+  "best_config": "C2_native_beam4_96",
+  "target_85pct_achieved": false,
+  "metrics": {
+    "C1_baseline_greedy_64": {
+      "n_samples": 200,
+      "raw_cer": 0.1922,
+      "raw_wer": 0.3355,
+      "norm_cer": 0.1708,
+      "norm_wer": 0.2944,
+      "char_accuracy_pct": 82.92,
+      "exact_match_raw_pct": 79.0,
+      "exact_match_norm_pct": 85.0,
+      "char_substitutions": 165,
+      "char_deletions": 414,
+      "char_insertions": 14
+    },
+    "C2_native_beam4_96": {
+      "n_samples": 200,
+      "raw_cer": 0.1912,
+      "raw_wer": 0.329,
+      "norm_cer": 0.1698,
+      "norm_wer": 0.2879,
+      "char_accuracy_pct": 83.02,
+      "exact_match_raw_pct": 79.0,
+      "exact_match_norm_pct": 85.0,
+      "char_substitutions": 160,
+      "char_deletions": 419,
+      "char_insertions": 11
+    },
+    "C3_tight_pad4px_beam4_96": {
+      "n_samples": 200,
+      "raw_cer": 0.1957,
+      "raw_wer": 0.342,
+      "norm_cer": 0.174,
+      "norm_wer": 0.2987,
+      "char_accuracy_pct": 82.6,
+      "exact_match_raw_pct": 78.5,
+      "exact_match_norm_pct": 85.0,
+      "char_substitutions": 169,
+      "char_deletions": 420,
+      "char_insertions": 15
+    }
+  },
+  "top_5_worst_samples": [
+    {
+      "idx": 24,
+      "file_name": "philid_f_016.png",
+      "gt": "BLK 12 LOT 5, RIVERSIDE SUBD BAESA, QUEZON CITY METRO MANILA, 1116",
+      "C1_baseline_greedy_64": "BAKSA, QUENIAN, LISIDE SUB.",
+      "C2_native_beam4_96": "BAKSA, QUEZON, LISIDE SUB.",
+      "C3_tight_pad4px_beam4_96": "BAKSA, QUEZON, LISIDE SUB.",
+      "best_norm_cer": 0.7727
+    },
+    {
+      "idx": 51,
+      "file_name": "philid_f_036.png",
+      "gt": "123 SAMPAGUITA ST _ SAN ISIDRO, 123 CAINTA, RIZAL 1900",
+      "C1_baseline_greedy_64": "12 MINTA, RIZAL 1990 SAN ISIDRO,",
+      "C2_native_beam4_96": "CAINTA, RIZAL 1990 SAN ISIDRO.",
+      "C3_tight_pad4px_beam4_96": "CAINTA, RIAGUTA ST., SAN ISIDRO,",
+      "best_norm_cer": 0.7407
+    },
+    {
+      "idx": 137,
+      "file_name": "elec_f_020.png",
+      "gt": "PUROK 5, BRGY LUTA SUR, TAAL, BATANGAS",
+      "C1_baseline_greedy_64": "TAROL, BATANGAS LUTA SUR,",
+      "C2_native_beam4_96": "TAROL, BATANGAS LUTA SUR,",
+      "C3_tight_pad4px_beam4_96": "PUAL, BATANGAS LUTA SUR,",
+      "best_norm_cer": 0.6842
+    },
+    {
+      "idx": 101,
+      "file_name": "elec_f_001.png",
+      "gt": "PUROK 5, BRGY. LUTA SUR TAAL, BATANGAS",
+      "C1_baseline_greedy_64": "TAROL, BATANGAS LUTA SUR,",
+      "C2_native_beam4_96": "TAROL, BATANGAS LUTA SUR,",
+      "C3_tight_pad4px_beam4_96": "TAROL, BATANGAS LUTA SUR,",
+      "best_norm_cer": 0.6579
+    },
+    {
+      "idx": 72,
+      "file_name": "philid_f_051.png",
+      "gt": "123 MABINI ST , BRGY. SANTO NINO, QUEZON CITY, NCR",
+      "C1_baseline_greedy_64": "12UEMOBINTY, NCRY. SANTO NINO,",
+      "C2_native_beam4_96": "QUEZON CITY, NCRY. SANTO NINO,",
+      "C3_tight_pad4px_beam4_96": "QUEZON CITY, NCRY. SANTO NINO,",
+      "best_norm_cer": 0.64
+    }
+  ],
+  "elapsed_s": 222.82
+}

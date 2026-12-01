@@ -106,3 +106,11 @@ experiments/reports/pipeline_1/signature_audit/crops/
 experiments/checkpoints/pipeline_1/smoke_test/
 experiments/checkpoints/pipeline_1/diagnostic_improvements/
 
+# Image files (datasets, visualizations, error-analysis sheets)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+!frontend/public/**
+

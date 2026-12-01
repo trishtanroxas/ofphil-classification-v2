@@ -267,6 +267,22 @@ def split_by_document(rows: List[Dict[str, object]], seed: int = 42, dhash_thres
     )
 
 
+def _ensure_valid_rgb_pil(img: Image.Image, min_side: int = 8) -> Image.Image:
+    """Ensure PIL image is explicit 3-channel RGB and at least min_side x min_side to prevent (1, W, 3) channel-format ambiguity."""
+    if img is None:
+        raise ValueError("Received None image in TrOCR loader")
+    rgb = img.convert("RGB").copy()
+    w, h = rgb.size
+    if w <= 0 or h <= 0:
+        raise ValueError(f"Invalid empty image dimensions: ({w}, {h})")
+    if w < min_side or h < min_side:
+        nw, nh = max(w, min_side), max(h, min_side)
+        canvas = Image.new("RGB", (nw, nh), (255, 255, 255))
+        canvas.paste(rgb, (0, 0))
+        rgb = canvas
+    return rgb
+
+
 def _crop_pil(r: Dict[str, object]) -> Image.Image:
     with Image.open(r["img_path"]) as im:
         img = ImageOps.exif_transpose(im).convert("RGB")
@@ -275,7 +291,8 @@ def _crop_pil(r: Dict[str, object]) -> Image.Image:
         y1 = max(0, min(h - 1, int(r["y1"])))
         x2 = max(x1 + 1, min(w, int(r["x2"])))
         y2 = max(y1 + 1, min(h, int(r["y2"])))
-        return img.crop((x1, y1, x2, y2))
+        crop = img.crop((x1, y1, x2, y2))
+    return _ensure_valid_rgb_pil(crop)
 
 
 class TrOCRCropDataset(Dataset):
@@ -290,7 +307,7 @@ class TrOCRCropDataset(Dataset):
     def __getitem__(self, idx: int):
         r = self.rows[idx]
         img = _crop_pil(r)
-        pv = self.processor(img, return_tensors="pt").pixel_values.squeeze(0)
+        pv = self.processor(images=img, return_tensors="pt").pixel_values.squeeze(0)
         labels = self.processor.tokenizer(
             str(r["text"]), padding="max_length", max_length=self.max_target_len, truncation=True
         ).input_ids

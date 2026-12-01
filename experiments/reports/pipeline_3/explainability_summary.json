@@ -1,0 +1,129 @@
+{
+  "catboost_top10": [
+    {
+      "feature": "num__monthly_family_income",
+      "importance": 18.65867352997453
+    },
+    {
+      "feature": "cat__disability_status",
+      "importance": 16.42638085673287
+    },
+    {
+      "feature": "num__monthly_utility_expenses",
+      "importance": 10.794048256163956
+    },
+    {
+      "feature": "num__cost_of_treatment",
+      "importance": 9.584021002694653
+    },
+    {
+      "feature": "cat__employment_status",
+      "importance": 6.817894115482866
+    },
+    {
+      "feature": "num__monthly_household_obligations_expenses",
+      "importance": 6.2489044153140885
+    },
+    {
+      "feature": "cat__diagnosis_severity",
+      "importance": 4.277607175839066
+    },
+    {
+      "feature": "num__age",
+      "importance": 3.573298942737242
+    },
+    {
+      "feature": "num__household_size",
+      "importance": 3.409778179676263
+    },
+    {
+      "feature": "cat__sectoral_membership",
+      "importance": 2.174134752049419
+    }
+  ],
+  "ebm_top10": [
+    {
+      "feature": "feature_0003",
+      "importance": 1.2753324463854536
+    },
+    {
+      "feature": "feature_0005 & feature_0006",
+      "importance": 1.1923997726422044
+    },
+    {
+      "feature": "feature_0005",
+      "importance": 1.190427249744018
+    },
+    {
+      "feature": "feature_0006 & feature_0009",
+      "importance": 1.0895453834627553
+    },
+    {
+      "feature": "feature_0006",
+      "importance": 0.9102510491708227
+    },
+    {
+      "feature": "feature_0006 & feature_0026",
+      "importance": 0.8031880354879984
+    },
+    {
+      "feature": "feature_0014",
+      "importance": 0.773989290823139
+    },
+    {
+      "feature": "feature_0001",
+      "importance": 0.6909645675661894
+    },
+    {
+      "feature": "feature_0015",
+      "importance": 0.5279793986643746
+    },
+    {
+      "feature": "feature_0000",
+      "importance": 0.32397217170581705
+    }
+  ],
+  "shap_status": "COMPUTED",
+  "shap_top10": [
+    {
+      "feature": "num__monthly_family_income",
+      "mean_abs_shap": 1.1818217604105508
+    },
+    {
+      "feature": "cat__disability_status",
+      "mean_abs_shap": 1.0928623726126392
+    },
+    {
+      "feature": "num__monthly_utility_expenses",
+      "mean_abs_shap": 0.7741254078169909
+    },
+    {
+      "feature": "cat__employment_status",
+      "mean_abs_shap": 0.5368439564906168
+    },
+    {
+      "feature": "num__monthly_household_obligations_expenses",
+      "mean_abs_shap": 0.3651462669777728
+    },
+    {
+      "feature": "num__cost_of_treatment",
+      "mean_abs_shap": 0.29112022170108026
+    },
+    {
+      "feature": "cat__sectoral_membership",
+      "mean_abs_shap": 0.2573849016141649
+    },
+    {
+      "feature": "cat__diagnosis_severity",
+      "mean_abs_shap": 0.21077097781468887
+    },
+    {
+      "feature": "num__household_size",
+      "mean_abs_shap": 0.19190989231362968
+    },
+    {
+      "feature": "cat__residence_status",
+      "mean_abs_shap": 0.15510683778690518
+    }
+  ]
+}

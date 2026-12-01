@@ -33,7 +33,7 @@ YAML_CFG_PATH = PROJECT_ROOT / "experiments" / "configs" / "pipeline_1_document_
 _YCFG = yaml.safe_load(YAML_CFG_PATH.read_text(encoding="utf-8")) if YAML_CFG_PATH.exists() else {}
 GT_CSV = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations" / "text_detection_annotations.csv"
 MANIFEST_PATH = PROJECT_ROOT / _YCFG.get("dataset", {}).get("manifest_csv", "experiments/reports/pipeline_1_document_processing/maskrcnn_remediation/mask_rcnn_grouped_split_manifest.csv")
-OUT_DIR = PROJECT_ROOT / _YCFG.get("outputs", {}).get("checkpoint_dir", "experiments/checkpoints/pipeline_1/stage3_maskrcnn")
+OUT_DIR = PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage3_maskrcnn_3class"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 CLASS_MAP = {"SIGNATURE": 1, "SEAL": 2, "STAMP": 2, "STAMP_OR_SEAL": 2, "LOGO": 3}
@@ -206,7 +206,7 @@ def main():
             continue
         fn = str(mrow["file_name"]).strip()
         abs_p = PROJECT_ROOT / str(mrow["relative_path"]).strip()
-        grp = df[(df["file_name"] == fn) & (df["box_type"].isin(["SIGNATURE", "STAMP_OR_SEAL"]))]
+        grp = df[(df["file_name"] == fn) & (df["box_type"].isin(CLASS_MAP.keys()))]
         boxes = [
             {"x1": float(r["bbox_x"]), "y1": float(r["bbox_y"]), "x2": float(r["bbox_x"] + r["bbox_width"]), "y2": float(r["bbox_y"] + r["bbox_height"]), "label": CLASS_MAP[r["box_type"]]}
             for _, r in grp.iterrows()

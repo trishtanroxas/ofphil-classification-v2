@@ -1,0 +1,33 @@
+[
+  {
+    "epoch": 1,
+    "global_step": 59,
+    "train_loss": 6.8638,
+    "val_loss": 5.4463,
+    "enc_lr": 4.758064516129033e-06,
+    "dec_lr": 1.903225806451613e-05,
+    "val_metrics": {
+      "n_samples": 85,
+      "raw_cer": 0.8589,
+      "norm_cer": 0.8224,
+      "raw_wer": 0.9268,
+      "norm_wer": 0.9065,
+      "raw_char_acc_pct": 14.11,
+      "norm_char_acc_pct": 17.76,
+      "raw_exact_match_pct": 5.88,
+      "norm_exact_match_pct": 8.24,
+      "substitutions": 365,
+      "deletions": 713,
+      "insertions": 194
+    },
+    "gpu": {
+      "cuda_available": true,
+      "dedicated_vram_total_mb": 4095.5,
+      "dedicated_vram_free_mb": 0.0,
+      "pytorch_peak_allocated_mb": 5275.52,
+      "pytorch_peak_reserved_mb": 5634.0,
+      "exceeded_dedicated_vram": true
+    },
+    "elapsed_s": 2201.39
+  }
+]

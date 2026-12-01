@@ -57,16 +57,16 @@
 ### 4.1 Held-Out Test Metrics, Calibration & Confusion Matrices
 | Model | Accuracy | Macro-F1 | ROC-AUC | PR-AUC | Brier Score | ECE (10-bin) | Confusion Matrix `[[TN, FP], [FN, TP]]` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **CatBoost** | 0.7917 | 0.7822 | 0.9556 | 0.9749 | 0.0991 | 0.1812 | `[[7, 2], [3, 12]]` |
-| **EBM** | 0.9583 | 0.9545 | 0.9852 | 0.9914 | 0.0399 | 0.0743 | `[[8, 1], [0, 15]]` |
-| **Equal Soft Voting Ensemble** | 0.9167 | 0.9111 | 0.9704 | 0.9830 | 0.0599 | 0.0780 | `[[8, 1], [1, 14]]` |
+| **CatBoost** | 0.9167 | 0.9062 | 0.9926 | 0.9958 | 0.0558 | 0.0725 | `[[7, 2], [0, 15]]` |
+| **EBM** | 0.9583 | 0.9545 | 1.0000 | 1.0000 | 0.0306 | 0.0574 | `[[8, 1], [0, 15]]` |
+| **Equal Soft Voting Ensemble** | 0.9583 | 0.9545 | 0.9926 | 0.9958 | 0.0380 | 0.0606 | `[[8, 1], [0, 15]]` |
 
 ### 4.2 Held-Out Test Class-Specific Metrics (`INELIGIBLE: 9`, `ELIGIBLE: 15`)
 | Model | INELIGIBLE Precision / Recall / F1 | ELIGIBLE Precision / Recall / F1 |
 | :--- | :---: | :---: |
-| **CatBoost** | 0.7000 / 0.7778 / 0.7368 | 0.8571 / 0.8000 / 0.8276 |
+| **CatBoost** | 1.0000 / 0.7778 / 0.8750 | 0.8824 / 1.0000 / 0.9375 |
 | **EBM** | 1.0000 / 0.8889 / 0.9412 | 0.9375 / 1.0000 / 0.9677 |
-| **Equal Soft Voting Ensemble** | 0.8889 / 0.8889 / 0.8889 | 0.9333 / 0.9333 / 0.9333 |
+| **Equal Soft Voting Ensemble** | 1.0000 / 0.8889 / 0.9412 | 0.9375 / 1.0000 / 0.9677 |
 
 ---
 
