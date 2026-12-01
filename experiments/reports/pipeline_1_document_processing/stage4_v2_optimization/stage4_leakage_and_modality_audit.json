@@ -1,0 +1,102 @@
+{
+  "Stage4A": {
+    "stage": "Stage4A",
+    "original_manifest": "data\\interim\\document_processing\\ground_truth_annotations\\group_split_manifest_stage4a_id_forgery.csv",
+    "corrected_manifest": "experiments\\reports\\pipeline_1_document_processing\\stage4_v2_optimization\\stage4a_corrected_manifest_v2.csv",
+    "total_images": 443,
+    "unique_groups_v2": 318,
+    "historical_leakage": {
+      "cross_split_exact_sha256": 0,
+      "cross_split_near_dhash_le10": 93,
+      "cross_split_same_card_session": 1,
+      "total_near_dup_pairs_dhash_le10": 275
+    },
+    "v2_leakage_verification": {
+      "cross_split_group_leakage": 0,
+      "cross_split_sha256_leakage": 0,
+      "verified_zero_leakage": true
+    },
+    "modality_and_shortcut_audit": {
+      "AUTHENTIC": {
+        "count": 153,
+        "grayscale_pct": 45.75,
+        "png_pct": 0.0,
+        "jpg_jpeg_pct": 100.0,
+        "has_exif_pct": 52.94,
+        "median_width": 2296,
+        "median_height": 4000
+      },
+      "SYNTHETIC_MANIPULATED": {
+        "count": 290,
+        "grayscale_pct": 0.0,
+        "png_pct": 97.24,
+        "jpg_jpeg_pct": 2.76,
+        "has_exif_pct": 0.0,
+        "median_width": 1536,
+        "median_height": 1024
+      }
+    },
+    "v2_split_class_distribution": {
+      "AUTHENTIC": {
+        "test": 26,
+        "train": 102,
+        "val": 25
+      },
+      "SYNTHETIC_MANIPULATED": {
+        "test": 48,
+        "train": 193,
+        "val": 49
+      }
+    }
+  },
+  "Stage4B": {
+    "stage": "Stage4B",
+    "original_manifest": "data\\interim\\document_processing\\ground_truth_annotations\\group_split_manifest_stage4b_corrected.csv",
+    "corrected_manifest": "experiments\\reports\\pipeline_1_document_processing\\stage4_v2_optimization\\stage4b_corrected_manifest_v2.csv",
+    "total_images": 670,
+    "unique_groups_v2": 323,
+    "historical_leakage": {
+      "cross_split_exact_sha256": 0,
+      "cross_split_near_dhash_le10": 732,
+      "cross_split_same_card_session": 0,
+      "total_near_dup_pairs_dhash_le10": 1573
+    },
+    "v2_leakage_verification": {
+      "cross_split_group_leakage": 0,
+      "cross_split_sha256_leakage": 0,
+      "verified_zero_leakage": true
+    },
+    "modality_and_shortcut_audit": {
+      "AUTHENTIC": {
+        "count": 299,
+        "grayscale_pct": 45.82,
+        "png_pct": 0.0,
+        "jpg_jpeg_pct": 100.0,
+        "has_exif_pct": 49.5,
+        "median_width": 2296,
+        "median_height": 4000
+      },
+      "SYNTHETIC_MANIPULATED": {
+        "count": 371,
+        "grayscale_pct": 2.43,
+        "png_pct": 21.83,
+        "jpg_jpeg_pct": 78.17,
+        "has_exif_pct": 0.0,
+        "median_width": 864,
+        "median_height": 1333
+      }
+    },
+    "v2_split_class_distribution": {
+      "AUTHENTIC": {
+        "test": 50,
+        "train": 199,
+        "val": 50
+      },
+      "SYNTHETIC_MANIPULATED": {
+        "test": 42,
+        "train": 286,
+        "val": 43
+      }
+    }
+  }
+}

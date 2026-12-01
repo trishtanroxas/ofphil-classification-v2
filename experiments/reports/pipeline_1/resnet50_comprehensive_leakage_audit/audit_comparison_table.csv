@@ -1,0 +1,16 @@
+Audit Criterion,Candidate 5,Candidate 6
+Total images,824,824
+Training images,582,577
+Validation images,127,124
+Testing images,115,123
+Exact cross-split duplicates (SHA-256),0,0
+Near-duplicate pairs (EXIF dHash <= 2),0,15
+Suspected near-duplicate pairs (EXIF dHash 3-6),199,177
+Confirmed source-document leakage (pairs / unique imgs),2 pairs / 3 imgs,15 pairs / 20 imgs
+Cross-split group overlap,0,0
+Augmentation leakage,None (online train-only),None (online train-only)
+Invalid file paths,824,824
+YAML configuration pointer,Present (resnet50_candidate5_seed505.yaml),Missing
+Checkpoint contamination,Contaminated (trained on leaky split),Contaminated (76 val & 89 test in C5 train)
+Independent evaluation validity,Invalid,Invalid with existing C5 checkpoint
+Retraining required,Yes,Yes (after fixing invalid paths & YAML)

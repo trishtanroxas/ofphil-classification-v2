@@ -1,0 +1,10 @@
+Pipeline,Model,Task,Eval Split,Primary Metric,Status
+P1 — Stage 1,ResNet-50 (Cand 5),5-Class Doc Classification,Val (Cand 5),98.43% Acc / 0.9506 Macro F1,VALIDATED (Cand 6 leak-free ready)
+P1 — Stage 2,TrOCR Printed (Zero-Shot),Printed OCR,Val (n=200),83.02% CharAcc / 85.0% NormExact,VALIDATED (No Fine-Tuning)
+P1 — Stage 2,TrOCR Handwritten (Zero-Shot),Handwritten OCR,Val (n=85),26.81% CharAcc / 0.7319 NormCER,BASELINE + Manual Review
+P1 — Stage 4A,EfficientNetV2-S (Minority Exp),ID Forgery (Binary),Untouched Test (n=66),98.48% Acc / 0.9831 Macro F1,VALIDATED (Modality confound noted)
+P1 — Stage 4B,EfficientNetV2-S,Doc Manipulation (Binary),Untouched Test (n=100),100.00% Acc / 1.0 Macro F1,VALIDATED
+P1 — Stage 4C,Siamese Signature,Signature Verification,N/A,NOT EVALUATED,BLOCKED (Manual-review fallback)
+P2 — Interview,Qwen3-4B (Ollama q4_K_M),Structured Interview,Stratified Synthetic (n=27),100% JSON / 96.3% Relevance,VALIDATED (Inference-Only)
+P3 — Eligibility,EBM & Equal Soft-Voting,Charity Eligibility,Untouched Auth Test (n=24),95.83% Acc / 0.9545 Macro F1,VALIDATED (10-Fold StratifiedGroupKFold)
+Security & E2E,Backend Security Suite,RBAC/PII/Integrity/Fallback,Live Pytest,20 / 20 Tests Passed (100%),VERIFIED

@@ -1,0 +1,361 @@
+{
+  "candidate_5": {
+    "name": "Candidate 5",
+    "manifest_path": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\interim\\document_processing\\ground_truth_annotations\\group_split_manifest_resnet50_candidate5_seed505_dhash2.csv",
+    "total_images": 824,
+    "split_counts": {
+      "train": 582,
+      "test": 115,
+      "val": 127
+    },
+    "class_distribution": {
+      "train": {
+        "certificate_of_indigency": 115,
+        "electricity_bill": 97,
+        "government_id": 260,
+        "medical_certificate": 19,
+        "water_bill": 91
+      },
+      "test": {
+        "certificate_of_indigency": 17,
+        "electricity_bill": 22,
+        "government_id": 53,
+        "medical_certificate": 4,
+        "water_bill": 19
+      },
+      "val": {
+        "certificate_of_indigency": 28,
+        "electricity_bill": 19,
+        "government_id": 58,
+        "medical_certificate": 4,
+        "water_bill": 18
+      }
+    },
+    "invalid_path_count": 824,
+    "invalid_paths_sample": [
+      {
+        "row_idx": 0,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/authentic/certificate_of_indigency/ind_p_018.jpeg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\authentic\\certificate_of_indigency\\ind_p_018.jpeg"
+      },
+      {
+        "row_idx": 1,
+        "split": "test",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_040.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_040.jpg"
+      },
+      {
+        "row_idx": 2,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_023.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_023.jpg"
+      },
+      {
+        "row_idx": 3,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/authentic/certificate_of_indigency/ind_p_020.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\authentic\\certificate_of_indigency\\ind_p_020.jpg"
+      },
+      {
+        "row_idx": 4,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_028.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_028.jpg"
+      },
+      {
+        "row_idx": 5,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_008.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_008.jpg"
+      },
+      {
+        "row_idx": 6,
+        "split": "val",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_011.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_011.jpg"
+      },
+      {
+        "row_idx": 7,
+        "split": "val",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_077.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_077.jpg"
+      },
+      {
+        "row_idx": 8,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_016.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_016.jpg"
+      },
+      {
+        "row_idx": 9,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_047.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_047.jpg"
+      }
+    ],
+    "stale_supporting_docu_count": 824,
+    "cross_split_group_overlap_count": 0,
+    "cross_split_filename_overlap_count": 0,
+    "exact_cross_split_duplicates": 0,
+    "exif_dhash_le2_pairs": 0,
+    "raw_dhash_le2_pairs": 0,
+    "exif_dhash_3to6_pairs": 199,
+    "exif_phash_le4_pairs": 80,
+    "rot_flip_dhash_le2_pairs": 2,
+    "confirmed_leakage_pairs": 2,
+    "confirmed_leakage_unique_images": 3,
+    "aug_named_files_count": 0,
+    "modality_by_class": {
+      "certificate_of_indigency": {
+        "ext:.jpeg": 16,
+        "has_camera_exif:True": 60,
+        "ext:.jpg": 144,
+        "has_camera_exif:False": 100
+      },
+      "electricity_bill": {
+        "ext:.jpg": 95,
+        "has_camera_exif:True": 38,
+        "has_camera_exif:False": 100,
+        "ext:.png": 40,
+        "ext:.jpeg": 3
+      },
+      "government_id": {
+        "ext:.png": 281,
+        "has_camera_exif:False": 290,
+        "ext:.jpg": 73,
+        "has_camera_exif:True": 81,
+        "ext:.jpeg": 17
+      },
+      "medical_certificate": {
+        "ext:.jpg": 22,
+        "has_camera_exif:True": 27,
+        "ext:.jpeg": 5
+      },
+      "water_bill": {
+        "ext:.jpg": 124,
+        "has_camera_exif:True": 28,
+        "has_camera_exif:False": 100,
+        "ext:.jpeg": 4
+      }
+    }
+  },
+  "candidate_6": {
+    "name": "Candidate 6",
+    "manifest_path": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\interim\\document_processing\\ground_truth_annotations\\group_split_manifest_resnet50_candidate6_exif_dhash2_seed606.csv",
+    "total_images": 824,
+    "split_counts": {
+      "train": 577,
+      "val": 124,
+      "test": 123
+    },
+    "class_distribution": {
+      "train": {
+        "certificate_of_indigency": 112,
+        "electricity_bill": 96,
+        "government_id": 260,
+        "medical_certificate": 19,
+        "water_bill": 90
+      },
+      "val": {
+        "certificate_of_indigency": 24,
+        "electricity_bill": 21,
+        "government_id": 56,
+        "medical_certificate": 4,
+        "water_bill": 19
+      },
+      "test": {
+        "certificate_of_indigency": 24,
+        "electricity_bill": 21,
+        "government_id": 55,
+        "medical_certificate": 4,
+        "water_bill": 19
+      }
+    },
+    "invalid_path_count": 824,
+    "invalid_paths_sample": [
+      {
+        "row_idx": 0,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/authentic/certificate_of_indigency/ind_p_018.jpeg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\authentic\\certificate_of_indigency\\ind_p_018.jpeg"
+      },
+      {
+        "row_idx": 1,
+        "split": "val",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_040.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_040.jpg"
+      },
+      {
+        "row_idx": 2,
+        "split": "val",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_023.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_023.jpg"
+      },
+      {
+        "row_idx": 3,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/authentic/certificate_of_indigency/ind_p_020.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\authentic\\certificate_of_indigency\\ind_p_020.jpg"
+      },
+      {
+        "row_idx": 4,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_028.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_028.jpg"
+      },
+      {
+        "row_idx": 5,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_008.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_008.jpg"
+      },
+      {
+        "row_idx": 6,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_011.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_011.jpg"
+      },
+      {
+        "row_idx": 7,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_077.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_077.jpg"
+      },
+      {
+        "row_idx": 8,
+        "split": "test",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_016.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_016.jpg"
+      },
+      {
+        "row_idx": 9,
+        "split": "train",
+        "document_category": "certificate_of_indigency",
+        "relative_path": "data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_047.jpg",
+        "resolved_alt": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\raw\\supporting document\\physical\\fake\\certificate_of_indigency\\ind_f_047.jpg"
+      }
+    ],
+    "stale_supporting_docu_count": 824,
+    "cross_split_group_overlap_count": 0,
+    "cross_split_filename_overlap_count": 0,
+    "exact_cross_split_duplicates": 0,
+    "exif_dhash_le2_pairs": 15,
+    "raw_dhash_le2_pairs": 15,
+    "exif_dhash_3to6_pairs": 177,
+    "exif_phash_le4_pairs": 62,
+    "rot_flip_dhash_le2_pairs": 0,
+    "confirmed_leakage_pairs": 15,
+    "confirmed_leakage_unique_images": 20,
+    "aug_named_files_count": 0,
+    "modality_by_class": {
+      "certificate_of_indigency": {
+        "ext:.jpeg": 16,
+        "has_camera_exif:True": 60,
+        "ext:.jpg": 144,
+        "has_camera_exif:False": 100
+      },
+      "electricity_bill": {
+        "ext:.jpg": 95,
+        "has_camera_exif:True": 38,
+        "has_camera_exif:False": 100,
+        "ext:.png": 40,
+        "ext:.jpeg": 3
+      },
+      "government_id": {
+        "ext:.png": 281,
+        "has_camera_exif:False": 290,
+        "ext:.jpg": 73,
+        "has_camera_exif:True": 81,
+        "ext:.jpeg": 17
+      },
+      "medical_certificate": {
+        "ext:.jpg": 22,
+        "has_camera_exif:True": 27,
+        "ext:.jpeg": 5
+      },
+      "water_bill": {
+        "ext:.jpg": 124,
+        "has_camera_exif:True": 28,
+        "has_camera_exif:False": 100,
+        "ext:.jpeg": 4
+      }
+    }
+  },
+  "yaml_configs_found": [
+    "forensic_preprocessing.yaml",
+    "maskrcnn.yaml",
+    "maskrcnn_10epoch_finetune.yaml",
+    "paddleocr_detection.yaml",
+    "paddleocr_recognition.yaml",
+    "resnet50.yaml",
+    "resnet50_candidate5_seed505.yaml",
+    "stage4a_efficientnetv2s_id.yaml",
+    "stage4a_efficientnetv2s_id_minority_exp.yaml",
+    "stage4b_efficientnetv2s_documents.yaml",
+    "stage4b_expA_aug_class_weight.yaml",
+    "stage4b_expB_aug_oversample.yaml",
+    "stage6_evidence_weights.yaml",
+    "trocr_handwritten.yaml",
+    "trocr_handwritten_v2.yaml",
+    "trocr_handwritten_v2_opt.yaml",
+    "trocr_printed.yaml"
+  ],
+  "candidate6_yaml_exists": false,
+  "checkpoint_verification": {
+    "path": "c:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\experiments\\checkpoints\\pipeline_1\\stage1_resnet50_candidate5\\best_model.pth",
+    "sha256": "f0c334c05338b3cefd1cc0dd295ec67de5d3a3a5b6be124a028df98d780bff9c",
+    "matches_validation_metrics_sha256": true,
+    "keys": [
+      "model_state_dict",
+      "classes",
+      "epoch",
+      "val_macro_f1",
+      "seed"
+    ],
+    "epoch": 6,
+    "val_macro_f1": 0.9408,
+    "seed": 505,
+    "classes": [
+      "certificate_of_indigency",
+      "electricity_bill",
+      "government_id",
+      "medical_certificate",
+      "water_bill"
+    ]
+  },
+  "validation_metrics_json": {
+    "best_epoch": 6,
+    "val_accuracy": 0.9843,
+    "val_macro_f1": 0.9408,
+    "val_loss": 0.0685
+  },
+  "checkpoint_contamination": {
+    "c6_val_total": 124,
+    "c6_val_exposed_to_c5_train": 76,
+    "c6_val_exposed_to_c5_val": 25,
+    "c6_test_total": 123,
+    "c6_test_exposed_to_c5_train": 89,
+    "c6_test_exposed_to_c5_val": 17,
+    "total_contaminated_c6_eval_images": 207
+  }
+}

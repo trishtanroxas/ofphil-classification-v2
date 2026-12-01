@@ -114,3 +114,11 @@ experiments/checkpoints/pipeline_1/diagnostic_improvements/
 *.bmp
 !frontend/public/**
 
+# Large model weights, YOLO run outputs, and heavy notebook HTML exports
+*.pt
+*.pth
+*.onnx
+experiments/runs/
+experiments/stage3_yolo11n/
+experiments/notebooks/defense_final/*.html
+
