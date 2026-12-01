@@ -1,0 +1,47 @@
+{
+  "task_a_relevance.csv": {
+    "rows": 1000,
+    "empty_responses": 0,
+    "splits": {
+      "train": 714,
+      "val": 144,
+      "test": 142
+    },
+    "languages": {
+      "Filipino": 337,
+      "English": 333,
+      "Taglish": 330
+    },
+    "email_pii_hits": 0
+  },
+  "task_b_categorization.csv": {
+    "rows": 1000,
+    "empty_responses": 0,
+    "splits": {
+      "train": 714,
+      "val": 144,
+      "test": 142
+    },
+    "languages": {
+      "Filipino": 337,
+      "English": 333,
+      "Taglish": 330
+    },
+    "email_pii_hits": 0
+  },
+  "task_d_extraction.csv": {
+    "rows": 2890,
+    "empty_responses": 0,
+    "splits": {
+      "train": 2058,
+      "val": 458,
+      "test": 374
+    },
+    "languages": {
+      "Filipino": 983,
+      "English": 973,
+      "Taglish": 934
+    },
+    "email_pii_hits": 0
+  }
+}

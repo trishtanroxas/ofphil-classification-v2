@@ -1,0 +1,38 @@
+{
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "split": "val",
+  "n": 144,
+  "threshold": 0.35,
+  "accuracy": 0.4097,
+  "balanced_accuracy": 0.4097,
+  "macro_f1": 0.2906,
+  "roc_auc": null,
+  "confusion_matrix": [
+    [
+      0,
+      0
+    ],
+    [
+      85,
+      59
+    ]
+  ],
+  "avg_latency_ms": 4.57,
+  "per_language": {
+    "English": {
+      "n": 55,
+      "accuracy": 0.4727,
+      "macro_f1": 0.321
+    },
+    "Filipino": {
+      "n": 36,
+      "accuracy": 0.0556,
+      "macro_f1": 0.0526
+    },
+    "Taglish": {
+      "n": 53,
+      "accuracy": 0.5849,
+      "macro_f1": 0.369
+    }
+  }
+}

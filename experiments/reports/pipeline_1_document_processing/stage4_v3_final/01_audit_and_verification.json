@@ -1,0 +1,171 @@
+{
+  "v2_prediction_verification": {
+    "stage4a": {
+      "n_test": 74,
+      "pos": 48,
+      "neg": 26,
+      "models": {
+        "prob_expB": {
+          "accuracy": 0.9459,
+          "balanced_accuracy": 0.9319,
+          "precision": 0.94,
+          "recall": 0.9792,
+          "f1": 0.9592,
+          "macro_f1": 0.9396,
+          "roc_auc": 0.9944,
+          "pr_auc": 0.9971,
+          "mcc": 0.8809,
+          "brier": 0.0365,
+          "tp": 47,
+          "tn": 23,
+          "fp": 3,
+          "fn": 1
+        },
+        "prob_expC": {
+          "accuracy": 0.9324,
+          "balanced_accuracy": 0.9038,
+          "precision": 0.9057,
+          "recall": 1.0,
+          "f1": 0.9505,
+          "macro_f1": 0.9221,
+          "roc_auc": 0.9736,
+          "pr_auc": 0.9831,
+          "mcc": 0.8553,
+          "brier": 0.0782,
+          "tp": 48,
+          "tn": 21,
+          "fp": 5,
+          "fn": 0
+        }
+      }
+    },
+    "stage4b": {
+      "n_test": 92,
+      "pos": 42,
+      "neg": 50,
+      "models": {
+        "prob_expB": {
+          "accuracy": 0.8261,
+          "balanced_accuracy": 0.8095,
+          "precision": 1.0,
+          "recall": 0.619,
+          "f1": 0.7647,
+          "macro_f1": 0.8134,
+          "roc_auc": 0.9938,
+          "pr_auc": 0.9923,
+          "mcc": 0.6848,
+          "brier": 0.1041,
+          "tp": 26,
+          "tn": 50,
+          "fp": 0,
+          "fn": 16
+        },
+        "prob_expC": {
+          "accuracy": 0.837,
+          "balanced_accuracy": 0.8233,
+          "precision": 0.9655,
+          "recall": 0.6667,
+          "f1": 0.7887,
+          "macro_f1": 0.828,
+          "roc_auc": 0.9857,
+          "pr_auc": 0.9818,
+          "mcc": 0.6933,
+          "brier": 0.1049,
+          "tp": 28,
+          "tn": 49,
+          "fp": 1,
+          "fn": 14
+        }
+      },
+      "expC_false_negatives": {
+        "count": 14,
+        "prob_min": 0.3406,
+        "prob_median": 0.4461,
+        "prob_max": 0.4952,
+        "grayscale_count": 0,
+        "filenames": [
+          "med_f_024.jpg",
+          "ind_f_059.jpg",
+          "ind_f_071.jpg",
+          "ind_f_081.jpg",
+          "ind_f_082.jpg",
+          "ind_f_016.jpg",
+          "ind_f_026.jpg",
+          "ind_f_027.jpg",
+          "ind_f_037.jpg",
+          "ind_f_038.jpg",
+          "ind_f_048.jpg",
+          "ind_f_049.jpg",
+          "ind_f_015.jpg",
+          "ind_f_070.jpg"
+        ]
+      }
+    }
+  },
+  "data_audit": {
+    "Stage4A": {
+      "stage": "Stage4A",
+      "manifest": "experiments\\reports\\pipeline_1_document_processing\\stage4_v2_optimization\\stage4a_corrected_manifest_v2.csv",
+      "total_images": 443,
+      "unique_groups": 318,
+      "invalid_images": [],
+      "class_counts": {
+        "AUTHENTIC_0": 153,
+        "MANIPULATED_1": 290
+      },
+      "split_class_distribution": {
+        "0": {
+          "test": 26,
+          "train": 102,
+          "val": 25
+        },
+        "1": {
+          "test": 48,
+          "train": 193,
+          "val": 49
+        }
+      },
+      "leakage_checks": {
+        "cross_split_exact_sha256": 0,
+        "cross_split_group_id": 0,
+        "cross_split_dhash_le4": 0,
+        "cross_split_dhash_le10": 11,
+        "cross_split_phash_le4": 0,
+        "cross_split_rot_flip_dhash_le4": 0,
+        "unresolved_suspected_dhash_5_to_10_count": 11
+      }
+    },
+    "Stage4B": {
+      "stage": "Stage4B",
+      "manifest": "experiments\\reports\\pipeline_1_document_processing\\stage4_v2_optimization\\stage4b_corrected_manifest_v2.csv",
+      "total_images": 670,
+      "unique_groups": 323,
+      "invalid_images": [],
+      "class_counts": {
+        "AUTHENTIC_0": 299,
+        "MANIPULATED_1": 371
+      },
+      "split_class_distribution": {
+        "0": {
+          "test": 50,
+          "train": 199,
+          "val": 50
+        },
+        "1": {
+          "test": 42,
+          "train": 286,
+          "val": 43
+        }
+      },
+      "leakage_checks": {
+        "cross_split_exact_sha256": 0,
+        "cross_split_group_id": 0,
+        "cross_split_dhash_le4": 0,
+        "cross_split_dhash_le10": 31,
+        "cross_split_phash_le4": 17,
+        "cross_split_rot_flip_dhash_le4": 3,
+        "unresolved_suspected_dhash_5_to_10_count": 31
+      }
+    }
+  }
+}

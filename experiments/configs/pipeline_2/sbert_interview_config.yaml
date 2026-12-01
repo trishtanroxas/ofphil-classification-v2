@@ -1,0 +1,48 @@
+# Pipeline 2 — SBERT Pre-Interview & Post-Interview Configuration
+pipeline: pipeline_2_sbert_interview
+model_name: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+shared_encoder_for_pre_and_post: true
+supported_languages: [English, Filipino, Taglish]
+
+dataset:
+  source_benchmark_v2: data/processed/pipeline_2_interview_llm/interview_qna_benchmark_v2.csv
+  output_dir: data/processed/pipeline_2_sbert
+  grouping_key: template_family_id
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  seed: 42
+  held_out_test_used_for_tuning: false
+
+thresholds:
+  relevance_cosine_min: 0.35
+  category_cosine_min: 0.40
+  consistency_cosine_min: 0.65
+  numerical_relative_diff_tolerance: 0.15
+
+consistency_labels:
+  - CONSISTENT
+  - CONTRADICTORY
+  - NUMERICAL_DISCREPANCY
+  - INCOMPLETE
+  - AMBIGUOUS
+  - UPDATED_INFORMATION
+  - NOT_COMPARABLE
+
+training:
+  epochs: 5
+  batch_size: 8
+  learning_rate: 0.00002
+  max_seq_length: 128
+  weight_decay: 0.01
+  early_stopping_patience: 2
+  mixed_precision: true
+  loss: CosineSimilarityLoss
+  seed: 42
+  device_preference: auto  # cuda (RTX 3050 4GB) with automatic CPU fallback
+
+outputs:
+  checkpoint_dir: experiments/checkpoints/pipeline_2/sbert_multilingual_minilm
+  report_dir: experiments/reports/pipeline_2/sbert
+  figures_dir: experiments/reports/pipeline_2/sbert/figures
