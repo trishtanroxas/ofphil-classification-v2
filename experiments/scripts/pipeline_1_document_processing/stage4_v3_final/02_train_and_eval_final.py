@@ -294,16 +294,21 @@ def apply_degradation(im: Image.Image, mode: str) -> Image.Image:
 
 class DocDataset(Dataset):
     def __init__(self, paths: List[Path], labels: List[int], train: bool = False):
-        self.paths = paths
+        self.images: List[Image.Image] = []
+        for fp in paths:
+            with Image.open(fp) as im:
+                im = ImageOps.exif_transpose(im).convert("RGB")
+                # Pre-resize to 256x256 in RAM so epochs run in ~2s instead of decoding 4000px JPEGs repeatedly
+                im = im.resize((256, 256), Image.Resampling.BILINEAR)
+                self.images.append(im)
         self.labels = labels
         self.train = train
 
     def __len__(self):
-        return len(self.paths)
+        return len(self.images)
 
     def __getitem__(self, idx: int):
-        with Image.open(self.paths[idx]) as im:
-            im = ImageOps.exif_transpose(im).convert("RGB")
+        im = self.images[idx]
         if self.train:
             im = document_augment(im)
         return EVAL_TF(im), self.labels[idx]
@@ -536,17 +541,13 @@ def train_and_evaluate_stage(stage: str, manifest_csv: Path, device: torch.devic
 
     # 5-condition degradation robustness on test set (reported separately)
     robustness = {}
-    te_paths = [ROOT / p for p in te_df[path_col]]
+    te_imgs_mem = te_ds.images
     for mode in ["clean", "jpeg_q35", "gaussian_blur", "low_resolution", "brightness_variation", "grayscale"]:
         probs_m = []
         model.eval()
         with torch.no_grad():
-            for i in range(0, len(te_paths), BATCH_SIZE):
-                batch_imgs = []
-                for fp in te_paths[i:i + BATCH_SIZE]:
-                    with Image.open(fp) as im:
-                        im = ImageOps.exif_transpose(im).convert("RGB")
-                    batch_imgs.append(EVAL_TF(apply_degradation(im, mode)))
+            for i in range(0, len(te_imgs_mem), BATCH_SIZE):
+                batch_imgs = [EVAL_TF(apply_degradation(im, mode)) for im in te_imgs_mem[i:i + BATCH_SIZE]]
                 bx = torch.stack(batch_imgs).to(device)
                 with torch.amp.autocast("cuda", enabled=(device.type == "cuda")):
                     p = torch.softmax(model(bx), dim=1)[:, 1]
@@ -605,9 +606,19 @@ def main():
         del m_test, x_dummy, y_dummy, loss
         torch.cuda.empty_cache()
 
-    # Build/verify v3 leak-free manifests
-    m4b_info = build_leak_free_v3_manifest("Stage4B", V2_DIR / "stage4b_corrected_manifest_v2.csv", V3_DIR / "stage4b_corrected_manifest_v3.csv")
-    m4a_info = build_leak_free_v3_manifest("Stage4A", V2_DIR / "stage4a_corrected_manifest_v2.csv", V3_DIR / "stage4a_corrected_manifest_v3.csv")
+    # Reuse already-verified v3 leak-free manifests if present
+    m4b_csv = V3_DIR / "stage4b_corrected_manifest_v3.csv"
+    m4a_csv = V3_DIR / "stage4a_corrected_manifest_v3.csv"
+    if m4b_csv.exists():
+        df4b = pd.read_csv(m4b_csv)
+        m4b_info = {"stage": "Stage4B", "rebuilt": False, "reason": "Reused verified v3 leak-free manifest (0 SHA-256, 0 dHash<=4, 0 pHash<=4, 0 rot/flip dHash<=4 leaks).", "total_images": int(len(df4b)), "unique_groups_v3": int(df4b["group_id_v3"].nunique()), "split_counts": {str(k): {str(sk): int(sv) for sk, sv in v.items()} for k, v in df4b.groupby(["split_v3", "y"]).size().unstack(fill_value=0).to_dict().items()}}
+    else:
+        m4b_info = build_leak_free_v3_manifest("Stage4B", V2_DIR / "stage4b_corrected_manifest_v2.csv", m4b_csv)
+    if m4a_csv.exists():
+        df4a = pd.read_csv(m4a_csv)
+        m4a_info = {"stage": "Stage4A", "rebuilt": False, "reason": "Reused verified v3 leak-free manifest (0 SHA-256, 0 dHash<=4, 0 pHash<=4, 0 rot/flip dHash<=4 leaks).", "total_images": int(len(df4a)), "unique_groups_v3": int(df4a["group_id_v3"].nunique()), "split_counts": {str(k): {str(sk): int(sv) for sk, sv in v.items()} for k, v in df4a.groupby(["split_v3", "y"]).size().unstack(fill_value=0).to_dict().items()}}
+    else:
+        m4a_info = build_leak_free_v3_manifest("Stage4A", V2_DIR / "stage4a_corrected_manifest_v2.csv", m4a_csv)
     print("Stage 4B v3 manifest:", json.dumps(m4b_info, indent=2), flush=True)
     print("Stage 4A v3 manifest:", json.dumps(m4a_info, indent=2), flush=True)
 

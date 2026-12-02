@@ -1,0 +1,4 @@
+Partition,Authentic Patients,Share of Authentic (%),Synthetic Augmentation Used
+Authentic Development (10-Fold StratifiedGroupKFold),95,79.8,688 consumed (658 dedup) — Train Folds Only
+Authentic Held-Out Test (Strictly Untouched),24,20.2,0 (100% Authentic-Only)
+Total Unique Adjudicated Authentic Cohort,119,100.0,Never counted as independent patients

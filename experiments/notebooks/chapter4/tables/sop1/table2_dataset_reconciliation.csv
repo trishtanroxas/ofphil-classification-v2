@@ -1,0 +1,9 @@
+Stage,Record Count,Records Removed,Partition / Role,Reason / Filtering Rule
+1. Original Raw Tabular Dataset,1000,0,Raw Source (160 Authentic + 840 Synthetic),"Immutable raw source (charity-patient.csv, 71 columns)"
+2. Quarantine Unadjudicated / Pending,990,10,Adjudicated Records (150 Authentic + 840 Synthetic),Excluded 10 authentic rows with status = PENDING (missing eligibility target)
+3a. Separate Synthetic Augmentation Pool,150,840,Authentic Adjudicated Only,Separated 840 synthetic records (data_source == SYNTHETIC) to prevent evaluation bias/leakage
+3b. Authentic Patient-Level Deduplication,119,31,Unique Adjudicated Authentic Patients,Removed 31 duplicate/repeat-visit authentic rows (5 exact + 26 repeat patient_group_id)
+4a. Authentic Development Split (80%),95,24,10-Fold StratifiedGroupKFold CV,Patient-disjoint 80/20 split; 24 authentic patients held out untouched for final test
+4b. Authentic Held-Out Test Split (20%),24,0,Untouched Final Test Cohort,Strictly isolated authentic patients (0 overlap with train or synthetic pool)
+5a. Synthetic Pool — Exclude Test-Patient Clones,688,152,Training-Eligible Synthetic (Consumed by Final CatBoost & EBM),Excluded 152 synthetic rows whose parent patient_group_id belongs to the 24 held-out test patients
+5b. Synthetic Pool — Post-Audit Exact Deduplication,658,30,Deduplicated Training-Eligible Synthetic Audit Artifact,30 exact full-row duplicates identified in audit; 658 unique synthetic rows saved

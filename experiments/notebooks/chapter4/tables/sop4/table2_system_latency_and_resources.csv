@@ -1,0 +1,5 @@
+Component,Measured Latency (ms),Hardware
+Stage 4A — ID Forgery (EfficientNetV2-S),79.11,RTX 3050 4GB
+Stage 4B — Doc Manipulation (EfficientNetV2-S),78.65,RTX 3050 4GB
+Stage 3 — Mask R-CNN (3-Class),276.9,RTX 3050 4GB
+Pipeline 2 — Qwen3-4B (Ollama q4_K_M),11965.0,RTX 3050 4GB (Local Ollama)

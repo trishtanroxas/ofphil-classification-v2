@@ -1,0 +1,4 @@
+Model,Accuracy,Precision,Recall,F1-Score,Macro F1,ROC-AUC,Brier Score,"CM [[TN,FP],[FN,TP]]"
+CatBoost,0.9167,0.8824,1.0,0.9375,0.9062,0.9926,0.0558,"[[7, 2], [0, 15]]"
+EBM,0.9583,0.9375,1.0,0.9677,0.9545,1.0,0.0315,"[[8, 1], [0, 15]]"
+Equal Soft Voting Ensemble (CatBoost + EBM),0.9583,0.9375,1.0,0.9677,0.9545,1.0,0.0389,"[[8, 1], [0, 15]]"

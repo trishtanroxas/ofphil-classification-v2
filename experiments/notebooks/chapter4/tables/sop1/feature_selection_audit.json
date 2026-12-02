@@ -1,0 +1,40 @@
+{
+  "total_collected_variables": 73,
+  "total_actual_predictive_features": 27,
+  "total_supporting_variables": 9,
+  "total_excluded_variables": 35,
+  "target_variables": [
+    "eligibility",
+    "target"
+  ],
+  "final_predictive_feature_names": [
+    "age",
+    "household_size",
+    "number_of_dependents",
+    "monthly_family_income",
+    "monthly_household_obligations_expenses",
+    "monthly_utility_expenses",
+    "cost_of_treatment",
+    "sex",
+    "marital_status",
+    "employment_status",
+    "residence_status",
+    "educational_attainment",
+    "housing_condition",
+    "sectoral_membership",
+    "disability_status",
+    "diagnosis_severity",
+    "type_of_treatment_surgery",
+    "laterality",
+    "patient_clinical_type",
+    "assistance_type",
+    "certificate_of_indigency",
+    "proof_of_income_employment",
+    "government_id",
+    "utility_bill_document",
+    "referral_letter",
+    "philhealth_document",
+    "medical_record_diagnosis_treatment_plan"
+  ],
+  "model_consistency_flag": "All 4 trained Phase 05 models (LR, CatBoost, EBM, Soft-Voting) consume the exact same 27 features. 'sex' is flagged as non-essential under official eligibility criteria; removing it requires retraining and re-evaluating all 4 models."
+}

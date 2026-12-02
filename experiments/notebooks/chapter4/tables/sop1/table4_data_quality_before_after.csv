@@ -1,0 +1,9 @@
+Validation Check,Status,Verified Value
+Original Raw Tabular Records Verified,PASS,"1,000 (160 Authentic + 840 Synthetic)"
+Unadjudicated PENDING Records Quarantined,PASS,10 excluded (0 missing targets remain)
+Authentic Patient-Level Deduplication,PASS,119 unique patients (31 duplicates/repeats removed)
+Authentic Train-Dev vs. Held-Out Test Overlap,PASS,0 overlapping patients
+Synthetic Pool vs. Held-Out Test Overlap,PASS,0 overlapping patients (152 test clones excluded)
+10-Fold CV Patient-Group Containment,PASS,strict_containment_verified = True
+PII & Post-Decision Target Leakage Exclusion,PASS,zero_prohibited_features_verified = True (27 approved features)
+Scaling & Imputation Fit Scope,PASS,Fitted strictly inside training folds only

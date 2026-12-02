@@ -1,0 +1,29 @@
+SOP 1 Category,Variable,Data Type,Non-Null (n=119),Source
+1. Demographic Profile,age,Numerical,119,ofphil_authentic_patients.csv
+1. Demographic Profile,sex,Categorical,119,ofphil_authentic_patients.csv
+1. Demographic Profile,marital_status,Categorical,109,ofphil_authentic_patients.csv
+1. Demographic Profile,educational_attainment,Categorical,60,ofphil_authentic_patients.csv
+1. Demographic Profile,sectoral_membership,Categorical,57,ofphil_authentic_patients.csv
+1. Demographic Profile,disability_status,Categorical,68,ofphil_authentic_patients.csv
+2. Socioeconomic and Employment Factors,employment_status,Categorical,109,ofphil_authentic_patients.csv
+2. Socioeconomic and Employment Factors,residence_status,Categorical,101,ofphil_authentic_patients.csv
+2. Socioeconomic and Employment Factors,housing_condition,Categorical,74,ofphil_authentic_patients.csv
+2. Socioeconomic and Employment Factors,household_size,Numerical,107,ofphil_authentic_patients.csv
+2. Socioeconomic and Employment Factors,number_of_dependents,Numerical,85,ofphil_authentic_patients.csv
+3. Medical and Treatment Factors,diagnosis_severity,Categorical,79,ofphil_authentic_patients.csv
+3. Medical and Treatment Factors,type_of_treatment_surgery,Categorical,110,ofphil_authentic_patients.csv
+3. Medical and Treatment Factors,laterality,Categorical,119,ofphil_authentic_patients.csv
+3. Medical and Treatment Factors,patient_clinical_type,Categorical,108,ofphil_authentic_patients.csv
+4. Financial and Assistance Factors,monthly_family_income,Numerical,101,ofphil_authentic_patients.csv
+4. Financial and Assistance Factors,monthly_household_obligations_expenses,Numerical,94,ofphil_authentic_patients.csv
+4. Financial and Assistance Factors,monthly_utility_expenses,Numerical,106,ofphil_authentic_patients.csv
+4. Financial and Assistance Factors,cost_of_treatment,Numerical,119,ofphil_authentic_patients.csv
+4. Financial and Assistance Factors,assistance_type,Categorical,119,ofphil_authentic_patients.csv
+5. Social Worker Interview and Assessment Information,"(Captured in Pipeline 2 de-identified interview narratives: ofphil_interview_pii_masked.csv, n=110; not directly fed as raw text into tabular Phase 05 models)",Text / Narrative,110 (separate),ofphil_interview_pii_masked.csv
+6. Eligibility Documentation and Certification,certificate_of_indigency,Categorical,99,ofphil_authentic_patients.csv
+6. Eligibility Documentation and Certification,proof_of_income_employment,Categorical,93,ofphil_authentic_patients.csv
+6. Eligibility Documentation and Certification,government_id,Categorical,94,ofphil_authentic_patients.csv
+6. Eligibility Documentation and Certification,utility_bill_document,Categorical,86,ofphil_authentic_patients.csv
+6. Eligibility Documentation and Certification,referral_letter,Categorical,90,ofphil_authentic_patients.csv
+6. Eligibility Documentation and Certification,philhealth_document,Categorical,85,ofphil_authentic_patients.csv
+6. Eligibility Documentation and Certification,medical_record_diagnosis_treatment_plan,Categorical,96,ofphil_authentic_patients.csv

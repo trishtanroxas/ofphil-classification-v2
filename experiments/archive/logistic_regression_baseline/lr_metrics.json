@@ -1,0 +1,154 @@
+{
+  "model_name": "Logistic Regression",
+  "cv_protocol": "10-Fold StratifiedGroupKFold (Authentic Patients)",
+  "n_train_dev_patients": 95,
+  "track_a_oof": {
+    "accuracy": 0.9157894736842105,
+    "precision": 0.9482758620689655,
+    "recall": 0.9166666666666666,
+    "specificity": 0.9142857142857143,
+    "balanced_accuracy": 0.9154761904761904,
+    "f1": 0.9322033898305084,
+    "macro_f1": 0.9105461393596986,
+    "roc_auc": 0.949047619047619,
+    "brier_score": 0.07677292315531485,
+    "log_loss": 0.25916540137753535,
+    "ece": 0.063793255207894,
+    "confusion_matrix": [
+      [
+        32,
+        3
+      ],
+      [
+        5,
+        55
+      ]
+    ]
+  },
+  "track_a_fold_mean": {
+    "accuracy": 0.9177777777777777,
+    "precision": 0.9550000000000001,
+    "recall": 0.9166666666666667,
+    "specificity": 0.925,
+    "balanced_accuracy": 0.9208333333333334,
+    "f1": 0.9311688311688311,
+    "macro_f1": 0.9124098124098126,
+    "roc_auc": 0.9416666666666668,
+    "brier_score": 0.07537181141448282,
+    "log_loss": 0.2554350398519373,
+    "ece": 0.12939990468220205
+  },
+  "track_a_fold_std": {
+    "accuracy": 0.10386231257085103,
+    "precision": 0.0955975359979999,
+    "recall": 0.11785113019775792,
+    "specificity": 0.1687371394276382,
+    "balanced_accuracy": 0.10838673897292597,
+    "f1": 0.08956959985127998,
+    "macro_f1": 0.11021325987381535,
+    "roc_auc": 0.11979921473804346,
+    "brier_score": 0.06923281198904749,
+    "log_loss": 0.19799150171212618,
+    "ece": 0.0588863571939991
+  },
+  "track_b_oof": {
+    "accuracy": 0.8842105263157894,
+    "precision": 0.9152542372881356,
+    "recall": 0.9,
+    "specificity": 0.8571428571428571,
+    "balanced_accuracy": 0.8785714285714286,
+    "f1": 0.907563025210084,
+    "macro_f1": 0.8763167238726477,
+    "roc_auc": 0.9295238095238095,
+    "brier_score": 0.09455918542219494,
+    "log_loss": 0.3469687704053912,
+    "ece": 0.07618783864062477,
+    "confusion_matrix": [
+      [
+        30,
+        5
+      ],
+      [
+        6,
+        54
+      ]
+    ]
+  },
+  "top_features": [
+    {
+      "feature": "num__monthly_family_income",
+      "coef": -0.8274056062920169,
+      "abs_coef": 0.8274056062920169
+    },
+    {
+      "feature": "cat__residence_status_Owned",
+      "coef": -0.7428828535780623,
+      "abs_coef": 0.7428828535780623
+    },
+    {
+      "feature": "cat__referral_letter_Present",
+      "coef": 0.5991315452778719,
+      "abs_coef": 0.5991315452778719
+    },
+    {
+      "feature": "num__monthly_household_obligations_expenses",
+      "coef": -0.5939057137991196,
+      "abs_coef": 0.5939057137991196
+    },
+    {
+      "feature": "cat__diagnosis_severity_Severe",
+      "coef": 0.5482835775164141,
+      "abs_coef": 0.5482835775164141
+    },
+    {
+      "feature": "cat__disability_status_No",
+      "coef": -0.5147694262368281,
+      "abs_coef": 0.5147694262368281
+    },
+    {
+      "feature": "cat__employment_status_Unemployed",
+      "coef": 0.46447113116582056,
+      "abs_coef": 0.46447113116582056
+    },
+    {
+      "feature": "cat__diagnosis_severity_Moderate",
+      "coef": -0.43138033798970116,
+      "abs_coef": 0.43138033798970116
+    },
+    {
+      "feature": "cat__sectoral_membership_UNRECORDED",
+      "coef": -0.40312401217474003,
+      "abs_coef": 0.40312401217474003
+    },
+    {
+      "feature": "cat__referral_letter_UNRECORDED",
+      "coef": -0.40231112156790755,
+      "abs_coef": 0.40231112156790755
+    },
+    {
+      "feature": "cat__medical_record_diagnosis_treatment_plan_Present",
+      "coef": 0.3519481777601344,
+      "abs_coef": 0.3519481777601344
+    },
+    {
+      "feature": "num__monthly_utility_expenses",
+      "coef": -0.3364976757894053,
+      "abs_coef": 0.3364976757894053
+    },
+    {
+      "feature": "cat__government_id_Present",
+      "coef": 0.3339723748364794,
+      "abs_coef": 0.3339723748364794
+    },
+    {
+      "feature": "num__number_of_dependents",
+      "coef": 0.32947492502796705,
+      "abs_coef": 0.32947492502796705
+    },
+    {
+      "feature": "num__cost_of_treatment",
+      "coef": -0.30320409657868386,
+      "abs_coef": 0.30320409657868386
+    }
+  ]
+}

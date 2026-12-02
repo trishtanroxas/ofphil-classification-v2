@@ -1,0 +1,16 @@
+{
+  "generated_date": "2026-12-02",
+  "aligned_sops": {
+    "SOP1": "SOP1_dataset_distribution.ipynb (6 SOP 1 categories, 0 ML metrics)",
+    "SOP3": "SOP3_classification_models.ipynb (Multimodal representation, models, ensemble verification, explainability)",
+    "SOP4": "SOP4_model_performance_evaluation.ipynb (Patient-Level Stratified 10-Fold CV + separate Held-Out Test)"
+  },
+  "excluded_by_instruction": [
+    "SOP 2",
+    "SOP 5 (ISO/IEC 25010:2023)",
+    "Master Chapter 4 Notebook"
+  ],
+  "conflicting_artifacts_resolved": [
+    "Soft-Voting Ensemble: Official models/phase_05/ensemble_metrics.json uses 3-model equal weights (LR + CatBoost + EBM = 1/3 each); auxiliary evaluate_brier_and_calibration.py evaluates a 2-model (CatBoost + EBM) subset."
+  ]
+}

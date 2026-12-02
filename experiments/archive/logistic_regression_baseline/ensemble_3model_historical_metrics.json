@@ -1,0 +1,82 @@
+{
+  "model_name": "Soft-Voting Ensemble (LR + CatBoost + EBM)",
+  "weights": {
+    "logistic_regression": 0.3333333333333333,
+    "catboost": 0.3333333333333333,
+    "ebm": 0.3333333333333333
+  },
+  "cv_protocol": "10-Fold StratifiedGroupKFold (Authentic Patients)",
+  "n_train_dev_patients": 95,
+  "track_a_oof": {
+    "accuracy": 0.9473684210526315,
+    "precision": 0.9365079365079365,
+    "recall": 0.9833333333333333,
+    "specificity": 0.8857142857142857,
+    "balanced_accuracy": 0.9345238095238095,
+    "f1": 0.959349593495935,
+    "macro_f1": 0.9423613639121466,
+    "roc_auc": 0.9538095238095238,
+    "brier_score": 0.05278750302493369,
+    "log_loss": 0.20476463453454236,
+    "ece": 0.06458184283682862,
+    "confusion_matrix": [
+      [
+        31,
+        4
+      ],
+      [
+        1,
+        59
+      ]
+    ]
+  },
+  "track_a_fold_mean": {
+    "accuracy": 0.9488888888888889,
+    "precision": 0.9464285714285715,
+    "recall": 0.9833333333333334,
+    "specificity": 0.8916666666666666,
+    "balanced_accuracy": 0.9375,
+    "f1": 0.9612387612387613,
+    "macro_f1": 0.9412543012543013,
+    "roc_auc": 0.9541666666666666,
+    "brier_score": 0.051338936284805514,
+    "log_loss": 0.2000231526638394,
+    "ece": 0.10765996255455282
+  },
+  "track_a_fold_std": {
+    "accuracy": 0.07166451331820933,
+    "precision": 0.09105391988558545,
+    "recall": 0.05270462766947298,
+    "specificity": 0.18446619684315546,
+    "balanced_accuracy": 0.0905444778500368,
+    "f1": 0.05321091084729931,
+    "macro_f1": 0.08408279357824218,
+    "roc_auc": 0.10838673897292596,
+    "brier_score": 0.06443698742542699,
+    "log_loss": 0.2239358359326484,
+    "ece": 0.05340178200472917
+  },
+  "track_b_oof": {
+    "accuracy": 0.9157894736842105,
+    "precision": 0.9193548387096774,
+    "recall": 0.95,
+    "specificity": 0.8571428571428571,
+    "balanced_accuracy": 0.9035714285714285,
+    "f1": 0.9344262295081968,
+    "macro_f1": 0.9083895853423336,
+    "roc_auc": 0.9333333333333333,
+    "brier_score": 0.062242422016239814,
+    "log_loss": 0.2762589471426844,
+    "ece": 0.07685385398500008,
+    "confusion_matrix": [
+      [
+        30,
+        5
+      ],
+      [
+        3,
+        57
+      ]
+    ]
+  }
+}

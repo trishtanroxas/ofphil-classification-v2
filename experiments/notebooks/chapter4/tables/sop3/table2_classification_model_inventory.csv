@@ -1,0 +1,4 @@
+Model,Role,Input Features,Output,Saved Artifact
+CatBoost Classifier,Gradient-Boosted Decision Trees (Native Categorical Handling),"27 (7 num, 20 cat)",P_CatBoost(Eligible),models/trained/gradient_boosting/catboost_model.joblib
+Explainable Boosting Machine (EBM),Glass-Box Generalized Additive Model (GAM),"27 (7 num, 20 cat)",P_EBM(Eligible) + Additive Feature Terms,models/phase_05/ebm_oof_probs.npy
+2-Model Equal Soft-Voting Ensemble,Probability-Averaging Ensemble,Predicted probabilities from CatBoost & EBM,P_ens = 0.5 * P_CatBoost + 0.5 * P_EBM (threshold=0.50),models/phase_05/ensemble_2model_cb_ebm_metrics.json

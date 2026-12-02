@@ -1,0 +1,8 @@
+Feature,Type,Non-Null,Mean,Median,Std
+age,Numerical,119,54.18,55.0,12.69
+household_size,Numerical,107,4.06,4.0,1.93
+number_of_dependents,Numerical,85,1.65,2.0,1.16
+monthly_family_income,Numerical,101,18229.28,15000.0,16096.6
+monthly_household_obligations_expenses,Numerical,94,18408.48,18750.0,9618.44
+monthly_utility_expenses,Numerical,106,3128.99,2900.0,2326.59
+cost_of_treatment,Numerical,119,12612.42,11000.0,8280.32

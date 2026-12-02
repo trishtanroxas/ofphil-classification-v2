@@ -1,0 +1,5 @@
+Dataset,Source File,Records,Unit,Role in System
+Original Tabular Patient Dataset (Raw),data/raw/tabular/samples/charity-patient.csv,1000,Tabular records (160 Authentic + 840 Synthetic),Immutable raw source prior to cleaning & separation
+Unique Adjudicated Authentic Patients,data/processed/tabular/ofphil_authentic_patients.csv,119,"Unique authentic patients (75 Eligible, 44 Ineligible)",Primary evaluation cohort (95 Dev 10-Fold CV + 24 Held-Out Test)
+Synthetic Training-Eligible Pool (Pre-Dedup / Dedup),ofphil_synthetic_augmentation.csv / ofphil_synthetic_train_eligible_dedup.csv,688 (658 dedup),Synthetic records (clones of train-dev authentic IDs),Training-fold augmentation only (never in validation or test)
+Supporting Document Images (Separate CV Dataset),image_quality_authenticity_annotations.csv,1200,Document images (separate from patient counts),Pipeline 1 document verification & forensic screening

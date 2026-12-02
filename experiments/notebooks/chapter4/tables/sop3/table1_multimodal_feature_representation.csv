@@ -1,0 +1,4 @@
+Modality Source,Pipeline Origin,Representation Used,Directly Used in Classifier
+Structured Patient & Socioeconomic Records,Intake Form (Tabular),"20 structured demographic/socioeconomic/medical/financial features (7 numerical, 13 categorical)",Yes
+Visual Supporting Documents,Pipeline 1,7 derived structured document-presence/verification indicators (raw CNN embeddings NOT fused),Yes (derived flags)
+Social Worker Interview Narratives,Pipeline 2 (Qwen3 / SBERT),Derived structured intake & consistency outputs (raw text embeddings NOT fused),Derived fields only
