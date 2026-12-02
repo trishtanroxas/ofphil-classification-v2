@@ -1,0 +1,87 @@
+{
+  "validation_samples_audited": 206,
+  "forensic_false_positive_audit": {
+    "authentic": {
+      "total": 88,
+      "ela_flagged": 18,
+      "noise_flagged": 79,
+      "cmfd_flagged": 4,
+      "meta_flagged": 0,
+      "any_flagged": 79
+    },
+    "manipulated": {
+      "total": 118,
+      "ela_flagged": 3,
+      "noise_flagged": 110,
+      "cmfd_flagged": 1,
+      "meta_flagged": 0,
+      "any_flagged": 110
+    }
+  },
+  "validation_weight_sweep": [
+    {
+      "name": "w_neural_0.55_legacy",
+      "w_neural": 0.55,
+      "w_forensic_each": 0.1125,
+      "margin": 0.1,
+      "n_val": 206,
+      "overall_accuracy": 0.9951,
+      "decisive_accuracy": 1.0,
+      "coverage": 0.9951,
+      "inconclusive_rate": 0.0049,
+      "tp": 118,
+      "tn": 87,
+      "fp": 0,
+      "fn": 0,
+      "inc": 1
+    },
+    {
+      "name": "w_neural_0.75_margin_0.08",
+      "w_neural": 0.75,
+      "w_forensic_each": 0.0625,
+      "margin": 0.08,
+      "n_val": 206,
+      "overall_accuracy": 0.9951,
+      "decisive_accuracy": 1.0,
+      "coverage": 0.9951,
+      "inconclusive_rate": 0.0049,
+      "tp": 118,
+      "tn": 87,
+      "fp": 0,
+      "fn": 0,
+      "inc": 1
+    },
+    {
+      "name": "w_neural_0.80_margin_0.08",
+      "w_neural": 0.8,
+      "w_forensic_each": 0.05,
+      "margin": 0.08,
+      "n_val": 206,
+      "overall_accuracy": 0.9951,
+      "decisive_accuracy": 1.0,
+      "coverage": 0.9951,
+      "inconclusive_rate": 0.0049,
+      "tp": 118,
+      "tn": 87,
+      "fp": 0,
+      "fn": 0,
+      "inc": 1
+    },
+    {
+      "name": "w_neural_0.85_margin_0.05",
+      "w_neural": 0.85,
+      "w_forensic_each": 0.0375,
+      "margin": 0.05,
+      "n_val": 206,
+      "overall_accuracy": 0.9951,
+      "decisive_accuracy": 1.0,
+      "coverage": 0.9951,
+      "inconclusive_rate": 0.0049,
+      "tp": 118,
+      "tn": 87,
+      "fp": 0,
+      "fn": 0,
+      "inc": 1
+    }
+  ]
+}

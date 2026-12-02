@@ -1,0 +1,39 @@
+model: en_PP-OCRv5_mobile_rec (Optimized V2)
+input_shape:
+- 3
+- 48
+- 640
+max_epochs: 30
+batch_size: 8
+head_lr: 5.0e-05
+backbone_blocks6_lr: 1.0e-05
+optimizer: AdamW (wd=1e-4)
+scheduler: LinearWarmup(2ep) + CosineAnnealingDecay
+early_stopping_patience: 5
+crops_per_epoch_rotating: 480
+seed: 42
+preproc_val_comparison:
+  48x320:
+    n: 300
+    cer: 0.3595
+    wer: 0.4946
+    char_accuracy: 0.6405
+    norm_cer: 0.3515
+    norm_wer: 0.4639
+    norm_char_accuracy: 0.6485
+    exact_match_acc: 0.6233
+    norm_exact_match_acc: 0.66
+    loss: 24.8442
+    avg_latency_ms: 40.51
+  48x640:
+    n: 300
+    cer: 0.2712
+    wer: 0.4229
+    char_accuracy: 0.7288
+    norm_cer: 0.2611
+    norm_wer: 0.3867
+    norm_char_accuracy: 0.7389
+    exact_match_acc: 0.6367
+    norm_exact_match_acc: 0.68
+    loss: 49.7063
+    avg_latency_ms: 53.77

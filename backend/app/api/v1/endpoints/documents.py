@@ -532,3 +532,62 @@ def clear_all_documents(
         details={"cleared_count": count},
     )
     return {"status": "success", "message": f"All {count} documents cleared successfully."}
+
+
+_automated_p1_pipeline = None
+
+
+def _get_automated_pipeline():
+    global _automated_p1_pipeline
+    if _automated_p1_pipeline is None:
+        from app.services.document_screening.automated_pipeline import AutomatedDocumentAuthenticityPipeline
+        _automated_p1_pipeline = AutomatedDocumentAuthenticityPipeline(enable_ocr=True)
+    return _automated_p1_pipeline
+
+
+@router.post("/automated-screen")
+async def automated_screen_document(
+    file: UploadFile = File(...),
+    document_id: Optional[str] = Form(None),
+    expected_patient_name: str = Form(""),
+    role: UserRole = Depends(require_roles([UserRole.ADMIN, UserRole.MSW, UserRole.RESEARCHER])),
+    x_user_id: str = Header(default="msw_lead"),
+):
+    """
+    Pipeline 1 — Fully Automated Document Authenticity Assessment endpoint.
+    Operates end-to-end without manual review, manual cropping, or reference specimens.
+    """
+    import tempfile
+
+    if not file.filename:
+        raise HTTPException(status_code=400, detail="No file provided")
+
+    suffix = Path(file.filename).suffix or ".jpg"
+    content = await file.read()
+    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+        tmp.write(content)
+        tmp_path = Path(tmp.name)
+
+    try:
+        pipeline = _get_automated_pipeline()
+        report = pipeline.assess_document(
+            image_path=tmp_path,
+            document_id=document_id or Path(file.filename).stem,
+            expected_patient_name=expected_patient_name,
+        )
+        log_audit_event(
+            action="DOCUMENT_AUTOMATED_SCREEN",
+            actor_id=x_user_id,
+            role=role.value,
+            resource=f"patient_document:{report['document_id']}",
+            status="SUCCESS",
+            details={
+                "assessment_id": report["assessment_id"],
+                "classification": report["decision"]["classification"],
+                "aggregate_risk_score": report["decision"]["aggregate_risk_score"],
+            },
+        )
+        return report
+    finally:
+        tmp_path.unlink(missing_ok=True)
+

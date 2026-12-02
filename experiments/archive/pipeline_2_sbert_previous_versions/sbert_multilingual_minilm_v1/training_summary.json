@@ -1,0 +1,31 @@
+{
+  "status": "COMPLETED",
+  "device": "cuda",
+  "epochs_completed": 3,
+  "best_val_macro_f1": 0.4706,
+  "elapsed_s": 12.36,
+  "checkpoint_dir": "C:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\experiments\\checkpoints\\pipeline_2\\sbert_multilingual_minilm\\best_model",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3116,
+      "val_acc": 0.8889,
+      "val_macro_f1": 0.4706,
+      "elapsed_s": 4.05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0999,
+      "val_acc": 0.8889,
+      "val_macro_f1": 0.4706,
+      "elapsed_s": 4.27
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0638,
+      "val_acc": 0.8889,
+      "val_macro_f1": 0.4706,
+      "elapsed_s": 2.85
+    }
+  ]
+}

@@ -16,7 +16,7 @@ dataset:
   held_out_test_used_for_tuning: false
 
 thresholds:
-  relevance_cosine_min: 0.35
+  relevance_cosine_min: 0.37
   category_cosine_min: 0.40
   consistency_cosine_min: 0.65
   numerical_relative_diff_tolerance: 0.15
@@ -43,6 +43,7 @@ training:
   device_preference: auto  # cuda (RTX 3050 4GB) with automatic CPU fallback
 
 outputs:
-  checkpoint_dir: experiments/checkpoints/pipeline_2/sbert_multilingual_minilm
+  checkpoint_dir: experiments/checkpoints/pipeline_2/sbert_multilingual_minilm_v3
+  active_model_path: experiments/checkpoints/pipeline_2/sbert_multilingual_minilm_v3/best_model
   report_dir: experiments/reports/pipeline_2/sbert
   figures_dir: experiments/reports/pipeline_2/sbert/figures

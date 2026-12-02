@@ -1,0 +1,177 @@
+{
+  "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "device": "cuda",
+  "training_verification": {
+    "total_parameters": 117653760,
+    "trainable_parameters": 117653760,
+    "original_ft_weight_l2_diff_from_pretrained": 4.851577,
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "loss_function": "CosineSimilarityLoss (MSE on L2-normalized embeddings)",
+    "epochs_completed": 3,
+    "early_stopping_patience": 2,
+    "balanced_train_size": 176,
+    "balanced_train_pos": 88,
+    "balanced_train_neg": 88
+  },
+  "dataset_audit": {
+    "total_unique_cases": 135,
+    "train_original": {
+      "n": 99,
+      "pos": 88,
+      "neg": 11
+    },
+    "val": {
+      "n": 18,
+      "pos": 16,
+      "neg": 2
+    },
+    "test": {
+      "n": 18,
+      "pos": 16,
+      "neg": 2
+    },
+    "cross_split_leakage": 0,
+    "limitation_note": "Validation and test splits each contain 18 synthetic cases (16 positive, 2 negative); metrics should be interpreted alongside this small negative-class count and do not replace real patient validation."
+  },
+  "before_optimization_val_035": {
+    "threshold": 0.35,
+    "accuracy": 0.5,
+    "precision": 1.0,
+    "recall": 0.4375,
+    "macro_f1": 0.4582,
+    "weighted_f1": 0.5753,
+    "balanced_accuracy": 0.7188,
+    "sensitivity": 0.4375,
+    "specificity": 1.0,
+    "tn": 2,
+    "fp": 0,
+    "fn": 9,
+    "tp": 7,
+    "roc_auc": 0.8438,
+    "pr_auc": 0.979
+  },
+  "threshold_only_val": {
+    "threshold": 0.02,
+    "accuracy": 0.9444,
+    "precision": 0.9412,
+    "recall": 1.0,
+    "macro_f1": 0.8182,
+    "weighted_f1": 0.936,
+    "balanced_accuracy": 0.75,
+    "sensitivity": 1.0,
+    "specificity": 0.5,
+    "tn": 1.0,
+    "fp": 1.0,
+    "fn": 0.0,
+    "tp": 16.0,
+    "composite": 0.7841
+  },
+  "after_optimization_val": {
+    "threshold": 0.46,
+    "accuracy": 0.8889,
+    "precision": 1.0,
+    "recall": 0.875,
+    "macro_f1": 0.8,
+    "weighted_f1": 0.9037,
+    "balanced_accuracy": 0.9375,
+    "sensitivity": 0.875,
+    "specificity": 1.0,
+    "tn": 2.0,
+    "fp": 0.0,
+    "fn": 2.0,
+    "tp": 14.0,
+    "composite": 0.86875,
+    "roc_auc": 0.9375,
+    "pr_auc": 0.9924
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2422,
+      "val_loss": 0.1747,
+      "val_roc_auc": 0.9375,
+      "val_best_macro_f1": 0.8,
+      "val_best_bal_acc": 0.9375,
+      "val_best_threshold": 0.46,
+      "elapsed_s": 6.32
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1591,
+      "val_loss": 0.1967,
+      "val_roc_auc": 0.875,
+      "val_best_macro_f1": 0.8,
+      "val_best_bal_acc": 0.9375,
+      "val_best_threshold": 0.38,
+      "elapsed_s": 6.68
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1084,
+      "val_loss": 0.1822,
+      "val_roc_auc": 0.9062,
+      "val_best_macro_f1": 0.8,
+      "val_best_bal_acc": 0.9375,
+      "val_best_threshold": 0.38,
+      "elapsed_s": 5.74
+    }
+  ],
+  "final_untouched_test": {
+    "threshold": 0.46,
+    "accuracy": 0.6667,
+    "precision": 0.9167,
+    "recall": 0.6875,
+    "macro_f1": 0.5179,
+    "weighted_f1": 0.7262,
+    "balanced_accuracy": 0.5938,
+    "sensitivity": 0.6875,
+    "specificity": 0.5,
+    "tn": 1,
+    "fp": 1,
+    "fn": 5,
+    "tp": 11,
+    "roc_auc": 0.7188,
+    "pr_auc": 0.9549,
+    "avg_latency_ms": 47.97,
+    "p95_latency_ms": 90.15,
+    "n": 18,
+    "confusion_matrix": [
+      [
+        1,
+        1
+      ],
+      [
+        5,
+        11
+      ]
+    ],
+    "per_language": {
+      "English": {
+        "n": 9,
+        "positives": 7,
+        "negatives": 2,
+        "accuracy": 0.4444,
+        "macro_f1": 0.4156,
+        "balanced_accuracy": 0.4643
+      },
+      "Filipino": {
+        "n": 4,
+        "positives": 4,
+        "negatives": 0,
+        "accuracy": 0.75,
+        "macro_f1": 0.4286,
+        "balanced_accuracy": 0.75
+      },
+      "Taglish": {
+        "n": 5,
+        "positives": 5,
+        "negatives": 0,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "balanced_accuracy": 1.0
+      }
+    }
+  },
+  "semantic_scope_note": "SBERT evaluates question-response semantic relevance and pre/post textual consistency only; semantic similarity is NOT proof of factual truthfulness or charity eligibility."
+}

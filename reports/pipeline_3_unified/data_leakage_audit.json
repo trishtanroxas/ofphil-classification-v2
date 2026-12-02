@@ -1,0 +1,11 @@
+{
+  "grouping_column": "charity_patient_no",
+  "excluded_from_features": true,
+  "data_source_excluded_from_features": true,
+  "dev_test_patient_group_overlap": 0,
+  "dev_test_exact_feature_row_overlap": 0,
+  "cv_10fold_max_patient_group_overlap": 0,
+  "preprocessing_fit_scope": "TRAINING_FOLD_ONLY",
+  "threshold_selection_scope": "DEVELOPMENT_OOF_ONLY",
+  "leakage_free_verified": true
+}

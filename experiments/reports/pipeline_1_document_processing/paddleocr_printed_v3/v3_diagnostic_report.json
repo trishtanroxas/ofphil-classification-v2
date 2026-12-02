@@ -1,0 +1,17 @@
+{
+  "check1_pretrained_48x640_val_cer": 0.2712,
+  "check2_matched_tensors": "966/968",
+  "check2_unmatched_tensors": [
+    "head.gtc_head.embedding.embedding.weight",
+    "head.gtc_head.tgt_word_prj.weight"
+  ],
+  "check2_note": "Both unmatched tensors belong strictly to unused NRTRHead; CTCHead + PPLCNetV3 + SVTR are 100% matched.",
+  "check3_dict_classes": 438,
+  "check3_ctc_blank_index": 0,
+  "check4_bn_drift_without_fix": 0.013491,
+  "check4_bn_drift_with_fix": 0.0,
+  "check4_root_cause_confirmed": true,
+  "check7_small_batch_overfit_loss_start": 0.1126,
+  "check7_small_batch_overfit_loss_end_step20": 0.0005,
+  "check7_overfit_pass": true
+}

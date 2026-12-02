@@ -22,7 +22,7 @@ FIELD_PROTOTYPES: Dict[str, Dict[str, List[str]]] = {
 
 
 class PreInterviewProcessor:
-    def __init__(self, encoder: SBERTInterviewEncoder, relevance_min: float = 0.35, category_min: float = 0.40):
+    def __init__(self, encoder: SBERTInterviewEncoder, relevance_min: float = 0.37, category_min: float = 0.40):
         self.encoder = encoder
         self.relevance_min = relevance_min
         self.category_min = category_min

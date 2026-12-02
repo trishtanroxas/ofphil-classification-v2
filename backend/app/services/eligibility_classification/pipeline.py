@@ -14,14 +14,18 @@ logger = get_logger("EligibilityClassificationPipeline")
 
 class EligibilityClassificationPipeline:
     """
-    Track C: Integrated Charity Eligibility Classification Pipeline.
-    Evaluates patient features using Random Forest, CatBoost, or Explainable Boosting Machine (EBM).
-    
-    IMPORTANT: Logistic Regression is excluded from active comparison.
+    Pipeline 3: Unified Charity Eligibility Classification Pipeline.
+    Uses the single unified dataset (authentic + synthetic) and the 50/50 Soft-Voting Ensemble
+    of CatBoost + Explainable Boosting Machine (EBM).
+
+    IMPORTANT: Logistic Regression and separate Track A / Track B configurations are excluded.
     Output is purely decision-support for MSWs.
     """
 
-    def __init__(self, model_name: str = "ExplainableBoostingMachine"):
+    UNIFIED_MODEL_DIR = "models/pipeline_3_unified"
+    UNIFIED_ENSEMBLE_CONFIG = "models/pipeline_3_unified/ensemble_config.json"
+
+    def __init__(self, model_name: str = "UnifiedSoftVotingEnsemble"):
         self.model_name = model_name
         self.preprocessor = TabularPreprocessor()
         if model_name == "RandomForest":

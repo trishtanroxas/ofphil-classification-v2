@@ -1,0 +1,15 @@
+model: "en_PP-OCRv5_mobile_rec (V3 \u2014 Frozen Backbone + Locked BN + Full Train\
+  \ Set)"
+train_samples_per_epoch: 6948
+val_samples: 1456
+test_samples: 1481
+input_shape:
+- 3
+- 48
+- 640
+batch_size: 8
+head_lr: 1.0e-05
+max_epochs: 20
+early_stopping_patience: 5
+bn_locked_eval: true
+seed: 42

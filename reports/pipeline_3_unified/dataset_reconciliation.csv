@@ -1,0 +1,5 @@
+stage,records,authentic,synthetic,removed
+Raw dataset (charity-patient.csv),1000,160,840,0
+After missing/pending label removal,1000,133,783,0
+After exact duplicate removal,916,133,783,84
+Final unified cleaned dataset,916,133,783,0

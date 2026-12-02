@@ -1,0 +1,94 @@
+{
+  "final_cleaned_size": 916,
+  "unique_patient_groups": 128,
+  "eligible_count": 459,
+  "ineligible_count": 457,
+  "authentic_count": 133,
+  "synthetic_count": 783,
+  "development_size": 733,
+  "development_groups": 104,
+  "held_out_test_size": 183,
+  "held_out_test_groups": 24,
+  "fold_manifests": [
+    {
+      "fold": 1,
+      "train_n": 660,
+      "val_n": 73,
+      "train_groups": 93,
+      "val_groups": 11,
+      "group_overlap": 0
+    },
+    {
+      "fold": 2,
+      "train_n": 660,
+      "val_n": 73,
+      "train_groups": 94,
+      "val_groups": 10,
+      "group_overlap": 0
+    },
+    {
+      "fold": 3,
+      "train_n": 658,
+      "val_n": 75,
+      "train_groups": 94,
+      "val_groups": 10,
+      "group_overlap": 0
+    },
+    {
+      "fold": 4,
+      "train_n": 660,
+      "val_n": 73,
+      "train_groups": 94,
+      "val_groups": 10,
+      "group_overlap": 0
+    },
+    {
+      "fold": 5,
+      "train_n": 659,
+      "val_n": 74,
+      "train_groups": 93,
+      "val_groups": 11,
+      "group_overlap": 0
+    },
+    {
+      "fold": 6,
+      "train_n": 660,
+      "val_n": 73,
+      "train_groups": 94,
+      "val_groups": 10,
+      "group_overlap": 0
+    },
+    {
+      "fold": 7,
+      "train_n": 661,
+      "val_n": 72,
+      "train_groups": 95,
+      "val_groups": 9,
+      "group_overlap": 0
+    },
+    {
+      "fold": 8,
+      "train_n": 660,
+      "val_n": 73,
+      "train_groups": 93,
+      "val_groups": 11,
+      "group_overlap": 0
+    },
+    {
+      "fold": 9,
+      "train_n": 660,
+      "val_n": 73,
+      "train_groups": 93,
+      "val_groups": 11,
+      "group_overlap": 0
+    },
+    {
+      "fold": 10,
+      "train_n": 659,
+      "val_n": 74,
+      "train_groups": 93,
+      "val_groups": 11,
+      "group_overlap": 0
+    }
+  ]
+}

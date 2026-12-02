@@ -1,0 +1,27 @@
+model: en_PP-OCRv5_mobile_rec (PPLCNetV3 + SVTR + CTCHead)
+framework: PaddlePaddle 3.0.0 GPU
+pretrained_weights: experiments\checkpoints\pipeline_1\paddleocr_printed\pretrained\en_PP-OCRv5_mobile_rec_pretrained.pdparams
+dictionary: tools\PaddleOCR\ppocr\utils\dict\ppocrv5_en_dict.txt
+num_classes: 438
+input_shape:
+- 3
+- 48
+- 320
+epochs: 10
+batch_size: 8
+learning_rate: 0.0001
+optimizer: Adam
+lr_schedule: CosineAnnealingDecay
+early_stopping_patience: 3
+checkpoint_selection: lowest_val_cer
+seed: 42
+augmentations:
+- slight_rotation_+-2.5deg
+- brightness_contrast
+- gaussian_blur
+- gaussian_noise
+- jpeg_compression
+- resolution_degradation
+- mild_perspective
+- grayscale
+- NO_HORIZONTAL_OR_VERTICAL_FLIP

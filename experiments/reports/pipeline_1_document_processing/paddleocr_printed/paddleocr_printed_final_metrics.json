@@ -1,0 +1,269 @@
+{
+  "model": "en_PP-OCRv5_mobile_rec (Fine-Tuned)",
+  "best_checkpoint": "experiments\\checkpoints\\pipeline_1\\paddleocr_printed\\finetuned\\best_model.pdparams",
+  "inference_model_exported": true,
+  "peak_gpu_memory_mb": 210.6,
+  "smoke_test_weight_l2_diff": 0.029388,
+  "epochs_completed": 10,
+  "three_way_200_sample_comparison": {
+    "trocr_printed_C2": {
+      "n": 200,
+      "cer": 0.1912,
+      "wer": 0.329,
+      "char_accuracy": 0.8088,
+      "norm_cer": 0.1695,
+      "norm_wer": 0.2604,
+      "norm_char_accuracy": 0.8305,
+      "exact_match_acc": 0.79,
+      "norm_exact_match_acc": 0.88
+    },
+    "paddleocr_pretrained": {
+      "n": 200,
+      "cer": 0.1957,
+      "wer": 0.342,
+      "char_accuracy": 0.8043,
+      "norm_cer": 0.1956,
+      "norm_wer": 0.3042,
+      "norm_char_accuracy": 0.8044,
+      "exact_match_acc": 0.845,
+      "norm_exact_match_acc": 0.875,
+      "avg_latency_ms": 14.87
+    },
+    "paddleocr_finetuned": {
+      "n": 200,
+      "cer": 0.1928,
+      "wer": 0.3658,
+      "char_accuracy": 0.8072,
+      "norm_cer": 0.1913,
+      "norm_wer": 0.3304,
+      "norm_char_accuracy": 0.8087,
+      "exact_match_acc": 0.815,
+      "norm_exact_match_acc": 0.835,
+      "loss": 18.2087,
+      "avg_latency_ms": 609.99
+    }
+  },
+  "untouched_test_pretrained": {
+    "n": 1481,
+    "cer": 0.3186,
+    "wer": 0.4706,
+    "char_accuracy": 0.6814,
+    "norm_cer": 0.2979,
+    "norm_wer": 0.4133,
+    "norm_char_accuracy": 0.7021,
+    "exact_match_acc": 0.5942,
+    "norm_exact_match_acc": 0.6617,
+    "avg_latency_ms": 9.7,
+    "per_category": {
+      "certificate_of_indigency": {
+        "n": 377,
+        "cer": 0.2561,
+        "wer": 0.4354,
+        "char_accuracy": 0.7439,
+        "norm_cer": 0.2141,
+        "norm_wer": 0.3206,
+        "norm_char_accuracy": 0.7859,
+        "exact_match_acc": 0.4828,
+        "norm_exact_match_acc": 0.618
+      },
+      "electricity_bill": {
+        "n": 228,
+        "cer": 0.291,
+        "wer": 0.4401,
+        "char_accuracy": 0.709,
+        "norm_cer": 0.2898,
+        "norm_wer": 0.4236,
+        "norm_char_accuracy": 0.7102,
+        "exact_match_acc": 0.614,
+        "norm_exact_match_acc": 0.6491
+      },
+      "government_id": {
+        "n": 115,
+        "cer": 0.5527,
+        "wer": 0.7064,
+        "char_accuracy": 0.4473,
+        "norm_cer": 0.536,
+        "norm_wer": 0.6606,
+        "norm_char_accuracy": 0.464,
+        "exact_match_acc": 0.4261,
+        "norm_exact_match_acc": 0.4957
+      },
+      "medical_certificate": {
+        "n": 120,
+        "cer": 0.5802,
+        "wer": 0.7354,
+        "char_accuracy": 0.4198,
+        "norm_cer": 0.5509,
+        "norm_wer": 0.6835,
+        "norm_char_accuracy": 0.4491,
+        "exact_match_acc": 0.325,
+        "norm_exact_match_acc": 0.375
+      },
+      "other_supporting_doc": {
+        "n": 320,
+        "cer": 0.2396,
+        "wer": 0.3611,
+        "char_accuracy": 0.7604,
+        "norm_cer": 0.2316,
+        "norm_wer": 0.3227,
+        "norm_char_accuracy": 0.7684,
+        "exact_match_acc": 0.7969,
+        "norm_exact_match_acc": 0.8562
+      },
+      "water_bill": {
+        "n": 321,
+        "cer": 0.2154,
+        "wer": 0.3808,
+        "char_accuracy": 0.7846,
+        "norm_cer": 0.2056,
+        "norm_wer": 0.3586,
+        "norm_char_accuracy": 0.7944,
+        "exact_match_acc": 0.6698,
+        "norm_exact_match_acc": 0.6947
+      }
+    }
+  },
+  "untouched_test_finetuned": {
+    "n": 1481,
+    "cer": 0.3636,
+    "wer": 0.5487,
+    "char_accuracy": 0.6364,
+    "norm_cer": 0.344,
+    "norm_wer": 0.4975,
+    "norm_char_accuracy": 0.656,
+    "exact_match_acc": 0.5409,
+    "norm_exact_match_acc": 0.6117,
+    "loss": 23.3412,
+    "avg_latency_ms": 532.89,
+    "per_category": {
+      "certificate_of_indigency": {
+        "n": 377,
+        "cer": 0.3822,
+        "wer": 0.6074,
+        "char_accuracy": 0.6178,
+        "norm_cer": 0.3497,
+        "norm_wer": 0.532,
+        "norm_char_accuracy": 0.6503,
+        "exact_match_acc": 0.3687,
+        "norm_exact_match_acc": 0.4881
+      },
+      "electricity_bill": {
+        "n": 228,
+        "cer": 0.285,
+        "wer": 0.4553,
+        "char_accuracy": 0.715,
+        "norm_cer": 0.2914,
+        "norm_wer": 0.4192,
+        "norm_char_accuracy": 0.7086,
+        "exact_match_acc": 0.6184,
+        "norm_exact_match_acc": 0.6886
+      },
+      "government_id": {
+        "n": 115,
+        "cer": 0.5805,
+        "wer": 0.7615,
+        "char_accuracy": 0.4195,
+        "norm_cer": 0.5623,
+        "norm_wer": 0.7064,
+        "norm_char_accuracy": 0.4377,
+        "exact_match_acc": 0.3913,
+        "norm_exact_match_acc": 0.4696
+      },
+      "medical_certificate": {
+        "n": 120,
+        "cer": 0.649,
+        "wer": 0.8183,
+        "char_accuracy": 0.351,
+        "norm_cer": 0.6103,
+        "norm_wer": 0.7703,
+        "norm_char_accuracy": 0.3897,
+        "exact_match_acc": 0.2583,
+        "norm_exact_match_acc": 0.2917
+      },
+      "other_supporting_doc": {
+        "n": 320,
+        "cer": 0.214,
+        "wer": 0.3519,
+        "char_accuracy": 0.786,
+        "norm_cer": 0.2054,
+        "norm_wer": 0.3093,
+        "norm_char_accuracy": 0.7946,
+        "exact_match_acc": 0.7812,
+        "norm_exact_match_acc": 0.8469
+      },
+      "water_bill": {
+        "n": 321,
+        "cer": 0.2271,
+        "wer": 0.4417,
+        "char_accuracy": 0.7729,
+        "norm_cer": 0.2116,
+        "norm_wer": 0.4096,
+        "norm_char_accuracy": 0.7884,
+        "exact_match_acc": 0.6075,
+        "norm_exact_match_acc": 0.6386
+      }
+    }
+  },
+  "top_character_errors": [
+    {
+      "char": " ",
+      "error_count": 1224
+    },
+    {
+      "char": "a",
+      "error_count": 492
+    },
+    {
+      "char": "i",
+      "error_count": 363
+    },
+    {
+      "char": "A",
+      "error_count": 336
+    },
+    {
+      "char": "I",
+      "error_count": 294
+    },
+    {
+      "char": "e",
+      "error_count": 294
+    },
+    {
+      "char": "t",
+      "error_count": 270
+    },
+    {
+      "char": "n",
+      "error_count": 259
+    },
+    {
+      "char": "o",
+      "error_count": 255
+    },
+    {
+      "char": "S",
+      "error_count": 252
+    },
+    {
+      "char": ".",
+      "error_count": 241
+    },
+    {
+      "char": ",",
+      "error_count": 230
+    },
+    {
+      "char": "r",
+      "error_count": 227
+    },
+    {
+      "char": "N",
+      "error_count": 223
+    },
+    {
+      "char": "l",
+      "error_count": 191
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+Global:
+  model_name: en_PP-OCRv5_mobile_rec
+  debug: false
+  use_gpu: true
+  epoch_num: 10
+  log_smooth_window: 20
+  print_batch_step: 50
+  save_model_dir: experiments/checkpoints/pipeline_1/paddleocr_printed/finetuned_v5
+  save_epoch_step: 1
+  eval_batch_step:
+  - 0
+  - 868
+  cal_metric_during_train: true
+  pretrained_model: experiments/checkpoints/pipeline_1/paddleocr_printed/pretrained/en_PP-OCRv5_mobile_rec_pretrained
+  checkpoints: null
+  save_inference_dir: experiments/checkpoints/pipeline_1/paddleocr_printed/inference_v5
+  use_visualdl: false
+  infer_img: null
+  character_dict_path: tools/PaddleOCR/ppocr/utils/dict/ppocrv5_en_dict.txt
+  max_text_length: 64
+  infer_mode: false
+  use_space_char: true
+  distributed: false
+  save_res_path: experiments/reports/pipeline_1_document_processing/paddleocr_printed/predicts_en_ppocrv5.txt
+  d2s_train_image_shape:
+  - 3
+  - 48
+  - 320
+  seed: 42
+  use_amp: true
+Optimizer:
+  name: Adam
+  beta1: 0.9
+  beta2: 0.999
+  lr:
+    name: Cosine
+    learning_rate: 0.0001
+    warmup_epoch: 1
+  regularizer:
+    name: L2
+    factor: 3.0e-05
+Architecture:
+  model_type: rec
+  algorithm: SVTR_LCNet
+  Transform: null
+  Backbone:
+    name: PPLCNetV3
+    scale: 0.95
+  Head:
+    name: MultiHead
+    head_list:
+    - CTCHead:
+        Neck:
+          name: svtr
+          dims: 120
+          depth: 2
+          hidden_dims: 120
+          kernel_size:
+          - 1
+          - 3
+          use_guide: true
+        Head:
+          fc_decay: 1.0e-05
+    - NRTRHead:
+        nrtr_dim: 384
+        max_text_length: 64
+Loss:
+  name: MultiLoss
+  loss_config_list:
+  - CTCLoss: null
+  - NRTRLoss: null
+PostProcess:
+  name: CTCLabelDecode
+Metric:
+  name: RecMetric
+  main_indicator: norm_edit_dis
+  ignore_space: false
+Train:
+  dataset:
+    name: SimpleDataSet
+    data_dir: data/processed/pipeline_1_paddleocr_printed
+    ext_op_transform_idx: 1
+    label_file_list:
+    - data/processed/pipeline_1_paddleocr_printed/train_list.txt
+    transforms:
+    - DecodeImage:
+        img_mode: BGR
+        channel_first: false
+    - RecConAug:
+        prob: 0.3
+        ext_data_num: 1
+        image_shape:
+        - 48
+        - 320
+        - 3
+        max_text_length: 64
+    - RecAug: null
+    - MultiLabelEncode:
+        gtc_encode: NRTRLabelEncode
+    - RecResizeImg:
+        image_shape:
+        - 3
+        - 48
+        - 320
+    - KeepKeys:
+        keep_keys:
+        - image
+        - label_ctc
+        - label_gtc
+        - length
+        - valid_ratio
+  loader:
+    shuffle: true
+    batch_size_per_card: 8
+    drop_last: true
+    num_workers: 0
+Eval:
+  dataset:
+    name: SimpleDataSet
+    data_dir: data/processed/pipeline_1_paddleocr_printed
+    label_file_list:
+    - data/processed/pipeline_1_paddleocr_printed/val_list.txt
+    transforms:
+    - DecodeImage:
+        img_mode: BGR
+        channel_first: false
+    - MultiLabelEncode:
+        gtc_encode: NRTRLabelEncode
+    - RecResizeImg:
+        image_shape:
+        - 3
+        - 48
+        - 320
+    - KeepKeys:
+        keep_keys:
+        - image
+        - label_ctc
+        - label_gtc
+        - length
+        - valid_ratio
+  loader:
+    shuffle: false
+    drop_last: false
+    batch_size_per_card: 16
+    num_workers: 0
+profiler_options: null

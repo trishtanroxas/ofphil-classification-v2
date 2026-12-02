@@ -1,0 +1,6 @@
+{
+  "selected_model_checkpoint": "experiments\\checkpoints\\pipeline_2\\sbert_multilingual_minilm_v3\\best_model",
+  "optimal_threshold": 0.37,
+  "selected_on": "val_v3_balanced_48 (n=48, 24 pos / 24 neg)",
+  "locked_eval_used_for_tuning": false
+}
