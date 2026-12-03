@@ -5,6 +5,7 @@ import { PolygonBoxLike } from './PolygonCropPreviewPanel';
 
 interface Props {
   apiBase: string;
+  elementType?: 'signature' | 'stamp' | 'seal';
   fileName: string;
   relativePath: string;
   boxIndex: number | null;
@@ -33,6 +34,7 @@ interface SegResult {
 
 export function AnnotatorV3SignaturePanel({
   apiBase,
+  elementType = 'signature',
   fileName,
   relativePath,
   boxIndex,
@@ -76,13 +78,17 @@ export function AnnotatorV3SignaturePanel({
     redoStackRef.current = [];
   }, [fileName, boxIndex]);
 
-  // Keyboard shortcuts: B = Brush, E = Eraser when editing mask
+  // Keyboard shortcuts: B = Brush, E = Eraser, [ / ] = brush size, Ctrl+Z / Ctrl+Y, Escape
   useEffect(() => {
     if (!editMode) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.key.toLowerCase() === 'b') setTool('brush');
-      if (e.key.toLowerCase() === 'e') setTool('eraser');
+      const k = e.key.toLowerCase();
+      if (k === 'b') setTool('brush');
+      else if (k === 'e') setTool('eraser');
+      else if (e.key === '[') setBrushRadius((r) => Math.max(1, r - 2));
+      else if (e.key === ']') setBrushRadius((r) => Math.min(100, r + 2));
+      else if (e.key === 'Escape') setEditMode(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -96,14 +102,12 @@ export function AnnotatorV3SignaturePanel({
     setLoading(true);
     setSaveMsg('');
     try {
-      const endpoint = autoClean
-        ? `${apiBase}/annotations/signature/auto-clean`
-        : `${apiBase}/annotations/signature/auto-segment`;
-      const res = await fetch(endpoint, {
+      const res = await fetch(`${apiBase}/annotations/element/auto-segment`, {
         method: 'POST',
         signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          element_type: elementType,
           relative_path: relativePath,
           polygon_points:
             selectedBox.polygon_points && selectedBox.polygon_points.length === 4
@@ -253,10 +257,11 @@ export function AnnotatorV3SignaturePanel({
         ? canvasRef.current.toDataURL('image/png')
         : seg.previews.mask_b64;
     try {
-      const res = await fetch(`${apiBase}/annotator/v3/save_signature_mask`, {
+      const res = await fetch(`${apiBase}/annotations/element/save-mask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          element_type: elementType,
           file_name: fileName,
           relative_path: relativePath,
           box_index: boxIndex,
@@ -288,7 +293,9 @@ export function AnnotatorV3SignaturePanel({
   return (
     <div className="rounded-lg border border-indigo-700/60 bg-slate-900/90 p-3 text-xs text-slate-200 space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-1">
-        <span className="font-semibold text-indigo-300">V3 Signature Segmentation &amp; Circular Mask Editor</span>
+        <span className="font-semibold text-indigo-300">
+          V3 {elementType.charAt(0).toUpperCase() + elementType.slice(1)} Segmentation &amp; Mask Editor
+        </span>
         <div className="flex flex-wrap gap-1">
           <button
             type="button"

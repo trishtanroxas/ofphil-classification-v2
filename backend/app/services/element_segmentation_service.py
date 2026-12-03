@@ -1,0 +1,298 @@
+"""
+OFPHIL Annotator V3.3 — Unified Local Element Segmentation Service
+Supports: signature, stamp (colored/grayscale), and seal (colored/inked/printed/embossed).
+- 100% local OpenCV processing (zero external APIs).
+- Separate mask & feature storage per element type (never mixes masks).
+- Returns INCONCLUSIVE for faint embossed seals or unrecoverable degradation.
+"""
+from __future__ import annotations
+
+import base64
+import csv
+import json
+import math
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import cv2
+import numpy as np
+
+from app.services import signature_segmentation_service as sig_svc
+
+ROOT = sig_svc.ROOT
+ELEMENT_DIRS = {
+    "signature": ROOT / "data/interim/document_processing/signature_masks",
+    "stamp": ROOT / "data/interim/document_processing/stamp_masks",
+    "seal": ROOT / "data/interim/document_processing/seal_masks",
+}
+for d in ELEMENT_DIRS.values():
+    d.mkdir(parents=True, exist_ok=True)
+
+
+def _encode_png(img: np.ndarray) -> str:
+    ok, buf = cv2.imencode(".png", img)
+    if not ok:
+        return ""
+    return "data:image/png;base64," + base64.b64encode(buf.tobytes()).decode("ascii")
+
+
+def _extract_stamp_seal_features(crop_bgr: np.ndarray, mask_u8: np.ndarray) -> Dict[str, Any]:
+    h, w = mask_u8.shape[:2]
+    fg = (mask_u8 > 127).astype(np.uint8)
+    ink_cov = float(fg.sum()) / float(max(1, h * w))
+
+    contours, _ = cv2.findContours(fg, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    total_area = sum(cv2.contourArea(c) for c in contours)
+    total_peri = sum(cv2.arcLength(c, True) for c in contours)
+    largest = max(contours, key=cv2.contourArea) if contours else None
+    if largest is not None and cv2.arcLength(largest, True) > 0:
+        la = cv2.contourArea(largest)
+        lp = cv2.arcLength(largest, True)
+        circularity = min(1.0, (4.0 * math.pi * la) / (lp * lp))
+    else:
+        circularity = 0.0
+
+    hsv = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2HSV)
+    mean_sat = float(np.mean(hsv[:, :, 1][fg > 0])) if np.any(fg > 0) else 0.0
+    mean_hue = float(np.mean(hsv[:, :, 0][fg > 0])) if np.any(fg > 0) else 0.0
+
+    gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
+    edges = cv2.Canny(gray, 50, 150)
+    edge_density = float(np.count_nonzero(edges)) / float(max(1, h * w))
+    lap_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+    num_cc, _, _, _ = cv2.connectedComponentsWithStats(fg, connectivity=8)
+
+    return {
+        "circularity": round(circularity, 4),
+        "contour_area_px": round(total_area, 1),
+        "contour_perimeter_px": round(total_peri, 1),
+        "aspect_ratio": round(float(w) / float(max(1, h)), 4),
+        "ink_coverage": round(ink_cov, 4),
+        "mean_hue": round(mean_hue, 2),
+        "mean_saturation": round(mean_sat, 2),
+        "edge_density": round(edge_density, 4),
+        "texture_laplacian_var": round(lap_var, 2),
+        "connected_components": max(0, int(num_cc) - 1),
+    }
+
+
+def segment_stamp_opencv(crop_bgr: np.ndarray, auto_clean: bool = True) -> Dict[str, Any]:
+    """Isolate colored or grayscale stamp impressions while preserving internal stamp text & emblems."""
+    h, w = crop_bgr.shape[:2]
+    gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
+    hsv = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2HSV)
+
+    # Colored stamp ink (blue/red/purple/green)
+    colored = ((hsv[:, :, 1] >= 38) & (hsv[:, :, 2] <= 230)).astype(np.uint8) * 255
+    color_frac = float(np.count_nonzero(colored)) / float(max(1, h * w))
+
+    if color_frac >= 0.03:
+        raw_mask = colored
+        method = "opencv_stamp_hsv_color_v3.3"
+    else:
+        adapt = cv2.adaptiveThreshold(cv2.GaussianBlur(gray, (3, 3), 0), 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 25, 10)
+        raw_mask = adapt
+        method = "opencv_stamp_adaptive_gray_v3.3"
+
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2, 2))
+    clean = cv2.morphologyEx(raw_mask, cv2.MORPH_OPEN, k)
+    clean = cv2.morphologyEx(clean, cv2.MORPH_CLOSE, k)
+
+    if auto_clean:
+        # Remove tiny isolated dust (< 12 px) while keeping all internal stamp text & emblems
+        num_l, labels, stats, _ = cv2.connectedComponentsWithStats(clean, connectivity=8)
+        final_mask = np.zeros_like(clean)
+        for i in range(1, num_l):
+            if int(stats[i, cv2.CC_STAT_AREA]) >= 12:
+                final_mask[labels == i] = 255
+    else:
+        final_mask = clean
+
+    ink_cov = float(np.count_nonzero(final_mask)) / float(max(1, h * w))
+    if ink_cov < 0.015 or ink_cov > 0.65:
+        status = "INCONCLUSIVE"
+        score = 0.45
+    elif ink_cov < 0.03 or ink_cov > 0.48:
+        status = "NEEDS_REVIEW"
+        score = 0.72
+    else:
+        status = "UNVERIFIED_CLEAN"
+        score = 0.86
+
+    overlay = crop_bgr.copy()
+    overlay[final_mask > 0] = (0.4 * overlay[final_mask > 0] + 0.6 * np.array([255, 160, 40])).astype(np.uint8)
+    isolated = np.full_like(crop_bgr, 255)
+    isolated[final_mask > 0] = crop_bgr[final_mask > 0]
+    edges = cv2.Canny(gray, 50, 150)
+
+    feats = _extract_stamp_seal_features(crop_bgr, final_mask) if status != "INCONCLUSIVE" else {}
+    return {
+        "element_type": "stamp",
+        "segmentation_method": method,
+        "quality_status": status,
+        "segmentation_quality_score": score,
+        "needs_manual_correction": status != "UNVERIFIED_CLEAN",
+        "printed_text_contamination_ratio": 0.0,
+        "ambiguous_overlap_ratio": 0.0,
+        "ink_ratio": round(ink_cov, 4),
+        "connected_components_kept": feats.get("connected_components", 0),
+        "previews": {
+            "original_crop_b64": _encode_png(crop_bgr),
+            "mask_b64": _encode_png(final_mask),
+            "overlay_b64": _encode_png(overlay),
+            "isolated_signature_b64": _encode_png(isolated),
+            "skeleton_b64": _encode_png(edges),  # Edge preview for stamps
+        },
+        "stroke_features": feats,
+    }
+
+
+def segment_seal_opencv(crop_bgr: np.ndarray, auto_clean: bool = True) -> Dict[str, Any]:
+    """
+    Isolate institutional seals (colored, inked, printed, OR embossed/dry seals).
+    Embossed seals use CLAHE + Sobel/Canny relief edge map; returns INCONCLUSIVE when faint.
+    """
+    h, w = crop_bgr.shape[:2]
+    gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
+    hsv = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2HSV)
+
+    colored = ((hsv[:, :, 1] >= 40) & (hsv[:, :, 2] <= 230)).astype(np.uint8) * 255
+    color_frac = float(np.count_nonzero(colored)) / float(max(1, h * w))
+
+    # Relief / embossed edge map via CLAHE + Sobel magnitude
+    clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8)).apply(gray)
+    gx = cv2.Sobel(clahe, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(clahe, cv2.CV_32F, 0, 1, ksize=3)
+    mag = cv2.magnitude(gx, gy)
+    mag_u8 = np.clip(mag / max(1.0, float(mag.max())) * 255.0, 0, 255).astype(np.uint8)
+
+    if color_frac >= 0.04:
+        raw_mask = colored
+        method = "opencv_seal_colored_v3.3"
+        is_embossed = False
+    else:
+        # Check if low-contrast embossed/dry seal vs high-contrast black-and-white seal
+        contrast_std = float(np.std(gray))
+        if contrast_std < 28.0:
+            is_embossed = True
+            _, raw_mask = cv2.threshold(mag_u8, 45, 255, cv2.THRESH_BINARY)
+            method = "opencv_seal_embossed_relief_v3.3"
+        else:
+            is_embossed = False
+            raw_mask = cv2.adaptiveThreshold(cv2.GaussianBlur(gray, (3, 3), 0), 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 25, 10)
+            method = "opencv_seal_bw_adaptive_v3.3"
+
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2, 2))
+    final_mask = cv2.morphologyEx(raw_mask, cv2.MORPH_OPEN, k)
+    if auto_clean:
+        num_l, labels, stats, _ = cv2.connectedComponentsWithStats(final_mask, connectivity=8)
+        cleaned = np.zeros_like(final_mask)
+        for i in range(1, num_l):
+            if int(stats[i, cv2.CC_STAT_AREA]) >= 12:
+                cleaned[labels == i] = 255
+        final_mask = cleaned
+
+    ink_cov = float(np.count_nonzero(final_mask)) / float(max(1, h * w))
+    # Faint embossed seals or extreme coverage -> INCONCLUSIVE (never reconstruct missing details)
+    if is_embossed or ink_cov < 0.02 or ink_cov > 0.70:
+        status = "INCONCLUSIVE"
+        score = 0.48 if is_embossed else 0.35
+    else:
+        status = "UNVERIFIED_CLEAN"
+        score = 0.84
+
+    overlay = crop_bgr.copy()
+    overlay[final_mask > 0] = (0.4 * overlay[final_mask > 0] + 0.6 * np.array([180, 60, 220])).astype(np.uint8)
+    isolated = np.full_like(crop_bgr, 255)
+    isolated[final_mask > 0] = crop_bgr[final_mask > 0]
+
+    feats = _extract_stamp_seal_features(crop_bgr, final_mask) if status != "INCONCLUSIVE" else {}
+    return {
+        "element_type": "seal",
+        "is_embossed_detected": is_embossed,
+        "segmentation_method": method,
+        "quality_status": status,
+        "segmentation_quality_score": score,
+        "needs_manual_correction": True if is_embossed else (status != "UNVERIFIED_CLEAN"),
+        "printed_text_contamination_ratio": 0.0,
+        "ambiguous_overlap_ratio": 0.0,
+        "ink_ratio": round(ink_cov, 4),
+        "connected_components_kept": feats.get("connected_components", 0),
+        "previews": {
+            "original_crop_b64": _encode_png(crop_bgr),
+            "mask_b64": _encode_png(final_mask),
+            "overlay_b64": _encode_png(overlay),
+            "isolated_signature_b64": _encode_png(isolated),
+            "skeleton_b64": _encode_png(mag_u8),  # Relief / edge map preview for seals
+        },
+        "stroke_features": feats,
+    }
+
+
+def segment_element(
+    element_type: str,
+    crop_bgr: np.ndarray,
+    auto_clean: bool = True,
+    printed_boxes_rel: Optional[List[Tuple[int, int, int, int]]] = None,
+) -> Dict[str, Any]:
+    et = element_type.lower().strip()
+    if et == "signature":
+        res = sig_svc.segment_signature_opencv(crop_bgr, auto_clean=auto_clean, printed_boxes_rel=printed_boxes_rel)
+        res.pop("mask_array", None)
+        res["element_type"] = "signature"
+        return res
+    if et == "stamp":
+        return segment_stamp_opencv(crop_bgr, auto_clean=auto_clean)
+    if et == "seal":
+        return segment_seal_opencv(crop_bgr, auto_clean=auto_clean)
+    raise ValueError(f"Unsupported element_type: {element_type}")
+
+
+def save_element_mask(
+    element_type: str,
+    file_name: str,
+    box_index: int,
+    mask_png_b64: str,
+    crop_bgr: np.ndarray,
+    verification_status: str = "VERIFIED",
+) -> Dict[str, Any]:
+    et = element_type.lower().strip()
+    if et == "signature":
+        return sig_svc.save_verified_signature_mask(file_name, box_index, mask_png_b64, crop_bgr, verification_status)
+
+    out_dir = ELEMENT_DIRS.get(et)
+    if out_dir is None:
+        raise ValueError(f"Unsupported element_type: {element_type}")
+
+    raw_b64 = mask_png_b64.split(",")[-1]
+    mask_u8 = cv2.imdecode(np.frombuffer(base64.b64decode(raw_b64), dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
+    if mask_u8 is None:
+        raise ValueError("Invalid mask PNG.")
+    if mask_u8.shape[:2] != crop_bgr.shape[:2]:
+        mask_u8 = cv2.resize(mask_u8, (crop_bgr.shape[1], crop_bgr.shape[0]), interpolation=cv2.INTER_NEAREST)
+    mask_bin = (mask_u8 > 127).astype(np.uint8) * 255
+
+    stem = Path(file_name).stem
+    mask_path = out_dir / f"{stem}_{et}{box_index:02d}_mask.png"
+    cv2.imwrite(str(mask_path), mask_bin)
+
+    feats = _extract_stamp_seal_features(crop_bgr, mask_bin)
+    record = {
+        "element_type": et,
+        "source_document": file_name,
+        "box_index": box_index,
+        "mask_path": str(mask_path.relative_to(ROOT)),
+        "verification_status": verification_status,
+        **feats,
+    }
+    f_json = out_dir / f"{et}_features.json"
+    f_csv = out_dir / f"{et}_features.csv"
+    existing = json.loads(f_json.read_text(encoding="utf-8")) if f_json.exists() else []
+    existing = [r for r in existing if not (r.get("source_document") == file_name and r.get("box_index") == box_index)]
+    existing.append(record)
+    f_json.write_text(json.dumps(existing, indent=2), encoding="utf-8")
+    with f_csv.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(record.keys()))
+        w.writeheader()
+        w.writerows(existing)
+    return record

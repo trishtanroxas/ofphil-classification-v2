@@ -388,6 +388,82 @@ def api_signature_auto_clean(payload: SegmentSignaturePayload):
     return v3_segment_signature(payload)
 
 
+class ElementSegmentPayload(SegmentSignaturePayload):
+    element_type: str = "signature"  # signature | stamp | seal
+
+
+class ElementSaveMaskPayload(SaveSignatureMaskPayload):
+    element_type: str = "signature"
+
+
+@annotations_router.post("/element/auto-segment")
+def api_element_auto_segment(payload: ElementSegmentPayload):
+    """POST /api/v1/annotations/element/auto-segment — Unified signature, stamp, and seal segmentation."""
+    from app.services import element_segmentation_service as elem_svc
+    from app.services import polygon_crop_utils as pcu
+    from app.services import signature_segmentation_service as sig_svc
+
+    img_path = svc.safe_resolve_under(svc.DOC_DIR, payload.relative_path)
+    if not img_path or not img_path.exists():
+        raise HTTPException(status_code=404, detail="Image not found.")
+    img_bgr = sig_svc.load_image_cached(img_path)
+    if img_bgr is None:
+        raise HTTPException(status_code=400, detail="Unable to read image.")
+
+    if payload.polygon_points and len(payload.polygon_points) == 4:
+        pts = payload.polygon_points
+        bx, by, _, _ = pcu.polygon_to_bbox(pts)
+    elif None not in (payload.x, payload.y, payload.w, payload.h):
+        pts = pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
+        bx, by = payload.x, payload.y
+    else:
+        raise HTTPException(status_code=400, detail="Provide either 4 polygon_points or x,y,w,h.")
+
+    printed_rel = [
+        (
+            int(round(pb.get("x", 0) - bx + 4)),
+            int(round(pb.get("y", 0) - by + 4)),
+            int(round(pb.get("x", 0) + pb.get("w", 0) - bx + 4)),
+            int(round(pb.get("y", 0) + pb.get("h", 0) - by + 4)),
+        )
+        for pb in (payload.printed_boxes or [])
+    ]
+    crop_bgr = pcu.warp_polygon_crop(img_bgr, pts, pad_px=4)
+    res = elem_svc.segment_element(payload.element_type, crop_bgr, auto_clean=payload.auto_clean, printed_boxes_rel=printed_rel)
+    return {"status": "ok", **res}
+
+
+@annotations_router.post("/element/save-mask")
+def api_element_save_mask(payload: ElementSaveMaskPayload):
+    """POST /api/v1/annotations/element/save-mask — Save verified signature, stamp, or seal mask."""
+    from app.services import element_segmentation_service as elem_svc
+    from app.services import polygon_crop_utils as pcu
+    from app.services import signature_segmentation_service as sig_svc
+
+    img_path = svc.safe_resolve_under(svc.DOC_DIR, payload.relative_path)
+    if not img_path or not img_path.exists():
+        raise HTTPException(status_code=404, detail="Image not found.")
+    img_bgr = sig_svc.load_image_cached(img_path)
+    if img_bgr is None:
+        raise HTTPException(status_code=400, detail="Unable to read image.")
+
+    pts = (
+        payload.polygon_points
+        if payload.polygon_points and len(payload.polygon_points) == 4
+        else pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
+    )
+    crop_bgr = pcu.warp_polygon_crop(img_bgr, pts, pad_px=4)
+    rec = elem_svc.save_element_mask(
+        element_type=payload.element_type,
+        file_name=payload.file_name,
+        box_index=payload.box_index,
+        mask_png_b64=payload.mask_png_b64,
+        crop_bgr=crop_bgr,
+        verification_status=payload.verification_status,
+    )
+    return {"status": "ok", "record": rec}
+
+
 @annotations_router.post("/signature/recompute-from-mask")
 def api_signature_recompute_from_mask(payload: RecomputeMaskPayload):
     """Recompute all previews (mask, overlay, isolated, skeleton), features, and quality from edited mask."""

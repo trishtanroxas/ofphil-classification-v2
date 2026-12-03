@@ -441,6 +441,34 @@ export default function DocumentAnnotatorPage() {
             }
           }
 
+          // Raised top-middle circular rotation handle for selected box
+          if (isSel && !hasPoly) {
+            const cx = bx + bw / 2;
+            const cy = by + bh / 2;
+            const rad = (rotDeg * Math.PI) / 180;
+            const topMidX = cx + Math.sin(rad) * (bh / 2);
+            const topMidY = cy - Math.cos(rad) * (bh / 2);
+            const rotHx = cx + Math.sin(rad) * (bh / 2 + 22);
+            const rotHy = cy - Math.cos(rad) * (bh / 2 + 22);
+            ctx.beginPath();
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 1.5;
+            ctx.moveTo(topMidX, topMidY);
+            ctx.lineTo(rotHx, rotHy);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.fillStyle = '#0ea5e9';
+            ctx.arc(rotHx, rotHy, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+            if (Math.abs(rotDeg) > 0.05) {
+              ctx.fillStyle = '#38bdf8';
+              ctx.font = 'bold 10px monospace';
+              ctx.fillText(`${rotDeg.toFixed(1)}°`, rotHx + 8, rotHy + 3);
+            }
+          }
+
           if (showLabels) {
             ctx.fillStyle = col;
             ctx.font = 'bold 11px monospace';
@@ -1699,18 +1727,28 @@ export default function DocumentAnnotatorPage() {
                     setBoxes(boxes.map((b, i) => ({ ...b, overlap_flagged: fset.has(i) })));
                   }}
                 />
-                {selectedBox && (/signature/i.test(selectedBox.label) || /signature/i.test(selectedBox.box_type)) && (
-                  <AnnotatorV3SignaturePanel
-                    apiBase={API_BASE}
-                    fileName={selectedImage?.file_name || ''}
-                    relativePath={selectedImage?.relative_path || ''}
-                    boxIndex={primaryIdx}
-                    selectedBox={selectedBox}
-                    printedBoxes={boxes
-                      .filter((b, i) => i !== primaryIdx && !/signature/i.test(b.label) && !/signature/i.test(b.box_type))
-                      .map((b) => ({ x: b.x, y: b.y, w: b.w, h: b.h }))}
-                  />
-                )}
+                {selectedBox && (() => {
+                  const lbl = `${selectedBox.label} ${selectedBox.box_type}`.toLowerCase();
+                  const elemType: 'signature' | 'stamp' | 'seal' | null =
+                    /signature|sign\b/.test(lbl) ? 'signature'
+                    : /stamp/.test(lbl) ? 'stamp'
+                    : /seal/.test(lbl) ? 'seal'
+                    : null;
+                  if (!elemType) return null;
+                  return (
+                    <AnnotatorV3SignaturePanel
+                      apiBase={API_BASE}
+                      elementType={elemType}
+                      fileName={selectedImage?.file_name || ''}
+                      relativePath={selectedImage?.relative_path || ''}
+                      boxIndex={primaryIdx}
+                      selectedBox={selectedBox}
+                      printedBoxes={boxes
+                        .filter((b, i) => i !== primaryIdx && !/signature|stamp|seal/i.test(`${b.label} ${b.box_type}`))
+                        .map((b) => ({ x: b.x, y: b.y, w: b.w, h: b.h }))}
+                    />
+                  );
+                })()}
                 <div className="flex flex-wrap gap-1">
                   {['[✓]', '[ ]', '[signature]', '[seal]', '[stamp]', '[thumbmark]', '[logo]'].map((tok) => (
                     <button
