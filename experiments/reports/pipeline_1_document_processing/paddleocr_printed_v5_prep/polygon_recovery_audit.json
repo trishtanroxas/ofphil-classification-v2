@@ -1,0 +1,24 @@
+{
+  "total_verified_ocr_annotations_audited": 12250,
+  "total_flagged_for_polygon_correction": 691,
+  "pct_requiring_correction": 5.64,
+  "by_priority_tier": {
+    "1": 485,
+    "2": 199,
+    "3": 7
+  },
+  "by_doc_category": {
+    "medical_certificate": 301,
+    "water_bill": 177,
+    "certificate_of_indigency": 131,
+    "government_id": 53,
+    "electricity_bill": 22,
+    "other_supporting_doc": 7
+  },
+  "by_modality": {
+    "printed": 458,
+    "handwritten": 233
+  },
+  "verified_transcriptions_overwritten": 0,
+  "queue_csv": "data\\interim\\document_processing\\ground_truth_annotations\\polygon_recovery_priority_queue.csv"
+}

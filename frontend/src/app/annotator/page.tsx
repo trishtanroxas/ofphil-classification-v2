@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { PolygonCropPreviewPanel } from '@/components/annotator/PolygonCropPreviewPanel';
 
 interface BoxItem {
   x: number;
@@ -14,6 +15,9 @@ interface BoxItem {
   notes?: string;
   image_width?: number;
   image_height?: number;
+  polygon_points?: [number, number][];
+  rotation_angle?: number;
+  overlap_flagged?: boolean;
 }
 
 interface ImageItem {

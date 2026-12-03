@@ -241,3 +241,60 @@ async def import_image_metadata_csv(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail="No CSV file uploaded.")
     contents = await file.read()
     return svc.import_image_metadata_csv(csv_bytes=contents)
+
+
+class CropPreviewPayload(BaseModel):
+    relative_path: str
+    polygon_points: Optional[List[List[float]]] = None
+    x: Optional[float] = None
+    y: Optional[float] = None
+    w: Optional[float] = None
+    h: Optional[float] = None
+    rotation_angle: float = 0.0
+
+
+class OverlapAuditPayload(BaseModel):
+    boxes: List[Dict[str, Any]] = Field(default_factory=list)
+    iou_threshold: float = 0.20
+
+
+@router.post("/crop_preview")
+def get_polygon_crop_preview(payload: CropPreviewPayload):
+    """Extract a deskewed rectangular crop preview using OpenCV warpPerspective."""
+    import cv2
+    from app.services import polygon_crop_utils as pcu
+
+    img_path = svc.resolve_image_path(payload.relative_path)
+    if not img_path or not img_path.exists():
+        raise HTTPException(status_code=404, detail="Image not found.")
+    img_bgr = cv2.imread(str(img_path))
+    if img_bgr is None:
+        raise HTTPException(status_code=400, detail="Unable to read image.")
+
+    if payload.polygon_points and len(payload.polygon_points) == 4:
+        pts = payload.polygon_points
+    elif None not in (payload.x, payload.y, payload.w, payload.h):
+        pts = pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
+    else:
+        raise HTTPException(status_code=400, detail="Provide either 4 polygon_points or x,y,w,h.")
+
+    warped = pcu.warp_polygon_crop(img_bgr, pts, pad_px=2)
+    return {
+        "status": "ok",
+        "crop_base64": pcu.encode_crop_png_base64(warped),
+        "crop_width": int(warped.shape[1]),
+        "crop_height": int(warped.shape[0]),
+        "ordered_polygon": pcu.order_quad_points(pts).tolist(),
+        "backward_compat_bbox": pcu.polygon_to_bbox(pts),
+    }
+
+
+@router.post("/audit_overlaps")
+def audit_box_overlaps(payload: OverlapAuditPayload):
+    """Flag overlapping annotations without overwriting verified transcriptions."""
+    from app.services import polygon_crop_utils as pcu
+
+    flagged = pcu.flag_overlapping_boxes(payload.boxes, iou_threshold=payload.iou_threshold)
+    n_flagged = sum(1 for b in flagged if b.get("overlap_flagged"))
+    return {"status": "ok", "flagged_count": n_flagged, "boxes": flagged}
+

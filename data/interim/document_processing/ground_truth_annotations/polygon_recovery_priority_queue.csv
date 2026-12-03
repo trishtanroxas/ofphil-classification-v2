@@ -1,0 +1,731 @@
+priority_tier,doc_category,file_name,box_id,text_modality,box_type,reasons,bbox_x,bbox_y,bbox_width,bbox_height,default_4pt_polygon,verified_transcription
+1,certificate_of_indigency,ind_f_010.jpg,14,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,700.0,1136.0,121.0,82.0,"[[700.0, 1136.0], [821.0, 1136.0], [821.0, 1218.0], [700.0, 1218.0]]","一 Barangay Hall, Barangay Mabini,"
+1,certificate_of_indigency,ind_f_010.jpg,15,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,193.0,1141.0,137.0,84.0,"[[193.0, 1141.0], [330.0, 1141.0], [330.0, 1225.0], [193.0, 1225.0]]",Caloocan City.
+1,certificate_of_indigency,ind_f_011.jpg,14,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,399.0,1113.0,205.0,141.0,"[[399.0, 1113.0], [604.0, 1113.0], [604.0, 1254.0], [399.0, 1254.0]]","Barangay Bagong Silang,"
+1,certificate_of_indigency,ind_f_011.jpg,7,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,606.0,564.0,32.0,24.0,"[[606.0, 564.0], [638.0, 564.0], [638.0, 588.0], [606.0, 588.0]]","Dela Cruz,"
+1,certificate_of_indigency,ind_f_013.jpg,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,140.0,45.0,155.0,155.0,"[[140.0, 45.0], [295.0, 45.0], [295.0, 200.0], [140.0, 200.0]]",★ ★ QUEZON CITY
+1,certificate_of_indigency,ind_f_013.jpg,5,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,418.0,432.0,62.0,28.0,"[[418.0, 432.0], [480.0, 432.0], [480.0, 460.0], [418.0, 460.0]]",Juan Carlos
+1,certificate_of_indigency,ind_f_019.jpg,2,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,76.0,62.0,138.0,138.0,"[[76.0, 62.0], [214.0, 62.0], [214.0, 200.0], [76.0, 200.0]]",BARANGAY MALIGAYA
+1,certificate_of_indigency,ind_f_021.jpg,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,78.0,157.0,197.0,197.0,"[[78.0, 157.0], [275.0, 157.0], [275.0, 354.0], [78.0, 354.0]]",CERTIFICATE OF INDIGENCY
+1,certificate_of_indigency,ind_f_021.jpg,7,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,612.0,620.0,38.0,26.0,"[[612.0, 620.0], [650.0, 620.0], [650.0, 646.0], [612.0, 646.0]]","Barangay Mabini, Caloocan nCity,"
+1,certificate_of_indigency,ind_f_023.jpg,5,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,504.0,486.0,28.0,24.0,"[[504.0, 486.0], [532.0, 486.0], [532.0, 510.0], [504.0, 510.0]]",Juan Carlos
+1,certificate_of_indigency,ind_f_025.jpg,5,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,434.0,493.0,14.0,28.0,"[[434.0, 493.0], [448.0, 493.0], [448.0, 521.0], [434.0, 521.0]]",Juan Miguel
+1,certificate_of_indigency,ind_f_028.jpg,2,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,123.0,55.0,102.0,102.0,"[[123.0, 55.0], [225.0, 55.0], [225.0, 157.0], [123.0, 157.0]]",BARANGAY SAN ISIDRO
+1,certificate_of_indigency,ind_f_030.jpg,2,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,92.0,53.0,139.0,139.0,"[[92.0, 53.0], [231.0, 53.0], [231.0, 192.0], [92.0, 192.0]]",BARANGAY MALIGAYA
+1,certificate_of_indigency,ind_f_032.jpg,14,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,706.0,1133.0,121.0,82.0,"[[706.0, 1133.0], [827.0, 1133.0], [827.0, 1215.0], [706.0, 1215.0]]",certimcation formedical assistance purposes only.
+1,certificate_of_indigency,ind_f_032.jpg,15,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,199.0,1143.0,135.0,84.0,"[[199.0, 1143.0], [334.0, 1143.0], [334.0, 1227.0], [199.0, 1227.0]]",10th day ofJune 2026 S
+1,certificate_of_indigency,ind_f_033.jpg,14,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,47.0,1002.0,216.0,127.0,"[[47.0, 1002.0], [263.0, 1002.0], [263.0, 1129.0], [47.0, 1129.0]]",10th day of April 2026
+1,certificate_of_indigency,ind_f_033.jpg,15,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,694.0,1063.0,109.0,54.0,"[[694.0, 1063.0], [803.0, 1063.0], [803.0, 1117.0], [694.0, 1117.0]]","Barangay Bagong Silang,"
+1,certificate_of_indigency,ind_f_033.jpg,16,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,387.0,1113.0,204.0,139.0,"[[387.0, 1113.0], [591.0, 1113.0], [591.0, 1252.0], [387.0, 1252.0]]","Santa Cruz,I Laguna."
+1,certificate_of_indigency,ind_f_033.jpg,7,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,608.0,568.0,32.0,24.0,"[[608.0, 568.0], [640.0, 568.0], [640.0, 592.0], [608.0, 592.0]]","Dela Cruz,"
+1,certificate_of_indigency,ind_f_035.jpg,5,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,396.0,430.0,17.0,33.0,"[[396.0, 430.0], [413.0, 430.0], [413.0, 463.0], [396.0, 463.0]]",r.Juan Carlos
+1,certificate_of_indigency,ind_f_036.jpg,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,159.0,111.0,158.0,158.0,"[[159.0, 111.0], [317.0, 111.0], [317.0, 269.0], [159.0, 269.0]]",QUEZON CITY
+1,certificate_of_indigency,ind_f_036.jpg,4,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,474.0,489.0,65.0,35.0,"[[474.0, 489.0], [539.0, 489.0], [539.0, 524.0], [474.0, 524.0]]","Quezon City,"
+1,certificate_of_indigency,ind_f_038.jpg,4,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,422.0,472.0,30.0,28.0,"[[422.0, 472.0], [452.0, 472.0], [452.0, 500.0], [422.0, 500.0]]",CERTIFICATE OF INDIGENCY
+1,certificate_of_indigency,ind_f_039.jpg,2,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,784.0,52.0,140.0,141.0,"[[784.0, 52.0], [924.0, 52.0], [924.0, 193.0], [784.0, 193.0]]",BARANGAYS SAN ISIDRO
+1,certificate_of_indigency,ind_f_040.jpg,5,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,447.0,414.0,23.0,26.0,"[[447.0, 414.0], [470.0, 414.0], [470.0, 440.0], [447.0, 440.0]]",Juan Miguel
+1,certificate_of_indigency,ind_f_040.jpg,9,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,833.0,441.0,22.0,18.0,"[[833.0, 441.0], [855.0, 441.0], [855.0, 459.0], [833.0, 459.0]]","tocert BIk.12Lot4,"
+1,certificate_of_indigency,ind_f_043.jpg,14,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,717.0,1127.0,118.0,82.0,"[[717.0, 1127.0], [835.0, 1127.0], [835.0, 1209.0], [717.0, 1209.0]]",formedical assistance purposes only.
+1,certificate_of_indigency,ind_f_043.jpg,15,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,219.0,1149.0,130.0,86.0,"[[219.0, 1149.0], [349.0, 1149.0], [349.0, 1235.0], [219.0, 1235.0]]",10th day ofJune 2026
+1,certificate_of_indigency,ind_f_059.jpg,9,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,820.0,572.0,26.0,24.0,"[[820.0, 572.0], [846.0, 572.0], [846.0, 596.0], [820.0, 596.0]]","Blk. 12 Lot 4, Sampaguita St., Brgy. San Isidro, Caloocan City"
+1,certificate_of_indigency,ind_f_073.jpg,9,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,831.0,437.0,22.0,20.0,"[[831.0, 437.0], [853.0, 437.0], [853.0, 457.0], [831.0, 457.0]]",belongs to a low-income family
+1,certificate_of_indigency,ind_f_075.jpg,14,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,643.0,1180.0,284.0,40.0,"[[643.0, 1180.0], [927.0, 1180.0], [927.0, 1220.0], [643.0, 1220.0]]",RICO T. VALENZUELA
+1,certificate_of_indigency,ind_f_075.jpg,15,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,679.0,1199.0,198.0,43.0,"[[679.0, 1199.0], [877.0, 1199.0], [877.0, 1242.0], [679.0, 1242.0]]",Punong Barangay
+1,certificate_of_indigency,ind_f_081.jpg,8,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,818.0,566.0,24.0,24.0,"[[818.0, 566.0], [842.0, 566.0], [842.0, 590.0], [818.0, 590.0]]","Blk. 12 Lot 4, Sampaguita St., Brgy. San Isidro, Caloocan City"
+1,certificate_of_indigency,ind_p_001.jpeg,16,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1693.0,2630.0,803.0,118.0,"[[1693.0, 2630.0], [2496.0, 2630.0], [2496.0, 2748.0], [1693.0, 2748.0]]",HON. ROLANDO T. PEREZ
+1,certificate_of_indigency,ind_p_002.jpeg,14,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1676.0,2695.0,1025.0,110.0,"[[1676.0, 2695.0], [2701.0, 2695.0], [2701.0, 2805.0], [1676.0, 2805.0]]","ARCH'T RICARDO S. LICUP, JR."
+1,certificate_of_indigency,ind_p_003.jpg,17,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,685.0,2606.0,384.0,65.0,"[[685.0, 2606.0], [1069.0, 2606.0], [1069.0, 2671.0], [685.0, 2671.0]]",HON. JAMES F. HUGO
+1,certificate_of_indigency,ind_p_004.jpg,16,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1923.0,1401.0,231.0,203.0,"[[1923.0, 1401.0], [2154.0, 1401.0], [2154.0, 1604.0], [1923.0, 1604.0]]","phase 1, Block 7, Lot 22"
+1,certificate_of_indigency,ind_p_004.jpg,18,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1309.0,2478.0,633.0,83.0,"[[1309.0, 2478.0], [1942.0, 2478.0], [1942.0, 2561.0], [1309.0, 2561.0]]",HON. GODOFREDO S. DELA ROSA
+1,certificate_of_indigency,ind_p_009.jpg,17,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,623.0,1836.0,443.0,69.0,"[[623.0, 1836.0], [1066.0, 1836.0], [1066.0, 1905.0], [623.0, 1905.0]]",DANILO VERDEJO
+1,certificate_of_indigency,ind_p_009.jpg,21,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1418.0,2035.0,445.0,51.0,"[[1418.0, 2035.0], [1863.0, 2035.0], [1863.0, 2086.0], [1418.0, 2086.0]]",Hon. JESSICA M. GALOY
+1,certificate_of_indigency,ind_p_009.jpg,34,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1418.0,2035.0,445.0,51.0,"[[1418.0, 2035.0], [1863.0, 2035.0], [1863.0, 2086.0], [1418.0, 2086.0]]",Hon. JESSICA M. GALOY
+1,certificate_of_indigency,ind_p_010.jpg,17,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,844.0,2879.0,178.0,33.0,"[[844.0, 2879.0], [1022.0, 2879.0], [1022.0, 2912.0], [844.0, 2912.0]]",07-14-2025
+1,certificate_of_indigency,ind_p_010.jpg,46,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1718.0,2502.0,193.0,98.0,"[[1718.0, 2502.0], [1911.0, 2502.0], [1911.0, 2600.0], [1718.0, 2600.0]]","SK CHAIRMAN
+COMM. ON SOLID WASTE
+MANAGEMENT AND
+BEAUTIFICATION"
+1,certificate_of_indigency,ind_p_010.jpg,47,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,846.0,2879.0,191.0,55.0,"[[846.0, 2879.0], [1037.0, 2879.0], [1037.0, 2934.0], [846.0, 2934.0]]",07-14-2025
+1,certificate_of_indigency,ind_p_012.jpg,14,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1265.0,2315.0,725.0,89.0,"[[1265.0, 2315.0], [1990.0, 2315.0], [1990.0, 2404.0], [1265.0, 2404.0]]",ANGELA MICHELLE D. PUNZALAN
+1,certificate_of_indigency,ind_p_013.jpg,15,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,391.0,2575.0,535.0,75.0,"[[391.0, 2575.0], [926.0, 2575.0], [926.0, 2650.0], [391.0, 2650.0]]",KAG. LEO C. JIMENEZ
+1,certificate_of_indigency,ind_p_013.jpg,16,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1314.0,2562.0,623.0,78.0,"[[1314.0, 2562.0], [1937.0, 2562.0], [1937.0, 2640.0], [1314.0, 2640.0]]",HON. ALVIN G. ALONZO
+1,certificate_of_indigency,ind_p_013.jpg,18,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,469.0,2637.0,393.0,95.0,"[[469.0, 2637.0], [862.0, 2637.0], [862.0, 2732.0], [469.0, 2732.0]]",Officer of the Day
+1,certificate_of_indigency,ind_p_017.jpeg,15,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,590.0,2373.0,726.0,78.0,"[[590.0, 2373.0], [1316.0, 2373.0], [1316.0, 2451.0], [590.0, 2451.0]]",GENEVEVE G. GOSALES
+1,certificate_of_indigency,ind_p_018.jpeg,15,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,264.0,688.0,477.0,104.0,"[[264.0, 688.0], [741.0, 688.0], [741.0, 792.0], [264.0, 792.0]]",ANGELITO D. ARIAS Barangav Chair
+1,certificate_of_indigency,ind_p_018.jpeg,16,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,291.0,750.0,468.0,104.0,"[[291.0, 750.0], [759.0, 750.0], [759.0, 854.0], [291.0, 854.0]]",Leifnld Barangay Chairman
+1,certificate_of_indigency,ind_p_018.jpeg,37,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1964.0,2739.0,479.0,80.0,"[[1964.0, 2739.0], [2443.0, 2739.0], [2443.0, 2819.0], [1964.0, 2819.0]]",ANGELITQD_ ARIAS
+1,certificate_of_indigency,ind_p_018.jpeg,38,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1964.0,2804.0,422.0,93.0,"[[1964.0, 2804.0], [2386.0, 2804.0], [2386.0, 2897.0], [1964.0, 2897.0]]",Barangay Chairmall
+1,certificate_of_indigency,ind_p_019.jpeg,21,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1715.0,2886.0,371.0,112.0,"[[1715.0, 2886.0], [2086.0, 2886.0], [2086.0, 2998.0], [1715.0, 2998.0]]",Kagawad on Duty
+1,certificate_of_indigency,ind_p_020.jpg,21,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1236.0,2203.0,601.0,59.0,"[[1236.0, 2203.0], [1837.0, 2203.0], [1837.0, 2262.0], [1236.0, 2262.0]]",Hon. AMOS REY C. HECHANOVA
+1,certificate_of_indigency,ind_p_021.jpeg,13,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1352.0,2448.0,1047.0,128.0,"[[1352.0, 2448.0], [2399.0, 2448.0], [2399.0, 2576.0], [1352.0, 2576.0]]",CHRISTOPHER MARIUS SJ. CORTEZ
+1,certificate_of_indigency,ind_p_021.jpeg,17,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,314.0,3113.0,339.0,77.0,"[[314.0, 3113.0], [653.0, 3113.0], [653.0, 3190.0], [314.0, 3190.0]]",NOEL Q. PABLO
+1,certificate_of_indigency,ind_p_021.jpeg,18,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,339.0,3150.0,254.0,63.0,"[[339.0, 3150.0], [593.0, 3150.0], [593.0, 3213.0], [339.0, 3213.0]]",Barangay Kagawad
+1,certificate_of_indigency,ind_p_023.jpeg,34,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,2022.0,2539.0,528.0,106.0,"[[2022.0, 2539.0], [2550.0, 2539.0], [2550.0, 2645.0], [2022.0, 2645.0]]",JOSEPHINE A. MARTIN
+1,certificate_of_indigency,ind_p_024.jpeg,24,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,248.0,1743.0,465.0,223.0,"[[248.0, 1743.0], [713.0, 1743.0], [713.0, 1966.0], [248.0, 1966.0]]","Chairman Committee on; Women, Children & Family; Gender & Development; Livelihood & Cooperative;"
+1,certificate_of_indigency,ind_p_024.jpeg,26,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,268.0,2037.0,430.0,288.0,"[[268.0, 2037.0], [698.0, 2037.0], [698.0, 2325.0], [268.0, 2325.0]]",Chairman Committee on; Transportation & Communication; Animal Welfare; Culture & Arts; Tourism & Heritage
+1,certificate_of_indigency,ind_p_024.jpeg,28,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,262.0,2368.0,462.0,240.0,"[[262.0, 2368.0], [724.0, 2368.0], [724.0, 2608.0], [262.0, 2608.0]]",Chairman Committee on; Education; Senior Citizens & PWD; Ways & Means
+1,certificate_of_indigency,ind_p_027.jpeg,19,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1491.0,2596.0,967.0,111.0,"[[1491.0, 2596.0], [2458.0, 2596.0], [2458.0, 2707.0], [1491.0, 2707.0]]","HON. ARNOLD ""KAP JOJO"" F. REYES"
+1,certificate_of_indigency,ind_p_028.jpeg,13,printed,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,183.0,271.0,428.0,235.0,"[[183.0, 271.0], [611.0, 271.0], [611.0, 506.0], [183.0, 506.0]]",ROGEL PIOL ANTONIO
+1,certificate_of_indigency,ind_p_028.jpeg,21,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,271.0,1626.0,607.0,66.0,"[[271.0, 1626.0], [878.0, 1626.0], [878.0, 1692.0], [271.0, 1692.0]]",WILFREDO URBANO
+1,certificate_of_indigency,ind_p_028.jpeg,22,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,251.0,1655.0,662.0,94.0,"[[251.0, 1655.0], [913.0, 1655.0], [913.0, 1749.0], [251.0, 1749.0]]",JUANITO DE GUZMAN
+1,certificate_of_indigency,ind_p_030.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1141.0,2034.0,587.0,103.0,"[[1141.0, 2034.0], [1728.0, 2034.0], [1728.0, 2137.0], [1141.0, 2137.0]]",MARLOU C. ULANDAY
+1,certificate_of_indigency,ind_p_032.jpg,18,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1389.0,2379.0,564.0,91.0,"[[1389.0, 2379.0], [1953.0, 2379.0], [1953.0, 2470.0], [1389.0, 2470.0]]",HON. MACARIO P. SUAREZ
+1,certificate_of_indigency,ind_p_033.jpg,19,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1230.0,2708.0,675.0,88.0,"[[1230.0, 2708.0], [1905.0, 2708.0], [1905.0, 2796.0], [1230.0, 2796.0]]",HON. ROMMEL Z. SARABUSAB
+1,certificate_of_indigency,ind_p_034.jpg,16,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1483.0,2505.0,533.0,83.0,"[[1483.0, 2505.0], [2016.0, 2505.0], [2016.0, 2588.0], [1483.0, 2588.0]]",Punong Barangay
+1,certificate_of_indigency,ind_p_035.jpg,19,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1358.0,2628.0,835.0,108.0,"[[1358.0, 2628.0], [2193.0, 2628.0], [2193.0, 2736.0], [1358.0, 2736.0]]",HON. ROSEMARIE C. EDNALAGUIM
+1,certificate_of_indigency,ind_p_035.jpg,21,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,782.0,2984.0,667.0,103.0,"[[782.0, 2984.0], [1449.0, 2984.0], [1449.0, 3087.0], [782.0, 3087.0]]",HEAVEN GRACE B. DELFIN
+1,certificate_of_indigency,ind_p_035.jpg,22,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,811.0,3067.0,410.0,66.0,"[[811.0, 3067.0], [1221.0, 3067.0], [1221.0, 3133.0], [811.0, 3133.0]]",Barangay Secretary
+1,certificate_of_indigency,ind_p_039.jpg,17,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,936.0,2360.0,949.0,74.0,"[[936.0, 2360.0], [1885.0, 2360.0], [1885.0, 2434.0], [936.0, 2434.0]]",HON. PETER ARNOLD S. PAPEL JR.
+1,certificate_of_indigency,ind_p_040.jpg,15,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,35.0,256.0,421.0,430.0,"[[35.0, 256.0], [456.0, 256.0], [456.0, 686.0], [35.0, 686.0]]",0 <rana AIJ ) QuDS
+1,certificate_of_indigency,ind_p_040.jpg,16,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1776.0,184.0,417.0,448.0,"[[1776.0, 184.0], [2193.0, 184.0], [2193.0, 632.0], [1776.0, 632.0]]",0 QLppbY? ENTTP 6 1 9
+1,certificate_of_indigency,ind_p_041.jpg,13,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1540.0,2706.0,486.0,71.0,"[[1540.0, 2706.0], [2026.0, 2706.0], [2026.0, 2777.0], [1540.0, 2777.0]]",JAIME O. VENAL
+1,certificate_of_indigency,ind_p_041.jpg,14,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1496.0,2761.0,519.0,91.0,"[[1496.0, 2761.0], [2015.0, 2761.0], [2015.0, 2852.0], [1496.0, 2852.0]]",Barangay Chairperson
+1,certificate_of_indigency,ind_p_042.jpg,14,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1571.0,2835.0,313.0,56.0,"[[1571.0, 2835.0], [1884.0, 2835.0], [1884.0, 2891.0], [1571.0, 2891.0]]",JAIME O. VENAL
+1,certificate_of_indigency,ind_p_042.jpg,15,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1505.0,2895.0,428.0,58.0,"[[1505.0, 2895.0], [1933.0, 2895.0], [1933.0, 2953.0], [1505.0, 2953.0]]",Barangay Chairperson
+1,certificate_of_indigency,ind_p_044.jpg,19,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1263.0,2386.0,521.0,113.0,"[[1263.0, 2386.0], [1784.0, 2386.0], [1784.0, 2499.0], [1263.0, 2499.0]]",RIZZA R. PASCUAL
+1,certificate_of_indigency,ind_p_044.jpg,20,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1347.0,2440.0,384.0,120.0,"[[1347.0, 2440.0], [1731.0, 2440.0], [1731.0, 2560.0], [1347.0, 2560.0]]",Punong Barangay
+1,certificate_of_indigency,ind_p_046.jpg,16,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1133.0,2428.0,684.0,106.0,"[[1133.0, 2428.0], [1817.0, 2428.0], [1817.0, 2534.0], [1133.0, 2534.0]]",HON. RICARDO T. JORDAN JR.
+1,certificate_of_indigency,ind_p_049.jpg,18,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1452.0,2023.0,527.0,86.0,"[[1452.0, 2023.0], [1979.0, 2023.0], [1979.0, 2109.0], [1452.0, 2109.0]]",HON. EDGAR E. CELIS
+1,certificate_of_indigency,ind_p_050.jpg,16,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,908.0,2382.0,815.0,57.0,"[[908.0, 2382.0], [1723.0, 2382.0], [1723.0, 2439.0], [908.0, 2439.0]]",HON. PETER ARNOLD S. PAPEL JR.
+1,certificate_of_indigency,ind_p_051.jpg,17,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1042.0,2254.0,878.0,51.0,"[[1042.0, 2254.0], [1920.0, 2254.0], [1920.0, 2305.0], [1042.0, 2305.0]]",HON. PETER ARNOLD S. PAPEL JR.
+1,certificate_of_indigency,ind_p_052.jpg,21,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,343.0,2317.0,484.0,74.0,"[[343.0, 2317.0], [827.0, 2317.0], [827.0, 2391.0], [343.0, 2391.0]]",HON. JOJO M. ABAD
+1,certificate_of_indigency,ind_p_052.jpg,23,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,326.0,2545.0,516.0,80.0,"[[326.0, 2545.0], [842.0, 2545.0], [842.0, 2625.0], [326.0, 2625.0]]",HON. CEDI D. ABAD
+1,certificate_of_indigency,ind_p_053.jpg,20,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1375.0,2374.0,547.0,60.0,"[[1375.0, 2374.0], [1922.0, 2374.0], [1922.0, 2434.0], [1375.0, 2434.0]]",HON. MACARIO P. SUAREZ
+1,certificate_of_indigency,ind_p_053.jpg,3,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1152.0,1487.0,89.0,54.0,"[[1152.0, 1487.0], [1241.0, 1487.0], [1241.0, 1541.0], [1152.0, 1541.0]]",MAGPANTAY JR.
+1,certificate_of_indigency,ind_p_057.jpg,15,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,141.0,2340.0,653.0,123.0,"[[141.0, 2340.0], [794.0, 2340.0], [794.0, 2463.0], [141.0, 2463.0]]","AILEEN J. ENRIQUEZ, RSW"
+1,certificate_of_indigency,ind_p_057.jpg,16,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,141.0,2405.0,416.0,117.0,"[[141.0, 2405.0], [557.0, 2405.0], [557.0, 2522.0], [141.0, 2522.0]]",MGDH-MSWDO
+1,certificate_of_indigency,ind_p_057.jpg,17,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,158.0,2465.0,519.0,117.0,"[[158.0, 2465.0], [677.0, 2465.0], [677.0, 2582.0], [158.0, 2582.0]]",License No.: 0011961
+1,certificate_of_indigency,ind_p_058.jpg,11,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1161.0,1874.0,496.0,77.0,"[[1161.0, 1874.0], [1657.0, 1874.0], [1657.0, 1951.0], [1161.0, 1951.0]]",HON. THELMA L. AQUINO
+1,certificate_of_indigency,ind_p_059.jpg,19,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1215.0,2434.0,673.0,108.0,"[[1215.0, 2434.0], [1888.0, 2434.0], [1888.0, 2542.0], [1215.0, 2542.0]]",CHRISTOPHER D. TEJOSO
+1,certificate_of_indigency,ind_p_059.jpg,20,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1355.0,2511.0,450.0,100.0,"[[1355.0, 2511.0], [1805.0, 2511.0], [1805.0, 2611.0], [1355.0, 2611.0]]",Barangay Kagawad
+1,certificate_of_indigency,ind_p_059.jpg,21,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,181.0,2437.0,467.0,88.0,"[[181.0, 2437.0], [648.0, 2437.0], [648.0, 2525.0], [181.0, 2525.0]]",SUSETA F. VARON
+1,certificate_of_indigency,ind_p_059.jpg,22,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,221.0,2511.0,373.0,66.0,"[[221.0, 2511.0], [594.0, 2511.0], [594.0, 2577.0], [221.0, 2577.0]]",Barangay Secretary
+1,certificate_of_indigency,ind_p_060.jpg,17,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1238.0,2582.0,607.0,108.0,"[[1238.0, 2582.0], [1845.0, 2582.0], [1845.0, 2690.0], [1238.0, 2690.0]]",CHRISTOPHER D. TEJOSO
+1,certificate_of_indigency,ind_p_060.jpg,18,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1352.0,2653.0,482.0,106.0,"[[1352.0, 2653.0], [1834.0, 2653.0], [1834.0, 2759.0], [1352.0, 2759.0]]",Barangay Kagawad
+1,certificate_of_indigency,ind_s_002.jpg,7,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,405.0,629.0,187.0,28.0,"[[405.0, 629.0], [592.0, 629.0], [592.0, 657.0], [405.0, 657.0]]","18th day of August, 2020"
+1,certificate_of_indigency,ind_s_002.jpg,8,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,288.0,637.0,268.0,36.0,"[[288.0, 637.0], [556.0, 637.0], [556.0, 673.0], [288.0, 673.0]]","Punong Barangay, San Isidro Cainta, Rizal."
+1,certificate_of_indigency,ind_s_004.jpeg,16,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,5427.0,2584.0,659.0,619.0,"[[5427.0, 2584.0], [6086.0, 2584.0], [6086.0, 3203.0], [5427.0, 3203.0]]","phase 1, Block 7, Lot 22"
+1,certificate_of_indigency,ind_s_014.jpg,10,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1266.0,2195.0,871.0,434.0,"[[1266.0, 2195.0], [2137.0, 2195.0], [2137.0, 2629.0], [1266.0, 2629.0]]",
+1,certificate_of_indigency,ind_s_014.jpg,12,printed,SEAL,OVERLAPPING_ADJACENT_BOX,1553.0,2172.0,614.0,624.0,"[[1553.0, 2172.0], [2167.0, 2172.0], [2167.0, 2796.0], [1553.0, 2796.0]]",
+1,certificate_of_indigency,ind_s_017.jpg,10,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,674.0,1763.0,353.0,262.0,"[[674.0, 1763.0], [1027.0, 1763.0], [1027.0, 2025.0], [674.0, 2025.0]]",
+1,certificate_of_indigency,ind_s_017.jpg,11,printed,SEAL,OVERLAPPING_ADJACENT_BOX,462.0,1657.0,512.0,520.0,"[[462.0, 1657.0], [974.0, 1657.0], [974.0, 2177.0], [462.0, 2177.0]]",
+1,certificate_of_indigency,ind_s_022.jpeg,10,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1512.0,1932.0,844.0,347.0,"[[1512.0, 1932.0], [2356.0, 1932.0], [2356.0, 2279.0], [1512.0, 2279.0]]",
+1,certificate_of_indigency,ind_s_022.jpeg,11,printed,SEAL,OVERLAPPING_ADJACENT_BOX,1517.0,1976.0,541.0,551.0,"[[1517.0, 1976.0], [2058.0, 1976.0], [2058.0, 2527.0], [1517.0, 2527.0]]",
+1,certificate_of_indigency,ind_s_024.jpg,11,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,325.0,775.0,343.0,148.0,"[[325.0, 775.0], [668.0, 775.0], [668.0, 923.0], [325.0, 923.0]]",
+1,certificate_of_indigency,ind_s_024.jpg,12,printed,SEAL,OVERLAPPING_ADJACENT_BOX,486.0,733.0,171.0,172.0,"[[486.0, 733.0], [657.0, 733.0], [657.0, 905.0], [486.0, 905.0]]",
+1,certificate_of_indigency,ind_s_025.jpeg,10,printed,SEAL,OVERLAPPING_ADJACENT_BOX,4576.0,5579.0,1575.0,1103.0,"[[4576.0, 5579.0], [6151.0, 5579.0], [6151.0, 6682.0], [4576.0, 6682.0]]",
+1,certificate_of_indigency,ind_s_025.jpeg,9,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,3391.0,5838.0,2707.0,971.0,"[[3391.0, 5838.0], [6098.0, 5838.0], [6098.0, 6809.0], [3391.0, 6809.0]]",
+1,certificate_of_indigency,ind_s_026.jpeg,10,printed,SEAL,OVERLAPPING_ADJACENT_BOX,4569.0,5752.0,1566.0,1004.0,"[[4569.0, 5752.0], [6135.0, 5752.0], [6135.0, 6756.0], [4569.0, 6756.0]]",
+1,certificate_of_indigency,ind_s_026.jpeg,8,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,3368.0,5970.0,2701.0,978.0,"[[3368.0, 5970.0], [6069.0, 5970.0], [6069.0, 6948.0], [3368.0, 6948.0]]",
+1,certificate_of_indigency,ind_s_028.jpg,11,printed,SEAL,OVERLAPPING_ADJACENT_BOX,1084.0,1590.0,461.0,368.0,"[[1084.0, 1590.0], [1545.0, 1590.0], [1545.0, 1958.0], [1084.0, 1958.0]]",
+1,certificate_of_indigency,ind_s_028.jpg,9,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1174.0,1707.0,235.0,205.0,"[[1174.0, 1707.0], [1409.0, 1707.0], [1409.0, 1912.0], [1174.0, 1912.0]]",
+1,certificate_of_indigency,ind_s_033.jpg,13,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,833.0,1280.0,175.0,135.0,"[[833.0, 1280.0], [1008.0, 1280.0], [1008.0, 1415.0], [833.0, 1415.0]]",
+1,certificate_of_indigency,ind_s_033.jpg,14,printed,SEAL,OVERLAPPING_ADJACENT_BOX,804.0,1269.0,316.0,296.0,"[[804.0, 1269.0], [1120.0, 1269.0], [1120.0, 1565.0], [804.0, 1565.0]]",
+1,certificate_of_indigency,ind_s_034.jpg,11,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1766.0,2077.0,506.0,370.0,"[[1766.0, 2077.0], [2272.0, 2077.0], [2272.0, 2447.0], [1766.0, 2447.0]]",
+1,certificate_of_indigency,ind_s_034.jpg,12,printed,SEAL,OVERLAPPING_ADJACENT_BOX,1755.0,2044.0,661.0,530.0,"[[1755.0, 2044.0], [2416.0, 2044.0], [2416.0, 2574.0], [1755.0, 2574.0]]",
+1,certificate_of_indigency,ind_s_035.jpg,13,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1706.0,2542.0,811.0,291.0,"[[1706.0, 2542.0], [2517.0, 2542.0], [2517.0, 2833.0], [1706.0, 2833.0]]",
+1,certificate_of_indigency,ind_s_035.jpg,15,printed,SEAL,OVERLAPPING_ADJACENT_BOX,1793.0,2565.0,623.0,427.0,"[[1793.0, 2565.0], [2416.0, 2565.0], [2416.0, 2992.0], [1793.0, 2992.0]]",
+1,certificate_of_indigency,ind_s_036.jpg,10,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1834.0,2318.0,623.0,540.0,"[[1834.0, 2318.0], [2457.0, 2318.0], [2457.0, 2858.0], [1834.0, 2858.0]]",
+1,certificate_of_indigency,ind_s_036.jpg,11,printed,SEAL,OVERLAPPING_ADJACENT_BOX,1793.0,2056.0,800.0,641.0,"[[1793.0, 2056.0], [2593.0, 2056.0], [2593.0, 2697.0], [1793.0, 2697.0]]",
+1,certificate_of_indigency,ind_s_038.jpg,10,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1764.0,2155.0,287.0,541.0,"[[1764.0, 2155.0], [2051.0, 2155.0], [2051.0, 2696.0], [1764.0, 2696.0]]",
+1,certificate_of_indigency,ind_s_038.jpg,11,printed,SEAL,OVERLAPPING_ADJACENT_BOX,1565.0,2092.0,743.0,579.0,"[[1565.0, 2092.0], [2308.0, 2092.0], [2308.0, 2671.0], [1565.0, 2671.0]]",
+1,certificate_of_indigency,ind_s_044.jpg,10,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1271.0,2291.0,534.0,243.0,"[[1271.0, 2291.0], [1805.0, 2291.0], [1805.0, 2534.0], [1271.0, 2534.0]]",
+1,certificate_of_indigency,ind_s_044.jpg,11,printed,SEAL,OVERLAPPING_ADJACENT_BOX,1255.0,2276.0,634.0,517.0,"[[1255.0, 2276.0], [1889.0, 2276.0], [1889.0, 2793.0], [1255.0, 2793.0]]",
+1,certificate_of_indigency,ind_s_053.jpg,12,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,573.0,1168.0,468.0,130.0,"[[573.0, 1168.0], [1041.0, 1168.0], [1041.0, 1298.0], [573.0, 1298.0]]",
+1,certificate_of_indigency,ind_s_053.jpg,13,printed,SEAL,OVERLAPPING_ADJACENT_BOX,876.0,1157.0,267.0,248.0,"[[876.0, 1157.0], [1143.0, 1157.0], [1143.0, 1405.0], [876.0, 1405.0]]",
+1,government_id,id_p_006.jpeg,19,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,601.0,2240.0,255.0,55.0,"[[601.0, 2240.0], [856.0, 2240.0], [856.0, 2295.0], [601.0, 2295.0]]",WES Gatchalian
+1,government_id,id_p_006.jpeg,20,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,652.0,2284.0,158.0,62.0,"[[652.0, 2284.0], [810.0, 2284.0], [810.0, 2346.0], [652.0, 2346.0]]",City Mayor
+1,government_id,id_p_007.jpeg,8,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,823.0,2151.0,399.0,67.0,"[[823.0, 2151.0], [1222.0, 2151.0], [1222.0, 2218.0], [823.0, 2218.0]]",DR. REY B. AQUINO
+1,government_id,id_p_010.jpg,16,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,658.0,2092.0,545.0,37.0,"[[658.0, 2092.0], [1203.0, 2092.0], [1203.0, 2129.0], [658.0, 2129.0]]","EDWIN M. MERCADO, MD, MHA, MMSc."
+1,government_id,id_p_015.jpeg,18,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,594.0,888.0,84.0,124.0,"[[594.0, 888.0], [678.0, 888.0], [678.0, 1012.0], [594.0, 1012.0]]",
+1,government_id,id_p_015.jpeg,19,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,563.0,972.0,163.0,42.0,"[[563.0, 972.0], [726.0, 972.0], [726.0, 1014.0], [563.0, 1014.0]]",City Mayor
+1,government_id,id_p_017.jpg,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1328.0,987.0,865.0,623.0,"[[1328.0, 987.0], [2193.0, 987.0], [2193.0, 1610.0], [1328.0, 1610.0]]",13-7403-000-2472
+1,government_id,id_p_017.jpg,18,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,619.0,2245.0,142.0,38.0,"[[619.0, 2245.0], [761.0, 2245.0], [761.0, 2283.0], [619.0, 2283.0]]",VICO SOTTO
+1,government_id,id_p_017.jpg,19,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,592.0,2218.0,229.0,71.0,"[[592.0, 2218.0], [821.0, 2218.0], [821.0, 2289.0], [592.0, 2289.0]]",
+1,government_id,id_p_020.jpg,9,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1389.0,1548.0,211.0,49.0,"[[1389.0, 1548.0], [1600.0, 1548.0], [1600.0, 1597.0], [1389.0, 1597.0]]",CORAZON S. DE LA PAZ
+1,government_id,id_p_023.jpeg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,718.0,1197.0,347.0,107.0,"[[718.0, 1197.0], [1065.0, 1197.0], [1065.0, 1304.0], [718.0, 1304.0]]",FEMALE
+1,government_id,id_p_024.jpeg,21,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,352.0,2916.0,494.0,64.0,"[[352.0, 2916.0], [846.0, 2916.0], [846.0, 2980.0], [352.0, 2980.0]]",Conrado E. Buenaventura
+1,government_id,id_p_025.jpeg,16,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1182.0,2314.0,307.0,45.0,"[[1182.0, 2314.0], [1489.0, 2314.0], [1489.0, 2359.0], [1182.0, 2359.0]]",RONALD V. LARA
+1,government_id,id_p_025.jpeg,18,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,545.0,2291.0,292.0,67.0,"[[545.0, 2291.0], [837.0, 2291.0], [837.0, 2358.0], [545.0, 2358.0]]",TESSIE A. MOCA
+1,government_id,id_p_026.jpeg,15,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1102.0,2461.0,607.0,76.0,"[[1102.0, 2461.0], [1709.0, 2461.0], [1709.0, 2537.0], [1102.0, 2537.0]]",HON. BENJAMIN S. ABALOS
+1,government_id,id_p_030.jpeg,11,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1346.0,672.0,270.0,107.0,"[[1346.0, 672.0], [1616.0, 672.0], [1616.0, 779.0], [1346.0, 779.0]]",
+1,government_id,id_p_030.jpeg,12,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1340.0,736.0,312.0,54.0,"[[1340.0, 736.0], [1652.0, 736.0], [1652.0, 790.0], [1340.0, 790.0]]",CARLOS A. ARELLANO
+1,government_id,id_p_030.jpeg,6,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,882.0,708.0,315.0,60.0,"[[882.0, 708.0], [1197.0, 708.0], [1197.0, 768.0], [882.0, 768.0]]","NOVEMBER 01, 1965"
+1,government_id,id_p_030.jpeg,7,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,881.0,741.0,263.0,81.0,"[[881.0, 741.0], [1144.0, 741.0], [1144.0, 822.0], [881.0, 822.0]]",ROBERTO
+1,government_id,id_p_032.jpeg,12,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,382.0,1002.0,473.0,73.0,"[[382.0, 1002.0], [855.0, 1002.0], [855.0, 1075.0], [382.0, 1075.0]]",FERDINAND
+1,government_id,id_p_037.jpg,16,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1248.0,1288.0,325.0,60.0,"[[1248.0, 1288.0], [1573.0, 1288.0], [1573.0, 1348.0], [1248.0, 1348.0]]",ATTY. VIGOR D. MENDOZA II
+1,government_id,id_p_045.jpg,12,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1639.0,1637.0,492.0,223.0,"[[1639.0, 1637.0], [2131.0, 1637.0], [2131.0, 1860.0], [1639.0, 1860.0]]","FEB 1, 1972"
+1,government_id,id_p_049.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1132.0,1757.0,542.0,106.0,"[[1132.0, 1757.0], [1674.0, 1757.0], [1674.0, 1863.0], [1132.0, 1863.0]]",RODRIGUEZ JR.
+1,government_id,id_p_050.jpg,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,718.0,722.0,143.0,603.0,"[[718.0, 722.0], [861.0, 722.0], [861.0, 1325.0], [718.0, 1325.0]]",1278-3148-8192
+1,government_id,id_p_050.jpg,12,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1546.0,3644.0,572.0,179.0,"[[1546.0, 3644.0], [2118.0, 3644.0], [2118.0, 3823.0], [1546.0, 3823.0]]",maria B de juan
+1,government_id,id_p_050.jpg,13,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1300.0,2419.0,80.0,389.0,"[[1300.0, 2419.0], [1380.0, 2419.0], [1380.0, 2808.0], [1300.0, 2808.0]]",
+1,government_id,id_p_050.jpg,14,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1439.0,2523.0,80.0,223.0,"[[1439.0, 2523.0], [1519.0, 2523.0], [1519.0, 2746.0], [1439.0, 2746.0]]",
+1,government_id,id_p_050.jpg,15,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,48.0,3606.0,686.0,209.0,"[[48.0, 3606.0], [734.0, 3606.0], [734.0, 3815.0], [48.0, 3815.0]]",maria B de juan
+1,government_id,id_p_050.jpg,16,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,839.0,3662.0,650.0,147.0,"[[839.0, 3662.0], [1489.0, 3662.0], [1489.0, 3809.0], [839.0, 3809.0]]",maria B de juan
+1,government_id,id_p_050.jpg,8,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1531.0,801.0,70.0,565.0,"[[1531.0, 801.0], [1601.0, 801.0], [1601.0, 1366.0], [1531.0, 1366.0]]",1972/08/14
+1,government_id,id_p_054.jpg,16,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,180.0,1625.0,355.0,209.0,"[[180.0, 1625.0], [535.0, 1625.0], [535.0, 1834.0], [180.0, 1834.0]]",ISSUE DATE: 2021-08-10
+1,government_id,id_p_054.jpg,18,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,575.0,3072.0,992.0,440.0,"[[575.0, 3072.0], [1567.0, 3072.0], [1567.0, 3512.0], [575.0, 3512.0]]",
+1,government_id,id_p_054.jpg,19,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,517.0,3286.0,992.0,440.0,"[[517.0, 3286.0], [1509.0, 3286.0], [1509.0, 3726.0], [517.0, 3726.0]]",
+1,government_id,id_p_056.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,831.0,1004.0,122.0,40.0,"[[831.0, 1004.0], [953.0, 1004.0], [953.0, 1044.0], [831.0, 1044.0]]",RINO
+1,government_id,id_p_056.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,835.0,1024.0,101.0,34.0,"[[835.0, 1024.0], [936.0, 1024.0], [936.0, 1058.0], [835.0, 1058.0]]",SIYO
+1,government_id,id_p_060.jpg,26,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,529.0,1755.0,220.0,74.0,"[[529.0, 1755.0], [749.0, 1755.0], [749.0, 1829.0], [529.0, 1829.0]]",
+1,government_id,id_p_060.jpg,27,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,447.0,1786.0,434.0,76.0,"[[447.0, 1786.0], [881.0, 1786.0], [881.0, 1862.0], [447.0, 1862.0]]","HON. CASIMIRO A. YNARES III, M.D."
+1,government_id,id_p_061.jpg,36,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,349.0,1784.0,528.0,49.0,"[[349.0, 1784.0], [877.0, 1784.0], [877.0, 1833.0], [349.0, 1833.0]]","HON. CASIMIRO A. YNARES III, M.D."
+1,government_id,id_p_062.jpg,6,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1039.0,1110.0,110.0,50.0,"[[1039.0, 1110.0], [1149.0, 1110.0], [1149.0, 1160.0], [1039.0, 1160.0]]",2027/06/12
+1,government_id,id_p_064.jpg,13,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1232.0,1106.0,339.0,56.0,"[[1232.0, 1106.0], [1571.0, 1106.0], [1571.0, 1162.0], [1232.0, 1162.0]]",ATTY. VIGOR D. MENDOZA II
+1,government_id,id_p_065.jpg,15,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,792.0,1208.0,236.0,107.0,"[[792.0, 1208.0], [1028.0, 1208.0], [1028.0, 1315.0], [792.0, 1315.0]]",
+1,government_id,id_p_065.jpg,16,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,791.0,1277.0,251.0,33.0,"[[791.0, 1277.0], [1042.0, 1277.0], [1042.0, 1310.0], [791.0, 1310.0]]",ATTY. VIGOR D. MENDOZA II
+1,government_id,id_p_065.jpg,17,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,829.0,1295.0,182.0,44.0,"[[829.0, 1295.0], [1011.0, 1295.0], [1011.0, 1339.0], [829.0, 1339.0]]",Assistant Secretary
+1,government_id,id_p_066.jpg,15,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1591.0,1215.0,229.0,127.0,"[[1591.0, 1215.0], [1820.0, 1215.0], [1820.0, 1342.0], [1591.0, 1342.0]]",
+1,government_id,id_p_066.jpg,16,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1573.0,1288.0,280.0,29.0,"[[1573.0, 1288.0], [1853.0, 1288.0], [1853.0, 1317.0], [1573.0, 1317.0]]",ATTY. VIGOR D. MENDOZA II
+1,government_id,id_s_017.jpeg,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,3733.0,1368.0,2458.0,1319.0,"[[3733.0, 1368.0], [6191.0, 1368.0], [6191.0, 2687.0], [3733.0, 2687.0]]",13-7403-000-2472
+1,government_id,id_s_032.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,110.0,278.0,136.0,20.0,"[[110.0, 278.0], [246.0, 278.0], [246.0, 298.0], [110.0, 298.0]]",FERDINAND
+1,government_id,id_s_032.jpg,12,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,144.0,254.0,43.0,54.0,"[[144.0, 254.0], [187.0, 254.0], [187.0, 308.0], [144.0, 308.0]]",
+1,government_id,id_s_053.jpg,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,858.0,467.0,180.0,600.0,"[[858.0, 467.0], [1038.0, 467.0], [1038.0, 1067.0], [858.0, 1067.0]]","Republic of the Philippines Office of the Senior Citizen's Affairs Batan, Aklan"
+1,government_id,id_s_053.jpg,5,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1418.0,536.0,80.0,380.0,"[[1418.0, 536.0], [1498.0, 536.0], [1498.0, 916.0], [1418.0, 916.0]]","Tabon, Batan, Aklan"
+1,government_id,id_s_053.jpg,6,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1487.0,586.0,80.0,260.0,"[[1487.0, 586.0], [1567.0, 586.0], [1567.0, 846.0], [1487.0, 846.0]]",03/12/1949
+1,government_id,id_s_053.jpg,8,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1640.0,783.0,80.0,240.0,"[[1640.0, 783.0], [1720.0, 783.0], [1720.0, 1023.0], [1640.0, 1023.0]]",09/12/2019
+1,government_id,id_s_071.jpg,2,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,924.0,258.0,127.0,70.0,"[[924.0, 258.0], [1051.0, 258.0], [1051.0, 328.0], [924.0, 328.0]]",PhilHealth
+1,medical_certificate,med_f_001.jpg,5,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,308.0,897.0,491.0,101.0,"[[308.0, 897.0], [799.0, 897.0], [799.0, 998.0], [308.0, 998.0]]","Salazar, Soledad H."
+1,medical_certificate,med_f_001.jpg,6,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,349.0,934.0,881.0,112.0,"[[349.0, 934.0], [1230.0, 934.0], [1230.0, 1046.0], [349.0, 1046.0]]","34 Aurora Rd., Brgy. Maligaya, San Mateo Sur"
+1,medical_certificate,med_f_002.jpg,4,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,972.0,1823.0,403.0,249.0,"[[972.0, 1823.0], [1375.0, 1823.0], [1375.0, 2072.0], [972.0, 2072.0]]","Armando L. Reyes, MD"
+1,medical_certificate,med_f_002.jpg,5,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,861.0,1991.0,543.0,78.0,"[[861.0, 1991.0], [1404.0, 1991.0], [1404.0, 2069.0], [861.0, 2069.0]]","Dr: Armando Reyes, MD"
+1,medical_certificate,med_f_003.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,864.0,1805.0,458.0,63.0,"[[864.0, 1805.0], [1322.0, 1805.0], [1322.0, 1868.0], [864.0, 1868.0]]",Dr. Victor P. Alcaraz; MD
+1,medical_certificate,med_f_004.jpg,6,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,844.0,1947.0,515.0,70.0,"[[844.0, 1947.0], [1359.0, 1947.0], [1359.0, 2017.0], [844.0, 2017.0]]","Dr; Armando LReyes, MD"
+1,medical_certificate,med_f_005.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,845.0,1843.0,461.0,65.0,"[[845.0, 1843.0], [1306.0, 1843.0], [1306.0, 1908.0], [845.0, 1908.0]]","Dr. Elena M: Villareal, MD"
+1,medical_certificate,med_f_006.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,843.0,1799.0,480.0,59.0,"[[843.0, 1799.0], [1323.0, 1799.0], [1323.0, 1858.0], [843.0, 1858.0]]",Dr; Clarissa T Mendoza; MD
+1,medical_certificate,med_f_007.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,934.0,1882.0,436.0,87.0,"[[934.0, 1882.0], [1370.0, 1882.0], [1370.0, 1969.0], [934.0, 1969.0]]",Dr. M: MD
+1,medical_certificate,med_f_008.jpg,11,printed,STAMP,TALL_OR_TILTED_MULTILINE,196.0,1946.0,496.0,297.0,"[[196.0, 1946.0], [692.0, 1946.0], [692.0, 2243.0], [196.0, 2243.0]]",SAN MATEO EYE CLINIC VERIFIED
+1,medical_certificate,med_f_010.jpg,4,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,393.0,915.0,570.0,146.0,"[[393.0, 915.0], [963.0, 915.0], [963.0, 1061.0], [393.0, 1061.0]]","Dimaculangan, Gilberto F."
+1,medical_certificate,med_f_010.jpg,5,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,337.0,965.0,971.0,178.0,"[[337.0, 965.0], [1308.0, 965.0], [1308.0, 1143.0], [337.0, 1143.0]]","12 Sampaguita St., Brgy. Santo Niño, Metro Bayan"
+1,medical_certificate,med_f_011.jpg,10,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1184.0,1876.0,285.0,92.0,"[[1184.0, 1876.0], [1469.0, 1876.0], [1469.0, 1968.0], [1184.0, 1968.0]]",SYN-410982
+1,medical_certificate,med_f_011.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,956.0,1831.0,450.0,111.0,"[[956.0, 1831.0], [1406.0, 1831.0], [1406.0, 1942.0], [956.0, 1942.0]]","Dr. Victor P: Alcaraz, MD"
+1,medical_certificate,med_f_021.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,679.0,953.0,72.0,30.0,"[[679.0, 953.0], [751.0, 953.0], [751.0, 983.0], [679.0, 983.0]]",0127845
+1,medical_certificate,med_f_021.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,678.0,972.0,71.0,31.0,"[[678.0, 972.0], [749.0, 972.0], [749.0, 1003.0], [678.0, 1003.0]]",8943201
+1,medical_certificate,med_f_025.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,713.0,916.0,79.0,37.0,"[[713.0, 916.0], [792.0, 916.0], [792.0, 953.0], [713.0, 953.0]]",0124853
+1,medical_certificate,med_f_025.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,704.0,937.0,89.0,39.0,"[[704.0, 937.0], [793.0, 937.0], [793.0, 976.0], [704.0, 976.0]]",9104821A
+1,medical_certificate,med_f_027.jpg,1,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,214.0,415.0,1147.0,89.0,"[[214.0, 415.0], [1361.0, 415.0], [1361.0, 504.0], [214.0, 504.0]]",ST; JUDE HEALTH CARDIOVASCULAR CENTER
+1,medical_certificate,med_f_027.jpg,2,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,339.0,431.0,1195.0,267.0,"[[339.0, 431.0], [1534.0, 431.0], [1534.0, 698.0], [339.0, 698.0]]",CARDIOPULMONARY CLEARANCE 1
+1,medical_certificate,med_f_027.jpg,5,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,315.0,917.0,651.0,101.0,"[[315.0, 917.0], [966.0, 917.0], [966.0, 1018.0], [315.0, 1018.0]]","Hernandez, Danilo S."
+1,medical_certificate,med_f_027.jpg,6,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,352.0,960.0,755.0,161.0,"[[352.0, 960.0], [1107.0, 960.0], [1107.0, 1121.0], [352.0, 1121.0]]","12 Sampaguita St., Brgy. Malaya, Q"
+1,medical_certificate,med_f_030.png,10,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,755.0,1225.0,131.0,39.0,"[[755.0, 1225.0], [886.0, 1225.0], [886.0, 1264.0], [755.0, 1264.0]]",0123456
+1,medical_certificate,med_f_030.png,4,handwritten,FORM_SECTION,TALL_OR_TILTED_MULTILINE,769.0,521.0,46.0,34.0,"[[769.0, 521.0], [815.0, 521.0], [815.0, 555.0], [769.0, 555.0]]","Alcantara, Nestor J."
+1,medical_certificate,med_f_030.png,8,printed,STAMP,TALL_OR_TILTED_MULTILINE,764.0,796.0,245.0,145.0,"[[764.0, 796.0], [1009.0, 796.0], [1009.0, 941.0], [764.0, 941.0]]","May undergo contemplated pterygium excision, OS. Continue antihypertensive & lipid-lowering meds. Hold aspirin 5 days pre-op."
+1,medical_certificate,med_f_030.png,9,printed,STAMP,OVERLAPPING_ADJACENT_BOX,736.0,1139.0,150.0,151.0,"[[736.0, 1139.0], [886.0, 1139.0], [886.0, 1290.0], [736.0, 1290.0]]",
+1,medical_certificate,med_f_035.png,2,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,337.0,499.0,248.0,42.0,"[[337.0, 499.0], [585.0, 499.0], [585.0, 541.0], [337.0, 541.0]]",Marco D. Sarte
+1,medical_certificate,med_f_035.png,3,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,287.0,505.0,586.0,70.0,"[[287.0, 505.0], [873.0, 505.0], [873.0, 575.0], [287.0, 575.0]]","Blk 7, Lot 12, Brgy. Bagong Silang, QC"
+1,medical_certificate,med_f_036.png,10,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,738.0,1309.0,203.0,48.0,"[[738.0, 1309.0], [941.0, 1309.0], [941.0, 1357.0], [738.0, 1357.0]]",PtR- 77/9064
+1,medical_certificate,med_f_036.png,8,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,746.0,1265.0,187.0,50.0,"[[746.0, 1265.0], [933.0, 1265.0], [933.0, 1315.0], [746.0, 1315.0]]",SYN-48273/
+1,medical_certificate,med_f_036.png,9,printed,STAMP,OVERLAPPING_ADJACENT_BOX,740.0,1274.0,196.0,82.0,"[[740.0, 1274.0], [936.0, 1274.0], [936.0, 1356.0], [740.0, 1356.0]]",
+1,medical_certificate,med_f_037.png,10,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,747.0,1305.0,207.0,42.0,"[[747.0, 1305.0], [954.0, 1305.0], [954.0, 1347.0], [747.0, 1347.0]]",Ptr- 77/9064
+1,medical_certificate,med_f_037.png,8,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,743.0,1263.0,181.0,42.0,"[[743.0, 1263.0], [924.0, 1263.0], [924.0, 1305.0], [743.0, 1305.0]]",SYN-482734
+1,medical_certificate,med_f_037.png,9,printed,STAMP,OVERLAPPING_ADJACENT_BOX,750.0,1271.0,206.0,76.0,"[[750.0, 1271.0], [956.0, 1271.0], [956.0, 1347.0], [750.0, 1347.0]]",
+1,medical_certificate,med_f_042.png,8,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,666.0,1415.0,180.0,44.0,"[[666.0, 1415.0], [846.0, 1415.0], [846.0, 1459.0], [666.0, 1459.0]]",SYN 48273/
+1,medical_certificate,med_f_042.png,9,printed,STAMP,OVERLAPPING_ADJACENT_BOX,678.0,1425.0,199.0,64.0,"[[678.0, 1425.0], [877.0, 1425.0], [877.0, 1489.0], [678.0, 1489.0]]",
+1,medical_certificate,med_f_044.png,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,163.0,119.0,281.0,144.0,"[[163.0, 119.0], [444.0, 119.0], [444.0, 263.0], [163.0, 263.0]]",LOCUMEN AVALID E
+1,medical_certificate,med_f_045.png,3,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,820.0,507.0,105.0,44.0,"[[820.0, 507.0], [925.0, 507.0], [925.0, 551.0], [820.0, 551.0]]",47 / F
+1,medical_certificate,med_f_045.png,4,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,893.0,509.0,32.0,34.0,"[[893.0, 509.0], [925.0, 509.0], [925.0, 543.0], [893.0, 543.0]]",F
+1,medical_certificate,med_f_054.png,10,printed,STAMP,OVERLAPPING_ADJACENT_BOX,703.0,1260.0,169.0,72.0,"[[703.0, 1260.0], [872.0, 1260.0], [872.0, 1332.0], [703.0, 1332.0]]",
+1,medical_certificate,med_f_054.png,11,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,705.0,1292.0,117.0,42.0,"[[705.0, 1292.0], [822.0, 1292.0], [822.0, 1334.0], [705.0, 1334.0]]",189434
+1,medical_certificate,med_f_054.png,9,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,696.0,1251.0,184.0,44.0,"[[696.0, 1251.0], [880.0, 1251.0], [880.0, 1295.0], [696.0, 1295.0]]",SYN-764832
+1,medical_certificate,med_f_058.png,10,printed,STAMP,OVERLAPPING_ADJACENT_BOX,655.0,1267.0,197.0,68.0,"[[655.0, 1267.0], [852.0, 1267.0], [852.0, 1335.0], [655.0, 1335.0]]",
+1,medical_certificate,med_f_058.png,11,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,649.0,1299.0,86.0,34.0,"[[649.0, 1299.0], [735.0, 1299.0], [735.0, 1333.0], [649.0, 1333.0]]",SYN-
+1,medical_certificate,med_f_058.png,9,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,672.0,1261.0,185.0,34.0,"[[672.0, 1261.0], [857.0, 1261.0], [857.0, 1295.0], [672.0, 1295.0]]",S YN-427618
+1,medical_certificate,med_f_059.png,10,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,771.0,1251.0,172.0,38.0,"[[771.0, 1251.0], [943.0, 1251.0], [943.0, 1289.0], [771.0, 1289.0]]",SYN 73482/
+1,medical_certificate,med_f_059.png,11,printed,STAMP,OVERLAPPING_ADJACENT_BOX,777.0,1258.0,166.0,61.0,"[[777.0, 1258.0], [943.0, 1258.0], [943.0, 1319.0], [777.0, 1319.0]]",
+1,medical_certificate,med_f_059.png,12,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,771.0,1285.0,180.0,34.0,"[[771.0, 1285.0], [951.0, 1285.0], [951.0, 1319.0], [771.0, 1319.0]]",SYN 0256741
+1,medical_certificate,med_f_060.png,10,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,633.0,1281.0,194.0,36.0,"[[633.0, 1281.0], [827.0, 1281.0], [827.0, 1317.0], [633.0, 1317.0]]",SYN - 836742
+1,medical_certificate,med_f_060.png,11,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,629.0,1321.0,188.0,36.0,"[[629.0, 1321.0], [817.0, 1321.0], [817.0, 1357.0], [629.0, 1357.0]]",SyN- 481903
+1,medical_certificate,med_f_060.png,9,printed,STAMP,OVERLAPPING_ADJACENT_BOX,617.0,1238.0,229.0,121.0,"[[617.0, 1238.0], [846.0, 1238.0], [846.0, 1359.0], [617.0, 1359.0]]",
+1,medical_certificate,med_f_061.png,10,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,651.0,1293.0,172.0,36.0,"[[651.0, 1293.0], [823.0, 1293.0], [823.0, 1329.0], [651.0, 1329.0]]",SYN-781653
+1,medical_certificate,med_f_061.png,11,printed,STAMP,OVERLAPPING_ADJACENT_BOX,642.0,1299.0,197.0,66.0,"[[642.0, 1299.0], [839.0, 1299.0], [839.0, 1365.0], [642.0, 1365.0]]",
+1,medical_certificate,med_f_061.png,12,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,637.0,1327.0,190.0,38.0,"[[637.0, 1327.0], [827.0, 1327.0], [827.0, 1365.0], [637.0, 1365.0]]",SYN- 994220
+1,medical_certificate,med_f_062.png,10,printed,STAMP,OVERLAPPING_ADJACENT_BOX,656.0,1233.0,208.0,106.0,"[[656.0, 1233.0], [864.0, 1233.0], [864.0, 1339.0], [656.0, 1339.0]]",
+1,medical_certificate,med_f_062.png,11,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,667.0,1259.0,180.0,38.0,"[[667.0, 1259.0], [847.0, 1259.0], [847.0, 1297.0], [667.0, 1297.0]]",SYN-65942/
+1,medical_certificate,med_f_063.png,10,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,616.0,1313.0,211.0,40.0,"[[616.0, 1313.0], [827.0, 1313.0], [827.0, 1353.0], [616.0, 1353.0]]",SYN 412867
+1,medical_certificate,med_f_063.png,8,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,627.0,1277.0,128.0,34.0,"[[627.0, 1277.0], [755.0, 1277.0], [755.0, 1311.0], [627.0, 1311.0]]",SYN-59
+1,medical_certificate,med_f_063.png,9,printed,STAMP,OVERLAPPING_ADJACENT_BOX,622.0,1284.0,222.0,70.0,"[[622.0, 1284.0], [844.0, 1284.0], [844.0, 1354.0], [622.0, 1354.0]]",
+1,medical_certificate,med_f_064.png,10,printed,STAMP,OVERLAPPING_ADJACENT_BOX,650.0,1229.0,251.0,119.0,"[[650.0, 1229.0], [901.0, 1229.0], [901.0, 1348.0], [650.0, 1348.0]]",
+1,medical_certificate,med_f_064.png,11,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,667.0,1231.0,331.0,124.0,"[[667.0, 1231.0], [998.0, 1231.0], [998.0, 1355.0], [667.0, 1355.0]]",SYN-518724 0
+1,medical_certificate,med_f_064.png,12,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,657.0,1311.0,186.0,34.0,"[[657.0, 1311.0], [843.0, 1311.0], [843.0, 1345.0], [657.0, 1345.0]]",SYN-7753/0
+1,medical_certificate,med_f_065.png,10,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,715.0,1267.0,186.0,40.0,"[[715.0, 1267.0], [901.0, 1267.0], [901.0, 1307.0], [715.0, 1307.0]]",SYN- 856274
+1,medical_certificate,med_f_065.png,11,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,705.0,1305.0,198.0,40.0,"[[705.0, 1305.0], [903.0, 1305.0], [903.0, 1345.0], [705.0, 1345.0]]",SYN-143987
+1,medical_certificate,med_f_065.png,9,printed,STAMP,OVERLAPPING_ADJACENT_BOX,703.0,1239.0,268.0,103.0,"[[703.0, 1239.0], [971.0, 1239.0], [971.0, 1342.0], [703.0, 1342.0]]",
+1,medical_certificate,med_f_067.png,4,printed,STAMP,OVERLAPPING_ADJACENT_BOX,670.0,1159.0,270.0,142.0,"[[670.0, 1159.0], [940.0, 1159.0], [940.0, 1301.0], [670.0, 1301.0]]",
+1,medical_certificate,med_f_067.png,5,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,741.0,1215.0,131.0,66.0,"[[741.0, 1215.0], [872.0, 1215.0], [872.0, 1281.0], [741.0, 1281.0]]",03/12/25
+1,medical_certificate,med_f_067.png,6,printed,STAMP,OVERLAPPING_ADJACENT_BOX,392.0,1238.0,172.0,64.0,"[[392.0, 1238.0], [564.0, 1238.0], [564.0, 1302.0], [392.0, 1302.0]]",
+1,medical_certificate,med_f_067.png,7,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,385.0,1265.0,188.0,38.0,"[[385.0, 1265.0], [573.0, 1265.0], [573.0, 1303.0], [385.0, 1303.0]]",2025 _ 0194421
+1,medical_certificate,med_f_070.png,10,printed,STAMP,OVERLAPPING_ADJACENT_BOX,677.0,1267.0,155.0,62.0,"[[677.0, 1267.0], [832.0, 1267.0], [832.0, 1329.0], [677.0, 1329.0]]",
+1,medical_certificate,med_f_070.png,11,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,678.0,1268.0,156.0,42.0,"[[678.0, 1268.0], [834.0, 1268.0], [834.0, 1310.0], [678.0, 1310.0]]",SYN-582391
+1,medical_certificate,med_f_070.png,12,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,667.0,1297.0,174.0,43.0,"[[667.0, 1297.0], [841.0, 1297.0], [841.0, 1340.0], [667.0, 1340.0]]",SYN 774205
+1,medical_certificate,med_f_071.png,7,printed,STAMP,OVERLAPPING_ADJACENT_BOX,703.0,1158.0,254.0,108.0,"[[703.0, 1158.0], [957.0, 1158.0], [957.0, 1266.0], [703.0, 1266.0]]",
+1,medical_certificate,med_f_071.png,8,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,758.0,1180.0,186.0,46.0,"[[758.0, 1180.0], [944.0, 1180.0], [944.0, 1226.0], [758.0, 1226.0]]",SYN_ 639274
+1,medical_certificate,med_f_071.png,9,handwritten,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,749.0,1223.0,189.0,44.0,"[[749.0, 1223.0], [938.0, 1223.0], [938.0, 1267.0], [749.0, 1267.0]]",SYn 482915
+1,medical_certificate,med_p_001.jpg,1,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,233.0,658.0,538.0,194.0,"[[233.0, 658.0], [771.0, 658.0], [771.0, 852.0], [233.0, 852.0]]",571 C. NUEVE DE FEBRERO ST.\nMANDALUYONG CITY
+1,medical_certificate,med_p_001.jpg,10,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,631.0,955.0,930.0,397.0,"[[631.0, 955.0], [1561.0, 955.0], [1561.0, 1352.0], [631.0, 1352.0]]","Claimed to have been treated for 6 months PTB at health center. (2024) BP: 150/80, not in distress, w/ neck mass"
+1,medical_certificate,med_p_001.jpg,11,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,615.0,790.0,1004.0,897.0,"[[615.0, 790.0], [1619.0, 790.0], [1619.0, 1687.0], [615.0, 1687.0]]","This is to certify that I have seen & examined Ms. Araceli Cruz, she denies episodes of chest pain, shortness of breath. Claimed to have been treated for 6 months PTB at health center. (2024) BP: 150/80, not in distress, w/ neck mass. Lungs: harsh breath sound, no rales. Heart: sinus rhythm, systolic murmur w/ irregular rate. Clinically she may proceed w/ the contemplated cataract procedure under Nine II"
+1,medical_certificate,med_p_001.jpg,12,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,410.0,1362.0,209.0,129.0,"[[410.0, 1362.0], [619.0, 1362.0], [619.0, 1491.0], [410.0, 1491.0]]",poor vision bilateral
+1,medical_certificate,med_p_001.jpg,15,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1226.0,1642.0,230.0,240.0,"[[1226.0, 1642.0], [1456.0, 1642.0], [1456.0, 1882.0], [1226.0, 1882.0]]",
+1,medical_certificate,med_p_001.jpg,16,printed,STAMP,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1193.0,1660.0,426.0,211.0,"[[1193.0, 1660.0], [1619.0, 1660.0], [1619.0, 1871.0], [1193.0, 1871.0]]",Dr. Bely Uy Menez\nInternal Medicine\nPRC # 5064\n5720188
+1,medical_certificate,med_p_001.jpg,4,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,418.0,747.0,491.0,155.0,"[[418.0, 747.0], [909.0, 747.0], [909.0, 902.0], [418.0, 902.0]]",ARACELI BARROSA CRUZ
+1,medical_certificate,med_p_001.jpg,6,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,471.0,750.0,650.0,183.0,"[[471.0, 750.0], [1121.0, 750.0], [1121.0, 933.0], [471.0, 933.0]]",426 BUSILAK Bgy Barangka Drive
+1,medical_certificate,med_p_001.jpg,9,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,602.0,848.0,467.0,165.0,"[[602.0, 848.0], [1069.0, 848.0], [1069.0, 1013.0], [602.0, 1013.0]]",MEDICAL CERTIFICATE
+1,medical_certificate,med_p_002.jpg,16,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,931.0,2712.0,89.0,55.0,"[[931.0, 2712.0], [1020.0, 2712.0], [1020.0, 2767.0], [931.0, 2767.0]]",MAJOR RETINA SURGERY
+1,medical_certificate,med_p_002.jpg,20,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1440.0,2950.0,379.0,137.0,"[[1440.0, 2950.0], [1819.0, 2950.0], [1819.0, 3087.0], [1440.0, 3087.0]]",CP CLEARED
+1,medical_certificate,med_p_002.jpg,22,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1408.0,2961.0,294.0,117.0,"[[1408.0, 2961.0], [1702.0, 2961.0], [1702.0, 3078.0], [1408.0, 3078.0]]",
+1,medical_certificate,med_p_003.jpeg,11,printed,STAMP,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,847.0,2639.0,335.0,214.0,"[[847.0, 2639.0], [1182.0, 2639.0], [1182.0, 2853.0], [847.0, 2853.0]]","John G. Kleiner, MD, DPBO\nOphthalmology\nLicense # 127573"
+1,medical_certificate,med_p_003.jpeg,12,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,891.0,2648.0,330.0,318.0,"[[891.0, 2648.0], [1221.0, 2648.0], [1221.0, 2966.0], [891.0, 2966.0]]",
+1,medical_certificate,med_p_004.jpg,10,printed,STAMP,OVERLAPPING_ADJACENT_BOX,342.0,1622.0,301.0,71.0,"[[342.0, 1622.0], [643.0, 1622.0], [643.0, 1693.0], [342.0, 1693.0]]","ANGELITO D. BALSADO JR, RMT
+PRC LIC#0046404"
+1,medical_certificate,med_p_004.jpg,12,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,457.0,1589.0,89.0,153.0,"[[457.0, 1589.0], [546.0, 1589.0], [546.0, 1742.0], [457.0, 1742.0]]",
+1,medical_certificate,med_p_004.jpg,13,printed,STAMP,OVERLAPPING_ADJACENT_BOX,932.0,1610.0,243.0,77.0,"[[932.0, 1610.0], [1175.0, 1610.0], [1175.0, 1687.0], [932.0, 1687.0]]","ANGELICA H. REYES, RMT
+PRC LIC#0081082"
+1,medical_certificate,med_p_004.jpg,14,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,994.0,1564.0,120.0,172.0,"[[994.0, 1564.0], [1114.0, 1564.0], [1114.0, 1736.0], [994.0, 1736.0]]",
+1,medical_certificate,med_p_004.jpg,15,printed,STAMP,OVERLAPPING_ADJACENT_BOX,1430.0,1597.0,351.0,102.0,"[[1430.0, 1597.0], [1781.0, 1597.0], [1781.0, 1699.0], [1430.0, 1699.0]]","FRANCISCO PAULO V. ARCILLA JR,MD,FPSP
+PRC LIC#0877087"
+1,medical_certificate,med_p_004.jpg,16,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1495.0,1554.0,200.0,148.0,"[[1495.0, 1554.0], [1695.0, 1554.0], [1695.0, 1702.0], [1495.0, 1702.0]]",
+1,medical_certificate,med_p_004.jpg,31,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,255.0,1114.0,1537.0,101.0,"[[255.0, 1114.0], [1792.0, 1114.0], [1792.0, 1215.0], [255.0, 1215.0]]",FBS 96 75 - 115 mg/dL 5.33 4.16 - 6.38 mmol/L
+1,medical_certificate,med_p_004.jpg,32,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,260.0,1183.0,1539.0,76.0,"[[260.0, 1183.0], [1799.0, 1183.0], [1799.0, 1259.0], [260.0, 1259.0]]",CHOLESTEROL * 292 less than 220 mg/dL * 7.59 less than 5.72 mmol/L
+1,medical_certificate,med_p_004.jpg,33,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,256.0,1215.0,1568.0,96.0,"[[256.0, 1215.0], [1824.0, 1215.0], [1824.0, 1311.0], [256.0, 1311.0]]",TRIGLYCERIDES * 214 less than 200 mg/dL * 2.42 less than 2.26 mmol/L
+1,medical_certificate,med_p_004.jpg,34,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,278.0,1254.0,1514.0,88.0,"[[278.0, 1254.0], [1792.0, 1254.0], [1792.0, 1342.0], [278.0, 1342.0]]",HDL * 41 0 - 40 mg/dL * 1.2 0 - 1.0 mmol/L
+1,medical_certificate,med_p_004.jpg,35,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,264.0,1298.0,1236.0,102.0,"[[264.0, 1298.0], [1500.0, 1298.0], [1500.0, 1400.0], [264.0, 1400.0]]",LDL 208.2 5.9
+1,medical_certificate,med_p_004.jpg,36,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,277.0,1357.0,1154.0,85.0,"[[277.0, 1357.0], [1431.0, 1357.0], [1431.0, 1442.0], [277.0, 1442.0]]",VLDL 42.8 0.5
+1,medical_certificate,med_p_004.jpg,37,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,270.0,1393.0,1552.0,121.0,"[[270.0, 1393.0], [1822.0, 1393.0], [1822.0, 1514.0], [270.0, 1514.0]]",URIC ACID * 6.2 Male: 3.4-7.0 mg/dL Female: 2.4 - 5.7 mg/dL * 0.37 Male: 0.20 - 0.40 mmol/L Female: 0.14 - 0.34 mmol/L
+1,medical_certificate,med_p_004.jpg,42,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,240.0,2795.0,1563.0,78.0,"[[240.0, 2795.0], [1803.0, 2795.0], [1803.0, 2873.0], [240.0, 2873.0]]",FBS 96 75 - 115 mg/dL 5.33 4.16 - 6.38 mmol/L
+1,medical_certificate,med_p_004.jpg,43,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,262.0,2845.0,1514.0,83.0,"[[262.0, 2845.0], [1776.0, 2845.0], [1776.0, 2928.0], [262.0, 2928.0]]",CHOLESTEROL * 292 less than 220 mg/dL * 7.59 less than 5.72 mmol/L
+1,medical_certificate,med_p_004.jpg,44,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,259.0,2894.0,1538.0,73.0,"[[259.0, 2894.0], [1797.0, 2894.0], [1797.0, 2967.0], [259.0, 2967.0]]",TRIGLYCERIDES * 214 less than 200 mg/dL * 2.42 less than 2.26 mmol/L
+1,medical_certificate,med_p_004.jpg,45,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,270.0,2944.0,1498.0,64.0,"[[270.0, 2944.0], [1768.0, 2944.0], [1768.0, 3008.0], [270.0, 3008.0]]",HDL * 41 0 - 40 mg/dL * 1.2 0 - 1.0 mmol/L
+1,medical_certificate,med_p_004.jpg,46,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,253.0,2978.0,1288.0,81.0,"[[253.0, 2978.0], [1541.0, 2978.0], [1541.0, 3059.0], [253.0, 3059.0]]",LDL 208.2 5.9
+1,medical_certificate,med_p_004.jpg,47,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,259.0,3021.0,1229.0,70.0,"[[259.0, 3021.0], [1488.0, 3021.0], [1488.0, 3091.0], [259.0, 3091.0]]",VLDL 42.8 0.5
+1,medical_certificate,med_p_006.jpg,10,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1379.0,2266.0,566.0,62.0,"[[1379.0, 2266.0], [1945.0, 2266.0], [1945.0, 2328.0], [1379.0, 2328.0]]","Dr. Rowena Marcos/PHO Regalo, MD"
+1,medical_certificate,med_p_006.jpg,7,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,426.0,2089.0,1421.0,93.0,"[[426.0, 2089.0], [1847.0, 2089.0], [1847.0, 2182.0], [426.0, 2182.0]]",This medical certificate was requested by the patient for the purpose of seeking
+1,medical_certificate,med_p_006.jpg,8,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,344.0,2145.0,1485.0,80.0,"[[344.0, 2145.0], [1829.0, 2145.0], [1829.0, 2225.0], [344.0, 2225.0]]",medical assistance for the diagnosis and laboratory exams that were requested.
+1,medical_certificate,med_p_006.jpg,9,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1584.0,2196.0,278.0,132.0,"[[1584.0, 2196.0], [1862.0, 2196.0], [1862.0, 2328.0], [1584.0, 2328.0]]",
+1,medical_certificate,med_p_007.jpeg,14,printed,STAMP,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1901.0,2402.0,376.0,183.0,"[[1901.0, 2402.0], [2277.0, 2402.0], [2277.0, 2585.0], [1901.0, 2585.0]]","Ma. Cristina R. Banzon, MD, FPCP, FPSO\nInternal Medicine - Medical Oncology\nLicense No. 0101463"
+1,medical_certificate,med_p_007.jpeg,15,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1984.0,2311.0,167.0,274.0,"[[1984.0, 2311.0], [2151.0, 2311.0], [2151.0, 2585.0], [1984.0, 2585.0]]",
+1,medical_certificate,med_p_009.jpg,12,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1589.0,1588.0,283.0,218.0,"[[1589.0, 1588.0], [1872.0, 1588.0], [1872.0, 1806.0], [1589.0, 1806.0]]",
+1,medical_certificate,med_p_009.jpg,13,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1649.0,1635.0,214.0,112.0,"[[1649.0, 1635.0], [1863.0, 1635.0], [1863.0, 1747.0], [1649.0, 1747.0]]","Rosario George S. Lucas, M.D.\nLic. No. 0116812"
+1,medical_certificate,med_p_009.jpg,14,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,225.0,1436.0,801.0,525.0,"[[225.0, 1436.0], [1026.0, 1436.0], [1026.0, 1961.0], [225.0, 1961.0]]",8/1/25 (PATIENT S SON)\nDM II\n-> Diabetes Mellitus Type 2\n(Type 2 Diabetes)\n2KA
+1,medical_certificate,med_p_009.jpg,25,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1639.0,2983.0,343.0,253.0,"[[1639.0, 2983.0], [1982.0, 2983.0], [1982.0, 3236.0], [1639.0, 3236.0]]",
+1,medical_certificate,med_p_009.jpg,26,printed,STAMP,OVERLAPPING_ADJACENT_BOX,1735.0,3043.0,225.0,88.0,"[[1735.0, 3043.0], [1960.0, 3043.0], [1960.0, 3131.0], [1735.0, 3131.0]]","Rosario George S. Lucas, M.D.\nLic. No. 0116812"
+1,medical_certificate,med_p_009.jpg,27,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,89.0,2809.0,829.0,660.0,"[[89.0, 2809.0], [918.0, 2809.0], [918.0, 3469.0], [89.0, 3469.0]]",8/1/25 (PATIENT)\nDM II\n-> Diabetes Mellitus Type 2\n(type 2 diabetes)\nHN\n-> Hypertension\n2KA
+1,medical_certificate,med_p_009.jpg,7,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,614.0,949.0,684.0,159.0,"[[614.0, 949.0], [1298.0, 949.0], [1298.0, 1108.0], [614.0, 1108.0]]",SAN JOAQUIN PASIG CITY
+1,medical_certificate,med_p_009.jpg,8,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,569.0,1005.0,409.0,116.0,"[[569.0, 1005.0], [978.0, 1005.0], [978.0, 1121.0], [569.0, 1121.0]]","MAY 28, 2025"
+1,medical_certificate,med_p_011.jpeg,1,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,729.0,313.0,763.0,181.0,"[[729.0, 313.0], [1492.0, 313.0], [1492.0, 494.0], [729.0, 494.0]]",DEPARTMENT OF HEALTH
+1,medical_certificate,med_p_011.jpeg,17,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,779.0,2394.0,263.0,336.0,"[[779.0, 2394.0], [1042.0, 2394.0], [1042.0, 2730.0], [779.0, 2730.0]]",
+1,medical_certificate,med_p_011.jpeg,18,printed,STAMP,OVERLAPPING_ADJACENT_BOX,727.0,2465.0,434.0,170.0,"[[727.0, 2465.0], [1161.0, 2465.0], [1161.0, 2635.0], [727.0, 2635.0]]","Trisha Marian F. Aberin, MD"
+1,medical_certificate,med_p_011.jpeg,19,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1301.0,2546.0,341.0,193.0,"[[1301.0, 2546.0], [1642.0, 2546.0], [1642.0, 2739.0], [1301.0, 2739.0]]",
+1,medical_certificate,med_p_011.jpeg,2,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,744.0,364.0,722.0,144.0,"[[744.0, 364.0], [1466.0, 364.0], [1466.0, 508.0], [744.0, 508.0]]","RESEARCH INSTITUTE FOR TROPICAL MEDICINE\nFilinvest Corporate City Alabang, Muntinlupa City"
+1,medical_certificate,med_p_011.jpeg,20,printed,STAMP,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1303.0,2482.0,274.0,332.0,"[[1303.0, 2482.0], [1577.0, 2482.0], [1577.0, 2814.0], [1303.0, 2814.0]]",ELHAM JAYE MD\nLicense No. 133605\nAttending Physician
+1,medical_certificate,med_p_011.jpeg,23,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,325.0,2810.0,293.0,141.0,"[[325.0, 2810.0], [618.0, 2810.0], [618.0, 2951.0], [325.0, 2951.0]]",28 Apr 2025
+1,medical_certificate,med_p_012.jpeg,1,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1027.0,525.0,1562.0,155.0,"[[1027.0, 525.0], [2589.0, 525.0], [2589.0, 680.0], [1027.0, 680.0]]","MELISSA CLAIRE UY, MD, FPCP, FPCEDM"
+1,medical_certificate,med_p_012.jpeg,2,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1428.0,610.0,782.0,100.0,"[[1428.0, 610.0], [2210.0, 610.0], [2210.0, 710.0], [1428.0, 710.0]]",Internal Medicine - Endocrinology
+1,medical_certificate,med_p_013.jpg,11,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1405.0,1449.0,254.0,116.0,"[[1405.0, 1449.0], [1659.0, 1449.0], [1659.0, 1565.0], [1405.0, 1565.0]]",6/17/24
+1,medical_certificate,med_p_013.jpg,15,printed,STAMP,OVERLAPPING_ADJACENT_BOX,1322.0,2411.0,285.0,86.0,"[[1322.0, 2411.0], [1607.0, 2411.0], [1607.0, 2497.0], [1322.0, 2497.0]]","Eliss M. A. dela Jesus, MD\nLic. No. 133056"
+1,medical_certificate,med_p_013.jpg,16,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1372.0,2350.0,97.0,145.0,"[[1372.0, 2350.0], [1469.0, 2350.0], [1469.0, 2495.0], [1372.0, 2495.0]]",
+1,medical_certificate,med_p_013.jpg,17,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1245.0,1397.0,452.0,112.0,"[[1245.0, 1397.0], [1697.0, 1397.0], [1697.0, 1509.0], [1245.0, 1509.0]]",Antipolo City
+1,medical_certificate,med_p_014.jpg,1,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,501.0,653.0,976.0,294.0,"[[501.0, 653.0], [1477.0, 653.0], [1477.0, 947.0], [501.0, 947.0]]","GILBERT FLORENTINO, MD., FPCP, FPCC, FPHRS"
+1,medical_certificate,med_p_014.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,400.0,1362.0,1129.0,274.0,"[[400.0, 1362.0], [1529.0, 1362.0], [1529.0, 1636.0], [400.0, 1636.0]]",He is currently asymptomatic with good functional capacity. Recent test showed unremarkable results.
+1,medical_certificate,med_p_014.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,422.0,1518.0,1048.0,320.0,"[[422.0, 1518.0], [1470.0, 1518.0], [1470.0, 1838.0], [422.0, 1838.0]]",He has intermediate cardiovascular risk for perioperative complications for a low risk non-cardiac procedure (Cataract sx)
+1,medical_certificate,med_p_014.jpg,12,printed,STAMP,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,504.0,1893.0,336.0,257.0,"[[504.0, 1893.0], [840.0, 1893.0], [840.0, 2150.0], [504.0, 2150.0]]",Gilbert Florentino M.D.\nCARDIOLOGIST\nLIC. # 087374
+1,medical_certificate,med_p_014.jpg,13,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,376.0,1711.0,408.0,436.0,"[[376.0, 1711.0], [784.0, 1711.0], [784.0, 2147.0], [376.0, 2147.0]]",
+1,medical_certificate,med_p_014.jpg,14,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,318.0,1991.0,392.0,123.0,"[[318.0, 1991.0], [710.0, 1991.0], [710.0, 2114.0], [318.0, 2114.0]]",Gilbert Florentino MD
+1,medical_certificate,med_p_014.jpg,2,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,537.0,768.0,822.0,208.0,"[[537.0, 768.0], [1359.0, 768.0], [1359.0, 976.0], [537.0, 976.0]]",ADULT CARDIOLOGY AND ELECTROPHYSIOLOGY
+1,medical_certificate,med_p_014.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,521.0,820.0,890.0,224.0,"[[521.0, 820.0], [1411.0, 820.0], [1411.0, 1044.0], [521.0, 1044.0]]","Suite 210, Asian Hospital and Medical Center, Alabang Muntinlupa City"
+1,medical_certificate,med_p_014.jpg,5,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,600.0,1044.0,298.0,105.0,"[[600.0, 1044.0], [898.0, 1044.0], [898.0, 1149.0], [600.0, 1149.0]]",Edgardo Balaoro
+1,medical_certificate,med_p_014.jpg,6,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,482.0,1090.0,434.0,127.0,"[[482.0, 1090.0], [916.0, 1090.0], [916.0, 1217.0], [482.0, 1217.0]]",MEDICAL CERTIFICATE
+1,medical_certificate,med_p_014.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,455.0,1261.0,816.0,210.0,"[[455.0, 1261.0], [1271.0, 1261.0], [1271.0, 1471.0], [455.0, 1471.0]]",Diabetes Mellitus type 2 and Dyslipidemia
+1,medical_certificate,med_p_015.jpg,13,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1171.0,2424.0,782.0,600.0,"[[1171.0, 2424.0], [1953.0, 2424.0], [1953.0, 3024.0], [1171.0, 3024.0]]",patient tolerated the procedure well
+1,medical_certificate,med_p_016.jpg,14,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,993.0,1031.0,118.0,77.0,"[[993.0, 1031.0], [1111.0, 1031.0], [1111.0, 1108.0], [993.0, 1108.0]]",FOR RETINA SURGERY
+1,medical_certificate,med_p_016.jpg,18,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1855.0,1646.0,165.0,127.0,"[[1855.0, 1646.0], [2020.0, 1646.0], [2020.0, 1773.0], [1855.0, 1773.0]]",MAY GO AHEAD CONTEMPLATED PROCEDURE
+1,medical_certificate,med_p_016.jpg,20,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,738.0,1987.0,570.0,259.0,"[[738.0, 1987.0], [1308.0, 1987.0], [1308.0, 2246.0], [738.0, 2246.0]]","NORMAL CBC + RBS
+CXR: NO PNA / (W/ FIBROSIS R)
+ECG: UNREMARKABLE"
+1,medical_certificate,med_p_016.jpg,21,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1581.0,1776.0,257.0,215.0,"[[1581.0, 1776.0], [1838.0, 1776.0], [1838.0, 1991.0], [1581.0, 1991.0]]","NO HISTORY OF MI + STROKE
+120/70 > 76 RR 18"
+1,medical_certificate,med_p_016.jpg,22,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1508.0,1918.0,439.0,79.0,"[[1508.0, 1918.0], [1947.0, 1918.0], [1947.0, 1997.0], [1508.0, 1997.0]]",
+1,medical_certificate,med_p_018.jpg,27,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1159.0,2901.0,169.0,225.0,"[[1159.0, 2901.0], [1328.0, 2901.0], [1328.0, 3126.0], [1159.0, 3126.0]]","JARD EVANS GARCIA, MD"
+1,medical_certificate,med_p_018.jpg,28,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1054.0,3015.0,536.0,64.0,"[[1054.0, 3015.0], [1590.0, 3015.0], [1590.0, 3079.0], [1054.0, 3079.0]]","JARD EVANS GARCIA, MD"
+1,medical_certificate,med_p_018.jpg,29,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1054.0,3076.0,492.0,44.0,"[[1054.0, 3076.0], [1546.0, 3076.0], [1546.0, 3120.0], [1054.0, 3120.0]]",LICENSE NO.: 149465
+1,medical_certificate,med_p_019.jpg,13,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1574.0,2019.0,92.0,62.0,"[[1574.0, 2019.0], [1666.0, 2019.0], [1666.0, 2081.0], [1574.0, 2081.0]]",cyclopentolate eye drops
+1,medical_certificate,med_p_019.jpg,17,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,293.0,2360.0,281.0,214.0,"[[293.0, 2360.0], [574.0, 2360.0], [574.0, 2574.0], [293.0, 2574.0]]","OD 20/20
+OS 20/400"
+1,medical_certificate,med_p_019.jpg,18,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1330.0,2319.0,274.0,223.0,"[[1330.0, 2319.0], [1604.0, 2319.0], [1604.0, 2542.0], [1330.0, 2542.0]]",
+1,medical_certificate,med_p_019.jpg,19,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1216.0,2469.0,592.0,81.0,"[[1216.0, 2469.0], [1808.0, 2469.0], [1808.0, 2550.0], [1216.0, 2550.0]]","Jard Evans T. Garcia, MD"
+1,medical_certificate,med_p_020.jpg,16,printed,STAMP,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1571.0,2711.0,281.0,131.0,"[[1571.0, 2711.0], [1852.0, 2711.0], [1852.0, 2842.0], [1571.0, 2842.0]]","RENEE MARI C. GULA, MD
+Internal Medicine - Nephrology
+Lic. No. 127596"
+1,medical_certificate,med_p_020.jpg,17,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1611.0,2684.0,287.0,178.0,"[[1611.0, 2684.0], [1898.0, 2684.0], [1898.0, 2862.0], [1611.0, 2862.0]]",
+1,medical_certificate,med_p_020.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,573.0,842.0,985.0,121.0,"[[573.0, 842.0], [1558.0, 842.0], [1558.0, 963.0], [573.0, 963.0]]",ANTIPOLO CITY HOSPITAL SYSTEM IV-MAMBUGAN
+1,medical_certificate,med_p_020.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,671.0,919.0,804.0,84.0,"[[671.0, 919.0], [1475.0, 919.0], [1475.0, 1003.0], [671.0, 1003.0]]",#224 Sumulong Hi-way Brgy. Mambugan
+1,medical_certificate,med_p_021.jpg,16,printed,STAMP,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1637.0,2695.0,329.0,186.0,"[[1637.0, 2695.0], [1966.0, 2695.0], [1966.0, 2881.0], [1637.0, 2881.0]]","RENEE MARI C. GULA, MD
+Internal Medicine - Nephrology
+Lic. No. 127596"
+1,medical_certificate,med_p_021.jpg,17,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1696.0,2665.0,303.0,204.0,"[[1696.0, 2665.0], [1999.0, 2665.0], [1999.0, 2869.0], [1696.0, 2869.0]]",
+1,medical_certificate,med_p_022.jpg,14,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,689.0,1637.0,1211.0,120.0,"[[689.0, 1637.0], [1900.0, 1637.0], [1900.0, 1757.0], [689.0, 1757.0]]",Dr. Adorable Wagen/ Fuentes MD
+1,medical_certificate,med_p_022.jpg,15,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1373.0,1485.0,551.0,423.0,"[[1373.0, 1485.0], [1924.0, 1485.0], [1924.0, 1908.0], [1373.0, 1908.0]]",
+1,medical_certificate,med_p_022.jpg,28,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,173.0,2898.0,1839.0,86.0,"[[173.0, 2898.0], [2012.0, 2898.0], [2012.0, 2984.0], [173.0, 2984.0]]",Stratified as intermediate risk in developing CP complications for eye surgery
+1,medical_certificate,med_p_023.jpg,11,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1478.0,1097.0,52.0,52.0,"[[1478.0, 1097.0], [1530.0, 1097.0], [1530.0, 1149.0], [1478.0, 1149.0]]",CAD; HFrEF
+1,medical_certificate,med_p_023.jpg,17,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1518.0,1541.0,225.0,148.0,"[[1518.0, 1541.0], [1743.0, 1541.0], [1743.0, 1689.0], [1518.0, 1689.0]]","Cassandra Joy P. Areglado, RMT, MD / Internal Medicine / Lic No: 0157182"
+1,medical_certificate,med_p_023.jpg,18,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1619.0,1556.0,112.0,124.0,"[[1619.0, 1556.0], [1731.0, 1556.0], [1731.0, 1680.0], [1619.0, 1680.0]]",
+1,medical_certificate,med_p_023.jpg,28,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1495.0,2456.0,54.0,49.0,"[[1495.0, 2456.0], [1549.0, 2456.0], [1549.0, 2505.0], [1495.0, 2505.0]]",CAD; HFrEF
+1,medical_certificate,med_p_023.jpg,29,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,344.0,2505.0,290.0,141.0,"[[344.0, 2505.0], [634.0, 2505.0], [634.0, 2646.0], [344.0, 2646.0]]","Cassandra Joy P. Areglado, RMT, MD / Internal Medicine / Lic No: 0157182"
+1,medical_certificate,med_p_023.jpg,30,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,441.0,2493.0,137.0,119.0,"[[441.0, 2493.0], [578.0, 2493.0], [578.0, 2612.0], [441.0, 2612.0]]",
+1,medical_certificate,med_p_023.jpg,34,printed,STAMP,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1617.0,2913.0,229.0,124.0,"[[1617.0, 2913.0], [1846.0, 2913.0], [1846.0, 3037.0], [1617.0, 3037.0]]","Cassandra Joy P. Areglado, RMT, MD / Internal Medicine / Lic No: 0157182"
+1,medical_certificate,med_p_023.jpg,35,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1701.0,2878.0,88.0,187.0,"[[1701.0, 2878.0], [1789.0, 2878.0], [1789.0, 3065.0], [1701.0, 3065.0]]",
+1,medical_certificate,med_p_023.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,739.0,754.0,778.0,82.0,"[[739.0, 754.0], [1517.0, 754.0], [1517.0, 836.0], [739.0, 836.0]]",8725-9412/ 8725-3765/ 87254064
+1,medical_certificate,med_p_023.jpg,5,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,903.0,787.0,456.0,66.0,"[[903.0, 787.0], [1359.0, 787.0], [1359.0, 853.0], [903.0, 853.0]]",Email: sanjuan.medicalcenter@yahoo.com
+1,medical_certificate,med_p_024.jpg,19,printed,STAMP,OVERLAPPING_ADJACENT_BOX,1457.0,2675.0,461.0,155.0,"[[1457.0, 2675.0], [1918.0, 2675.0], [1918.0, 2830.0], [1457.0, 2830.0]]","RENE MARI C. GULA, MD
+NEPHROLOGIST
+LIC # 127596"
+1,medical_certificate,med_p_024.jpg,2,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,260.0,397.0,243.0,252.0,"[[260.0, 397.0], [503.0, 397.0], [503.0, 649.0], [260.0, 649.0]]",ANTIPOLO CITY HOSPITAL SYSTEM IV-MAMBUGAN
+1,medical_certificate,med_p_024.jpg,20,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1528.0,2610.0,276.0,327.0,"[[1528.0, 2610.0], [1804.0, 2610.0], [1804.0, 2937.0], [1528.0, 2937.0]]","RENEE MARI C. GULA, MD
+NEPHROLOGIST
+LIC # 127596"
+1,medical_certificate,med_p_024.jpg,9,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,256.0,1562.0,68.0,57.0,"[[256.0, 1562.0], [324.0, 1562.0], [324.0, 1619.0], [256.0, 1619.0]]","MONTEMAR, ALDWIN"
+1,medical_certificate,med_p_025.jpg,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,330.0,719.0,228.0,197.0,"[[330.0, 719.0], [558.0, 719.0], [558.0, 916.0], [330.0, 916.0]]",De Los Santos Medical Center
+1,medical_certificate,med_p_025.jpg,17,printed,STAMP,OVERLAPPING_ADJACENT_BOX,358.0,2643.0,618.0,382.0,"[[358.0, 2643.0], [976.0, 2643.0], [976.0, 3025.0], [358.0, 3025.0]]",
+1,medical_certificate,med_p_025.jpg,19,printed,STAMP,OVERLAPPING_ADJACENT_BOX,1317.0,2735.0,426.0,154.0,"[[1317.0, 2735.0], [1743.0, 2735.0], [1743.0, 2889.0], [1317.0, 2889.0]]","RENE MARI C. GULA, MD
+NEPHROLOGIST
+LIC # 127596"
+1,medical_certificate,med_p_025.jpg,20,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1394.0,2687.0,266.0,305.0,"[[1394.0, 2687.0], [1660.0, 2687.0], [1660.0, 2992.0], [1394.0, 2992.0]]",07/03/2026.
+1,medical_certificate,med_p_025.jpg,9,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,298.0,1669.0,75.0,51.0,"[[298.0, 1669.0], [373.0, 1669.0], [373.0, 1720.0], [298.0, 1720.0]]","338 S. VELOSO STREET SALAPAN, SAN JUAN CITY, METRO MANILA PHILIPPINES 1500"
+1,medical_certificate,med_p_026.jpg,13,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,122.0,1636.0,2004.0,134.0,"[[122.0, 1636.0], [2126.0, 1636.0], [2126.0, 1770.0], [122.0, 1770.0]]",This is to certify that the patient came for medical consult and was diagnosed to have: Dx9708 - DIABETES MELLITUS TYPE 2 WITH UNSPECIFIED COMPLICATIONS
+1,medical_certificate,med_p_026.jpg,17,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1798.0,2662.0,322.0,184.0,"[[1798.0, 2662.0], [2120.0, 2662.0], [2120.0, 2846.0], [1798.0, 2846.0]]","IM-Endocrine wise, no absolute contraindications to planned vitrectomy. Advised to hold oral hypoglycemic agents on day of surgery if patient will not have oral / food intake"
+1,medical_certificate,med_p_026.jpg,22,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,113.0,1701.0,1834.0,68.0,"[[113.0, 1701.0], [1947.0, 1701.0], [1947.0, 1769.0], [113.0, 1769.0]]",PTR No: 33981569
+1,medical_certificate,med_p_027.jpg,16,printed,STAMP,OVERLAPPING_ADJACENT_BOX,530.0,2622.0,653.0,463.0,"[[530.0, 2622.0], [1183.0, 2622.0], [1183.0, 3085.0], [530.0, 3085.0]]",
+1,medical_certificate,med_p_027.jpg,6,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,462.0,1263.0,61.0,37.0,"[[462.0, 1263.0], [523.0, 1263.0], [523.0, 1300.0], [462.0, 1300.0]]",(8)687-1118-19
+1,medical_certificate,med_s_001.jpg,10,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1855.0,2966.0,2927.0,814.0,"[[1855.0, 2966.0], [4782.0, 2966.0], [4782.0, 3780.0], [1855.0, 3780.0]]","BP: 150/80, not in distress, w/ neck mass
+Lungs: harsh breath sound, no rales
+Heart: sinus rhythm, systolic murmur w/ irregular rate"
+1,medical_certificate,med_s_001.jpg,12,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,2019.0,2255.0,3470.0,2507.0,"[[2019.0, 2255.0], [5489.0, 2255.0], [5489.0, 4762.0], [2019.0, 4762.0]]","This is to certify that I have seen & examined Ms. Araceli Cruz, she denies episodes of chest pain, shortness of breath. Claimed to have been treated for 6 months PTB at health center. (2024) BP: 150/80, not in distress, w/ neck mass. Lungs: harsh breath sound, no rales. Heart: sinus rhythm, systolic murmur w/ irregular rate. Clinically she may proceed w/ the contemplated cataract procedure under Nine II"
+1,medical_certificate,med_s_001.jpg,14,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,3698.0,4823.0,828.0,857.0,"[[3698.0, 4823.0], [4526.0, 4823.0], [4526.0, 5680.0], [3698.0, 5680.0]]",
+1,medical_certificate,med_s_001.jpg,15,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,3734.0,4926.0,1383.0,628.0,"[[3734.0, 4926.0], [5117.0, 4926.0], [5117.0, 5554.0], [3734.0, 5554.0]]","Dr. Bely Uy Menez
+Internal Medicine
+PRC # 5064
+5720188"
+1,medical_certificate,med_s_001.jpg,2,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1005.0,1579.0,1437.0,532.0,"[[1005.0, 1579.0], [2442.0, 1579.0], [2442.0, 2111.0], [1005.0, 2111.0]]","571 C. NUEVE DE FEBRERO ST.
+MANDALUYONG CITY"
+1,medical_certificate,med_s_001.jpg,4,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1493.0,1845.0,1504.0,467.0,"[[1493.0, 1845.0], [2997.0, 1845.0], [2997.0, 2312.0], [1493.0, 2312.0]]",ARACELI BARROSA CRUZ
+1,medical_certificate,med_s_001.jpg,7,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1629.0,1952.0,2069.0,511.0,"[[1629.0, 1952.0], [3698.0, 1952.0], [3698.0, 2463.0], [1629.0, 2463.0]]",426 BUSILAK Bgy Barangka Drive
+1,medical_certificate,med_s_001.jpg,9,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,2902.0,2707.0,2193.0,620.0,"[[2902.0, 2707.0], [5095.0, 2707.0], [5095.0, 3327.0], [2902.0, 3327.0]]",Claimed to have been treated for 6 months PTB at health center. (2024)
+1,medical_certificate,med_s_002.jpeg,13,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,2786.0,5754.0,3072.0,368.0,"[[2786.0, 5754.0], [5858.0, 5754.0], [5858.0, 6122.0], [2786.0, 6122.0]]","12LECG - INC RBBB , CHEST (N) FBS 6.19 CBC (N)"
+1,medical_certificate,med_s_002.jpeg,14,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,2767.0,5940.0,1503.0,212.0,"[[2767.0, 5940.0], [4270.0, 5940.0], [4270.0, 6152.0], [2767.0, 6152.0]]",HPN II DM II CONTROLLED
+1,medical_certificate,med_s_002.jpeg,21,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,4390.0,7197.0,1215.0,467.0,"[[4390.0, 7197.0], [5605.0, 7197.0], [5605.0, 7664.0], [4390.0, 7664.0]]",
+1,medical_certificate,med_s_002.jpeg,22,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,4445.0,7496.0,1022.0,292.0,"[[4445.0, 7496.0], [5467.0, 7496.0], [5467.0, 7788.0], [4445.0, 7788.0]]",Ma. Glenda Paras-Guinto M.D.\nLicense No: 110914
+1,medical_certificate,med_s_002.jpeg,23,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,4412.0,7226.0,861.0,354.0,"[[4412.0, 7226.0], [5273.0, 7226.0], [5273.0, 7580.0], [4412.0, 7580.0]]",
+1,medical_certificate,med_s_003.jpg,12,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,815.0,2058.0,255.0,161.0,"[[815.0, 2058.0], [1070.0, 2058.0], [1070.0, 2219.0], [815.0, 2219.0]]","John G. Kleiner, MD, DPBO\nOphthalmology\nLicense # 127573"
+1,medical_certificate,med_s_003.jpg,13,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,821.0,2047.0,301.0,283.0,"[[821.0, 2047.0], [1122.0, 2047.0], [1122.0, 2330.0], [821.0, 2330.0]]",
+1,medical_certificate,med_s_004.jpeg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1417.0,3404.0,241.0,427.0,"[[1417.0, 3404.0], [1658.0, 3404.0], [1658.0, 3831.0], [1417.0, 3831.0]]",96
+1,medical_certificate,med_s_004.jpeg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1125.0,3430.0,850.0,281.0,"[[1125.0, 3430.0], [1975.0, 3430.0], [1975.0, 3711.0], [1125.0, 3711.0]]",75 - 115 mg/dL
+1,medical_certificate,med_s_004.jpeg,13,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,2774.0,3503.0,686.0,230.0,"[[2774.0, 3503.0], [3460.0, 3503.0], [3460.0, 3733.0], [2774.0, 3733.0]]",4.16 - 6.38 mmol/L
+1,medical_certificate,med_s_004.jpeg,14,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,2979.0,3313.0,383.0,609.0,"[[2979.0, 3313.0], [3362.0, 3313.0], [3362.0, 3922.0], [2979.0, 3922.0]]",
+1,medical_certificate,med_s_004.jpeg,16,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,4263.0,3539.0,992.0,292.0,"[[4263.0, 3539.0], [5255.0, 3539.0], [5255.0, 3831.0], [4263.0, 3831.0]]","FRANCISCO PAULO V. ARCILLA JR,MD,FPSP"
+1,medical_certificate,med_s_004.jpeg,17,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,4478.0,3404.0,624.0,412.0,"[[4478.0, 3404.0], [5102.0, 3404.0], [5102.0, 3816.0], [4478.0, 3816.0]]",
+1,medical_certificate,med_s_004.jpeg,33,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,870.0,2242.0,4580.0,207.0,"[[870.0, 2242.0], [5450.0, 2242.0], [5450.0, 2449.0], [870.0, 2449.0]]",CHOLESTEROL * 292 less than 220 mg/dL * 7.59 less than 5.72 mmol/L
+1,medical_certificate,med_s_004.jpeg,34,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,875.0,2377.0,4518.0,178.0,"[[875.0, 2377.0], [5393.0, 2377.0], [5393.0, 2555.0], [875.0, 2555.0]]",TRIGLYCERIDES * 214 less than 200 mg/dL * 2.42 less than 2.26 mmol/L
+1,medical_certificate,med_s_004.jpeg,35,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,870.0,2493.0,4436.0,207.0,"[[870.0, 2493.0], [5306.0, 2493.0], [5306.0, 2700.0], [870.0, 2700.0]]",HDL * 41 0 - 40 mg/dL * 1.2 0 - 1.0 mmol/L
+1,medical_certificate,med_s_004.jpeg,36,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,889.0,2604.0,3611.0,222.0,"[[889.0, 2604.0], [4500.0, 2604.0], [4500.0, 2826.0], [889.0, 2826.0]]",LDL 208.2 5.9
+1,medical_certificate,med_s_004.jpeg,43,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,715.0,7023.0,4397.0,246.0,"[[715.0, 7023.0], [5112.0, 7023.0], [5112.0, 7269.0], [715.0, 7269.0]]",FBS 96 75 - 115 mg/dL 5.33 4.16 - 6.38 mmol/L
+1,medical_certificate,med_s_004.jpeg,44,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,701.0,7186.0,4508.0,202.0,"[[701.0, 7186.0], [5209.0, 7186.0], [5209.0, 7388.0], [701.0, 7388.0]]",CHOLESTEROL * 292 less than 220 mg/dL * 7.59 less than 5.72 mmol/L
+1,medical_certificate,med_s_004.jpeg,45,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,686.0,7326.0,4445.0,192.0,"[[686.0, 7326.0], [5131.0, 7326.0], [5131.0, 7518.0], [686.0, 7518.0]]",TRIGLYCERIDES * 214 less than 200 mg/dL * 2.42 less than 2.26 mmol/L
+1,medical_certificate,med_s_004.jpeg,46,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,677.0,7446.0,4470.0,188.0,"[[677.0, 7446.0], [5147.0, 7446.0], [5147.0, 7634.0], [677.0, 7634.0]]",HDL * 41 0 - 40 mg/dL * 1.2 0 - 1.0 mmol/L
+1,medical_certificate,med_s_004.jpeg,47,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,672.0,7562.0,3491.0,202.0,"[[672.0, 7562.0], [4163.0, 7562.0], [4163.0, 7764.0], [672.0, 7764.0]]",LDL 208.2 5.9
+1,medical_certificate,med_s_004.jpeg,48,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,701.0,7693.0,3370.0,202.0,"[[701.0, 7693.0], [4071.0, 7693.0], [4071.0, 7895.0], [701.0, 7895.0]]",VLDL 42.8 0.5
+1,medical_certificate,med_s_006.jpeg,12,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,3904.0,5466.0,1605.0,164.0,"[[3904.0, 5466.0], [5509.0, 5466.0], [5509.0, 5630.0], [3904.0, 5630.0]]","Dr. Rowena Marcos/PHO Regalo, MD"
+1,medical_certificate,med_s_006.jpeg,14,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,4557.0,5261.0,839.0,350.0,"[[4557.0, 5261.0], [5396.0, 5261.0], [5396.0, 5611.0], [4557.0, 5611.0]]",
+1,medical_certificate,med_s_007.jpg,13,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1623.0,2046.0,296.0,117.0,"[[1623.0, 2046.0], [1919.0, 2046.0], [1919.0, 2163.0], [1623.0, 2163.0]]","Ma. Cristina R. Banzon, MD, FPCP, FPSO\nInternal Medicine - Medical Oncology\nLicense No. 0101463"
+1,medical_certificate,med_s_007.jpg,14,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1708.0,2004.0,153.0,133.0,"[[1708.0, 2004.0], [1861.0, 2004.0], [1861.0, 2137.0], [1708.0, 2137.0]]",
+1,medical_certificate,med_s_009.jpeg,10,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1889.0,2372.0,723.0,352.0,"[[1889.0, 2372.0], [2612.0, 2372.0], [2612.0, 2724.0], [1889.0, 2724.0]]",INSULIN\nMETFORMIN
+1,medical_certificate,med_s_009.jpeg,11,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,347.0,2811.0,2194.0,1432.0,"[[347.0, 2811.0], [2541.0, 2811.0], [2541.0, 4243.0], [347.0, 4243.0]]",8/1/25 (PATIENT S SON)\nDM II\n-> Diabetes Mellitus Type 2\n(Type 2 Diabetes)\n2KA
+1,medical_certificate,med_s_009.jpeg,12,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,4271.0,3380.0,578.0,261.0,"[[4271.0, 3380.0], [4849.0, 3380.0], [4849.0, 3641.0], [4271.0, 3641.0]]","Rosario George S. Lucas, M.D.\nLic. No. 0116812"
+1,medical_certificate,med_s_009.jpeg,13,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,4117.0,3221.0,718.0,627.0,"[[4117.0, 3221.0], [4835.0, 3221.0], [4835.0, 3848.0], [4117.0, 3848.0]]",
+1,medical_certificate,med_s_009.jpeg,24,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,274.0,6699.0,2097.0,1644.0,"[[274.0, 6699.0], [2371.0, 6699.0], [2371.0, 8343.0], [274.0, 8343.0]]",8/1/25 (PATIENT)\nDM II\n-> Diabetes Mellitus Type 2\n(type 2 diabetes)\nHN\n-> Hypertension\n2KA
+1,medical_certificate,med_s_009.jpeg,25,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,4585.0,7076.0,607.0,231.0,"[[4585.0, 7076.0], [5192.0, 7076.0], [5192.0, 7307.0], [4585.0, 7307.0]]","Rosario George S. Lucas, M.D.\nLic. No. 0116812"
+1,medical_certificate,med_s_009.jpeg,26,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,4334.0,6921.0,829.0,714.0,"[[4334.0, 6921.0], [5163.0, 6921.0], [5163.0, 7635.0], [4334.0, 7635.0]]",
+1,medical_certificate,med_s_009.jpeg,6,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1412.0,1548.0,1828.0,347.0,"[[1412.0, 1548.0], [3240.0, 1548.0], [3240.0, 1895.0], [1412.0, 1895.0]]",SAN JOAQUIN PASIG CITY
+1,medical_certificate,med_s_009.jpeg,8,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1272.0,1663.0,1109.0,256.0,"[[1272.0, 1663.0], [2381.0, 1663.0], [2381.0, 1919.0], [1272.0, 1919.0]]","MAY 28, 2025"
+1,medical_certificate,med_s_011.jpeg,1,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,685.0,202.0,722.0,168.0,"[[685.0, 202.0], [1407.0, 202.0], [1407.0, 370.0], [685.0, 370.0]]",DEPARTMENT OF HEALTH
+1,medical_certificate,med_s_011.jpeg,18,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,748.0,2013.0,193.0,254.0,"[[748.0, 2013.0], [941.0, 2013.0], [941.0, 2267.0], [748.0, 2267.0]]",
+1,medical_certificate,med_s_011.jpeg,19,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,696.0,2068.0,354.0,152.0,"[[696.0, 2068.0], [1050.0, 2068.0], [1050.0, 2220.0], [696.0, 2220.0]]","Trisha Marian F. Aberin, MD"
+1,medical_certificate,med_s_011.jpeg,2,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,718.0,281.0,641.0,130.0,"[[718.0, 281.0], [1359.0, 281.0], [1359.0, 411.0], [718.0, 411.0]]","RESEARCH INSTITUTE FOR TROPICAL MEDICINE\nFilinvest Corporate City Alabang, Muntinlupa City"
+1,medical_certificate,med_s_011.jpeg,20,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1177.0,2148.0,268.0,178.0,"[[1177.0, 2148.0], [1445.0, 2148.0], [1445.0, 2326.0], [1177.0, 2326.0]]",
+1,medical_certificate,med_s_011.jpeg,21,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1168.0,2094.0,229.0,259.0,"[[1168.0, 2094.0], [1397.0, 2094.0], [1397.0, 2353.0], [1168.0, 2353.0]]",ELHAM JAYE MD\nLicense No. 133605\nAttending Physician
+1,medical_certificate,med_s_011.jpeg,24,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,395.0,2360.0,182.0,130.0,"[[395.0, 2360.0], [577.0, 2360.0], [577.0, 2490.0], [395.0, 2490.0]]",28 Apr 2025
+1,medical_certificate,med_s_011.jpeg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,869.0,348.0,355.0,97.0,"[[869.0, 348.0], [1224.0, 348.0], [1224.0, 445.0], [869.0, 445.0]]",HEALTH CARE DELIVERY
+1,medical_certificate,med_s_013.jpg,16,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,763.0,1399.0,204.0,53.0,"[[763.0, 1399.0], [967.0, 1399.0], [967.0, 1452.0], [763.0, 1452.0]]","Eliss M. A. dela Jesus, MD\nLic. No. 133056"
+1,medical_certificate,med_s_013.jpg,17,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,818.0,1373.0,61.0,71.0,"[[818.0, 1373.0], [879.0, 1373.0], [879.0, 1444.0], [818.0, 1444.0]]",
+1,medical_certificate,med_s_014.jpg,1,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,277.0,167.0,606.0,138.0,"[[277.0, 167.0], [883.0, 167.0], [883.0, 305.0], [277.0, 305.0]]","GILBERT FLORENTINO, MD., FPCP, FPCC, FPHRS"
+1,medical_certificate,med_s_014.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,219.0,584.0,696.0,165.0,"[[219.0, 584.0], [915.0, 584.0], [915.0, 749.0], [219.0, 749.0]]",He is currently asymptomatic with good functional capacity. Recent test showed unremarkable results.
+1,medical_certificate,med_s_014.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,200.0,677.0,660.0,186.0,"[[200.0, 677.0], [860.0, 677.0], [860.0, 863.0], [200.0, 863.0]]",He has intermediate cardiovascular risk for perioperative complications for a low risk non-cardiac procedure (Cataract sx)
+1,medical_certificate,med_s_014.jpg,12,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,282.0,914.0,200.0,153.0,"[[282.0, 914.0], [482.0, 914.0], [482.0, 1067.0], [282.0, 1067.0]]",Gilbert Florentino M.D.\nCARDIOLOGIST\nLIC. # 087374
+1,medical_certificate,med_s_014.jpg,13,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,194.0,792.0,248.0,275.0,"[[194.0, 792.0], [442.0, 792.0], [442.0, 1067.0], [194.0, 1067.0]]",
+1,medical_certificate,med_s_014.jpg,2,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,272.0,218.0,521.0,116.0,"[[272.0, 218.0], [793.0, 218.0], [793.0, 334.0], [272.0, 334.0]]",ADULT CARDIOLOGY AND ELECTROPHYSIOLOGY
+1,medical_certificate,med_s_014.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,269.0,249.0,568.0,106.0,"[[269.0, 249.0], [837.0, 249.0], [837.0, 355.0], [269.0, 355.0]]","Suite 210, Asian Hospital and Medical Center, Alabang Muntinlupa City"
+1,medical_certificate,med_s_014.jpg,5,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,323.0,384.0,200.0,59.0,"[[323.0, 384.0], [523.0, 384.0], [523.0, 443.0], [323.0, 443.0]]",Edgardo Balaoro
+1,medical_certificate,med_s_014.jpg,6,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,251.0,406.0,271.0,79.0,"[[251.0, 406.0], [522.0, 406.0], [522.0, 485.0], [251.0, 485.0]]",MEDICAL CERTIFICATE
+1,medical_certificate,med_s_015.jpg,15,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1113.0,2004.0,749.0,589.0,"[[1113.0, 2004.0], [1862.0, 2004.0], [1862.0, 2593.0], [1113.0, 2593.0]]",patient tolerated the procedure well
+1,medical_certificate,med_s_016.jpg,16,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1364.0,1093.0,877.0,129.0,"[[1364.0, 1093.0], [2241.0, 1093.0], [2241.0, 1222.0], [1364.0, 1222.0]]",PATIENT IS ASYMPTOMATIC. CAR FINDINGS: NEGATIVE
+1,medical_certificate,med_s_016.jpg,17,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1069.0,1165.0,1218.0,150.0,"[[1069.0, 1165.0], [2287.0, 1165.0], [2287.0, 1315.0], [1069.0, 1315.0]]",NO PREVIOUS INFECTION. PATIENT IS STRATIFIED AS LOW RISK FOR PERIOPERATIVE CARDIOVASCULAR COMPLICATIONS.
+1,medical_certificate,med_s_016.jpg,18,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1056.0,1215.0,1111.0,153.0,"[[1056.0, 1215.0], [2167.0, 1215.0], [2167.0, 1368.0], [1056.0, 1368.0]]",MAY GO AHEAD CONTEMPLATED PROCEDURE
+1,medical_certificate,med_s_016.jpg,20,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1036.0,1416.0,607.0,288.0,"[[1036.0, 1416.0], [1643.0, 1416.0], [1643.0, 1704.0], [1036.0, 1704.0]]","NORMAL CBC + RBS
+CXR: NO PNA / (W/ FIBROSIS R)
+ECG: UNREMARKABLE"
+1,medical_certificate,med_s_016.jpg,23,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1825.0,1523.0,246.0,236.0,"[[1825.0, 1523.0], [2071.0, 1523.0], [2071.0, 1759.0], [1825.0, 1759.0]]",
+1,medical_certificate,med_s_016.jpg,24,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1766.0,1680.0,449.0,65.0,"[[1766.0, 1680.0], [2215.0, 1680.0], [2215.0, 1745.0], [1766.0, 1745.0]]","Norbert Domingo, MD, FPCP, FPCCP"
+1,medical_certificate,med_s_016.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1266.0,222.0,487.0,89.0,"[[1266.0, 222.0], [1753.0, 222.0], [1753.0, 311.0], [1266.0, 311.0]]","Veterans Memorial Medical Center
+North Avenue, Diliman, Quezon City"
+1,medical_certificate,med_s_016.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1259.0,277.0,498.0,65.0,"[[1259.0, 277.0], [1757.0, 277.0], [1757.0, 342.0], [1259.0, 342.0]]","North Avenue, Diliman, Quezon City"
+1,medical_certificate,med_s_018.jpg,26,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1401.0,2906.0,254.0,249.0,"[[1401.0, 2906.0], [1655.0, 2906.0], [1655.0, 3155.0], [1401.0, 3155.0]]",VITRECTOMY
+1,medical_certificate,med_s_018.jpg,27,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1208.0,3020.0,710.0,89.0,"[[1208.0, 3020.0], [1918.0, 3020.0], [1918.0, 3109.0], [1208.0, 3109.0]]","JARD EVANS GARCIA, MD"
+1,medical_certificate,med_s_019.jpg,17,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,575.0,2140.0,308.0,226.0,"[[575.0, 2140.0], [883.0, 2140.0], [883.0, 2366.0], [575.0, 2366.0]]","OD 20/20
+OS 20/400"
+1,medical_certificate,med_s_020.jpg,16,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,979.0,1453.0,196.0,79.0,"[[979.0, 1453.0], [1175.0, 1453.0], [1175.0, 1532.0], [979.0, 1532.0]]","RENEE MARI C. GULA, MD
+Internal Medicine - Nephrology
+Lic. No. 127596"
+1,medical_certificate,med_s_020.jpg,17,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1011.0,1450.0,182.0,97.0,"[[1011.0, 1450.0], [1193.0, 1450.0], [1193.0, 1547.0], [1011.0, 1547.0]]",
+1,medical_certificate,med_s_020.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,351.0,295.0,649.0,46.0,"[[351.0, 295.0], [1000.0, 295.0], [1000.0, 341.0], [351.0, 341.0]]",ANTIPOLO CITY HOSPITAL SYSTEM IV-MAMBUGAN
+1,medical_certificate,med_s_020.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,402.0,317.0,531.0,53.0,"[[402.0, 317.0], [933.0, 317.0], [933.0, 370.0], [402.0, 370.0]]",#224 Sumulong Hi-way Brgy. Mambugan
+1,medical_certificate,med_s_021.jpg,16,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,1033.0,1481.0,182.0,82.0,"[[1033.0, 1481.0], [1215.0, 1481.0], [1215.0, 1563.0], [1033.0, 1563.0]]","RENEE MARI C. GULA, MD
+Internal Medicine - Nephrology
+Lic. No. 127596"
+1,medical_certificate,med_s_021.jpg,17,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1046.0,1484.0,215.0,89.0,"[[1046.0, 1484.0], [1261.0, 1484.0], [1261.0, 1573.0], [1046.0, 1573.0]]",
+1,medical_certificate,med_s_022.jpg,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,382.0,93.0,302.0,211.0,"[[382.0, 93.0], [684.0, 93.0], [684.0, 304.0], [382.0, 304.0]]",San Juan Medical Center
+1,medical_certificate,med_s_022.jpg,10,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1532.0,628.0,84.0,67.0,"[[1532.0, 628.0], [1616.0, 628.0], [1616.0, 695.0], [1532.0, 695.0]]",Dr. Adorable Wagen/ Fuentes
+1,medical_certificate,med_s_022.jpg,11,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1616.0,633.0,91.0,58.0,"[[1616.0, 633.0], [1707.0, 633.0], [1707.0, 691.0], [1616.0, 691.0]]",T2DM on insulin
+1,medical_certificate,med_s_022.jpg,12,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,422.0,646.0,300.0,145.0,"[[422.0, 646.0], [722.0, 646.0], [722.0, 791.0], [422.0, 791.0]]",No absolute contraindications to contemplated cataract surgery
+1,medical_certificate,med_s_022.jpg,13,handwritten,CHECKMARK_OR_CHECKBOX,OVERLAPPING_ADJACENT_BOX,508.0,679.0,147.0,115.0,"[[508.0, 679.0], [655.0, 679.0], [655.0, 794.0], [508.0, 794.0]]",
+1,medical_certificate,med_s_022.jpg,18,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1798.0,1123.0,84.0,138.0,"[[1798.0, 1123.0], [1882.0, 1123.0], [1882.0, 1261.0], [1798.0, 1261.0]]",San Juan Medical Center
+1,medical_certificate,med_s_022.jpg,19,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,404.0,1671.0,224.0,180.0,"[[404.0, 1671.0], [628.0, 1671.0], [628.0, 1851.0], [404.0, 1851.0]]","N. Domingo St., San Juan City"
+1,medical_certificate,med_s_022.jpg,25,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1874.0,1997.0,169.0,140.0,"[[1874.0, 1997.0], [2043.0, 1997.0], [2043.0, 2137.0], [1874.0, 2137.0]]","DURAN, LORNA"
+1,medical_certificate,med_s_022.jpg,27,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1563.0,2132.0,80.0,93.0,"[[1563.0, 2132.0], [1643.0, 2132.0], [1643.0, 2225.0], [1563.0, 2225.0]]","Neovascular glaucoma (to consider absolute eye), left eye"
+1,medical_certificate,med_s_022.jpg,28,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1640.0,2159.0,58.0,69.0,"[[1640.0, 2159.0], [1698.0, 2159.0], [1698.0, 2228.0], [1640.0, 2228.0]]",Stratified as intermediate risk in developing CP complications for eye surgery
+1,medical_certificate,med_s_022.jpg,29,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,355.0,2221.0,302.0,122.0,"[[355.0, 2221.0], [657.0, 2221.0], [657.0, 2343.0], [355.0, 2343.0]]",
+1,medical_certificate,med_s_022.jpg,30,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,448.0,2226.0,142.0,91.0,"[[448.0, 2226.0], [590.0, 2226.0], [590.0, 2317.0], [448.0, 2317.0]]",DR. 80
+1,medical_certificate,med_s_022.jpg,34,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,1760.0,2681.0,291.0,111.0,"[[1760.0, 2681.0], [2051.0, 2681.0], [2051.0, 2792.0], [1760.0, 2792.0]]","Cassandra Joy P. Areglado, RMT, MD / Internal Medicine / Lic No: 0157182"
+1,medical_certificate,med_s_022.jpg,35,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,1882.0,2619.0,75.0,200.0,"[[1882.0, 2619.0], [1957.0, 2619.0], [1957.0, 2819.0], [1882.0, 2819.0]]",
+1,medical_certificate,med_s_022.jpg,5,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1010.0,306.0,493.0,60.0,"[[1010.0, 306.0], [1503.0, 306.0], [1503.0, 366.0], [1010.0, 366.0]]",8725-3928 * 8725-4064
+1,medical_certificate,med_s_022.jpg,6,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1021.0,333.0,515.0,78.0,"[[1021.0, 333.0], [1536.0, 333.0], [1536.0, 411.0], [1021.0, 411.0]]",Email: sanjuan.medicalcenter@yahoo.com
+1,medical_certificate,med_s_023.jpg,13,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,446.0,358.0,193.0,123.0,"[[446.0, 358.0], [639.0, 358.0], [639.0, 481.0], [446.0, 481.0]]",
+1,medical_certificate,med_s_023.jpg,14,handwritten,HANDWRITTEN_ENTRY,OVERLAPPING_ADJACENT_BOX,212.0,399.0,453.0,46.0,"[[212.0, 399.0], [665.0, 399.0], [665.0, 445.0], [212.0, 445.0]]",for medical & financial assistance
+1,medical_certificate,med_s_023.jpg,26,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,87.0,750.0,28.0,20.0,"[[87.0, 750.0], [115.0, 750.0], [115.0, 770.0], [87.0, 770.0]]","Cassandra Joy P. Areglado, RMT, MD"
+1,medical_certificate,med_s_024.jpg,19,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,780.0,1463.0,275.0,94.0,"[[780.0, 1463.0], [1055.0, 1463.0], [1055.0, 1557.0], [780.0, 1557.0]]",Records Clerk
+1,medical_certificate,med_s_024.jpg,20,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX|TALL_OR_TILTED_MULTILINE,831.0,1417.0,174.0,198.0,"[[831.0, 1417.0], [1005.0, 1417.0], [1005.0, 1615.0], [831.0, 1615.0]]","RENEE MARI C. GULA, MD
+NEPHROLOGIST
+LIC # 127596"
+1,medical_certificate,med_s_025.jpg,18,printed,STAMP,OVERLAPPING_ADJACENT_BOX,549.0,1444.0,113.0,218.0,"[[549.0, 1444.0], [662.0, 1444.0], [662.0, 1662.0], [549.0, 1662.0]]",
+1,medical_certificate,med_s_025.jpg,19,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,482.0,1519.0,177.0,62.0,"[[482.0, 1519.0], [659.0, 1519.0], [659.0, 1581.0], [482.0, 1581.0]]","Nena B. Sumagaysay
+Medical Records Staff"
+1,medical_certificate,med_s_026.jpg,13,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,53.0,789.0,1276.0,106.0,"[[53.0, 789.0], [1329.0, 789.0], [1329.0, 895.0], [53.0, 895.0]]",This is to certify that the patient came for medical consult and was diagnosed to have: Dx9708 - DIABETES MELLITUS TYPE 2 WITH UNSPECIFIED COMPLICATIONS
+1,medical_certificate,med_s_026.jpg,15,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,46.0,832.0,1175.0,46.0,"[[46.0, 832.0], [1221.0, 832.0], [1221.0, 878.0], [46.0, 878.0]]","2 WITH UNSPECIFIED COMPLICATIONS - Type 2 DM, non-insulin requiring, uncontrolled (but improved) - Dyslipidemia"
+1,medical_certificate,med_s_027.jpg,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,112.0,106.0,168.0,162.0,"[[112.0, 106.0], [280.0, 106.0], [280.0, 268.0], [112.0, 268.0]]",Republic of the Philippines
+1,medical_certificate,med_s_027.jpg,20,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,907.0,1628.0,278.0,94.0,"[[907.0, 1628.0], [1185.0, 1628.0], [1185.0, 1722.0], [907.0, 1722.0]]","RENEE MARI C. GULA, MD
+NEPHROLOGIST
+LIC # 127596"
+1,medical_certificate,med_s_027.jpg,21,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,937.0,1608.0,189.0,173.0,"[[937.0, 1608.0], [1126.0, 1608.0], [1126.0, 1781.0], [937.0, 1781.0]]",
+2,electricity_bill,elec_f_014.png,1,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,301.0,310.0,225.0,55.0,"[[301.0, 310.0], [526.0, 310.0], [526.0, 365.0], [301.0, 365.0]]","MENDOZA, KATRINA S."
+2,electricity_bill,elec_f_014.png,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,297.0,342.0,214.0,59.0,"[[297.0, 342.0], [511.0, 342.0], [511.0, 401.0], [297.0, 401.0]]","PUROK 2, BRGY. BATANGAS, LIPA CITY, BATANGAS"
+2,electricity_bill,elec_f_015.png,1,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,301.0,310.0,225.0,55.0,"[[301.0, 310.0], [526.0, 310.0], [526.0, 365.0], [301.0, 365.0]]","MENDOZA, KATRINA S."
+2,electricity_bill,elec_f_015.png,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,297.0,342.0,214.0,59.0,"[[297.0, 342.0], [511.0, 342.0], [511.0, 401.0], [297.0, 401.0]]","PUROK 2, BRGY. BATANGAS, LIPA CITY, BATANGAS"
+2,electricity_bill,elec_p_001.jpg,2,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1563.0,804.0,251.0,194.0,"[[1563.0, 804.0], [1814.0, 804.0], [1814.0, 998.0], [1563.0, 998.0]]",04 Mar 2025
+2,electricity_bill,elec_p_001.jpg,9,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,614.0,1842.0,483.0,218.0,"[[614.0, 1842.0], [1097.0, 1842.0], [1097.0, 2060.0], [614.0, 2060.0]]",20 pamilya ang hati-hati sa metro. sub-meter sila.
+2,electricity_bill,elec_p_002.jpg,2,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1907.0,783.0,298.0,184.0,"[[1907.0, 783.0], [2205.0, 783.0], [2205.0, 967.0], [1907.0, 967.0]]",21 Jun 2025
+2,electricity_bill,elec_p_003.jpg,3,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1587.0,1464.0,278.0,138.0,"[[1587.0, 1464.0], [1865.0, 1464.0], [1865.0, 1602.0], [1587.0, 1602.0]]",28 May 2025
+2,electricity_bill,elec_p_005.jpg,5,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,179.0,697.0,694.0,427.0,"[[179.0, 697.0], [873.0, 697.0], [873.0, 1124.0], [179.0, 1124.0]]",Si Rogelio avenido ay tatay ni Ma'am Maria Evangelista (asawa ni patient)
+2,electricity_bill,elec_p_007.jpeg,3,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,2199.0,765.0,363.0,199.0,"[[2199.0, 765.0], [2562.0, 765.0], [2562.0, 964.0], [2199.0, 964.0]]",09 Apr 2025
+2,electricity_bill,elec_p_008.jpg,2,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1923.0,672.0,339.0,154.0,"[[1923.0, 672.0], [2262.0, 672.0], [2262.0, 826.0], [1923.0, 826.0]]",01 Jun 2025
+2,electricity_bill,elec_p_011.jpg,3,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1542.0,769.0,312.0,161.0,"[[1542.0, 769.0], [1854.0, 769.0], [1854.0, 930.0], [1542.0, 930.0]]",06 Feb 2026
+2,electricity_bill,elec_p_012.jpg,7,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1655.0,946.0,367.0,173.0,"[[1655.0, 946.0], [2022.0, 946.0], [2022.0, 1119.0], [1655.0, 1119.0]]",05 Aug 2026
+2,electricity_bill,elec_p_012.jpg,8,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,700.0,956.0,298.0,141.0,"[[700.0, 956.0], [998.0, 956.0], [998.0, 1097.0], [700.0, 1097.0]]",24 Jul 2026
+2,electricity_bill,elec_p_014.jpg,11,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,739.0,630.0,183.0,113.0,"[[739.0, 630.0], [922.0, 630.0], [922.0, 743.0], [739.0, 743.0]]",01/21/2026 12/17/2025
+2,electricity_bill,elec_p_016.jpg,3,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1947.0,531.0,143.0,90.0,"[[1947.0, 531.0], [2090.0, 531.0], [2090.0, 621.0], [1947.0, 621.0]]",30 Oct 2025
+2,electricity_bill,elec_s_001.jpg,2,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,4533.0,1378.0,733.0,411.0,"[[4533.0, 1378.0], [5266.0, 1378.0], [5266.0, 1789.0], [4533.0, 1789.0]]",04 Mar 2025
+2,electricity_bill,elec_s_001.jpg,9,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1580.0,4256.0,1410.0,904.0,"[[1580.0, 4256.0], [2990.0, 4256.0], [2990.0, 5160.0], [1580.0, 5160.0]]",20 pamilya ang hati-hati sa metro. sub-meter sila.
+2,electricity_bill,elec_s_002.jpeg,2,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,5344.0,1240.0,857.0,390.0,"[[5344.0, 1240.0], [6201.0, 1240.0], [6201.0, 1630.0], [5344.0, 1630.0]]",21 Jun 2025
+2,electricity_bill,elec_s_005.jpg,5,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,89.0,74.0,439.0,216.0,"[[89.0, 74.0], [528.0, 74.0], [528.0, 290.0], [89.0, 290.0]]",Si Rogelio avenido ay tatay ni Ma'am Maria Evangelista (asawa ni patient)
+2,electricity_bill,elec_s_007.jpg,3,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1974.0,572.0,320.0,158.0,"[[1974.0, 572.0], [2294.0, 572.0], [2294.0, 730.0], [1974.0, 730.0]]",09 Apr 2025
+2,electricity_bill,elec_s_014.jpg,11,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,180.0,443.0,125.0,69.0,"[[180.0, 443.0], [305.0, 443.0], [305.0, 512.0], [180.0, 512.0]]",01/21/2026 12/17/2025
+2,water_bill,water_f_001.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,371.0,472.0,246.0,27.0,"[[371.0, 472.0], [617.0, 472.0], [617.0, 499.0], [371.0, 499.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_001.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,371.0,463.0,155.0,20.0,"[[371.0, 463.0], [526.0, 463.0], [526.0, 483.0], [371.0, 483.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_003.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,351.0,466.0,259.0,33.0,"[[351.0, 466.0], [610.0, 466.0], [610.0, 499.0], [351.0, 499.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_003.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,351.0,457.0,162.0,24.0,"[[351.0, 457.0], [513.0, 457.0], [513.0, 481.0], [351.0, 481.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_005.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,358.0,488.0,242.0,28.0,"[[358.0, 488.0], [600.0, 488.0], [600.0, 516.0], [358.0, 516.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_005.jpg,6,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,186.0,398.0,231.0,30.0,"[[186.0, 398.0], [417.0, 398.0], [417.0, 428.0], [186.0, 428.0]]",0500000000003124579
+2,water_bill,water_f_005.jpg,7,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,271.0,408.0,285.0,34.0,"[[271.0, 408.0], [556.0, 408.0], [556.0, 442.0], [271.0, 442.0]]",STATEMENT OF ACCOUNT
+2,water_bill,water_f_005.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,358.0,480.0,152.0,21.0,"[[358.0, 480.0], [510.0, 480.0], [510.0, 501.0], [358.0, 501.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_007.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,371.0,467.0,248.0,29.0,"[[371.0, 467.0], [619.0, 467.0], [619.0, 496.0], [371.0, 496.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_007.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,371.0,458.0,157.0,21.0,"[[371.0, 458.0], [528.0, 458.0], [528.0, 479.0], [371.0, 479.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_008.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,615.0,863.0,163.0,39.0,"[[615.0, 863.0], [778.0, 863.0], [778.0, 902.0], [615.0, 902.0]]","PHP 1,248.21"
+2,water_bill,water_f_008.jpg,12,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,633.0,887.0,142.0,37.0,"[[633.0, 887.0], [775.0, 887.0], [775.0, 924.0], [633.0, 924.0]]",05/15/2025
+2,water_bill,water_f_009.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,377.0,451.0,245.0,29.0,"[[377.0, 451.0], [622.0, 451.0], [622.0, 480.0], [377.0, 480.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_009.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,377.0,442.0,154.0,21.0,"[[377.0, 442.0], [531.0, 442.0], [531.0, 463.0], [377.0, 463.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_010.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,646.0,887.0,165.0,35.0,"[[646.0, 887.0], [811.0, 887.0], [811.0, 922.0], [646.0, 922.0]]","PHP 1,248.21"
+2,water_bill,water_f_010.jpg,12,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,665.0,909.0,144.0,33.0,"[[665.0, 909.0], [809.0, 909.0], [809.0, 942.0], [665.0, 942.0]]",05/15/2025
+2,water_bill,water_f_011.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,352.0,454.0,252.0,27.0,"[[352.0, 454.0], [604.0, 454.0], [604.0, 481.0], [352.0, 481.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_011.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,352.0,445.0,158.0,20.0,"[[352.0, 445.0], [510.0, 445.0], [510.0, 465.0], [352.0, 465.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_013.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,383.0,436.0,251.0,26.0,"[[383.0, 436.0], [634.0, 436.0], [634.0, 462.0], [383.0, 462.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_013.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,383.0,427.0,159.0,20.0,"[[383.0, 427.0], [542.0, 427.0], [542.0, 447.0], [383.0, 447.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_014.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,138.0,141.0,165.0,39.0,"[[138.0, 141.0], [303.0, 141.0], [303.0, 180.0], [138.0, 180.0]]",CARLO R. SANTOS
+2,water_bill,water_f_014.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,134.0,154.0,264.0,54.0,"[[134.0, 154.0], [398.0, 154.0], [398.0, 208.0], [134.0, 208.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_015.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,362.0,485.0,252.0,32.0,"[[362.0, 485.0], [614.0, 485.0], [614.0, 517.0], [362.0, 517.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_015.jpg,6,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,179.0,398.0,245.0,32.0,"[[179.0, 398.0], [424.0, 398.0], [424.0, 430.0], [179.0, 430.0]]",0500000000003124579
+2,water_bill,water_f_015.jpg,7,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,270.0,406.0,298.0,37.0,"[[270.0, 406.0], [568.0, 406.0], [568.0, 443.0], [270.0, 443.0]]",STATEMENT OF ACCOUNT
+2,water_bill,water_f_015.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,362.0,479.0,158.0,23.0,"[[362.0, 479.0], [520.0, 479.0], [520.0, 502.0], [362.0, 502.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_017.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,371.0,482.0,250.0,28.0,"[[371.0, 482.0], [621.0, 482.0], [621.0, 510.0], [371.0, 510.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_017.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,372.0,473.0,157.0,21.0,"[[372.0, 473.0], [529.0, 473.0], [529.0, 494.0], [372.0, 494.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_018.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,373.0,467.0,249.0,30.0,"[[373.0, 467.0], [622.0, 467.0], [622.0, 497.0], [373.0, 497.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_018.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,374.0,458.0,157.0,22.0,"[[374.0, 458.0], [531.0, 458.0], [531.0, 480.0], [374.0, 480.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_020.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,362.0,459.0,303.0,27.0,"[[362.0, 459.0], [665.0, 459.0], [665.0, 486.0], [362.0, 486.0]]","123 Sampaguita St., Brgy. San Isidro"
+2,water_bill,water_f_020.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,113.0,120.0,180.0,39.0,"[[113.0, 120.0], [293.0, 120.0], [293.0, 159.0], [113.0, 159.0]]",CARLO R. SANTOS
+2,water_bill,water_f_020.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,110.0,134.0,285.0,54.0,"[[110.0, 134.0], [395.0, 134.0], [395.0, 188.0], [110.0, 188.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_020.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,373.0,449.0,168.0,22.0,"[[373.0, 449.0], [541.0, 449.0], [541.0, 471.0], [373.0, 471.0]]",CARLO R. SANTOS
+2,water_bill,water_f_021.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,364.0,466.0,247.0,38.0,"[[364.0, 466.0], [611.0, 466.0], [611.0, 504.0], [364.0, 504.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_021.jpg,8,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,364.0,443.0,109.0,26.0,"[[364.0, 443.0], [473.0, 443.0], [473.0, 469.0], [364.0, 469.0]]",58933877
+2,water_bill,water_f_021.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,364.0,456.0,156.0,28.0,"[[364.0, 456.0], [520.0, 456.0], [520.0, 484.0], [364.0, 484.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_022.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,371.0,430.0,284.0,27.0,"[[371.0, 430.0], [655.0, 430.0], [655.0, 457.0], [371.0, 457.0]]","123 Sampaguita St., Brgy. San Isidro"
+2,water_bill,water_f_022.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,153.0,112.0,166.0,34.0,"[[153.0, 112.0], [319.0, 112.0], [319.0, 146.0], [153.0, 146.0]]",CARLO R. SANTOS
+2,water_bill,water_f_022.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,149.0,126.0,263.0,48.0,"[[149.0, 126.0], [412.0, 126.0], [412.0, 174.0], [149.0, 174.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_022.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,382.0,421.0,158.0,21.0,"[[382.0, 421.0], [540.0, 421.0], [540.0, 442.0], [382.0, 442.0]]",CARLO R. SANTOS
+2,water_bill,water_f_023.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,366.0,490.0,246.0,27.0,"[[366.0, 490.0], [612.0, 490.0], [612.0, 517.0], [366.0, 517.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_023.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,367.0,481.0,155.0,20.0,"[[367.0, 481.0], [522.0, 481.0], [522.0, 501.0], [367.0, 501.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_025.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,389.0,479.0,246.0,26.0,"[[389.0, 479.0], [635.0, 479.0], [635.0, 505.0], [389.0, 505.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_025.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,389.0,470.0,157.0,20.0,"[[389.0, 470.0], [546.0, 470.0], [546.0, 490.0], [389.0, 490.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_026.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,142.0,123.0,168.0,37.0,"[[142.0, 123.0], [310.0, 123.0], [310.0, 160.0], [142.0, 160.0]]",CARLO R. SANTOS
+2,water_bill,water_f_026.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,138.0,137.0,267.0,51.0,"[[138.0, 137.0], [405.0, 137.0], [405.0, 188.0], [138.0, 188.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_027.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,356.0,470.0,256.0,34.0,"[[356.0, 470.0], [612.0, 470.0], [612.0, 504.0], [356.0, 504.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_027.jpg,8,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,356.0,448.0,112.0,23.0,"[[356.0, 448.0], [468.0, 448.0], [468.0, 471.0], [356.0, 471.0]]",58933877
+2,water_bill,water_f_027.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,356.0,461.0,160.0,24.0,"[[356.0, 461.0], [516.0, 461.0], [516.0, 485.0], [356.0, 485.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_029.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,379.0,478.0,254.0,31.0,"[[379.0, 478.0], [633.0, 478.0], [633.0, 509.0], [379.0, 509.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_029.jpg,8,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,379.0,455.0,112.0,23.0,"[[379.0, 455.0], [491.0, 455.0], [491.0, 478.0], [379.0, 478.0]]",58933877
+2,water_bill,water_f_029.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,379.0,468.0,160.0,24.0,"[[379.0, 468.0], [539.0, 468.0], [539.0, 492.0], [379.0, 492.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_030.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,627.0,876.0,162.0,38.0,"[[627.0, 876.0], [789.0, 876.0], [789.0, 914.0], [627.0, 914.0]]","PHP 1,248.21"
+2,water_bill,water_f_030.jpg,12,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,645.0,899.0,141.0,37.0,"[[645.0, 899.0], [786.0, 899.0], [786.0, 936.0], [645.0, 936.0]]",05/15/2025
+2,water_bill,water_f_031.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,365.0,471.0,255.0,29.0,"[[365.0, 471.0], [620.0, 471.0], [620.0, 500.0], [365.0, 500.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_031.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,365.0,462.0,160.0,21.0,"[[365.0, 462.0], [525.0, 462.0], [525.0, 483.0], [365.0, 483.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_032.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,338.0,457.0,293.0,28.0,"[[338.0, 457.0], [631.0, 457.0], [631.0, 485.0], [338.0, 485.0]]","123 Sampaguita St., Brgy. San Isidro"
+2,water_bill,water_f_032.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,114.0,133.0,166.0,39.0,"[[114.0, 133.0], [280.0, 133.0], [280.0, 172.0], [114.0, 172.0]]",CARLO R. SANTOS
+2,water_bill,water_f_032.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,110.0,145.0,266.0,55.0,"[[110.0, 145.0], [376.0, 145.0], [376.0, 200.0], [110.0, 200.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_032.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,349.0,448.0,162.0,22.0,"[[349.0, 448.0], [511.0, 448.0], [511.0, 470.0], [349.0, 470.0]]",CARLO R. SANTOS
+2,water_bill,water_f_033.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,384.0,476.0,250.0,36.0,"[[384.0, 476.0], [634.0, 476.0], [634.0, 512.0], [384.0, 512.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_033.jpg,8,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,384.0,454.0,111.0,24.0,"[[384.0, 454.0], [495.0, 454.0], [495.0, 478.0], [384.0, 478.0]]",58933877
+2,water_bill,water_f_033.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,384.0,467.0,158.0,26.0,"[[384.0, 467.0], [542.0, 467.0], [542.0, 493.0], [384.0, 493.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_035.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,367.0,501.0,255.0,27.0,"[[367.0, 501.0], [622.0, 501.0], [622.0, 528.0], [367.0, 528.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_035.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,367.0,493.0,160.0,19.0,"[[367.0, 493.0], [527.0, 493.0], [527.0, 512.0], [367.0, 512.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_036.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,347.0,453.0,297.0,27.0,"[[347.0, 453.0], [644.0, 453.0], [644.0, 480.0], [347.0, 480.0]]","123 Sampaguita St., Brgy. San Isidro"
+2,water_bill,water_f_036.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,107.0,118.0,178.0,37.0,"[[107.0, 118.0], [285.0, 118.0], [285.0, 155.0], [107.0, 155.0]]",CARLO R. SANTOS
+2,water_bill,water_f_036.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,103.0,133.0,282.0,52.0,"[[103.0, 133.0], [385.0, 133.0], [385.0, 185.0], [103.0, 185.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_036.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,358.0,444.0,165.0,21.0,"[[358.0, 444.0], [523.0, 444.0], [523.0, 465.0], [358.0, 465.0]]",CARLO R. SANTOS
+2,water_bill,water_f_037.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,380.0,463.0,245.0,30.0,"[[380.0, 463.0], [625.0, 463.0], [625.0, 493.0], [380.0, 493.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_037.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,380.0,454.0,154.0,22.0,"[[380.0, 454.0], [534.0, 454.0], [534.0, 476.0], [380.0, 476.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_039.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,370.0,486.0,241.0,26.0,"[[370.0, 486.0], [611.0, 486.0], [611.0, 512.0], [370.0, 512.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_039.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,370.0,477.0,153.0,20.0,"[[370.0, 477.0], [523.0, 477.0], [523.0, 497.0], [370.0, 497.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_041.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,363.0,479.0,252.0,26.0,"[[363.0, 479.0], [615.0, 479.0], [615.0, 505.0], [363.0, 505.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_041.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,363.0,471.0,159.0,19.0,"[[363.0, 471.0], [522.0, 471.0], [522.0, 490.0], [363.0, 490.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_043.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,361.0,478.0,246.0,31.0,"[[361.0, 478.0], [607.0, 478.0], [607.0, 509.0], [361.0, 509.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_043.jpg,6,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,184.0,388.0,238.0,33.0,"[[184.0, 388.0], [422.0, 388.0], [422.0, 421.0], [184.0, 421.0]]",0500000000003124579
+2,water_bill,water_f_043.jpg,7,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,272.0,398.0,291.0,37.0,"[[272.0, 398.0], [563.0, 398.0], [563.0, 435.0], [272.0, 435.0]]",STATEMENT OF ACCOUNT
+2,water_bill,water_f_043.jpg,8,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,361.0,459.0,108.0,22.0,"[[361.0, 459.0], [469.0, 459.0], [469.0, 481.0], [361.0, 481.0]]",58933877
+2,water_bill,water_f_043.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,361.0,471.0,155.0,23.0,"[[361.0, 471.0], [516.0, 471.0], [516.0, 494.0], [361.0, 494.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_044.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,349.0,492.0,293.0,28.0,"[[349.0, 492.0], [642.0, 492.0], [642.0, 520.0], [349.0, 520.0]]","123 Sampaguita St., Brgy. San Isidro"
+2,water_bill,water_f_044.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,107.0,148.0,175.0,42.0,"[[107.0, 148.0], [282.0, 148.0], [282.0, 190.0], [107.0, 190.0]]",CARLO R. SANTOS
+2,water_bill,water_f_044.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,105.0,162.0,277.0,59.0,"[[105.0, 162.0], [382.0, 162.0], [382.0, 221.0], [105.0, 221.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_044.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,359.0,483.0,163.0,21.0,"[[359.0, 483.0], [522.0, 483.0], [522.0, 504.0], [359.0, 504.0]]",CARLO R. SANTOS
+2,water_bill,water_f_045.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,358.0,498.0,247.0,43.0,"[[358.0, 498.0], [605.0, 498.0], [605.0, 541.0], [358.0, 541.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_045.jpg,8,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,357.0,475.0,110.0,27.0,"[[357.0, 475.0], [467.0, 475.0], [467.0, 502.0], [357.0, 502.0]]",58933877
+2,water_bill,water_f_045.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,358.0,489.0,156.0,30.0,"[[358.0, 489.0], [514.0, 489.0], [514.0, 519.0], [358.0, 519.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_046.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,145.0,118.0,166.0,37.0,"[[145.0, 118.0], [311.0, 118.0], [311.0, 155.0], [145.0, 155.0]]",CARLO R. SANTOS
+2,water_bill,water_f_046.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,140.0,132.0,264.0,51.0,"[[140.0, 132.0], [404.0, 132.0], [404.0, 183.0], [140.0, 183.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_047.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,387.0,455.0,244.0,27.0,"[[387.0, 455.0], [631.0, 455.0], [631.0, 482.0], [387.0, 482.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_047.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,387.0,447.0,154.0,20.0,"[[387.0, 447.0], [541.0, 447.0], [541.0, 467.0], [387.0, 467.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_048.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,106.0,119.0,175.0,37.0,"[[106.0, 119.0], [281.0, 119.0], [281.0, 156.0], [106.0, 156.0]]",CARLO R. SANTOS
+2,water_bill,water_f_048.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,103.0,135.0,278.0,50.0,"[[103.0, 135.0], [381.0, 135.0], [381.0, 185.0], [103.0, 185.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_049.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,134.0,135.0,171.0,40.0,"[[134.0, 135.0], [305.0, 135.0], [305.0, 175.0], [134.0, 175.0]]",CARLO R. SANTOS
+2,water_bill,water_f_049.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,131.0,148.0,272.0,56.0,"[[131.0, 148.0], [403.0, 148.0], [403.0, 204.0], [131.0, 204.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_050.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,374.0,497.0,257.0,26.0,"[[374.0, 497.0], [631.0, 497.0], [631.0, 523.0], [374.0, 523.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_050.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,374.0,488.0,162.0,20.0,"[[374.0, 488.0], [536.0, 488.0], [536.0, 508.0], [374.0, 508.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_051.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,650.0,868.0,175.0,36.0,"[[650.0, 868.0], [825.0, 868.0], [825.0, 904.0], [650.0, 904.0]]","PHP 1,248.21"
+2,water_bill,water_f_051.jpg,12,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,669.0,891.0,153.0,34.0,"[[669.0, 891.0], [822.0, 891.0], [822.0, 925.0], [669.0, 925.0]]",05/15/2025
+2,water_bill,water_f_051.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,130.0,123.0,166.0,34.0,"[[130.0, 123.0], [296.0, 123.0], [296.0, 157.0], [130.0, 157.0]]",CARLO R. SANTOS
+2,water_bill,water_f_051.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,126.0,138.0,266.0,46.0,"[[126.0, 138.0], [392.0, 138.0], [392.0, 184.0], [126.0, 184.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_052.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,359.0,495.0,252.0,29.0,"[[359.0, 495.0], [611.0, 495.0], [611.0, 524.0], [359.0, 524.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_052.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,360.0,486.0,158.0,21.0,"[[360.0, 486.0], [518.0, 486.0], [518.0, 507.0], [360.0, 507.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_057.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,364.0,480.0,255.0,27.0,"[[364.0, 480.0], [619.0, 480.0], [619.0, 507.0], [364.0, 507.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_057.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,364.0,472.0,161.0,20.0,"[[364.0, 472.0], [525.0, 472.0], [525.0, 492.0], [364.0, 492.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_059.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,355.0,474.0,242.0,28.0,"[[355.0, 474.0], [597.0, 474.0], [597.0, 502.0], [355.0, 502.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_059.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,356.0,465.0,151.0,21.0,"[[356.0, 465.0], [507.0, 465.0], [507.0, 486.0], [356.0, 486.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_060.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,349.0,477.0,248.0,26.0,"[[349.0, 477.0], [597.0, 477.0], [597.0, 503.0], [349.0, 503.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_060.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,349.0,468.0,156.0,20.0,"[[349.0, 468.0], [505.0, 468.0], [505.0, 488.0], [349.0, 488.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_061.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,138.0,113.0,168.0,36.0,"[[138.0, 113.0], [306.0, 113.0], [306.0, 149.0], [138.0, 149.0]]",CARLO R. SANTOS
+2,water_bill,water_f_061.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,134.0,129.0,267.0,49.0,"[[134.0, 129.0], [401.0, 129.0], [401.0, 178.0], [134.0, 178.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_062.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,385.0,475.0,251.0,35.0,"[[385.0, 475.0], [636.0, 475.0], [636.0, 510.0], [385.0, 510.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_062.jpg,8,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,385.0,452.0,111.0,24.0,"[[385.0, 452.0], [496.0, 452.0], [496.0, 476.0], [385.0, 476.0]]",58933877
+2,water_bill,water_f_062.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,385.0,466.0,159.0,25.0,"[[385.0, 466.0], [544.0, 466.0], [544.0, 491.0], [385.0, 491.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_063.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,383.0,464.0,240.0,27.0,"[[383.0, 464.0], [623.0, 464.0], [623.0, 491.0], [383.0, 491.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_063.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,382.0,456.0,153.0,20.0,"[[382.0, 456.0], [535.0, 456.0], [535.0, 476.0], [382.0, 476.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_064.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,374.0,479.0,244.0,26.0,"[[374.0, 479.0], [618.0, 479.0], [618.0, 505.0], [374.0, 505.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_064.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,374.0,470.0,155.0,20.0,"[[374.0, 470.0], [529.0, 470.0], [529.0, 490.0], [374.0, 490.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_066.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,366.0,465.0,291.0,29.0,"[[366.0, 465.0], [657.0, 465.0], [657.0, 494.0], [366.0, 494.0]]","123 Sampaguita St., Brgy. San Isidro"
+2,water_bill,water_f_066.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,128.0,129.0,171.0,40.0,"[[128.0, 129.0], [299.0, 129.0], [299.0, 169.0], [128.0, 169.0]]",CARLO R. SANTOS
+2,water_bill,water_f_066.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,125.0,142.0,271.0,57.0,"[[125.0, 142.0], [396.0, 142.0], [396.0, 199.0], [125.0, 199.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_066.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,376.0,456.0,162.0,22.0,"[[376.0, 456.0], [538.0, 456.0], [538.0, 478.0], [376.0, 478.0]]",CARLO R. SANTOS
+2,water_bill,water_f_067.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,633.0,877.0,164.0,36.0,"[[633.0, 877.0], [797.0, 877.0], [797.0, 913.0], [633.0, 913.0]]","PHP 1,248.21"
+2,water_bill,water_f_067.jpg,12,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,651.0,900.0,143.0,34.0,"[[651.0, 900.0], [794.0, 900.0], [794.0, 934.0], [651.0, 934.0]]",05/15/2025
+2,water_bill,water_f_071.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,380.0,457.0,256.0,30.0,"[[380.0, 457.0], [636.0, 457.0], [636.0, 487.0], [380.0, 487.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_071.jpg,6,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,193.0,365.0,253.0,30.0,"[[193.0, 365.0], [446.0, 365.0], [446.0, 395.0], [193.0, 395.0]]",0500000000003124579
+2,water_bill,water_f_071.jpg,7,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,288.0,376.0,304.0,34.0,"[[288.0, 376.0], [592.0, 376.0], [592.0, 410.0], [288.0, 410.0]]",STATEMENT OF ACCOUNT
+2,water_bill,water_f_071.jpg,8,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,380.0,437.0,113.0,21.0,"[[380.0, 437.0], [493.0, 437.0], [493.0, 458.0], [380.0, 458.0]]",58933877
+2,water_bill,water_f_071.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,380.0,449.0,162.0,22.0,"[[380.0, 449.0], [542.0, 449.0], [542.0, 471.0], [380.0, 471.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_072.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,106.0,120.0,175.0,37.0,"[[106.0, 120.0], [281.0, 120.0], [281.0, 157.0], [106.0, 157.0]]",CARLO R. SANTOS
+2,water_bill,water_f_072.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,104.0,136.0,276.0,51.0,"[[104.0, 136.0], [380.0, 136.0], [380.0, 187.0], [104.0, 187.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_074.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,368.0,469.0,252.0,28.0,"[[368.0, 469.0], [620.0, 469.0], [620.0, 497.0], [368.0, 497.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_074.jpg,6,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,192.0,380.0,241.0,30.0,"[[192.0, 380.0], [433.0, 380.0], [433.0, 410.0], [192.0, 410.0]]",0500000000003124579
+2,water_bill,water_f_074.jpg,7,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,280.0,390.0,296.0,33.0,"[[280.0, 390.0], [576.0, 390.0], [576.0, 423.0], [280.0, 423.0]]",STATEMENT OF ACCOUNT
+2,water_bill,water_f_074.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,368.0,462.0,158.0,20.0,"[[368.0, 462.0], [526.0, 462.0], [526.0, 482.0], [368.0, 482.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_075.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,370.0,486.0,251.0,31.0,"[[370.0, 486.0], [621.0, 486.0], [621.0, 517.0], [370.0, 517.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_075.jpg,6,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,194.0,396.0,241.0,33.0,"[[194.0, 396.0], [435.0, 396.0], [435.0, 429.0], [194.0, 429.0]]",0500000000003124579
+2,water_bill,water_f_075.jpg,7,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,282.0,406.0,296.0,36.0,"[[282.0, 406.0], [578.0, 406.0], [578.0, 442.0], [282.0, 442.0]]",STATEMENT OF ACCOUNT
+2,water_bill,water_f_075.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,370.0,479.0,158.0,23.0,"[[370.0, 479.0], [528.0, 479.0], [528.0, 502.0], [370.0, 502.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_077.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,352.0,467.0,295.0,28.0,"[[352.0, 467.0], [647.0, 467.0], [647.0, 495.0], [352.0, 495.0]]","123 Sampaguita St., Brgy. San Isidro"
+2,water_bill,water_f_077.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,123.0,135.0,168.0,41.0,"[[123.0, 135.0], [291.0, 135.0], [291.0, 176.0], [123.0, 176.0]]",CARLO R. SANTOS
+2,water_bill,water_f_077.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,120.0,147.0,268.0,58.0,"[[120.0, 147.0], [388.0, 147.0], [388.0, 205.0], [120.0, 205.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_f_077.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,362.0,458.0,163.0,22.0,"[[362.0, 458.0], [525.0, 458.0], [525.0, 480.0], [362.0, 480.0]]",CARLO R. SANTOS
+2,water_bill,water_f_078.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,356.0,474.0,241.0,27.0,"[[356.0, 474.0], [597.0, 474.0], [597.0, 501.0], [356.0, 501.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_078.jpg,6,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,187.0,384.0,232.0,29.0,"[[187.0, 384.0], [419.0, 384.0], [419.0, 413.0], [187.0, 413.0]]",0500000000003124579
+2,water_bill,water_f_078.jpg,7,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,272.0,394.0,284.0,33.0,"[[272.0, 394.0], [556.0, 394.0], [556.0, 427.0], [272.0, 427.0]]",STATEMENT OF ACCOUNT
+2,water_bill,water_f_078.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,356.0,465.0,152.0,21.0,"[[356.0, 465.0], [508.0, 465.0], [508.0, 486.0], [356.0, 486.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_083.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,366.0,467.0,238.0,26.0,"[[366.0, 467.0], [604.0, 467.0], [604.0, 493.0], [366.0, 493.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_083.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,366.0,458.0,150.0,20.0,"[[366.0, 458.0], [516.0, 458.0], [516.0, 478.0], [366.0, 478.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_085.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,352.0,485.0,246.0,29.0,"[[352.0, 485.0], [598.0, 485.0], [598.0, 514.0], [352.0, 514.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_085.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,352.0,476.0,155.0,22.0,"[[352.0, 476.0], [507.0, 476.0], [507.0, 498.0], [352.0, 498.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_092.jpg,10,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,378.0,479.0,249.0,34.0,"[[378.0, 479.0], [627.0, 479.0], [627.0, 513.0], [378.0, 513.0]]","456 Amethyst St., Brgy. Don Bosco"
+2,water_bill,water_f_092.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,629.0,863.0,152.0,34.0,"[[629.0, 863.0], [781.0, 863.0], [781.0, 897.0], [629.0, 897.0]]","PHP 1,563.75"
+2,water_bill,water_f_092.jpg,12,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,643.0,885.0,133.0,32.0,"[[643.0, 885.0], [776.0, 885.0], [776.0, 917.0], [643.0, 917.0]]",04/30/2025
+2,water_bill,water_f_092.jpg,6,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,196.0,391.0,246.0,35.0,"[[196.0, 391.0], [442.0, 391.0], [442.0, 426.0], [196.0, 426.0]]",0500000000003124579
+2,water_bill,water_f_092.jpg,7,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,288.0,399.0,296.0,40.0,"[[288.0, 399.0], [584.0, 399.0], [584.0, 439.0], [288.0, 439.0]]",STATEMENT OF ACCOUNT
+2,water_bill,water_f_092.jpg,8,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,378.0,461.0,110.0,23.0,"[[378.0, 461.0], [488.0, 461.0], [488.0, 484.0], [378.0, 484.0]]",58933877
+2,water_bill,water_f_092.jpg,9,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,378.0,473.0,157.0,25.0,"[[378.0, 473.0], [535.0, 473.0], [535.0, 498.0], [378.0, 498.0]]",LEA M. FERNANDEZ
+2,water_bill,water_f_095.jpg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,121.0,111.0,177.0,34.0,"[[121.0, 111.0], [298.0, 111.0], [298.0, 145.0], [121.0, 145.0]]",CARLO R. SANTOS
+2,water_bill,water_f_095.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,117.0,126.0,281.0,47.0,"[[117.0, 126.0], [398.0, 126.0], [398.0, 173.0], [117.0, 173.0]]","123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700"
+2,water_bill,water_p_001.jpg,8,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1536.0,1766.0,535.0,336.0,"[[1536.0, 1766.0], [2071.0, 1766.0], [2071.0, 2102.0], [1536.0, 2102.0]]",Dito rin 20 pamilya ang hati-hati rito dahil lahat sila dikit-dikit at mga informal settlers ZKA
+2,water_bill,water_p_004.jpg,8,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1201.0,1777.0,398.0,199.0,"[[1201.0, 1777.0], [1599.0, 1777.0], [1599.0, 1976.0], [1201.0, 1976.0]]",PAID 6-17-25 11:13 AM
+2,water_bill,water_p_006.jpg,2,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,174.0,597.0,661.0,418.0,"[[174.0, 597.0], [835.0, 597.0], [835.0, 1015.0], [174.0, 1015.0]]",8/1/2025 Si Rogelio Avenida ay tatay ni Ma'am Maria Evangelista (asawa ni patient)
+2,water_bill,water_p_019.jpg,1,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1301.0,1362.0,499.0,305.0,"[[1301.0, 1362.0], [1800.0, 1362.0], [1800.0, 1667.0], [1301.0, 1667.0]]",Dalawang family naghahati rito zka
+2,water_bill,water_s_001.jpg,8,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,4347.0,4200.0,1511.0,982.0,"[[4347.0, 4200.0], [5858.0, 4200.0], [5858.0, 5182.0], [4347.0, 5182.0]]",Dito rin 20 pamilya ang hati-hati rito dahil lahat sila dikit-dikit at mga informal settlers ZKA
+2,water_bill,water_s_001.jpg,9,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1155.0,1172.0,1240.0,607.0,"[[1155.0, 1172.0], [2395.0, 1172.0], [2395.0, 1779.0], [1155.0, 1779.0]]",MANILA WATER
+2,water_bill,water_s_002.jpeg,1,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,4855.0,1042.0,1607.0,742.0,"[[4855.0, 1042.0], [6462.0, 1042.0], [6462.0, 1784.0], [4855.0, 1784.0]]","#1925 Purok 5 Brgy. Dita, Sta. Rosa, Laguna."
+2,water_bill,water_s_004.jpeg,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,3146.0,974.0,874.0,409.0,"[[3146.0, 974.0], [4020.0, 974.0], [4020.0, 1383.0], [3146.0, 1383.0]]",PrimeWater
+2,water_bill,water_s_004.jpeg,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,2433.0,2113.0,1387.0,243.0,"[[2433.0, 2113.0], [3820.0, 2113.0], [3820.0, 2356.0], [2433.0, 2356.0]]",6306-0010-0362
+2,water_bill,water_s_004.jpeg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,2356.0,2227.0,2058.0,278.0,"[[2356.0, 2227.0], [4414.0, 2227.0], [4414.0, 2505.0], [2356.0, 2505.0]]",LAS BRISAS / NORBERTA F.
+2,water_bill,water_s_004.jpeg,8,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,3268.0,3569.0,1172.0,561.0,"[[3268.0, 3569.0], [4440.0, 3569.0], [4440.0, 4130.0], [3268.0, 4130.0]]",PAID 6-17-25 11:13 AM
+2,water_bill,water_s_006.jpg,2,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,89.0,44.0,413.0,280.0,"[[89.0, 44.0], [502.0, 44.0], [502.0, 324.0], [89.0, 324.0]]",8/1/2025 Si Rogelio Avenida ay tatay ni Ma'am Maria Evangelista (asawa ni patient)
+2,water_bill,water_s_008.jpg,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,735.0,387.0,193.0,97.0,"[[735.0, 387.0], [928.0, 387.0], [928.0, 484.0], [735.0, 484.0]]",MANILA WATER
+2,water_bill,water_s_009.jpeg,7,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,1304.0,3073.0,118.0,75.0,"[[1304.0, 3073.0], [1422.0, 3073.0], [1422.0, 3148.0], [1304.0, 3148.0]]",PHP 345.31
+2,water_bill,water_s_013.jpg,4,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,65.0,49.0,231.0,117.0,"[[65.0, 49.0], [296.0, 49.0], [296.0, 166.0], [65.0, 166.0]]",MANILA WATER
+2,water_bill,water_s_019.jpg,1,handwritten,HANDWRITTEN_ENTRY,TALL_OR_TILTED_MULTILINE,1429.0,849.0,624.0,293.0,"[[1429.0, 849.0], [2053.0, 849.0], [2053.0, 1142.0], [1429.0, 1142.0]]",Dalawang family naghahati rito zka
+3,other_supporting_doc,lic_f_030.png,9,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,301.0,380.0,56.0,32.0,"[[301.0, 380.0], [357.0, 380.0], [357.0, 412.0], [301.0, 412.0]]",Tholion SYN
+3,other_supporting_doc,lic_f_066.png,1,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1010.0,430.0,208.0,35.0,"[[1010.0, 430.0], [1218.0, 430.0], [1218.0, 465.0], [1010.0, 465.0]]",ALEXIS M. DELA VEGA
+3,other_supporting_doc,lic_f_066.png,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1025.0,361.0,180.0,91.0,"[[1025.0, 361.0], [1205.0, 361.0], [1205.0, 452.0], [1025.0, 452.0]]",
+3,other_supporting_doc,lic_p_001.jpg,11,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1407.0,2463.0,634.0,80.0,"[[1407.0, 2463.0], [2041.0, 2463.0], [2041.0, 2543.0], [1407.0, 2543.0]]",ATTY NIGORO. MENDOZA Il
+3,other_supporting_doc,lic_p_002.jpg,3,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,346.0,1942.0,51.0,388.0,"[[346.0, 1942.0], [397.0, 1942.0], [397.0, 2330.0], [346.0, 2330.0]]",JOHN PATRICK D ROXAS
+3,other_supporting_doc,lic_p_002.jpg,4,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,381.0,1581.0,51.0,685.0,"[[381.0, 1581.0], [432.0, 1581.0], [432.0, 2266.0], [381.0, 2266.0]]",11 BICOL BRIGADE TATALON QUEZON CITY
+3,other_supporting_doc,pass_p_003.jpg,4,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,1152.0,2291.0,196.0,47.0,"[[1152.0, 2291.0], [1348.0, 2291.0], [1348.0, 2338.0], [1152.0, 2338.0]]",MARABE
