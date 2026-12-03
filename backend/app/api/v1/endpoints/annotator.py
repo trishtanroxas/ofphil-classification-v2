@@ -309,6 +309,19 @@ class SegmentSignaturePayload(BaseModel):
     h: Optional[float] = None
     rotation_angle: float = 0.0
     auto_clean: bool = True
+    printed_boxes: Optional[List[Dict[str, float]]] = None
+
+
+class RecomputeMaskPayload(BaseModel):
+    relative_path: str
+    mask_png_b64: str
+    polygon_points: Optional[List[List[float]]] = None
+    x: Optional[float] = None
+    y: Optional[float] = None
+    w: Optional[float] = None
+    h: Optional[float] = None
+    rotation_angle: float = 0.0
+    printed_boxes: Optional[List[Dict[str, float]]] = None
 
 
 class SaveSignatureMaskPayload(BaseModel):
@@ -329,26 +342,35 @@ class SaveSignatureMaskPayload(BaseModel):
 @router.post("/v3/segment_signature")
 def v3_segment_signature(payload: SegmentSignaturePayload):
     """Run local OpenCV pixel-level signature segmentation, skeletonization, and stroke feature extraction."""
-    import cv2
     from app.services import polygon_crop_utils as pcu
     from app.services import signature_segmentation_service as sig_svc
 
     img_path = svc.safe_resolve_under(svc.DOC_DIR, payload.relative_path)
     if not img_path or not img_path.exists():
         raise HTTPException(status_code=404, detail="Image not found.")
-    img_bgr = cv2.imread(str(img_path))
+    img_bgr = sig_svc.load_image_cached(img_path)
     if img_bgr is None:
         raise HTTPException(status_code=400, detail="Unable to read image.")
 
     if payload.polygon_points and len(payload.polygon_points) == 4:
         pts = payload.polygon_points
+        bx, by, _, _ = pcu.polygon_to_bbox(pts)
     elif None not in (payload.x, payload.y, payload.w, payload.h):
         pts = pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
+        bx, by = payload.x, payload.y
     else:
         raise HTTPException(status_code=400, detail="Provide either 4 polygon_points or x,y,w,h.")
 
+    printed_rel = []
+    for pb in (payload.printed_boxes or []):
+        px1 = int(round(pb.get("x", 0) - bx + 4))
+        py1 = int(round(pb.get("y", 0) - by + 4))
+        px2 = int(round(pb.get("x", 0) + pb.get("w", 0) - bx + 4))
+        py2 = int(round(pb.get("y", 0) + pb.get("h", 0) - by + 4))
+        printed_rel.append((px1, py1, px2, py2))
+
     crop_bgr = pcu.warp_polygon_crop(img_bgr, pts, pad_px=4)
-    res = sig_svc.segment_signature_opencv(crop_bgr, auto_clean=payload.auto_clean)
+    res = sig_svc.segment_signature_opencv(crop_bgr, auto_clean=payload.auto_clean, printed_boxes_rel=printed_rel)
     res.pop("mask_array", None)
     return {"status": "ok", **res}
 
@@ -364,6 +386,43 @@ def api_signature_auto_clean(payload: SegmentSignaturePayload):
     """POST /api/v1/annotations/signature/auto-clean — Remove confident printed-text contamination."""
     payload.auto_clean = True
     return v3_segment_signature(payload)
+
+
+@annotations_router.post("/signature/recompute-from-mask")
+def api_signature_recompute_from_mask(payload: RecomputeMaskPayload):
+    """Recompute all previews (mask, overlay, isolated, skeleton), features, and quality from edited mask."""
+    from app.services import polygon_crop_utils as pcu
+    from app.services import signature_segmentation_service as sig_svc
+
+    img_path = svc.safe_resolve_under(svc.DOC_DIR, payload.relative_path)
+    if not img_path or not img_path.exists():
+        raise HTTPException(status_code=404, detail="Image not found.")
+    img_bgr = sig_svc.load_image_cached(img_path)
+    if img_bgr is None:
+        raise HTTPException(status_code=400, detail="Unable to read image.")
+
+    if payload.polygon_points and len(payload.polygon_points) == 4:
+        pts = payload.polygon_points
+        bx, by, _, _ = pcu.polygon_to_bbox(pts)
+    elif None not in (payload.x, payload.y, payload.w, payload.h):
+        pts = pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
+        bx, by = payload.x, payload.y
+    else:
+        raise HTTPException(status_code=400, detail="Provide either 4 polygon_points or x,y,w,h.")
+
+    printed_rel = [
+        (
+            int(round(pb.get("x", 0) - bx + 4)),
+            int(round(pb.get("y", 0) - by + 4)),
+            int(round(pb.get("x", 0) + pb.get("w", 0) - bx + 4)),
+            int(round(pb.get("y", 0) + pb.get("h", 0) - by + 4)),
+        )
+        for pb in (payload.printed_boxes or [])
+    ]
+    crop_bgr = pcu.warp_polygon_crop(img_bgr, pts, pad_px=4)
+    res = sig_svc.recompute_from_edited_mask(crop_bgr, payload.mask_png_b64, printed_boxes_rel=printed_rel)
+    res.pop("mask_array", None)
+    return {"status": "ok", **res}
 
 
 @router.post("/v3/save_signature_mask")

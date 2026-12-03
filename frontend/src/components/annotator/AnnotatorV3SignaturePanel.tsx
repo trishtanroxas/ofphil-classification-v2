@@ -9,13 +9,15 @@ interface Props {
   relativePath: string;
   boxIndex: number | null;
   selectedBox: PolygonBoxLike | null;
+  printedBoxes?: { x: number; y: number; w: number; h: number }[];
 }
 
 interface SegResult {
-  quality_status: 'RELIABLE' | 'NEEDS_REVIEW' | 'INCONCLUSIVE';
+  quality_status: 'UNVERIFIED_CLEAN' | 'MANUALLY_EDITED' | 'NEEDS_REVIEW' | 'INCONCLUSIVE' | 'RELIABLE';
   segmentation_quality_score: number;
   needs_manual_correction: boolean;
   printed_text_contamination_ratio: number;
+  printed_text_removed_ratio?: number;
   ambiguous_overlap_ratio: number;
   ink_ratio: number;
   connected_components_kept: number;
@@ -35,13 +37,15 @@ export function AnnotatorV3SignaturePanel({
   relativePath,
   boxIndex,
   selectedBox,
+  printedBoxes = [],
 }: Props) {
   const [seg, setSeg] = useState<SegResult | null>(null);
   const [loading, setLoading] = useState(false);
+  const [syncing, setSyncing] = useState(false);
   const [showMask, setShowMask] = useState(true);
   const [editMode, setEditMode] = useState(false);
   const [tool, setTool] = useState<'brush' | 'eraser'>('brush');
-  const [brushRadius, setBrushRadius] = useState(10); // 1..100 px
+  const [brushRadius, setBrushRadius] = useState(10);
   const [maskOpacity, setMaskOpacity] = useState(0.75);
   const [showSkeleton, setShowSkeleton] = useState(true);
   const [beforeAfter, setBeforeAfter] = useState(false);
@@ -54,8 +58,23 @@ export function AnnotatorV3SignaturePanel({
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const drawingRef = useRef(false);
+  const lastPtRef = useRef<{ x: number; y: number } | null>(null);
   const undoStackRef = useRef<ImageData[]>([]);
   const redoStackRef = useRef<ImageData[]>([]);
+  const abortRef = useRef<AbortController | null>(null);
+  const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Immediately clear stale state & abort outdated requests when switching annotations/documents
+  useEffect(() => {
+    abortRef.current?.abort();
+    if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
+    setSeg(null);
+    setEditMode(false);
+    setBeforeAfter(false);
+    setSaveMsg('');
+    undoStackRef.current = [];
+    redoStackRef.current = [];
+  }, [fileName, boxIndex]);
 
   // Keyboard shortcuts: B = Brush, E = Eraser when editing mask
   useEffect(() => {
@@ -71,6 +90,9 @@ export function AnnotatorV3SignaturePanel({
 
   const callSegmentApi = async (autoClean: boolean) => {
     if (!selectedBox || !relativePath) return;
+    abortRef.current?.abort();
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
     setLoading(true);
     setSaveMsg('');
     try {
@@ -79,6 +101,7 @@ export function AnnotatorV3SignaturePanel({
         : `${apiBase}/annotations/signature/auto-segment`;
       const res = await fetch(endpoint, {
         method: 'POST',
+        signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           relative_path: relativePath,
@@ -92,6 +115,7 @@ export function AnnotatorV3SignaturePanel({
           h: selectedBox.h,
           rotation_angle: selectedBox.rotation_angle ?? 0,
           auto_clean: autoClean,
+          printed_boxes: printedBoxes,
         }),
       });
       if (!res.ok) {
@@ -102,14 +126,54 @@ export function AnnotatorV3SignaturePanel({
       const data = await res.json();
       setSeg(data);
     } catch (err) {
-      setSaveMsg(`Backend unreachable (${String(err)}). Make sure FastAPI is running.`);
+      if ((err as Error)?.name !== 'AbortError') {
+        setSaveMsg(`Backend unreachable (${String(err)}).`);
+      }
     } finally {
       setLoading(false);
     }
   };
 
+  // Authoritative sync: recompute ALL 4 previews + features + quality from edited canvas mask
+  const scheduleRecomputeFromCanvas = () => {
+    if (!selectedBox || !canvasRef.current || !relativePath) return;
+    if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
+    const maskB64 = canvasRef.current.toDataURL('image/png');
+    syncTimerRef.current = setTimeout(async () => {
+      setSyncing(true);
+      try {
+        const res = await fetch(`${apiBase}/annotations/signature/recompute-from-mask`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            relative_path: relativePath,
+            mask_png_b64: maskB64,
+            polygon_points:
+              selectedBox.polygon_points && selectedBox.polygon_points.length === 4
+                ? selectedBox.polygon_points
+                : undefined,
+            x: selectedBox.x,
+            y: selectedBox.y,
+            w: selectedBox.w,
+            h: selectedBox.h,
+            rotation_angle: selectedBox.rotation_angle ?? 0,
+            printed_boxes: printedBoxes,
+          }),
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        setSeg(data);
+      } catch {
+        // ignore transient sync errors
+      } finally {
+        setSyncing(false);
+      }
+    }, 250);
+  };
+
   useEffect(() => {
     if (!editMode || !seg?.previews.mask_b64 || !canvasRef.current) return;
+    if (undoStackRef.current.length > 0) return; // Don't overwrite active canvas during live edits
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -125,20 +189,37 @@ export function AnnotatorV3SignaturePanel({
     img.src = seg.previews.mask_b64;
   }, [editMode, seg?.previews.mask_b64]);
 
-  const paintAt = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const toCanvasCoords = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current!;
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: ((e.clientX - rect.left) * canvas.width) / Math.max(1, rect.width),
+      y: ((e.clientY - rect.top) * canvas.height) / Math.max(1, rect.height),
+    };
+  };
+
+  const paintInterpolated = (pt: { x: number; y: number }) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / Math.max(1, rect.width);
-    const scaleY = canvas.height / Math.max(1, rect.height);
-    const x = (e.clientX - rect.left) * scaleX;
-    const y = (e.clientY - rect.top) * scaleY;
-    ctx.fillStyle = tool === 'brush' ? '#ffffff' : '#000000';
-    ctx.beginPath();
-    ctx.arc(x, y, brushRadius, 0, Math.PI * 2);
-    ctx.fill();
+    const color = tool === 'brush' ? '#ffffff' : '#000000';
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = brushRadius * 2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (lastPtRef.current) {
+      ctx.beginPath();
+      ctx.moveTo(lastPtRef.current.x, lastPtRef.current.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, brushRadius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    lastPtRef.current = pt;
   };
 
   const handleUndoMask = () => {
@@ -149,6 +230,7 @@ export function AnnotatorV3SignaturePanel({
     const popped = undoStackRef.current.pop();
     if (popped) redoStackRef.current.push(popped);
     ctx.putImageData(undoStackRef.current[undoStackRef.current.length - 1], 0, 0);
+    scheduleRecomputeFromCanvas();
   };
 
   const handleRedoMask = () => {
@@ -160,6 +242,7 @@ export function AnnotatorV3SignaturePanel({
     if (next) {
       undoStackRef.current.push(next);
       ctx.putImageData(next, 0, 0);
+      scheduleRecomputeFromCanvas();
     }
   };
 
@@ -187,7 +270,7 @@ export function AnnotatorV3SignaturePanel({
           verification_status: 'VERIFIED',
         }),
       });
-      if (res.ok) setSaveMsg('Verified mask & stroke features saved!');
+      if (res.ok) setSaveMsg('Verified edited mask & stroke features saved!');
     } catch (err) {
       setSaveMsg(`Save failed: ${String(err)}`);
     }
@@ -196,7 +279,7 @@ export function AnnotatorV3SignaturePanel({
   if (!selectedBox) return null;
 
   const badgeColor =
-    seg?.quality_status === 'RELIABLE'
+    seg?.quality_status === 'MANUALLY_EDITED' || seg?.quality_status === 'UNVERIFIED_CLEAN'
       ? 'bg-emerald-700/70 text-emerald-200'
       : seg?.quality_status === 'NEEDS_REVIEW'
       ? 'bg-amber-700/70 text-amber-200'
@@ -210,7 +293,10 @@ export function AnnotatorV3SignaturePanel({
           <button
             type="button"
             disabled={loading}
-            onClick={() => callSegmentApi(false)}
+            onClick={() => {
+              undoStackRef.current = [];
+              callSegmentApi(false);
+            }}
             className="rounded bg-indigo-600 px-2 py-1 text-[11px] font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
           >
             {loading ? 'Working…' : 'Auto Segment'}
@@ -218,9 +304,11 @@ export function AnnotatorV3SignaturePanel({
           <button
             type="button"
             disabled={loading}
-            onClick={() => callSegmentApi(true)}
+            onClick={() => {
+              undoStackRef.current = [];
+              callSegmentApi(true);
+            }}
             className="rounded bg-amber-600 px-2 py-1 text-[11px] font-medium text-white hover:bg-amber-500 disabled:opacity-50"
-            title="Remove confident printed-text contamination"
           >
             Auto Clean
           </button>
@@ -250,9 +338,10 @@ export function AnnotatorV3SignaturePanel({
           <div className="flex flex-wrap items-center justify-between gap-1 rounded bg-slate-800/80 px-2 py-1 text-[11px]">
             <span className={`rounded px-1.5 py-0.5 font-semibold ${badgeColor}`}>
               {seg.quality_status} ({(seg.segmentation_quality_score * 100).toFixed(0)}%)
+              {syncing ? ' · syncing…' : ''}
             </span>
             <span className="text-slate-300">
-              Printed: {(seg.printed_text_contamination_ratio * 100).toFixed(0)}% | Overlap:{' '}
+              Rem. Printed: {(seg.printed_text_contamination_ratio * 100).toFixed(0)}% | Overlap:{' '}
               {(seg.ambiguous_overlap_ratio * 100).toFixed(0)}%
             </span>
           </div>
@@ -283,7 +372,6 @@ export function AnnotatorV3SignaturePanel({
                   onChange={(e) => setBrushRadius(Number(e.target.value))}
                   className="w-16 accent-sky-500"
                 />
-                <span className="text-[10px] text-slate-400">Op</span>
                 <input
                   type="range"
                   min={0.2}
@@ -292,6 +380,7 @@ export function AnnotatorV3SignaturePanel({
                   value={maskOpacity}
                   onChange={(e) => setMaskOpacity(Number(e.target.value))}
                   className="w-12 accent-sky-500"
+                  title="Mask Opacity"
                 />
                 <button type="button" onClick={handleUndoMask} className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]">
                   Undo
@@ -299,7 +388,14 @@ export function AnnotatorV3SignaturePanel({
                 <button type="button" onClick={handleRedoMask} className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]">
                   Redo
                 </button>
-                <button type="button" onClick={() => callSegmentApi(true)} className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    undoStackRef.current = [];
+                    callSegmentApi(true);
+                  }}
+                  className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]"
+                >
                   Reset
                 </button>
                 <button
@@ -310,7 +406,13 @@ export function AnnotatorV3SignaturePanel({
                   {beforeAfter ? 'After' : 'Before'}
                 </button>
               </div>
-              <div className="relative overflow-hidden rounded border border-slate-700 bg-black">
+              <div
+                className="relative overflow-hidden rounded border border-slate-700 bg-black"
+                onWheel={(e) => {
+                  e.preventDefault();
+                  setBrushRadius((r) => Math.max(1, Math.min(100, r + (e.deltaY < 0 ? 2 : -2))));
+                }}
+              >
                 {beforeAfter ? (
                   <img
                     src={seg.previews.original_crop_b64}
@@ -323,26 +425,33 @@ export function AnnotatorV3SignaturePanel({
                     style={{ opacity: maskOpacity, cursor: 'none' }}
                     onMouseEnter={() => setCursorPos((c) => ({ ...c, visible: true }))}
                     onMouseLeave={() => {
-                      drawingRef.current = false;
+                      if (drawingRef.current) {
+                        drawingRef.current = false;
+                        lastPtRef.current = null;
+                        scheduleRecomputeFromCanvas();
+                      }
                       setCursorPos((c) => ({ ...c, visible: false }));
                     }}
                     onMouseDown={(e) => {
                       drawingRef.current = true;
-                      paintAt(e);
+                      lastPtRef.current = null;
+                      paintInterpolated(toCanvasCoords(e));
                     }}
                     onMouseMove={(e) => {
                       const rect = e.currentTarget.getBoundingClientRect();
                       setCursorPos({ x: e.clientX - rect.left, y: e.clientY - rect.top, visible: true });
-                      if (drawingRef.current) paintAt(e);
+                      if (drawingRef.current) paintInterpolated(toCanvasCoords(e));
                     }}
                     onMouseUp={() => {
                       drawingRef.current = false;
+                      lastPtRef.current = null;
                       const c = canvasRef.current;
                       const ctx = c?.getContext('2d');
                       if (c && ctx) {
                         undoStackRef.current.push(ctx.getImageData(0, 0, c.width, c.height));
                         redoStackRef.current = [];
                       }
+                      scheduleRecomputeFromCanvas();
                     }}
                     className="max-h-36 w-full object-contain"
                   />

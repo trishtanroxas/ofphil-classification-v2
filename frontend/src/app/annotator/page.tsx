@@ -1699,13 +1699,18 @@ export default function DocumentAnnotatorPage() {
                     setBoxes(boxes.map((b, i) => ({ ...b, overlap_flagged: fset.has(i) })));
                   }}
                 />
-                <AnnotatorV3SignaturePanel
-                  apiBase={API_BASE}
-                  fileName={selectedImage?.file_name || ''}
-                  relativePath={selectedImage?.relative_path || ''}
-                  boxIndex={primaryIdx}
-                  selectedBox={selectedBox}
-                />
+                {selectedBox && (/signature/i.test(selectedBox.label) || /signature/i.test(selectedBox.box_type)) && (
+                  <AnnotatorV3SignaturePanel
+                    apiBase={API_BASE}
+                    fileName={selectedImage?.file_name || ''}
+                    relativePath={selectedImage?.relative_path || ''}
+                    boxIndex={primaryIdx}
+                    selectedBox={selectedBox}
+                    printedBoxes={boxes
+                      .filter((b, i) => i !== primaryIdx && !/signature/i.test(b.label) && !/signature/i.test(b.box_type))
+                      .map((b) => ({ x: b.x, y: b.y, w: b.w, h: b.h }))}
+                  />
+                )}
                 <div className="flex flex-wrap gap-1">
                   {['[✓]', '[ ]', '[signature]', '[seal]', '[stamp]', '[thumbmark]', '[logo]'].map((tok) => (
                     <button

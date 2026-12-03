@@ -1,17 +1,13 @@
 """
-OFPHIL Annotator V3 — Upgraded Local OpenCV Signature Segmentation,
-Printed-Text Contamination Separation, Recalibrated Quality Scoring,
-Auto-Clean, Skeletonization, and Measurable Static-Image Stroke Features.
-- 100% local processing (no external cloud APIs).
-- Separates handwritten signature pixels, printed-text pixels, and ambiguous overlap pixels.
-- Does NOT blindly erase printed-text bounding boxes or fabricate missing strokes.
-- Recalibrated quality score returns RELIABLE, NEEDS_REVIEW, or INCONCLUSIVE.
+OFPHIL Annotator V3.2 — Authoritative Signature Segmentation, Auto-Clean,
+Recompute-From-Edited-Mask, Calibrated Quality Indicators, and Bounded LRU Image Cache.
 """
 from __future__ import annotations
 
 import base64
 import csv
 import json
+from collections import OrderedDict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -23,6 +19,24 @@ MASK_OUT_DIR = ROOT / "data/interim/document_processing/signature_masks"
 FEATURES_CSV = MASK_OUT_DIR / "signature_stroke_features.csv"
 FEATURES_JSON = MASK_OUT_DIR / "signature_stroke_features.json"
 MASK_OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+# Bounded LRU cache for decoded full-resolution document images (avoids repeated 3000x4000 JPEG decode)
+_IMG_CACHE: "OrderedDict[Tuple[str, float], np.ndarray]" = OrderedDict()
+_IMG_CACHE_MAX = 8
+
+
+def load_image_cached(img_path: Path) -> Optional[np.ndarray]:
+    key = (str(img_path), img_path.stat().st_mtime)
+    if key in _IMG_CACHE:
+        _IMG_CACHE.move_to_end(key)
+        return _IMG_CACHE[key]
+    img = cv2.imread(str(img_path))
+    if img is None:
+        return None
+    _IMG_CACHE[key] = img
+    if len(_IMG_CACHE) > _IMG_CACHE_MAX:
+        _IMG_CACHE.popitem(last=False)
+    return img
 
 
 def _encode_png_b64(img: np.ndarray) -> str:
@@ -47,22 +61,46 @@ def _morphological_skeleton(binary_u8: np.ndarray) -> np.ndarray:
     return skel
 
 
-def _detect_printed_text_components(fg_u8: np.ndarray, colored_ink_u8: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+def _detect_printed_and_overlap(
+    fg_u8: np.ndarray,
+    colored_ink_u8: np.ndarray,
+    printed_boxes_rel: Optional[List[Tuple[int, int, int, int]]] = None,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
-    Separate foreground into:
-      - sig_mask: confident handwritten signature pixels
-      - printed_mask: confident printed-text pixels (uniform small glyph height, low saturation, aligned band)
-      - ambiguous_mask: pixels near printed-text regions where cursive strokes overlap
-    Does NOT blindly erase entire printed-text boxes.
+    Separate foreground into (sig_mask, printed_mask, ambiguous_mask).
+    Uses BOTH:
+      1) Known overlapping printed-text boxes (e.g., signatory_name / signatory_title) if provided
+      2) Connected-component glyph baseline alignment + horizontal printed-band detection
+    Never blindly erases colored/thick cursive strokes that cross printed text.
     """
     h, w = fg_u8.shape[:2]
-    num_lbl, labels, stats, _ = cv2.connectedComponentsWithStats(fg_u8, connectivity=8)
-
     printed_mask = np.zeros_like(fg_u8)
     sig_mask = np.zeros_like(fg_u8)
     ambiguous_mask = np.zeros_like(fg_u8)
 
-    # Identify candidate printed glyphs: compact height (8..max(36, 0.35*h)), compact width, non-colored ink
+    # Known printed-text spatial prior mask (from existing document annotations)
+    known_printed_region = np.zeros_like(fg_u8)
+    if printed_boxes_rel:
+        for (px1, py1, px2, py2) in printed_boxes_rel:
+            x1, y1 = max(0, px1), max(0, py1)
+            x2, y2 = min(w, px2), min(h, py2)
+            if x2 > x1 and y2 > y1:
+                known_printed_region[y1:y2, x1:x2] = 255
+
+    # Horizontal projection band check: dense uniform-height text band in bottom 40%
+    row_density = (fg_u8 > 0).mean(axis=1)
+    bottom_band = np.zeros_like(fg_u8)
+    y_start = int(0.58 * h)
+    for y in range(y_start, h):
+        if row_density[y] >= 0.14:
+            bottom_band[y, :] = 255
+    # Dilate slightly vertically to capture full printed glyph height
+    if np.count_nonzero(bottom_band) > 0:
+        bottom_band = cv2.dilate(bottom_band, cv2.getStructuringElement(cv2.MORPH_RECT, (1, 5)))
+
+    printed_prior = cv2.bitwise_or(known_printed_region, bottom_band)
+
+    num_lbl, labels, stats, _ = cv2.connectedComponentsWithStats(fg_u8, connectivity=8)
     printed_candidates = []
     for i in range(1, num_lbl):
         area = int(stats[i, cv2.CC_STAT_AREA])
@@ -71,51 +109,131 @@ def _detect_printed_text_components(fg_u8: np.ndarray, colored_ink_u8: np.ndarra
         cw = int(stats[i, cv2.CC_STAT_WIDTH])
         ch = int(stats[i, cv2.CC_STAT_HEIGHT])
         cy = float(stats[i, cv2.CC_STAT_TOP]) + ch / 2.0
-        comp_mask = (labels == i)
-        colored_frac = float(np.count_nonzero(colored_ink_u8[comp_mask])) / float(max(1, area))
+        comp = (labels == i)
+        colored_frac = float(np.count_nonzero(colored_ink_u8[comp])) / float(max(1, area))
+        prior_frac = float(np.count_nonzero(printed_prior[comp])) / float(max(1, area))
 
-        # Printed characters are typically achromatic (colored_frac < 0.15), compact, and not huge sweeping curves
-        if colored_frac < 0.15 and 8 <= ch <= max(36, int(0.38 * h)) and cw <= max(40, int(0.25 * w)) and area < 0.04 * h * w:
+        # Case A: Component is achromatic and mostly inside a known printed-text region or dense printed band
+        if colored_frac < 0.20 and prior_frac >= 0.65 and ch <= int(0.42 * h):
+            printed_mask[comp] = 255
+        # Case B: Compact achromatic glyph candidate for baseline alignment
+        elif colored_frac < 0.15 and 8 <= ch <= max(36, int(0.38 * h)) and cw <= max(44, int(0.28 * w)):
             printed_candidates.append((i, cy, ch))
         else:
-            sig_mask[comp_mask] = 255
+            sig_mask[comp] = 255
 
-    # Group printed candidates that share a consistent horizontal baseline (at least 4 aligned glyphs = printed line)
-    used_as_printed = set()
-    for idx_a, (i, cy_i, ch_i) in enumerate(printed_candidates):
-        aligned = [j for (j, cy_j, ch_j) in printed_candidates if abs(cy_j - cy_i) <= max(6.0, 0.35 * ch_i) and abs(ch_j - ch_i) <= max(6.0, 0.4 * ch_i)]
+    used_printed = set()
+    for (i, cy_i, ch_i) in printed_candidates:
+        aligned = [
+            j for (j, cy_j, ch_j) in printed_candidates
+            if abs(cy_j - cy_i) <= max(6.0, 0.35 * ch_i) and abs(ch_j - ch_i) <= max(6.0, 0.40 * ch_i)
+        ]
         if len(aligned) >= 4:
-            for j in aligned:
-                used_as_printed.add(j)
+            used_printed.update(aligned)
 
-    for i, _, _ in printed_candidates:
-        comp_mask = (labels == i)
-        if i in used_as_printed:
-            printed_mask[comp_mask] = 255
+    for (i, _, _) in printed_candidates:
+        comp = (labels == i)
+        if i in used_printed:
+            printed_mask[comp] = 255
         else:
-            sig_mask[comp_mask] = 255
+            sig_mask[comp] = 255
 
-    # Detect ambiguous overlap: signature pixels within 3px of printed_mask
-    if np.count_nonzero(printed_mask) > 0 and np.count_nonzero(sig_mask) > 0:
-        dil_printed = cv2.dilate(printed_mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
-        overlap = cv2.bitwise_and(sig_mask, dil_printed)
-        ambiguous_mask[overlap > 0] = 255
+    # Ambiguous overlap: signature pixels within 3px of printed_mask OR inside known_printed_region
+    if np.count_nonzero(sig_mask) > 0:
+        if np.count_nonzero(printed_mask) > 0:
+            dil_p = cv2.dilate(printed_mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+            ambiguous_mask[cv2.bitwise_and(sig_mask, dil_p) > 0] = 255
+        if np.count_nonzero(known_printed_region) > 0:
+            ambiguous_mask[cv2.bitwise_and(sig_mask, known_printed_region) > 0] = 255
 
     return sig_mask, printed_mask, ambiguous_mask
 
 
-def segment_signature_opencv(crop_bgr: np.ndarray, auto_clean: bool = True) -> Dict[str, Any]:
-    """
-    Upgraded signature segmentation with printed-text contamination separation,
-    ambiguous overlap detection, and recalibrated quality scoring (RELIABLE / NEEDS_REVIEW / INCONCLUSIVE).
-    """
+def build_mask_report(
+    crop_bgr: np.ndarray,
+    final_mask: np.ndarray,
+    printed_mask: np.ndarray,
+    ambiguous_mask: np.ndarray,
+    method: str,
+    is_manually_edited: bool = False,
+) -> Dict[str, Any]:
+    """Single authoritative report builder for both Auto-Segment/Clean and Manual Edited Masks."""
     h, w = crop_bgr.shape[:2]
+    final_bin = (final_mask > 127).astype(np.uint8) * 255
+    sig_px = int(np.count_nonzero(final_bin))
+    printed_px = int(np.count_nonzero(printed_mask))
+    # Remaining printed contamination = printed pixels STILL present inside final_bin!
+    remaining_printed_px = int(np.count_nonzero(cv2.bitwise_and(final_bin, printed_mask)))
+    ambig_px = int(np.count_nonzero(cv2.bitwise_and(final_bin, ambiguous_mask)))
+
+    remaining_printed_ratio = remaining_printed_px / float(max(1, sig_px))
+    removed_printed_ratio = printed_px / float(max(1, sig_px + printed_px))
+    ambig_ratio = ambig_px / float(max(1, sig_px))
+    ink_ratio = float(sig_px) / float(max(1, h * w))
+
+    # Calibrated heuristic status (never falsely RELIABLE when printed text remains!)
+    bg_issue = (ink_ratio < 0.008 or ink_ratio > 0.35)
+    if sig_px < 20 or bg_issue or remaining_printed_ratio > 0.18 or ambig_ratio > 0.25:
+        quality_status = "INCONCLUSIVE"
+        needs_review = True
+    elif remaining_printed_ratio > 0.05 or ambig_ratio > 0.08 or (not is_manually_edited and removed_printed_ratio > 0.15):
+        quality_status = "NEEDS_REVIEW"
+        needs_review = True
+    else:
+        quality_status = "UNVERIFIED_CLEAN" if not is_manually_edited else "MANUALLY_EDITED"
+        needs_review = not is_manually_edited
+
+    heuristic_score = round(
+        max(0.05, min(0.95, 0.90 - (0.35 if bg_issue else 0.0) - min(0.55, remaining_printed_ratio * 1.2) - min(0.30, ambig_ratio * 0.8))),
+        4,
+    )
+
+    overlay = crop_bgr.copy()
+    overlay[final_bin > 0] = (0.4 * overlay[final_bin > 0] + 0.6 * np.array([40, 210, 60])).astype(np.uint8)
+    removed_only = cv2.bitwise_and(printed_mask, cv2.bitwise_not(final_bin))
+    overlay[removed_only > 0] = (0.4 * overlay[removed_only > 0] + 0.6 * np.array([40, 50, 230])).astype(np.uint8)
+    overlay[cv2.bitwise_and(final_bin, ambiguous_mask) > 0] = (
+        0.3 * overlay[cv2.bitwise_and(final_bin, ambiguous_mask) > 0] + 0.7 * np.array([0, 220, 255])
+    ).astype(np.uint8)
+
+    isolated = np.full_like(crop_bgr, 255)
+    isolated[final_bin > 0] = crop_bgr[final_bin > 0]
+    skel = _morphological_skeleton(final_bin)
+    num_cc, _, _, _ = cv2.connectedComponentsWithStats(final_bin, connectivity=8)
+
+    features = extract_stroke_features(crop_bgr, final_bin, skel) if quality_status != "INCONCLUSIVE" else {}
+
+    return {
+        "segmentation_method": method,
+        "quality_status": quality_status,
+        "segmentation_quality_score": heuristic_score,
+        "heuristic_quality_note": "Heuristic indicator only; distinct from empirically measured Dice/IoU accuracy.",
+        "needs_manual_correction": needs_review,
+        "printed_text_contamination_ratio": round(remaining_printed_ratio, 4),
+        "printed_text_removed_ratio": round(removed_printed_ratio, 4),
+        "ambiguous_overlap_ratio": round(ambig_ratio, 4),
+        "ink_ratio": round(ink_ratio, 4),
+        "connected_components_kept": max(0, int(num_cc) - 1),
+        "previews": {
+            "original_crop_b64": _encode_png_b64(crop_bgr),
+            "mask_b64": _encode_png_b64(final_bin),
+            "overlay_b64": _encode_png_b64(overlay),
+            "isolated_signature_b64": _encode_png_b64(isolated),
+            "skeleton_b64": _encode_png_b64(skel),
+        },
+        "stroke_features": features,
+        "mask_array": final_bin,
+    }
+
+
+def segment_signature_opencv(
+    crop_bgr: np.ndarray,
+    auto_clean: bool = True,
+    printed_boxes_rel: Optional[List[Tuple[int, int, int, int]]] = None,
+) -> Dict[str, Any]:
     gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
     hsv = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2HSV)
-
-    sat, val = hsv[:, :, 1], hsv[:, :, 2]
-    colored_ink = ((sat >= 42) & (val <= 220)).astype(np.uint8) * 255
-
+    colored_ink = ((hsv[:, :, 1] >= 42) & (hsv[:, :, 2] <= 220)).astype(np.uint8) * 255
     blur = cv2.GaussianBlur(gray, (3, 3), 0)
     adapt = cv2.adaptiveThreshold(blur, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 21, 10)
     raw_fg = cv2.bitwise_or(colored_ink, adapt)
@@ -124,67 +242,36 @@ def segment_signature_opencv(crop_bgr: np.ndarray, auto_clean: bool = True) -> D
     raw_fg = cv2.morphologyEx(raw_fg, cv2.MORPH_OPEN, k2)
     raw_fg = cv2.morphologyEx(raw_fg, cv2.MORPH_CLOSE, k2)
 
-    sig_mask, printed_mask, ambiguous_mask = _detect_printed_text_components(raw_fg, colored_ink)
+    sig_mask, printed_mask, ambiguous_mask = _detect_printed_and_overlap(raw_fg, colored_ink, printed_boxes_rel)
     final_mask = sig_mask if auto_clean else raw_fg
+    method = "opencv_autoclean_printed_sep_v3.2" if auto_clean else "opencv_raw_segment_v3.2"
+    return build_mask_report(crop_bgr, final_mask, printed_mask, ambiguous_mask, method=method, is_manually_edited=False)
 
-    total_fg = max(1, int(np.count_nonzero(raw_fg)))
-    sig_px = int(np.count_nonzero(sig_mask))
-    printed_px = int(np.count_nonzero(printed_mask))
-    ambig_px = int(np.count_nonzero(ambiguous_mask))
 
-    printed_contam_ratio = printed_px / float(total_fg)
-    ambig_ratio = ambig_px / float(max(1, sig_px))
-    ink_ratio = float(np.count_nonzero(final_mask)) / float(max(1, h * w))
+def recompute_from_edited_mask(
+    crop_bgr: np.ndarray,
+    mask_png_b64: str,
+    printed_boxes_rel: Optional[List[Tuple[int, int, int, int]]] = None,
+) -> Dict[str, Any]:
+    """Recompute ALL previews (binary, overlay, isolated, skeleton), features, and quality from an edited mask."""
+    raw_b64 = mask_png_b64.split(",")[-1]
+    buf = np.frombuffer(base64.b64decode(raw_b64), dtype=np.uint8)
+    mask_u8 = cv2.imdecode(buf, cv2.IMREAD_GRAYSCALE)
+    if mask_u8 is None:
+        raise ValueError("Invalid mask PNG base64.")
+    if mask_u8.shape[:2] != crop_bgr.shape[:2]:
+        mask_u8 = cv2.resize(mask_u8, (crop_bgr.shape[1], crop_bgr.shape[0]), interpolation=cv2.INTER_NEAREST)
+    edited_bin = (mask_u8 > 127).astype(np.uint8) * 255
 
-    # Recalibrated heuristic quality score (penalizes printed text contamination & ambiguous overlap!)
-    bg_penalty = 0.35 if (ink_ratio < 0.01 or ink_ratio > 0.35) else 0.0
-    contam_penalty = 0.0 if auto_clean else min(0.55, printed_contam_ratio * 0.9)
-    overlap_penalty = min(0.35, ambig_ratio * 0.8)
-    heuristic_score = round(max(0.05, min(0.95, 0.92 - bg_penalty - contam_penalty - overlap_penalty)), 4)
+    # Re-run printed/overlap detector on original crop to measure remaining contamination in edited_bin
+    gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
+    hsv = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2HSV)
+    colored_ink = ((hsv[:, :, 1] >= 42) & (hsv[:, :, 2] <= 220)).astype(np.uint8) * 255
+    adapt = cv2.adaptiveThreshold(cv2.GaussianBlur(gray, (3, 3), 0), 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 21, 10)
+    raw_fg = cv2.bitwise_or(colored_ink, adapt)
+    _, printed_mask, ambiguous_mask = _detect_printed_and_overlap(raw_fg, colored_ink, printed_boxes_rel)
 
-    if sig_px < 20 or (not auto_clean and printed_contam_ratio > 0.25) or ambig_ratio > 0.25 or bg_penalty > 0:
-        quality_status = "INCONCLUSIVE"
-        needs_review = True
-    elif printed_contam_ratio > 0.15 or ambig_ratio > 0.10 or heuristic_score < 0.75:
-        quality_status = "NEEDS_REVIEW"
-        needs_review = True
-    else:
-        quality_status = "RELIABLE"
-        needs_review = False
-
-    # Build color overlay: Green = signature, Red = removed printed text, Yellow = ambiguous overlap
-    overlay = crop_bgr.copy()
-    overlay[final_mask > 0] = (0.4 * overlay[final_mask > 0] + 0.6 * np.array([40, 210, 60])).astype(np.uint8)
-    overlay[printed_mask > 0] = (0.4 * overlay[printed_mask > 0] + 0.6 * np.array([40, 50, 230])).astype(np.uint8)
-    overlay[ambiguous_mask > 0] = (0.3 * overlay[ambiguous_mask > 0] + 0.7 * np.array([0, 220, 255])).astype(np.uint8)
-
-    isolated = np.full_like(crop_bgr, 255)
-    isolated[final_mask > 0] = crop_bgr[final_mask > 0]
-    skel = _morphological_skeleton(final_mask)
-
-    num_cc, _, _, _ = cv2.connectedComponentsWithStats(final_mask, connectivity=8)
-    features = extract_stroke_features(crop_bgr, final_mask, skel) if quality_status != "INCONCLUSIVE" else {}
-
-    return {
-        "segmentation_method": "opencv_hsv_adaptive_printed_separation_v3.1",
-        "quality_status": quality_status,
-        "segmentation_quality_score": heuristic_score,
-        "heuristic_quality_note": "Heuristic indicator only; distinct from measured Dice/IoU accuracy against manual ground truth.",
-        "needs_manual_correction": needs_review,
-        "printed_text_contamination_ratio": round(printed_contam_ratio, 4),
-        "ambiguous_overlap_ratio": round(ambig_ratio, 4),
-        "ink_ratio": round(ink_ratio, 4),
-        "connected_components_kept": max(0, int(num_cc) - 1),
-        "previews": {
-            "original_crop_b64": _encode_png_b64(crop_bgr),
-            "mask_b64": _encode_png_b64(final_mask),
-            "overlay_b64": _encode_png_b64(overlay),
-            "isolated_signature_b64": _encode_png_b64(isolated),
-            "skeleton_b64": _encode_png_b64(skel),
-        },
-        "stroke_features": features,
-        "mask_array": final_mask,
-    }
+    return build_mask_report(crop_bgr, edited_bin, printed_mask, ambiguous_mask, method="manual_circular_brush_edit", is_manually_edited=True)
 
 
 def extract_stroke_features(crop_bgr: np.ndarray, mask_u8: np.ndarray, skel_u8: Optional[np.ndarray] = None) -> Dict[str, Any]:
@@ -195,9 +282,9 @@ def extract_stroke_features(crop_bgr: np.ndarray, mask_u8: np.ndarray, skel_u8: 
 
     ink_density = float(fg.sum()) / float(max(1, h * w))
     dist_map = cv2.distanceTransform(fg, cv2.DIST_L2, 3)
-    stroke_radii = dist_map[skel_bin > 0]
-    sw_mean = float(np.mean(stroke_radii) * 2.0) if len(stroke_radii) > 0 else 0.0
-    sw_std = float(np.std(stroke_radii) * 2.0) if len(stroke_radii) > 0 else 0.0
+    radii = dist_map[skel_bin > 0]
+    sw_mean = float(np.mean(radii) * 2.0) if len(radii) > 0 else 0.0
+    sw_std = float(np.std(radii) * 2.0) if len(radii) > 0 else 0.0
 
     num_cc, _, _, _ = cv2.connectedComponentsWithStats(fg, connectivity=8)
     cc_count = max(0, int(num_cc) - 1)
@@ -214,13 +301,11 @@ def extract_stroke_features(crop_bgr: np.ndarray, mask_u8: np.ndarray, skel_u8: 
         area = cv2.contourArea(c)
         if area < 5:
             continue
-        hull = cv2.convexHull(c)
-        ha = cv2.contourArea(hull)
+        ha = cv2.contourArea(cv2.convexHull(c))
         if ha > 0:
             solidities.append(area / ha)
         peri = cv2.arcLength(c, True)
-        approx = cv2.approxPolyDP(c, 0.02 * peri, True)
-        curvatures.append(len(approx) / max(1.0, peri))
+        curvatures.append(len(cv2.approxPolyDP(c, 0.02 * peri, True)) / max(1.0, peri))
 
     gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
     return {
