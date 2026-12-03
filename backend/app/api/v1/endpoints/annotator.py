@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 from app.services import annotator_service as svc
 
 router = APIRouter(prefix="/annotator", tags=["Annotator"])
+annotations_router = APIRouter(prefix="/annotations", tags=["Annotations V3"])
 
 
 class LabelsPayload(BaseModel):
@@ -307,6 +308,7 @@ class SegmentSignaturePayload(BaseModel):
     w: Optional[float] = None
     h: Optional[float] = None
     rotation_angle: float = 0.0
+    auto_clean: bool = True
 
 
 class SaveSignatureMaskPayload(BaseModel):
@@ -346,9 +348,22 @@ def v3_segment_signature(payload: SegmentSignaturePayload):
         raise HTTPException(status_code=400, detail="Provide either 4 polygon_points or x,y,w,h.")
 
     crop_bgr = pcu.warp_polygon_crop(img_bgr, pts, pad_px=4)
-    res = sig_svc.segment_signature_opencv(crop_bgr)
+    res = sig_svc.segment_signature_opencv(crop_bgr, auto_clean=payload.auto_clean)
     res.pop("mask_array", None)
     return {"status": "ok", **res}
+
+
+@annotations_router.post("/signature/auto-segment")
+def api_signature_auto_segment(payload: SegmentSignaturePayload):
+    """POST /api/v1/annotations/signature/auto-segment — Local signature & printed-text separation."""
+    return v3_segment_signature(payload)
+
+
+@annotations_router.post("/signature/auto-clean")
+def api_signature_auto_clean(payload: SegmentSignaturePayload):
+    """POST /api/v1/annotations/signature/auto-clean — Remove confident printed-text contamination."""
+    payload.auto_clean = True
+    return v3_segment_signature(payload)
 
 
 @router.post("/v3/save_signature_mask")

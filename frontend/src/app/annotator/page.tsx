@@ -386,25 +386,59 @@ export default function DocumentAnnotatorPage() {
 
           ctx.strokeStyle = col;
           ctx.lineWidth = isSel ? 3 : 2;
-          ctx.strokeRect(bx, by, bw, bh);
+          const rotDeg = b.rotation_angle ?? 0;
+          const hasPoly = Array.isArray(b.polygon_points) && b.polygon_points.length === 4;
 
-          if (isSel) {
-            ctx.fillStyle = 'rgba(239,68,68,0.12)';
-            ctx.fillRect(bx, by, bw, bh);
-            // Draw 8 resize handles
-            const hs = 6;
-            ctx.fillStyle = '#ffffff';
-            ctx.strokeStyle = '#ef4444';
-            ctx.lineWidth = 1.5;
-            const pts = [
-              [bx, by], [bx + bw / 2, by], [bx + bw, by],
-              [bx + bw, by + bh / 2], [bx + bw, by + bh],
-              [bx + bw / 2, by + bh], [bx, by + bh], [bx, by + bh / 2],
-            ];
-            pts.forEach(([hx, hy]) => {
-              ctx.fillRect(hx - hs / 2, hy - hs / 2, hs, hs);
-              ctx.strokeRect(hx - hs / 2, hy - hs / 2, hs, hs);
+          if (hasPoly && b.polygon_points) {
+            ctx.beginPath();
+            b.polygon_points.forEach(([px, py], pi) => {
+              if (pi === 0) ctx.moveTo(px * zoom, py * zoom);
+              else ctx.lineTo(px * zoom, py * zoom);
             });
+            ctx.closePath();
+            ctx.stroke();
+            if (isSel) {
+              ctx.fillStyle = 'rgba(239,68,68,0.14)';
+              ctx.fill();
+              ctx.fillStyle = '#ffffff';
+              ctx.strokeStyle = '#ef4444';
+              ctx.lineWidth = 2;
+              b.polygon_points.forEach(([px, py]) => {
+                ctx.beginPath();
+                ctx.arc(px * zoom, py * zoom, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+              });
+            }
+          } else if (Math.abs(rotDeg) > 0.05) {
+            ctx.save();
+            ctx.translate(bx + bw / 2, by + bh / 2);
+            ctx.rotate((rotDeg * Math.PI) / 180);
+            ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
+            if (isSel) {
+              ctx.fillStyle = 'rgba(239,68,68,0.12)';
+              ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+            }
+            ctx.restore();
+          } else {
+            ctx.strokeRect(bx, by, bw, bh);
+            if (isSel) {
+              ctx.fillStyle = 'rgba(239,68,68,0.12)';
+              ctx.fillRect(bx, by, bw, bh);
+              const hs = 6;
+              ctx.fillStyle = '#ffffff';
+              ctx.strokeStyle = '#ef4444';
+              ctx.lineWidth = 1.5;
+              const pts = [
+                [bx, by], [bx + bw / 2, by], [bx + bw, by],
+                [bx + bw, by + bh / 2], [bx + bw, by + bh],
+                [bx + bw / 2, by + bh], [bx, by + bh], [bx, by + bh / 2],
+              ];
+              pts.forEach(([hx, hy]) => {
+                ctx.fillRect(hx - hs / 2, hy - hs / 2, hs, hs);
+                ctx.strokeRect(hx - hs / 2, hy - hs / 2, hs, hs);
+              });
+            }
           }
 
           if (showLabels) {

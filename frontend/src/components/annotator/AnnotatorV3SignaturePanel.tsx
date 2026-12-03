@@ -12,13 +12,17 @@ interface Props {
 }
 
 interface SegResult {
+  quality_status: 'RELIABLE' | 'NEEDS_REVIEW' | 'INCONCLUSIVE';
   segmentation_quality_score: number;
   needs_manual_correction: boolean;
+  printed_text_contamination_ratio: number;
+  ambiguous_overlap_ratio: number;
   ink_ratio: number;
   connected_components_kept: number;
   previews: {
     original_crop_b64: string;
     mask_b64: string;
+    overlay_b64?: string;
     isolated_signature_b64: string;
     skeleton_b64: string;
   };
@@ -37,21 +41,43 @@ export function AnnotatorV3SignaturePanel({
   const [showMask, setShowMask] = useState(true);
   const [editMode, setEditMode] = useState(false);
   const [tool, setTool] = useState<'brush' | 'eraser'>('brush');
-  const [brushSize, setBrushSize] = useState(6);
-  const [maskOpacity, setMaskOpacity] = useState(0.65);
+  const [brushRadius, setBrushRadius] = useState(10); // 1..100 px
+  const [maskOpacity, setMaskOpacity] = useState(0.75);
   const [showSkeleton, setShowSkeleton] = useState(true);
+  const [beforeAfter, setBeforeAfter] = useState(false);
   const [saveMsg, setSaveMsg] = useState('');
+  const [cursorPos, setCursorPos] = useState<{ x: number; y: number; visible: boolean }>({
+    x: 0,
+    y: 0,
+    visible: false,
+  });
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const drawingRef = useRef(false);
   const undoStackRef = useRef<ImageData[]>([]);
+  const redoStackRef = useRef<ImageData[]>([]);
 
-  const runAutoSegment = async () => {
+  // Keyboard shortcuts: B = Brush, E = Eraser when editing mask
+  useEffect(() => {
+    if (!editMode) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key.toLowerCase() === 'b') setTool('brush');
+      if (e.key.toLowerCase() === 'e') setTool('eraser');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [editMode]);
+
+  const callSegmentApi = async (autoClean: boolean) => {
     if (!selectedBox || !relativePath) return;
     setLoading(true);
     setSaveMsg('');
     try {
-      const res = await fetch(`${apiBase}/annotator/v3/segment_signature`, {
+      const endpoint = autoClean
+        ? `${apiBase}/annotations/signature/auto-clean`
+        : `${apiBase}/annotations/signature/auto-segment`;
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -65,6 +91,7 @@ export function AnnotatorV3SignaturePanel({
           w: selectedBox.w,
           h: selectedBox.h,
           rotation_angle: selectedBox.rotation_angle ?? 0,
+          auto_clean: autoClean,
         }),
       });
       if (!res.ok) {
@@ -75,7 +102,7 @@ export function AnnotatorV3SignaturePanel({
       const data = await res.json();
       setSeg(data);
     } catch (err) {
-      setSaveMsg(`Backend unreachable (${String(err)}). Make sure FastAPI is running on ${apiBase}`);
+      setSaveMsg(`Backend unreachable (${String(err)}). Make sure FastAPI is running.`);
     } finally {
       setLoading(false);
     }
@@ -93,6 +120,7 @@ export function AnnotatorV3SignaturePanel({
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0);
       undoStackRef.current = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
+      redoStackRef.current = [];
     };
     img.src = seg.previews.mask_b64;
   }, [editMode, seg?.previews.mask_b64]);
@@ -103,11 +131,13 @@ export function AnnotatorV3SignaturePanel({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const rect = canvas.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
-    const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
+    const scaleX = canvas.width / Math.max(1, rect.width);
+    const scaleY = canvas.height / Math.max(1, rect.height);
+    const x = (e.clientX - rect.left) * scaleX;
+    const y = (e.clientY - rect.top) * scaleY;
     ctx.fillStyle = tool === 'brush' ? '#ffffff' : '#000000';
     ctx.beginPath();
-    ctx.arc(x, y, brushSize, 0, Math.PI * 2);
+    ctx.arc(x, y, brushRadius, 0, Math.PI * 2);
     ctx.fill();
   };
 
@@ -116,9 +146,21 @@ export function AnnotatorV3SignaturePanel({
     if (!canvas || undoStackRef.current.length <= 1) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    undoStackRef.current.pop();
-    const prev = undoStackRef.current[undoStackRef.current.length - 1];
-    ctx.putImageData(prev, 0, 0);
+    const popped = undoStackRef.current.pop();
+    if (popped) redoStackRef.current.push(popped);
+    ctx.putImageData(undoStackRef.current[undoStackRef.current.length - 1], 0, 0);
+  };
+
+  const handleRedoMask = () => {
+    const canvas = canvasRef.current;
+    if (!canvas || redoStackRef.current.length === 0) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const next = redoStackRef.current.pop();
+    if (next) {
+      undoStackRef.current.push(next);
+      ctx.putImageData(next, 0, 0);
+    }
   };
 
   const handleSaveVerifiedMask = async () => {
@@ -127,42 +169,60 @@ export function AnnotatorV3SignaturePanel({
       editMode && canvasRef.current
         ? canvasRef.current.toDataURL('image/png')
         : seg.previews.mask_b64;
-    const res = await fetch(`${apiBase}/annotator/v3/save_signature_mask`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        file_name: fileName,
-        relative_path: relativePath,
-        box_index: boxIndex,
-        mask_png_b64: maskB64,
-        x: selectedBox.x,
-        y: selectedBox.y,
-        w: selectedBox.w,
-        h: selectedBox.h,
-        rotation_angle: selectedBox.rotation_angle ?? 0,
-        polygon_points: selectedBox.polygon_points,
-        verification_status: 'VERIFIED',
-      }),
-    });
-    if (res.ok) {
-      setSaveMsg('Verified mask & stroke features saved!');
+    try {
+      const res = await fetch(`${apiBase}/annotator/v3/save_signature_mask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          file_name: fileName,
+          relative_path: relativePath,
+          box_index: boxIndex,
+          mask_png_b64: maskB64,
+          x: selectedBox.x,
+          y: selectedBox.y,
+          w: selectedBox.w,
+          h: selectedBox.h,
+          rotation_angle: selectedBox.rotation_angle ?? 0,
+          polygon_points: selectedBox.polygon_points,
+          verification_status: 'VERIFIED',
+        }),
+      });
+      if (res.ok) setSaveMsg('Verified mask & stroke features saved!');
+    } catch (err) {
+      setSaveMsg(`Save failed: ${String(err)}`);
     }
   };
 
   if (!selectedBox) return null;
 
+  const badgeColor =
+    seg?.quality_status === 'RELIABLE'
+      ? 'bg-emerald-700/70 text-emerald-200'
+      : seg?.quality_status === 'NEEDS_REVIEW'
+      ? 'bg-amber-700/70 text-amber-200'
+      : 'bg-rose-700/70 text-rose-200';
+
   return (
     <div className="rounded-lg border border-indigo-700/60 bg-slate-900/90 p-3 text-xs text-slate-200 space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-1.5">
-        <span className="font-semibold text-indigo-300">V3 Signature Segmentation &amp; Mask Tools</span>
+      <div className="flex flex-wrap items-center justify-between gap-1">
+        <span className="font-semibold text-indigo-300">V3 Signature Segmentation &amp; Circular Mask Editor</span>
         <div className="flex flex-wrap gap-1">
           <button
             type="button"
             disabled={loading}
-            onClick={runAutoSegment}
+            onClick={() => callSegmentApi(false)}
             className="rounded bg-indigo-600 px-2 py-1 text-[11px] font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
           >
-            {loading ? 'Segmenting…' : 'Auto Segment'}
+            {loading ? 'Working…' : 'Auto Segment'}
+          </button>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => callSegmentApi(true)}
+            className="rounded bg-amber-600 px-2 py-1 text-[11px] font-medium text-white hover:bg-amber-500 disabled:opacity-50"
+            title="Remove confident printed-text contamination"
+          >
+            Auto Clean
           </button>
           <button
             type="button"
@@ -170,13 +230,6 @@ export function AnnotatorV3SignaturePanel({
             className="rounded bg-slate-800 px-2 py-1 text-[11px] hover:bg-slate-700"
           >
             {showMask ? 'Hide Masks' : 'Show Masks'}
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowSkeleton((v) => !v)}
-            className="rounded bg-slate-800 px-2 py-1 text-[11px] hover:bg-slate-700"
-          >
-            {showSkeleton ? 'Hide Skeleton' : 'Preview Skeleton'}
           </button>
           {seg && (
             <button
@@ -194,16 +247,13 @@ export function AnnotatorV3SignaturePanel({
 
       {seg && (
         <>
-          <div className="flex items-center justify-between rounded bg-slate-800/80 px-2 py-1 text-[11px]">
-            <span>
-              Quality:{' '}
-              <strong className={seg.needs_manual_correction ? 'text-amber-400' : 'text-emerald-400'}>
-                {(seg.segmentation_quality_score * 100).toFixed(1)}%
-              </strong>
-              {seg.needs_manual_correction ? ' (Review Flagged)' : ' (Reliable)'}
+          <div className="flex flex-wrap items-center justify-between gap-1 rounded bg-slate-800/80 px-2 py-1 text-[11px]">
+            <span className={`rounded px-1.5 py-0.5 font-semibold ${badgeColor}`}>
+              {seg.quality_status} ({(seg.segmentation_quality_score * 100).toFixed(0)}%)
             </span>
-            <span>
-              Ink: {(seg.ink_ratio * 100).toFixed(1)}% | CC: {seg.connected_components_kept}
+            <span className="text-slate-300">
+              Printed: {(seg.printed_text_contamination_ratio * 100).toFixed(0)}% | Overlap:{' '}
+              {(seg.ambiguous_overlap_ratio * 100).toFixed(0)}%
             </span>
           </div>
 
@@ -215,25 +265,25 @@ export function AnnotatorV3SignaturePanel({
                   onClick={() => setTool('brush')}
                   className={`rounded px-2 py-0.5 text-[11px] ${tool === 'brush' ? 'bg-sky-600 text-white' : 'bg-slate-800'}`}
                 >
-                  Brush
+                  Brush (B)
                 </button>
                 <button
                   type="button"
                   onClick={() => setTool('eraser')}
                   className={`rounded px-2 py-0.5 text-[11px] ${tool === 'eraser' ? 'bg-rose-600 text-white' : 'bg-slate-800'}`}
                 >
-                  Eraser
+                  Eraser (E)
                 </button>
-                <span className="text-[10px] text-slate-400">Size:{brushSize}px</span>
+                <span className="text-[10px] text-slate-400">R:{brushRadius}px</span>
                 <input
                   type="range"
-                  min={2}
-                  max={20}
-                  value={brushSize}
-                  onChange={(e) => setBrushSize(Number(e.target.value))}
+                  min={1}
+                  max={100}
+                  value={brushRadius}
+                  onChange={(e) => setBrushRadius(Number(e.target.value))}
                   className="w-16 accent-sky-500"
                 />
-                <span className="text-[10px] text-slate-400">Opacity</span>
+                <span className="text-[10px] text-slate-400">Op</span>
                 <input
                   type="range"
                   min={0.2}
@@ -241,44 +291,92 @@ export function AnnotatorV3SignaturePanel({
                   step={0.1}
                   value={maskOpacity}
                   onChange={(e) => setMaskOpacity(Number(e.target.value))}
-                  className="w-14 accent-sky-500"
+                  className="w-12 accent-sky-500"
                 />
                 <button type="button" onClick={handleUndoMask} className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]">
                   Undo
                 </button>
-                <button type="button" onClick={runAutoSegment} className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]">
+                <button type="button" onClick={handleRedoMask} className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]">
+                  Redo
+                </button>
+                <button type="button" onClick={() => callSegmentApi(true)} className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]">
                   Reset
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setBeforeAfter((v) => !v)}
+                  className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]"
+                >
+                  {beforeAfter ? 'After' : 'Before'}
+                </button>
               </div>
-              <canvas
-                ref={canvasRef}
-                style={{ opacity: maskOpacity }}
-                onMouseDown={(e) => {
-                  drawingRef.current = true;
-                  paintAt(e);
-                }}
-                onMouseMove={(e) => {
-                  if (drawingRef.current) paintAt(e);
-                }}
-                onMouseUp={() => {
-                  drawingRef.current = false;
-                  const c = canvasRef.current;
-                  const ctx = c?.getContext('2d');
-                  if (c && ctx) undoStackRef.current.push(ctx.getImageData(0, 0, c.width, c.height));
-                }}
-                className="max-h-32 w-full cursor-crosshair rounded border border-slate-700 bg-black object-contain"
-              />
+              <div className="relative overflow-hidden rounded border border-slate-700 bg-black">
+                {beforeAfter ? (
+                  <img
+                    src={seg.previews.original_crop_b64}
+                    alt="Before original"
+                    className="max-h-36 w-full object-contain bg-white"
+                  />
+                ) : (
+                  <canvas
+                    ref={canvasRef}
+                    style={{ opacity: maskOpacity, cursor: 'none' }}
+                    onMouseEnter={() => setCursorPos((c) => ({ ...c, visible: true }))}
+                    onMouseLeave={() => {
+                      drawingRef.current = false;
+                      setCursorPos((c) => ({ ...c, visible: false }));
+                    }}
+                    onMouseDown={(e) => {
+                      drawingRef.current = true;
+                      paintAt(e);
+                    }}
+                    onMouseMove={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      setCursorPos({ x: e.clientX - rect.left, y: e.clientY - rect.top, visible: true });
+                      if (drawingRef.current) paintAt(e);
+                    }}
+                    onMouseUp={() => {
+                      drawingRef.current = false;
+                      const c = canvasRef.current;
+                      const ctx = c?.getContext('2d');
+                      if (c && ctx) {
+                        undoStackRef.current.push(ctx.getImageData(0, 0, c.width, c.height));
+                        redoStackRef.current = [];
+                      }
+                    }}
+                    className="max-h-36 w-full object-contain"
+                  />
+                )}
+                {cursorPos.visible && !beforeAfter && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      left: cursorPos.x - brushRadius,
+                      top: cursorPos.y - brushRadius,
+                      width: brushRadius * 2,
+                      height: brushRadius * 2,
+                      borderRadius: '9999px',
+                      border: `2px solid ${tool === 'brush' ? '#38bdf8' : '#fb7185'}`,
+                      pointerEvents: 'none',
+                    }}
+                  />
+                )}
+              </div>
             </div>
           )}
 
           {showMask && (
             <div className="grid grid-cols-2 gap-1.5">
               <div className="rounded bg-black/40 p-1">
-                <div className="text-[10px] text-slate-400 mb-0.5">1. Original Crop</div>
-                <img src={seg.previews.original_crop_b64} alt="Original" className="max-h-20 w-full object-contain bg-white rounded" />
+                <div className="text-[10px] text-slate-400 mb-0.5">1. Overlay (G=Sig, R=Print, Y=Overlap)</div>
+                <img
+                  src={seg.previews.overlay_b64 || seg.previews.original_crop_b64}
+                  alt="Overlay"
+                  className="max-h-20 w-full object-contain bg-white rounded"
+                />
               </div>
               <div className="rounded bg-black/40 p-1">
-                <div className="text-[10px] text-slate-400 mb-0.5">2. Segmentation Mask</div>
+                <div className="text-[10px] text-slate-400 mb-0.5">2. Binary Mask</div>
                 <img src={seg.previews.mask_b64} alt="Mask" className="max-h-20 w-full object-contain bg-black rounded" />
               </div>
               <div className="rounded bg-black/40 p-1">
@@ -295,9 +393,13 @@ export function AnnotatorV3SignaturePanel({
           )}
 
           <div className="flex items-center justify-between">
-            <span className="text-[10px] text-slate-400">
-              Stroke W: {seg.stroke_features.stroke_width_mean_px}px | Skel: {seg.stroke_features.skeleton_length_px}px | End/Junc: {seg.stroke_features.endpoint_count}/{seg.stroke_features.junction_count}
-            </span>
+            <button
+              type="button"
+              onClick={() => setShowSkeleton((v) => !v)}
+              className="text-[10px] text-slate-400 hover:underline"
+            >
+              {showSkeleton ? 'Hide Skeleton' : 'Show Skeleton'}
+            </button>
             <button
               type="button"
               onClick={handleSaveVerifiedMask}
@@ -306,9 +408,9 @@ export function AnnotatorV3SignaturePanel({
               Accept &amp; Save Mask
             </button>
           </div>
-          {saveMsg && <div className="text-[11px] text-emerald-400">{saveMsg}</div>}
         </>
       )}
+      {saveMsg && <div className="text-[11px] text-amber-300">{saveMsg}</div>}
     </div>
   );
 }

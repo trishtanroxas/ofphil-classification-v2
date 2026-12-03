@@ -1,9 +1,11 @@
 """
-OFPHIL Annotator V3 — Local OpenCV Signature Segmentation, Skeletonization,
-and Measurable Static-Image Stroke Feature Extraction Service.
-- 100% local processing (no external API uploads).
-- Never modifies original document images or overwrites manually verified annotations.
-- Explicitly distinguishes static-image stroke geometry from dynamic writing speed/pressure/order.
+OFPHIL Annotator V3 — Upgraded Local OpenCV Signature Segmentation,
+Printed-Text Contamination Separation, Recalibrated Quality Scoring,
+Auto-Clean, Skeletonization, and Measurable Static-Image Stroke Features.
+- 100% local processing (no external cloud APIs).
+- Separates handwritten signature pixels, printed-text pixels, and ambiguous overlap pixels.
+- Does NOT blindly erase printed-text bounding boxes or fabricate missing strokes.
+- Recalibrated quality score returns RELIABLE, NEEDS_REVIEW, or INCONCLUSIVE.
 """
 from __future__ import annotations
 
@@ -31,7 +33,6 @@ def _encode_png_b64(img: np.ndarray) -> str:
 
 
 def _morphological_skeleton(binary_u8: np.ndarray) -> np.ndarray:
-    """Compute 1-pixel-wide skeleton using morphological thinning (pure OpenCV, no extra deps)."""
     img = (binary_u8 > 0).astype(np.uint8) * 255
     skel = np.zeros_like(img)
     elem = cv2.getStructuringElement(cv2.MORPH_CROSS, (3, 3))
@@ -46,87 +47,147 @@ def _morphological_skeleton(binary_u8: np.ndarray) -> np.ndarray:
     return skel
 
 
-def segment_signature_opencv(crop_bgr: np.ndarray) -> Dict[str, Any]:
+def _detect_printed_text_components(fg_u8: np.ndarray, colored_ink_u8: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
-    Automatic pixel-level signature segmentation using HSV ink segmentation,
-    adaptive thresholding, connected-component filtering, and conservative morphology.
-    Preserves strokes even when overlapping printed text; flags uncertain masks for review.
+    Separate foreground into:
+      - sig_mask: confident handwritten signature pixels
+      - printed_mask: confident printed-text pixels (uniform small glyph height, low saturation, aligned band)
+      - ambiguous_mask: pixels near printed-text regions where cursive strokes overlap
+    Does NOT blindly erase entire printed-text boxes.
+    """
+    h, w = fg_u8.shape[:2]
+    num_lbl, labels, stats, _ = cv2.connectedComponentsWithStats(fg_u8, connectivity=8)
+
+    printed_mask = np.zeros_like(fg_u8)
+    sig_mask = np.zeros_like(fg_u8)
+    ambiguous_mask = np.zeros_like(fg_u8)
+
+    # Identify candidate printed glyphs: compact height (8..max(36, 0.35*h)), compact width, non-colored ink
+    printed_candidates = []
+    for i in range(1, num_lbl):
+        area = int(stats[i, cv2.CC_STAT_AREA])
+        if area < 8:
+            continue
+        cw = int(stats[i, cv2.CC_STAT_WIDTH])
+        ch = int(stats[i, cv2.CC_STAT_HEIGHT])
+        cy = float(stats[i, cv2.CC_STAT_TOP]) + ch / 2.0
+        comp_mask = (labels == i)
+        colored_frac = float(np.count_nonzero(colored_ink_u8[comp_mask])) / float(max(1, area))
+
+        # Printed characters are typically achromatic (colored_frac < 0.15), compact, and not huge sweeping curves
+        if colored_frac < 0.15 and 8 <= ch <= max(36, int(0.38 * h)) and cw <= max(40, int(0.25 * w)) and area < 0.04 * h * w:
+            printed_candidates.append((i, cy, ch))
+        else:
+            sig_mask[comp_mask] = 255
+
+    # Group printed candidates that share a consistent horizontal baseline (at least 4 aligned glyphs = printed line)
+    used_as_printed = set()
+    for idx_a, (i, cy_i, ch_i) in enumerate(printed_candidates):
+        aligned = [j for (j, cy_j, ch_j) in printed_candidates if abs(cy_j - cy_i) <= max(6.0, 0.35 * ch_i) and abs(ch_j - ch_i) <= max(6.0, 0.4 * ch_i)]
+        if len(aligned) >= 4:
+            for j in aligned:
+                used_as_printed.add(j)
+
+    for i, _, _ in printed_candidates:
+        comp_mask = (labels == i)
+        if i in used_as_printed:
+            printed_mask[comp_mask] = 255
+        else:
+            sig_mask[comp_mask] = 255
+
+    # Detect ambiguous overlap: signature pixels within 3px of printed_mask
+    if np.count_nonzero(printed_mask) > 0 and np.count_nonzero(sig_mask) > 0:
+        dil_printed = cv2.dilate(printed_mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+        overlap = cv2.bitwise_and(sig_mask, dil_printed)
+        ambiguous_mask[overlap > 0] = 255
+
+    return sig_mask, printed_mask, ambiguous_mask
+
+
+def segment_signature_opencv(crop_bgr: np.ndarray, auto_clean: bool = True) -> Dict[str, Any]:
+    """
+    Upgraded signature segmentation with printed-text contamination separation,
+    ambiguous overlap detection, and recalibrated quality scoring (RELIABLE / NEEDS_REVIEW / INCONCLUSIVE).
     """
     h, w = crop_bgr.shape[:2]
     gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
     hsv = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2HSV)
 
-    # 1. Colored ink mask (blue/purple/red pen ink)
-    sat = hsv[:, :, 1]
-    val = hsv[:, :, 2]
-    colored_ink = ((sat >= 45) & (val <= 215)).astype(np.uint8) * 255
+    sat, val = hsv[:, :, 1], hsv[:, :, 2]
+    colored_ink = ((sat >= 42) & (val <= 220)).astype(np.uint8) * 255
 
-    # 2. Adaptive thresholding for dark/black/photocopied ink
     blur = cv2.GaussianBlur(gray, (3, 3), 0)
-    adapt = cv2.adaptiveThreshold(
-        blur, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 21, 10
-    )
+    adapt = cv2.adaptiveThreshold(blur, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 21, 10)
+    raw_fg = cv2.bitwise_or(colored_ink, adapt)
 
-    # Fuse colored ink + adaptive dark ink
-    raw_mask = cv2.bitwise_or(colored_ink, adapt)
+    k2 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2, 2))
+    raw_fg = cv2.morphologyEx(raw_fg, cv2.MORPH_OPEN, k2)
+    raw_fg = cv2.morphologyEx(raw_fg, cv2.MORPH_CLOSE, k2)
 
-    # 3. Conservative morphological cleanup (remove isolated speckle noise, keep thin strokes)
-    k_open = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2, 2))
-    k_close = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2, 2))
-    clean = cv2.morphologyEx(raw_mask, cv2.MORPH_OPEN, k_open)
-    clean = cv2.morphologyEx(clean, cv2.MORPH_CLOSE, k_close)
+    sig_mask, printed_mask, ambiguous_mask = _detect_printed_text_components(raw_fg, colored_ink)
+    final_mask = sig_mask if auto_clean else raw_fg
 
-    # 4. Connected component filtering (drop tiny dust < 8 px)
-    num_lbl, labels, stats, _ = cv2.connectedComponentsWithStats(clean, connectivity=8)
-    mask = np.zeros_like(clean)
-    kept_cc = 0
-    for i in range(1, num_lbl):
-        area = int(stats[i, cv2.CC_STAT_AREA])
-        if area >= 8:
-            mask[labels == i] = 255
-            kept_cc += 1
+    total_fg = max(1, int(np.count_nonzero(raw_fg)))
+    sig_px = int(np.count_nonzero(sig_mask))
+    printed_px = int(np.count_nonzero(printed_mask))
+    ambig_px = int(np.count_nonzero(ambiguous_mask))
 
-    # Isolated signature (original pixels on clean white background)
-    isolated = np.full_like(crop_bgr, 255)
-    isolated[mask > 0] = crop_bgr[mask > 0]
+    printed_contam_ratio = printed_px / float(total_fg)
+    ambig_ratio = ambig_px / float(max(1, sig_px))
+    ink_ratio = float(np.count_nonzero(final_mask)) / float(max(1, h * w))
 
-    # Skeletonized signature
-    skel = _morphological_skeleton(mask)
+    # Recalibrated heuristic quality score (penalizes printed text contamination & ambiguous overlap!)
+    bg_penalty = 0.35 if (ink_ratio < 0.01 or ink_ratio > 0.35) else 0.0
+    contam_penalty = 0.0 if auto_clean else min(0.55, printed_contam_ratio * 0.9)
+    overlap_penalty = min(0.35, ambig_ratio * 0.8)
+    heuristic_score = round(max(0.05, min(0.95, 0.92 - bg_penalty - contam_penalty - overlap_penalty)), 4)
 
-    # Segmentation quality heuristic (ink density in realistic 2%..38% range + non-empty)
-    ink_ratio = float(np.count_nonzero(mask)) / float(max(1, h * w))
-    if 0.015 <= ink_ratio <= 0.38 and kept_cc > 0:
-        quality_score = round(min(1.0, 0.70 + 0.30 * (1.0 - abs(ink_ratio - 0.12) / 0.26)), 4)
-        needs_review = False
-    else:
-        quality_score = round(max(0.15, 0.55 - abs(ink_ratio - 0.12)), 4)
+    if sig_px < 20 or (not auto_clean and printed_contam_ratio > 0.25) or ambig_ratio > 0.25 or bg_penalty > 0:
+        quality_status = "INCONCLUSIVE"
         needs_review = True
+    elif printed_contam_ratio > 0.15 or ambig_ratio > 0.10 or heuristic_score < 0.75:
+        quality_status = "NEEDS_REVIEW"
+        needs_review = True
+    else:
+        quality_status = "RELIABLE"
+        needs_review = False
 
-    features = extract_stroke_features(crop_bgr, mask, skel)
+    # Build color overlay: Green = signature, Red = removed printed text, Yellow = ambiguous overlap
+    overlay = crop_bgr.copy()
+    overlay[final_mask > 0] = (0.4 * overlay[final_mask > 0] + 0.6 * np.array([40, 210, 60])).astype(np.uint8)
+    overlay[printed_mask > 0] = (0.4 * overlay[printed_mask > 0] + 0.6 * np.array([40, 50, 230])).astype(np.uint8)
+    overlay[ambiguous_mask > 0] = (0.3 * overlay[ambiguous_mask > 0] + 0.7 * np.array([0, 220, 255])).astype(np.uint8)
+
+    isolated = np.full_like(crop_bgr, 255)
+    isolated[final_mask > 0] = crop_bgr[final_mask > 0]
+    skel = _morphological_skeleton(final_mask)
+
+    num_cc, _, _, _ = cv2.connectedComponentsWithStats(final_mask, connectivity=8)
+    features = extract_stroke_features(crop_bgr, final_mask, skel) if quality_status != "INCONCLUSIVE" else {}
 
     return {
-        "segmentation_method": "opencv_hsv_adaptive_cc_v3",
-        "segmentation_quality_score": quality_score,
+        "segmentation_method": "opencv_hsv_adaptive_printed_separation_v3.1",
+        "quality_status": quality_status,
+        "segmentation_quality_score": heuristic_score,
+        "heuristic_quality_note": "Heuristic indicator only; distinct from measured Dice/IoU accuracy against manual ground truth.",
         "needs_manual_correction": needs_review,
+        "printed_text_contamination_ratio": round(printed_contam_ratio, 4),
+        "ambiguous_overlap_ratio": round(ambig_ratio, 4),
         "ink_ratio": round(ink_ratio, 4),
-        "connected_components_kept": kept_cc,
+        "connected_components_kept": max(0, int(num_cc) - 1),
         "previews": {
             "original_crop_b64": _encode_png_b64(crop_bgr),
-            "mask_b64": _encode_png_b64(mask),
+            "mask_b64": _encode_png_b64(final_mask),
+            "overlay_b64": _encode_png_b64(overlay),
             "isolated_signature_b64": _encode_png_b64(isolated),
             "skeleton_b64": _encode_png_b64(skel),
         },
         "stroke_features": features,
-        "mask_array": mask,
+        "mask_array": final_mask,
     }
 
 
 def extract_stroke_features(crop_bgr: np.ndarray, mask_u8: np.ndarray, skel_u8: Optional[np.ndarray] = None) -> Dict[str, Any]:
-    """
-    Extract measurable static-image stroke features from a signature mask,
-    plus separate original-image forensic statistics.
-    Note: Static images do NOT measure writing speed, pen pressure, or stroke order.
-    """
     h, w = mask_u8.shape[:2]
     fg = (mask_u8 > 0).astype(np.uint8)
     skel = skel_u8 if skel_u8 is not None else _morphological_skeleton(mask_u8)
@@ -142,50 +203,41 @@ def extract_stroke_features(crop_bgr: np.ndarray, mask_u8: np.ndarray, skel_u8: 
     cc_count = max(0, int(num_cc) - 1)
     skel_len = int(skel_bin.sum())
 
-    # 8-neighbor counts on skeleton for endpoints (1 neighbor) and junctions (>=3 neighbors)
     kernel = np.array([[1, 1, 1], [1, 0, 1], [1, 1, 1]], dtype=np.uint8)
     nbrs = cv2.filter2D(skel_bin, cv2.CV_8U, kernel)
     endpoints = int(np.sum((skel_bin == 1) & (nbrs == 1)))
     junctions = int(np.sum((skel_bin == 1) & (nbrs >= 3)))
 
-    # Contour characteristics & curvature proxy
     contours, _ = cv2.findContours(fg, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-    contour_count = len(contours)
     solidities, curvatures = [], []
     for c in contours:
         area = cv2.contourArea(c)
         if area < 5:
             continue
         hull = cv2.convexHull(c)
-        hull_area = cv2.contourArea(hull)
-        if hull_area > 0:
-            solidities.append(area / hull_area)
+        ha = cv2.contourArea(hull)
+        if ha > 0:
+            solidities.append(area / ha)
         peri = cv2.arcLength(c, True)
         approx = cv2.approxPolyDP(c, 0.02 * peri, True)
         curvatures.append(len(approx) / max(1.0, peri))
 
-    stroke_continuity = round(skel_len / max(1.0, float(cc_count)), 2)
-
-    # Separate original-image forensic stats
     gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
-    orig_lap_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
-    orig_gray_std = float(np.std(gray))
-
     return {
         "ink_density": round(ink_density, 4),
         "stroke_width_mean_px": round(sw_mean, 3),
         "stroke_width_std_px": round(sw_std, 3),
-        "stroke_continuity": stroke_continuity,
+        "stroke_continuity": round(skel_len / max(1.0, float(cc_count)), 2),
         "connected_component_count": cc_count,
         "skeleton_length_px": skel_len,
         "endpoint_count": endpoints,
         "junction_count": junctions,
         "mean_curvature_proxy": round(float(np.mean(curvatures)) if curvatures else 0.0, 5),
-        "contour_count": contour_count,
+        "contour_count": len(contours),
         "contour_solidity_mean": round(float(np.mean(solidities)) if solidities else 0.0, 4),
         "aspect_ratio": round(float(w) / float(max(1, h)), 4),
-        "orig_image_laplacian_var": round(orig_lap_var, 2),
-        "orig_image_gray_std": round(orig_gray_std, 2),
+        "orig_image_laplacian_var": round(float(cv2.Laplacian(gray, cv2.CV_64F).var()), 2),
+        "orig_image_gray_std": round(float(np.std(gray)), 2),
         "static_image_limitation": "Static-image geometry only; does not measure writing speed, pen pressure, or stroke order.",
     }
 
@@ -198,7 +250,6 @@ def save_verified_signature_mask(
     verification_status: str = "VERIFIED",
     capture_metadata: str = "original",
 ) -> Dict[str, Any]:
-    """Decode an edited/verified mask PNG, save to disk, and export stroke features to CSV & JSON."""
     raw_b64 = mask_png_b64.split(",")[-1]
     buf = np.frombuffer(base64.b64decode(raw_b64), dtype=np.uint8)
     mask_u8 = cv2.imdecode(buf, cv2.IMREAD_GRAYSCALE)
@@ -222,7 +273,6 @@ def save_verified_signature_mask(
         **feats,
     }
 
-    # Append/update JSON & CSV cleanly
     existing: List[Dict[str, Any]] = []
     if FEATURES_JSON.exists():
         try:
