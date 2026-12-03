@@ -15,7 +15,7 @@ import cv2
 import numpy as np
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "data").is_dir() and (p / "models").is_dir())
-MASK_OUT_DIR = ROOT / "data/interim/document_processing/signature_masks"
+MASK_OUT_DIR = ROOT / "data/interim/document_processing/element_masks/signature"
 FEATURES_CSV = MASK_OUT_DIR / "signature_stroke_features.csv"
 FEATURES_JSON = MASK_OUT_DIR / "signature_stroke_features.json"
 MASK_OUT_DIR.mkdir(parents=True, exist_ok=True)

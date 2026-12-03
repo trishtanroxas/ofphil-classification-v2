@@ -129,3 +129,6 @@ tools/PaddleOCR/
 *.pdparams
 *.pdopt
 venv_paddle/
+
+# Track verified element segmentation masks
+!data/interim/document_processing/element_masks/**/*.png

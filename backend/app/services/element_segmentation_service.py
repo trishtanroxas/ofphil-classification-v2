@@ -21,9 +21,9 @@ from app.services import signature_segmentation_service as sig_svc
 
 ROOT = sig_svc.ROOT
 ELEMENT_DIRS = {
-    "signature": ROOT / "data/interim/document_processing/signature_masks",
-    "stamp": ROOT / "data/interim/document_processing/stamp_masks",
-    "seal": ROOT / "data/interim/document_processing/seal_masks",
+    "signature": ROOT / "data/interim/document_processing/element_masks/signature",
+    "stamp": ROOT / "data/interim/document_processing/element_masks/stamp",
+    "seal": ROOT / "data/interim/document_processing/element_masks/seal",
 }
 for d in ELEMENT_DIRS.values():
     d.mkdir(parents=True, exist_ok=True)

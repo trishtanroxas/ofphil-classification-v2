@@ -294,8 +294,8 @@ export function AnnotatorV3SignaturePanel({
           mask_path: data?.record?.mask_path,
           csv_path:
             elementType === 'signature'
-              ? 'data/interim/document_processing/signature_masks/signature_stroke_features.csv'
-              : `data/interim/document_processing/${elementType}_masks/${elementType}_features.csv`,
+              ? 'data/interim/document_processing/element_masks/signature/signature_stroke_features.csv'
+              : `data/interim/document_processing/element_masks/${elementType}/${elementType}_features.csv`,
           mask_b64: maskB64,
         });
       }
