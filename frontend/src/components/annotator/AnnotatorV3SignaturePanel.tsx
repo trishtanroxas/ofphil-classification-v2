@@ -51,6 +51,7 @@ export function AnnotatorV3SignaturePanel({
   const [maskOpacity, setMaskOpacity] = useState(0.75);
   const [showSkeleton, setShowSkeleton] = useState(true);
   const [beforeAfter, setBeforeAfter] = useState(false);
+  const [fullScreen, setFullScreen] = useState(false);
   const [saveMsg, setSaveMsg] = useState('');
   const [savedInfo, setSavedInfo] = useState<{
     exists: boolean;
@@ -80,6 +81,7 @@ export function AnnotatorV3SignaturePanel({
     setSeg(null);
     setEditMode(false);
     setBeforeAfter(false);
+    setFullScreen(false);
     setSaveMsg('');
     setSavedInfo(null);
     undoStackRef.current = [];
@@ -95,21 +97,24 @@ export function AnnotatorV3SignaturePanel({
       .catch(() => {});
   }, [apiBase, elementType, fileName, boxIndex]);
 
-  // Keyboard shortcuts: B = Brush, E = Eraser, [ / ] = brush size, Ctrl+Z / Ctrl+Y, Escape
+  // Keyboard shortcuts: B = Brush, E = Eraser, [ / ] = brush size, Escape = exit fullscreen / edit mode
   useEffect(() => {
-    if (!editMode) return;
+    if (!editMode && !fullScreen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       const k = e.key.toLowerCase();
-      if (k === 'b') setTool('brush');
-      else if (k === 'e') setTool('eraser');
-      else if (e.key === '[') setBrushRadius((r) => Math.max(1, r - 2));
-      else if (e.key === ']') setBrushRadius((r) => Math.min(100, r + 2));
-      else if (e.key === 'Escape') setEditMode(false);
+      if (editMode && k === 'b') setTool('brush');
+      else if (editMode && k === 'e') setTool('eraser');
+      else if (editMode && e.key === '[') setBrushRadius((r) => Math.max(1, r - 2));
+      else if (editMode && e.key === ']') setBrushRadius((r) => Math.min(100, r + 2));
+      else if (e.key === 'Escape') {
+        if (fullScreen) setFullScreen(false);
+        else setEditMode(false);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [editMode]);
+  }, [editMode, fullScreen]);
 
   const callSegmentApi = async (autoClean: boolean) => {
     if (!selectedBox || !relativePath) return;
@@ -320,12 +325,28 @@ export function AnnotatorV3SignaturePanel({
       : 'bg-rose-700/70 text-rose-200';
 
   return (
-    <div className="rounded-lg border border-indigo-700/60 bg-slate-900/90 p-3 text-xs text-slate-200 space-y-2.5">
+    <div
+      className={
+        fullScreen
+          ? 'fixed inset-0 z-50 flex flex-col overflow-y-auto bg-slate-950/95 p-5 text-xs text-slate-200 space-y-3'
+          : 'rounded-lg border border-indigo-700/60 bg-slate-900/90 p-3 text-xs text-slate-200 space-y-2.5'
+      }
+    >
       <div className="flex flex-wrap items-center justify-between gap-1">
-        <span className="font-semibold text-indigo-300">
+        <span className={`font-semibold text-indigo-300 ${fullScreen ? 'text-sm' : ''}`}>
           V3 {elementType.charAt(0).toUpperCase() + elementType.slice(1)} Segmentation &amp; Mask Editor
         </span>
         <div className="flex flex-wrap gap-1">
+          <button
+            type="button"
+            onClick={() => setFullScreen((v) => !v)}
+            className={`rounded px-2 py-1 text-[11px] font-medium ${
+              fullScreen ? 'bg-rose-600 text-white hover:bg-rose-500' : 'bg-slate-800 text-sky-300 hover:bg-slate-700'
+            }`}
+            title={fullScreen ? 'Exit Full Screen (Esc)' : 'Open Full Screen Mask Editor'}
+          >
+            {fullScreen ? '✕ Exit Full Screen' : '⛶ Full Screen'}
+          </button>
           <button
             type="button"
             disabled={loading}
@@ -458,7 +479,7 @@ export function AnnotatorV3SignaturePanel({
                   <img
                     src={seg.previews.original_crop_b64}
                     alt="Before original"
-                    className="max-h-36 w-full object-contain bg-white"
+                    className={`${fullScreen ? 'max-h-[52vh]' : 'max-h-36'} w-full object-contain bg-white`}
                   />
                 ) : (
                   <canvas
@@ -494,7 +515,7 @@ export function AnnotatorV3SignaturePanel({
                       }
                       scheduleRecomputeFromCanvas();
                     }}
-                    className="max-h-36 w-full object-contain"
+                    className={`${fullScreen ? 'max-h-[52vh]' : 'max-h-36'} w-full object-contain`}
                   />
                 )}
                 {cursorPos.visible && !beforeAfter && (
@@ -516,27 +537,27 @@ export function AnnotatorV3SignaturePanel({
           )}
 
           {showMask && (
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className={`grid ${fullScreen ? 'grid-cols-4 gap-3' : 'grid-cols-2 gap-1.5'}`}>
               <div className="rounded bg-black/40 p-1">
                 <div className="text-[10px] text-slate-400 mb-0.5">1. Overlay (G=Sig, R=Print, Y=Overlap)</div>
                 <img
                   src={seg.previews.overlay_b64 || seg.previews.original_crop_b64}
                   alt="Overlay"
-                  className="max-h-20 w-full object-contain bg-white rounded"
+                  className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-white rounded`}
                 />
               </div>
               <div className="rounded bg-black/40 p-1">
                 <div className="text-[10px] text-slate-400 mb-0.5">2. Binary Mask</div>
-                <img src={seg.previews.mask_b64} alt="Mask" className="max-h-20 w-full object-contain bg-black rounded" />
+                <img src={seg.previews.mask_b64} alt="Mask" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-black rounded`} />
               </div>
               <div className="rounded bg-black/40 p-1">
-                <div className="text-[10px] text-slate-400 mb-0.5">3. Isolated Signature</div>
-                <img src={seg.previews.isolated_signature_b64} alt="Isolated" className="max-h-20 w-full object-contain bg-white rounded" />
+                <div className="text-[10px] text-slate-400 mb-0.5">3. Isolated {elementType.charAt(0).toUpperCase() + elementType.slice(1)}</div>
+                <img src={seg.previews.isolated_signature_b64} alt="Isolated" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-white rounded`} />
               </div>
               {showSkeleton && (
                 <div className="rounded bg-black/40 p-1">
                   <div className="text-[10px] text-slate-400 mb-0.5">4. Skeletonized</div>
-                  <img src={seg.previews.skeleton_b64} alt="Skeleton" className="max-h-20 w-full object-contain bg-black rounded" />
+                  <img src={seg.previews.skeleton_b64} alt="Skeleton" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-black rounded`} />
                 </div>
               )}
             </div>
