@@ -467,6 +467,16 @@ export function AnnotatorV3SignaturePanel({
                 >
                   {beforeAfter ? 'After' : 'Before'}
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setFullScreen((v) => !v)}
+                  className={`ml-auto rounded px-2 py-0.5 text-[10px] font-medium ${
+                    fullScreen ? 'bg-rose-600 text-white hover:bg-rose-500' : 'bg-sky-700 text-white hover:bg-sky-600'
+                  }`}
+                  title={fullScreen ? 'Exit Full Screen (Esc)' : 'Expand Mask Editor to Full Screen'}
+                >
+                  {fullScreen ? '✕ Exit Full Screen' : '⛶ Full Screen'}
+                </button>
               </div>
               <div
                 className="relative overflow-hidden rounded border border-slate-700 bg-black"
@@ -479,7 +489,7 @@ export function AnnotatorV3SignaturePanel({
                   <img
                     src={seg.previews.original_crop_b64}
                     alt="Before original"
-                    className={`${fullScreen ? 'max-h-[52vh]' : 'max-h-36'} w-full object-contain bg-white`}
+                    className={`${fullScreen ? 'max-h-[70vh]' : 'max-h-36'} w-full object-contain bg-white`}
                   />
                 ) : (
                   <canvas
@@ -515,7 +525,7 @@ export function AnnotatorV3SignaturePanel({
                       }
                       scheduleRecomputeFromCanvas();
                     }}
-                    className={`${fullScreen ? 'max-h-[52vh]' : 'max-h-36'} w-full object-contain`}
+                    className={`${fullScreen ? 'max-h-[70vh]' : 'max-h-36'} w-full object-contain`}
                   />
                 )}
                 {cursorPos.visible && !beforeAfter && (
