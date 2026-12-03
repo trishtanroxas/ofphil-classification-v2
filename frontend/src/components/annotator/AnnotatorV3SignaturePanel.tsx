@@ -479,7 +479,7 @@ export function AnnotatorV3SignaturePanel({
                 </button>
               </div>
               <div
-                className="relative overflow-hidden rounded border border-slate-700 bg-black"
+                className="flex items-center justify-center overflow-hidden rounded border border-slate-700 bg-black"
                 onWheel={(e) => {
                   e.preventDefault();
                   setBrushRadius((r) => Math.max(1, Math.min(100, r + (e.deltaY < 0 ? 2 : -2))));
@@ -489,58 +489,66 @@ export function AnnotatorV3SignaturePanel({
                   <img
                     src={seg.previews.original_crop_b64}
                     alt="Before original"
-                    className={`${fullScreen ? 'max-h-[70vh]' : 'max-h-36'} w-full object-contain bg-white`}
+                    className={`${fullScreen ? 'max-h-[70vh]' : 'max-h-36'} max-w-full w-auto h-auto object-contain bg-white`}
                   />
                 ) : (
-                  <canvas
-                    ref={canvasRef}
-                    style={{ opacity: maskOpacity, cursor: 'none' }}
-                    onMouseEnter={() => setCursorPos((c) => ({ ...c, visible: true }))}
-                    onMouseLeave={() => {
-                      if (drawingRef.current) {
+                  <div className="relative inline-block leading-none">
+                    <canvas
+                      ref={canvasRef}
+                      style={{ opacity: maskOpacity, cursor: 'none' }}
+                      onMouseEnter={() => setCursorPos((c) => ({ ...c, visible: true }))}
+                      onMouseLeave={() => {
+                        if (drawingRef.current) {
+                          drawingRef.current = false;
+                          lastPtRef.current = null;
+                          scheduleRecomputeFromCanvas();
+                        }
+                        setCursorPos((c) => ({ ...c, visible: false }));
+                      }}
+                      onMouseDown={(e) => {
+                        drawingRef.current = true;
+                        lastPtRef.current = null;
+                        paintInterpolated(toCanvasCoords(e));
+                      }}
+                      onMouseMove={(e) => {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        setCursorPos({ x: e.clientX - rect.left, y: e.clientY - rect.top, visible: true });
+                        if (drawingRef.current) paintInterpolated(toCanvasCoords(e));
+                      }}
+                      onMouseUp={() => {
                         drawingRef.current = false;
                         lastPtRef.current = null;
+                        const c = canvasRef.current;
+                        const ctx = c?.getContext('2d');
+                        if (c && ctx) {
+                          undoStackRef.current.push(ctx.getImageData(0, 0, c.width, c.height));
+                          redoStackRef.current = [];
+                        }
                         scheduleRecomputeFromCanvas();
-                      }
-                      setCursorPos((c) => ({ ...c, visible: false }));
-                    }}
-                    onMouseDown={(e) => {
-                      drawingRef.current = true;
-                      lastPtRef.current = null;
-                      paintInterpolated(toCanvasCoords(e));
-                    }}
-                    onMouseMove={(e) => {
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      setCursorPos({ x: e.clientX - rect.left, y: e.clientY - rect.top, visible: true });
-                      if (drawingRef.current) paintInterpolated(toCanvasCoords(e));
-                    }}
-                    onMouseUp={() => {
-                      drawingRef.current = false;
-                      lastPtRef.current = null;
+                      }}
+                      className={`${fullScreen ? 'max-h-[70vh]' : 'max-h-36'} max-w-full w-auto h-auto block`}
+                    />
+                    {cursorPos.visible && (() => {
                       const c = canvasRef.current;
-                      const ctx = c?.getContext('2d');
-                      if (c && ctx) {
-                        undoStackRef.current.push(ctx.getImageData(0, 0, c.width, c.height));
-                        redoStackRef.current = [];
-                      }
-                      scheduleRecomputeFromCanvas();
-                    }}
-                    className={`${fullScreen ? 'max-h-[70vh]' : 'max-h-36'} w-full object-contain`}
-                  />
-                )}
-                {cursorPos.visible && !beforeAfter && (
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: cursorPos.x - brushRadius,
-                      top: cursorPos.y - brushRadius,
-                      width: brushRadius * 2,
-                      height: brushRadius * 2,
-                      borderRadius: '9999px',
-                      border: `2px solid ${tool === 'brush' ? '#38bdf8' : '#fb7185'}`,
-                      pointerEvents: 'none',
-                    }}
-                  />
+                      const rect = c?.getBoundingClientRect();
+                      const scale = c && rect && c.width > 0 ? rect.width / c.width : 1;
+                      const visualR = Math.max(2, brushRadius * scale);
+                      return (
+                        <div
+                          style={{
+                            position: 'absolute',
+                            left: cursorPos.x - visualR,
+                            top: cursorPos.y - visualR,
+                            width: visualR * 2,
+                            height: visualR * 2,
+                            borderRadius: '9999px',
+                            border: `2px solid ${tool === 'brush' ? '#38bdf8' : '#fb7185'}`,
+                            pointerEvents: 'none',
+                          }}
+                        />
+                      );
+                    })()}
+                  </div>
                 )}
               </div>
             </div>
