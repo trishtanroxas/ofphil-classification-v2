@@ -298,3 +298,97 @@ def audit_box_overlaps(payload: OverlapAuditPayload):
     n_flagged = sum(1 for b in flagged if b.get("overlap_flagged"))
     return {"status": "ok", "flagged_count": n_flagged, "boxes": flagged}
 
+
+class SegmentSignaturePayload(BaseModel):
+    relative_path: str
+    polygon_points: Optional[List[List[float]]] = None
+    x: Optional[float] = None
+    y: Optional[float] = None
+    w: Optional[float] = None
+    h: Optional[float] = None
+    rotation_angle: float = 0.0
+
+
+class SaveSignatureMaskPayload(BaseModel):
+    file_name: str
+    relative_path: str
+    box_index: int = 0
+    mask_png_b64: str
+    x: float
+    y: float
+    w: float
+    h: float
+    rotation_angle: float = 0.0
+    polygon_points: Optional[List[List[float]]] = None
+    verification_status: str = "VERIFIED"
+    capture_metadata: str = "original"
+
+
+@router.post("/v3/segment_signature")
+def v3_segment_signature(payload: SegmentSignaturePayload):
+    """Run local OpenCV pixel-level signature segmentation, skeletonization, and stroke feature extraction."""
+    import cv2
+    from app.services import polygon_crop_utils as pcu
+    from app.services import signature_segmentation_service as sig_svc
+
+    img_path = svc.resolve_image_path(payload.relative_path)
+    if not img_path or not img_path.exists():
+        raise HTTPException(status_code=404, detail="Image not found.")
+    img_bgr = cv2.imread(str(img_path))
+    if img_bgr is None:
+        raise HTTPException(status_code=400, detail="Unable to read image.")
+
+    if payload.polygon_points and len(payload.polygon_points) == 4:
+        pts = payload.polygon_points
+    elif None not in (payload.x, payload.y, payload.w, payload.h):
+        pts = pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
+    else:
+        raise HTTPException(status_code=400, detail="Provide either 4 polygon_points or x,y,w,h.")
+
+    crop_bgr = pcu.warp_polygon_crop(img_bgr, pts, pad_px=4)
+    res = sig_svc.segment_signature_opencv(crop_bgr)
+    res.pop("mask_array", None)
+    return {"status": "ok", **res}
+
+
+@router.post("/v3/save_signature_mask")
+def v3_save_signature_mask(payload: SaveSignatureMaskPayload):
+    """Save a verified/edited signature mask PNG and export stroke features to CSV & JSON."""
+    import cv2
+    from app.services import polygon_crop_utils as pcu
+    from app.services import signature_segmentation_service as sig_svc
+
+    img_path = svc.resolve_image_path(payload.relative_path)
+    if not img_path or not img_path.exists():
+        raise HTTPException(status_code=404, detail="Image not found.")
+    img_bgr = cv2.imread(str(img_path))
+    if img_bgr is None:
+        raise HTTPException(status_code=400, detail="Unable to read image.")
+
+    pts = (
+        payload.polygon_points
+        if payload.polygon_points and len(payload.polygon_points) == 4
+        else pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
+    )
+    crop_bgr = pcu.warp_polygon_crop(img_bgr, pts, pad_px=4)
+    rec = sig_svc.save_verified_signature_mask(
+        file_name=payload.file_name,
+        box_index=payload.box_index,
+        mask_png_b64=payload.mask_png_b64,
+        crop_bgr=crop_bgr,
+        verification_status=payload.verification_status,
+        capture_metadata=payload.capture_metadata,
+    )
+    return {"status": "ok", "record": rec}
+
+
+@router.get("/v3/export_features")
+def v3_export_signature_features():
+    """Download extracted signature stroke features CSV."""
+    from app.services import signature_segmentation_service as sig_svc
+
+    if not sig_svc.FEATURES_CSV.exists():
+        raise HTTPException(status_code=404, detail="No signature stroke features exported yet.")
+    return FileResponse(str(sig_svc.FEATURES_CSV), media_type="text/csv", filename="signature_stroke_features.csv")
+
+

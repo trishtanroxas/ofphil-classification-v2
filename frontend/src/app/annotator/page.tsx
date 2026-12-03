@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { PolygonCropPreviewPanel } from '@/components/annotator/PolygonCropPreviewPanel';
+import { AnnotatorV3SignaturePanel } from '@/components/annotator/AnnotatorV3SignaturePanel';
 
 interface BoxItem {
   x: number;
@@ -1663,6 +1664,13 @@ export default function DocumentAnnotatorPage() {
                     const fset = new Set(flaggedIdx);
                     setBoxes(boxes.map((b, i) => ({ ...b, overlap_flagged: fset.has(i) })));
                   }}
+                />
+                <AnnotatorV3SignaturePanel
+                  apiBase={API_BASE}
+                  fileName={selectedImage?.file_name || ''}
+                  relativePath={selectedImage?.relative_path || ''}
+                  boxIndex={primaryIdx}
+                  selectedBox={selectedBox}
                 />
                 <div className="flex flex-wrap gap-1">
                   {['[✓]', '[ ]', '[signature]', '[seal]', '[stamp]', '[thumbmark]', '[logo]'].map((tok) => (
