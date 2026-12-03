@@ -1,5 +1,6 @@
 """FastAPI router for the OFPHIL Document Annotator V2."""
 
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
@@ -470,7 +471,8 @@ def api_element_get_saved_mask(
     file_name: str = Query(...),
     box_index: int = Query(default=0),
 ):
-    """Return previously saved mask PNG + CSV/JSON paths if this element was already saved."""
+    """Return previously saved mask PNG + CSV/JSON record if this element was already saved."""
+    import json
     import cv2
     from app.services import element_segmentation_service as elem_svc
     from app.services import signature_segmentation_service as sig_svc
@@ -482,14 +484,39 @@ def api_element_get_saved_mask(
     stem = Path(file_name).stem
     mask_path = out_dir / (f"{stem}_sig{box_index:02d}_mask.png" if et == "signature" else f"{stem}_{et}{box_index:02d}_mask.png")
     csv_path = sig_svc.FEATURES_CSV if et == "signature" else (out_dir / f"{et}_features.csv")
-    if not mask_path.exists():
+    json_path = sig_svc.FEATURES_JSON if et == "signature" else (out_dir / f"{et}_features.json")
+
+    saved_record: Optional[Dict[str, Any]] = None
+    if json_path.exists():
+        try:
+            records = json.loads(json_path.read_text(encoding="utf-8"))
+            for r in records:
+                if (
+                    str(r.get("source_document", "")).lower() == file_name.lower()
+                    and int(r.get("box_index", -1)) == int(box_index)
+                ):
+                    saved_record = r
+                    break
+        except Exception:
+            saved_record = None
+
+    # Fallback: check recorded mask_path if file was saved under a legacy folder
+    resolved_mask = mask_path if mask_path.exists() else None
+    if resolved_mask is None and saved_record and saved_record.get("mask_path"):
+        cand = sig_svc.ROOT / str(saved_record["mask_path"])
+        if cand.exists():
+            resolved_mask = cand
+
+    if resolved_mask is None and saved_record is None:
         return {"exists": False, "csv_path": str(csv_path.relative_to(sig_svc.ROOT))}
-    mask_u8 = cv2.imread(str(mask_path), cv2.IMREAD_GRAYSCALE)
+
+    mask_u8 = cv2.imread(str(resolved_mask), cv2.IMREAD_GRAYSCALE) if resolved_mask else None
     return {
         "exists": True,
-        "mask_path": str(mask_path.relative_to(sig_svc.ROOT)),
+        "mask_path": str(resolved_mask.relative_to(sig_svc.ROOT)) if resolved_mask else str((saved_record or {}).get("mask_path", "")),
         "csv_path": str(csv_path.relative_to(sig_svc.ROOT)),
         "mask_b64": sig_svc._encode_png_b64(mask_u8) if mask_u8 is not None else "",
+        "record": saved_record,
     }
 
 

@@ -52,7 +52,13 @@ export function AnnotatorV3SignaturePanel({
   const [showSkeleton, setShowSkeleton] = useState(true);
   const [beforeAfter, setBeforeAfter] = useState(false);
   const [saveMsg, setSaveMsg] = useState('');
-  const [savedInfo, setSavedInfo] = useState<{ exists: boolean; mask_path?: string; csv_path?: string; mask_b64?: string } | null>(null);
+  const [savedInfo, setSavedInfo] = useState<{
+    exists: boolean;
+    mask_path?: string;
+    csv_path?: string;
+    mask_b64?: string;
+    record?: Record<string, number | string> | null;
+  } | null>(null);
   const [cursorPos, setCursorPos] = useState<{ x: number; y: number; visible: boolean }>({
     x: 0,
     y: 0,
@@ -558,7 +564,9 @@ export function AnnotatorV3SignaturePanel({
       {savedInfo?.exists && (
         <div className="rounded border border-emerald-700/60 bg-emerald-950/40 p-2 text-[10px] text-emerald-200 space-y-1">
           <div className="flex items-center justify-between">
-            <span className="font-semibold text-emerald-300">✓ SAVED MASK ON DISK</span>
+            <span className="font-semibold text-emerald-300">
+              ✓ SAVED RECORD{savedInfo.record?.verification_status ? ` (${savedInfo.record.verification_status})` : ''}
+            </span>
             {elementType === 'signature' && (
               <a
                 href={`${apiBase}/annotator/v3/export_features`}
@@ -573,9 +581,27 @@ export function AnnotatorV3SignaturePanel({
           {savedInfo.mask_b64 && !seg && (
             <img src={savedInfo.mask_b64} alt="Saved mask" className="max-h-16 w-full object-contain bg-black rounded" />
           )}
-          <div className="truncate font-mono text-slate-300" title={savedInfo.mask_path}>
-            Mask: {savedInfo.mask_path}
-          </div>
+          {savedInfo.record && (
+            <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10px] text-emerald-100/90">
+              {savedInfo.record.stroke_width_mean_px !== undefined && (
+                <span>Width: {savedInfo.record.stroke_width_mean_px}px</span>
+              )}
+              {savedInfo.record.skeleton_length_px !== undefined && (
+                <span>Skeleton: {savedInfo.record.skeleton_length_px}px</span>
+              )}
+              {savedInfo.record.ink_density !== undefined && (
+                <span>Ink: {(Number(savedInfo.record.ink_density) * 100).toFixed(1)}%</span>
+              )}
+              {savedInfo.record.connected_component_count !== undefined && (
+                <span>Components: {savedInfo.record.connected_component_count}</span>
+              )}
+            </div>
+          )}
+          {savedInfo.mask_path && (
+            <div className="truncate font-mono text-slate-300" title={savedInfo.mask_path}>
+              Mask: {savedInfo.mask_path}
+            </div>
+          )}
           <div className="truncate font-mono text-slate-300" title={savedInfo.csv_path}>
             CSV: {savedInfo.csv_path}
           </div>
