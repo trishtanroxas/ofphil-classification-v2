@@ -799,7 +799,6 @@ med_p_026.jpg,data/raw/supporting document/physical/authentic/medical_certificat
 med_p_027.jpg,data/raw/supporting document/physical/authentic/medical_certificate/med_p_027.jpg,authentic/medical_certificate,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T00:36:07,
 id_p_026.jpeg,data/raw/supporting document/physical/authentic/government_id/photocopy/id_p_026.jpeg,authentic/government_id/photocopy,LOW_RESOLUTION,AUTHENTIC,VERIFIED,,2026-11-30T00:36:24,
 id_p_025.jpeg,data/raw/supporting document/physical/authentic/government_id/photocopy/id_p_025.jpeg,authentic/government_id/photocopy,LOW_RESOLUTION,AUTHENTIC,VERIFIED,,2026-11-30T00:36:26,
-ind_p_001.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_p_001.jpeg,authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T02:26:50,
 ind_p_002.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_p_002.jpeg,authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T02:27:05,
 ind_p_003.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_p_003.jpg,authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T02:27:06,
 ind_p_004.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_p_004.jpg,authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T02:27:07,
@@ -1199,3 +1198,4 @@ med_f_004.jpg,data/raw/supporting document/physical/fake/medical_certificate/med
 med_f_005.jpg,data/raw/supporting document/physical/fake/medical_certificate/med_f_005.jpg,physical/fake/medical_certificate,CLEAR,SYNTHETIC_MANIPULATED,VERIFIED,,2026-12-01T04:59:48,
 med_f_006.jpg,data/raw/supporting document/physical/fake/medical_certificate/med_f_006.jpg,physical/fake/medical_certificate,CLEAR,SYNTHETIC_MANIPULATED,VERIFIED,,2026-12-01T05:01:22,
 med_f_007.jpg,data/raw/supporting document/physical/fake/medical_certificate/med_f_007.jpg,physical/fake/medical_certificate,CLEAR,SYNTHETIC_MANIPULATED,VERIFIED,,2026-12-01T05:02:06,
+ind_p_001.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_p_001.jpeg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-03T21:26:17,

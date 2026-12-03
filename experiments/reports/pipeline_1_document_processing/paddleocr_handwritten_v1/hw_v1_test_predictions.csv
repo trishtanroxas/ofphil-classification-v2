@@ -1,0 +1,84 @@
+crop_rel_path,file_name,doc_category,text,hw_v1_pred,latency_ms
+crops/test/hw_test_00000.png,med_p_019.jpg,medical_certificate,9/22/25,1u/vs,109.83
+crops/test/hw_test_00001.png,med_p_019.jpg,medical_certificate,"Atienza, Ramon",AnC07u. Laur,109.83
+crops/test/hw_test_00002.png,med_p_019.jpg,medical_certificate,55,55,109.83
+crops/test/hw_test_00003.png,med_p_019.jpg,medical_certificate,M,P,109.83
+crops/test/hw_test_00004.png,med_p_019.jpg,medical_certificate,"September 12, 2025",2f2r1e 12. 1000,109.83
+crops/test/hw_test_00005.png,med_p_019.jpg,medical_certificate,Follow up,F2ll of,109.83
+crops/test/hw_test_00006.png,med_p_019.jpg,medical_certificate,Rhegmatogenous retinal,Lieyonntoyean letinl,109.83
+crops/test/hw_test_00007.png,med_p_019.jpg,medical_certificate,"detachment, right eye s/p vitrectomy 8/25/25","Deo , de s 26 n ! g0 281 25",109.83
+crops/test/hw_test_00008.png,med_p_019.jpg,medical_certificate,"pars plana vitrectomy, silicon oil",Pas plna lituty Siliaa,109.83
+crops/test/hw_test_00009.png,med_p_019.jpg,medical_certificate,"oil exchange (heavy oil), right eye",Ci enchnadtay al) ? hse eyt,109.83
+crops/test/hw_test_00010.png,med_p_019.jpg,medical_certificate,4/22/25,loplenie aye cluno,109.83
+crops/test/hw_test_00011.png,med_p_019.jpg,medical_certificate,cyclopentolate eye drops,BR,109.83
+crops/test/hw_test_00012.png,med_p_019.jpg,medical_certificate,Both,4,109.83
+crops/test/hw_test_00013.png,med_p_019.jpg,medical_certificate,"Atienza, Ramon",Aierzr. Rrcn,109.83
+crops/test/hw_test_00014.png,med_p_019.jpg,medical_certificate,OD 20/20 OS 20/400,40 2/0,109.83
+crops/test/hw_test_00015.png,med_p_019.jpg,medical_certificate,"Jard Evans T. Garcia, MD","JAPD DnU T-Grle, Mn",109.83
+crops/test/hw_test_00016.png,med_p_019.jpg,medical_certificate,9/22/25,9/2/25,217.65
+crops/test/hw_test_00017.png,ind_p_017.jpeg,certificate_of_indigency,"CUENCA,","CUENCA,",217.65
+crops/test/hw_test_00018.png,ind_p_017.jpeg,certificate_of_indigency,JOCELYN,JOCELYN,217.65
+crops/test/hw_test_00019.png,ind_p_019.jpeg,certificate_of_indigency,JOEL,JOEL,217.65
+crops/test/hw_test_00020.png,ind_p_019.jpeg,certificate_of_indigency,L.,L.,217.65
+crops/test/hw_test_00021.png,ind_p_019.jpeg,certificate_of_indigency,LIGAYA,LGAYA,217.65
+crops/test/hw_test_00022.png,ind_p_019.jpeg,certificate_of_indigency,48,48,217.65
+crops/test/hw_test_00023.png,ind_p_019.jpeg,certificate_of_indigency,JILUKROSA ST.,VILUNROSA ST.,217.65
+crops/test/hw_test_00024.png,ind_p_019.jpeg,certificate_of_indigency,7th day of January 2025,7th day fJANUARY 2025,217.65
+crops/test/hw_test_00025.png,ind_p_032.jpg,certificate_of_indigency,Juanito,Juanito,217.65
+crops/test/hw_test_00026.png,ind_p_032.jpg,certificate_of_indigency,L.,L,217.65
+crops/test/hw_test_00027.png,ind_p_032.jpg,certificate_of_indigency,Badillo,Badillo,217.65
+crops/test/hw_test_00028.png,ind_p_032.jpg,certificate_of_indigency,55,55,217.65
+crops/test/hw_test_00029.png,ind_p_032.jpg,certificate_of_indigency,Badillo,Badilo,217.65
+crops/test/hw_test_00030.png,ind_p_032.jpg,certificate_of_indigency,Juanito,Juanito,217.65
+crops/test/hw_test_00031.png,ind_p_032.jpg,certificate_of_indigency,L.,L-,217.65
+crops/test/hw_test_00032.png,ind_p_032.jpg,certificate_of_indigency,"of January, 2026","of Feborary, 2026",83.74
+crops/test/hw_test_00033.png,ind_p_032.jpg,certificate_of_indigency,Financial Assistance,Financial Assistance,83.74
+crops/test/hw_test_00034.png,elec_p_003.jpg,electricity_bill,PAID CASH 5/14/25,PAID GASH /29/25,83.74
+crops/test/hw_test_00035.png,id_p_032.jpeg,government_id,SANTIAGO MENDEZ,VANTATNPEZ,83.74
+crops/test/hw_test_00036.png,id_p_045.jpg,government_id,"ATIENA, HEZEN DELA PEÑA","ALENZA,HEREN DELA PEA",83.74
+crops/test/hw_test_00037.png,id_p_045.jpg,government_id,"ATIENZA, RONAN","ATTNGA, PONON",83.74
+crops/test/hw_test_00038.png,id_p_045.jpg,government_id,"FEB 1, 1972",K08. 1 190,83.74
+crops/test/hw_test_00039.png,water_p_020.jpg,water_bill,Dalawang family naghahati rito sa bill 2KA,Dalany tat rghde,83.74
+crops/test/hw_test_00040.png,ind_s_019.jpg,certificate_of_indigency,JOEL,JOEL,83.74
+crops/test/hw_test_00041.png,ind_s_019.jpg,certificate_of_indigency,L.,L,83.74
+crops/test/hw_test_00042.png,ind_s_019.jpg,certificate_of_indigency,LIGAYA,LIGAYA,83.74
+crops/test/hw_test_00043.png,ind_s_019.jpg,certificate_of_indigency,JILUKROSA ST.,VILUMROSA ST.,83.74
+crops/test/hw_test_00044.png,ind_s_019.jpg,certificate_of_indigency,7th day of January 2025,7thday of JANUARY2025,83.74
+crops/test/hw_test_00045.png,ind_s_032.jpg,certificate_of_indigency,Juanito,Juanito,83.74
+crops/test/hw_test_00046.png,ind_s_032.jpg,certificate_of_indigency,L.,L,83.74
+crops/test/hw_test_00047.png,ind_s_032.jpg,certificate_of_indigency,Badillo,Badillo,83.74
+crops/test/hw_test_00048.png,ind_s_032.jpg,certificate_of_indigency,Badillo,Badillo,62.26
+crops/test/hw_test_00049.png,ind_s_032.jpg,certificate_of_indigency,Juanito,Juanito,62.26
+crops/test/hw_test_00050.png,ind_s_032.jpg,certificate_of_indigency,L.,L-,62.26
+crops/test/hw_test_00051.png,elec_s_003.jpeg,electricity_bill,PAID CASH 5/14/25,PAID GCASH 5/29/25,62.26
+crops/test/hw_test_00052.png,id_s_045.jpg,government_id,ATIENZA,ATIENZA,62.26
+crops/test/hw_test_00053.png,id_s_045.jpg,government_id,HELEN,HRUEN,62.26
+crops/test/hw_test_00054.png,id_s_045.jpg,government_id,DELA PEÑA,DELA PENA,62.26
+crops/test/hw_test_00055.png,id_s_045.jpg,government_id,"PATIENT : HUSBAND (ATIENZA, RAMON) FEB. 1, 1972",PATLENT HASEAND (ATENGA PONEN),62.26
+crops/test/hw_test_00056.png,id_s_045.jpg,government_id,08 0510618843,0805/061884,62.26
+crops/test/hw_test_00057.png,med_s_019.jpg,medical_certificate,9/22/25,1/2/2,62.26
+crops/test/hw_test_00058.png,med_s_019.jpg,medical_certificate,"Atienza, Ramon",ANa70 Lar,62.26
+crops/test/hw_test_00059.png,med_s_019.jpg,medical_certificate,55,53,62.26
+crops/test/hw_test_00060.png,med_s_019.jpg,medical_certificate,M,1,62.26
+crops/test/hw_test_00061.png,med_s_019.jpg,medical_certificate,"September 12, 2025",Ocpem1er 12. 100,62.26
+crops/test/hw_test_00062.png,med_s_019.jpg,medical_certificate,Follow up,F2llo0 f,62.26
+crops/test/hw_test_00063.png,med_s_019.jpg,medical_certificate,Rhegmatogenous retinal,leconatogeon letie),62.26
+crops/test/hw_test_00064.png,med_s_019.jpg,medical_certificate,"detachment, right eye s/p vitrectomy 8/25/25","berhon, e s 6 t o 21",65.01
+crops/test/hw_test_00065.png,med_s_019.jpg,medical_certificate,"pars plana vitrectomy, silicon oil",Pas plna Litucty Silian,65.01
+crops/test/hw_test_00066.png,med_s_019.jpg,medical_certificate,"oil exchange (heavy oil), right eye",ail (xlhanad (Ray al) 5 hsat cyf,65.01
+crops/test/hw_test_00067.png,med_s_019.jpg,medical_certificate,4/22/25,44,65.01
+crops/test/hw_test_00068.png,med_s_019.jpg,medical_certificate,cyclopentolate eye drops,lonpelerie ce (linol,65.01
+crops/test/hw_test_00069.png,med_s_019.jpg,medical_certificate,Both,BaR,65.01
+crops/test/hw_test_00070.png,med_s_019.jpg,medical_certificate,"Atienza, Ramon",Aira2r. acn,65.01
+crops/test/hw_test_00071.png,med_s_019.jpg,medical_certificate,OD 20/20 OS 20/400,30 20,65.01
+crops/test/hw_test_00072.png,med_s_019.jpg,medical_certificate,"Jard Evans T. Garcia, MD",JEAD DEND - GIe MN,65.01
+crops/test/hw_test_00073.png,med_s_019.jpg,medical_certificate,9/22/25,9/22/25,65.01
+crops/test/hw_test_00074.png,water_s_022.jpg,water_bill,55967666,55967666,65.01
+crops/test/hw_test_00075.png,water_s_022.jpg,water_bill,MAYNILAD,MAYNILAD,65.01
+crops/test/hw_test_00076.png,water_s_022.jpg,water_bill,"Maynilad Water Services, Inc.",Maynllad Water Servie Iin,65.01
+crops/test/hw_test_00077.png,water_s_022.jpg,water_bill,DAISY PRONTO,DAISY PRONIO,65.01
+crops/test/hw_test_00078.png,water_s_022.jpg,water_bill,INVOICE,INUOICE,65.01
+crops/test/hw_test_00079.png,water_s_022.jpg,water_bill,164 ACME RD SAN BARTOLOME NOVALICHES QUEZON,164 LCHE RD SAN NARTOLONE,65.01
+crops/test/hw_test_00080.png,water_s_022.jpg,water_bill,"1,350.04","1,350.04",619.84
+crops/test/hw_test_00081.png,water_s_022.jpg,water_bill,09/23/2025,09/23/2025,619.84
+crops/test/hw_test_00082.png,water_s_022.jpg,water_bill,"1,350.04","1,350.04",619.84

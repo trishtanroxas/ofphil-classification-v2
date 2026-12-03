@@ -1,0 +1,188 @@
+{
+  "total_crops_audited": 9885,
+  "total_flagged_crops": 2609,
+  "pct_flagged_overall": 26.39,
+  "by_split": {
+    "train": {
+      "total": 6948,
+      "flagged": 1822,
+      "pct_flagged": 26.22,
+      "error_types": {
+        "multiline_crop": 583,
+        "punct_case_spacing": 425,
+        "truncated_bbox_chars": 265,
+        "incorrect_gt_suspect": 373,
+        "mixed_printed_handwritten_suspect": 104,
+        "ctc_long_sequence": 114,
+        "image_transcription_mismatch": 641,
+        "unreadable_or_low_res": 102,
+        "invalid_or_extreme_coords": 5,
+        "unsupported_dict_char": 8
+      }
+    },
+    "val": {
+      "total": 1456,
+      "flagged": 370,
+      "pct_flagged": 25.41,
+      "error_types": {
+        "truncated_bbox_chars": 48,
+        "multiline_crop": 147,
+        "image_transcription_mismatch": 95,
+        "incorrect_gt_suspect": 73,
+        "punct_case_spacing": 80,
+        "ctc_long_sequence": 16,
+        "unreadable_or_low_res": 35,
+        "invalid_or_extreme_coords": 6,
+        "mixed_printed_handwritten_suspect": 18,
+        "unsupported_dict_char": 1
+      }
+    },
+    "test": {
+      "total": 1481,
+      "flagged": 417,
+      "pct_flagged": 28.16,
+      "error_types": {
+        "ctc_long_sequence": 25,
+        "multiline_crop": 119,
+        "image_transcription_mismatch": 119,
+        "truncated_bbox_chars": 67,
+        "punct_case_spacing": 113,
+        "incorrect_gt_suspect": 85,
+        "mixed_printed_handwritten_suspect": 29,
+        "unreadable_or_low_res": 27
+      }
+    }
+  },
+  "by_error_type": {
+    "image_transcription_mismatch": {
+      "count": 855,
+      "pct_of_9885": 8.65
+    },
+    "multiline_crop": {
+      "count": 849,
+      "pct_of_9885": 8.59
+    },
+    "punct_case_spacing": {
+      "count": 618,
+      "pct_of_9885": 6.25
+    },
+    "incorrect_gt_suspect": {
+      "count": 531,
+      "pct_of_9885": 5.37
+    },
+    "truncated_bbox_chars": {
+      "count": 380,
+      "pct_of_9885": 3.84
+    },
+    "unreadable_or_low_res": {
+      "count": 164,
+      "pct_of_9885": 1.66
+    },
+    "ctc_long_sequence": {
+      "count": 155,
+      "pct_of_9885": 1.57
+    },
+    "mixed_printed_handwritten_suspect": {
+      "count": 151,
+      "pct_of_9885": 1.53
+    },
+    "invalid_or_extreme_coords": {
+      "count": 11,
+      "pct_of_9885": 0.11
+    },
+    "unsupported_dict_char": {
+      "count": 9,
+      "pct_of_9885": 0.09
+    }
+  },
+  "by_document_category": {
+    "certificate_of_indigency": {
+      "total": 2498,
+      "flagged": 947,
+      "pct_flagged": 37.91,
+      "error_types": {
+        "punct_case_spacing": 265,
+        "multiline_crop": 182,
+        "ctc_long_sequence": 24,
+        "image_transcription_mismatch": 406,
+        "incorrect_gt_suspect": 121,
+        "mixed_printed_handwritten_suspect": 102,
+        "truncated_bbox_chars": 64,
+        "unsupported_dict_char": 9,
+        "unreadable_or_low_res": 66
+      }
+    },
+    "electricity_bill": {
+      "total": 1345,
+      "flagged": 336,
+      "pct_flagged": 24.98,
+      "error_types": {
+        "punct_case_spacing": 46,
+        "multiline_crop": 232,
+        "incorrect_gt_suspect": 40,
+        "unreadable_or_low_res": 21,
+        "image_transcription_mismatch": 53,
+        "truncated_bbox_chars": 21,
+        "ctc_long_sequence": 6
+      }
+    },
+    "government_id": {
+      "total": 912,
+      "flagged": 434,
+      "pct_flagged": 47.59,
+      "error_types": {
+        "ctc_long_sequence": 53,
+        "truncated_bbox_chars": 139,
+        "incorrect_gt_suspect": 100,
+        "multiline_crop": 180,
+        "image_transcription_mismatch": 167,
+        "invalid_or_extreme_coords": 9,
+        "punct_case_spacing": 38,
+        "unreadable_or_low_res": 47
+      }
+    },
+    "medical_certificate": {
+      "total": 861,
+      "flagged": 358,
+      "pct_flagged": 41.58,
+      "error_types": {
+        "multiline_crop": 102,
+        "punct_case_spacing": 45,
+        "truncated_bbox_chars": 75,
+        "incorrect_gt_suspect": 73,
+        "mixed_printed_handwritten_suspect": 49,
+        "ctc_long_sequence": 63,
+        "image_transcription_mismatch": 180,
+        "unreadable_or_low_res": 11
+      }
+    },
+    "other_supporting_doc": {
+      "total": 2626,
+      "flagged": 284,
+      "pct_flagged": 10.81,
+      "error_types": {
+        "truncated_bbox_chars": 29,
+        "image_transcription_mismatch": 9,
+        "punct_case_spacing": 172,
+        "incorrect_gt_suspect": 109,
+        "multiline_crop": 43,
+        "ctc_long_sequence": 9,
+        "unreadable_or_low_res": 1,
+        "invalid_or_extreme_coords": 2
+      }
+    },
+    "water_bill": {
+      "total": 1643,
+      "flagged": 250,
+      "pct_flagged": 15.22,
+      "error_types": {
+        "multiline_crop": 110,
+        "incorrect_gt_suspect": 88,
+        "punct_case_spacing": 52,
+        "truncated_bbox_chars": 52,
+        "image_transcription_mismatch": 40,
+        "unreadable_or_low_res": 18
+      }
+    }
+  }
+}

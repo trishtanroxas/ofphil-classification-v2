@@ -1,5 +1,5 @@
 {
-  "mode": "CPU_ONLY",
+  "mode": "FULL_GPU",
   "pretrained_weights_exist": true,
   "dictionary_classes": 438,
   "ctc_blank_index": 0,
@@ -9,5 +9,11 @@
     "test": 83
   },
   "leakage_status": "PASS",
-  "all_crops_exist": true
+  "all_crops_exist": true,
+  "matched_tensors": "966/968",
+  "bn_drift_locked": 0.0,
+  "small_batch_loss_start": 2.9638,
+  "small_batch_loss_end": 0.0444,
+  "small_batch_overfit_pass": true,
+  "peak_vram_mb": 273.0
 }
