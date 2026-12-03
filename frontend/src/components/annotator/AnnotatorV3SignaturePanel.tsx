@@ -52,6 +52,10 @@ export function AnnotatorV3SignaturePanel({
   const [showSkeleton, setShowSkeleton] = useState(true);
   const [beforeAfter, setBeforeAfter] = useState(false);
   const [fullScreen, setFullScreen] = useState(false);
+  const [maskZoom, setMaskZoom] = useState(1);
+  const [maskPan, setMaskPan] = useState({ x: 0, y: 0 });
+  const [spaceDown, setSpaceDown] = useState(false);
+  const [isPanning, setIsPanning] = useState(false);
   const [saveMsg, setSaveMsg] = useState('');
   const [savedInfo, setSavedInfo] = useState<{
     exists: boolean;
@@ -67,7 +71,9 @@ export function AnnotatorV3SignaturePanel({
   });
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
   const drawingRef = useRef(false);
+  const panStartRef = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
   const lastPtRef = useRef<{ x: number; y: number } | null>(null);
   const undoStackRef = useRef<ImageData[]>([]);
   const redoStackRef = useRef<ImageData[]>([]);
@@ -82,6 +88,10 @@ export function AnnotatorV3SignaturePanel({
     setEditMode(false);
     setBeforeAfter(false);
     setFullScreen(false);
+    setMaskZoom(1);
+    setMaskPan({ x: 0, y: 0 });
+    setSpaceDown(false);
+    setIsPanning(false);
     setSaveMsg('');
     setSavedInfo(null);
     undoStackRef.current = [];
@@ -97,23 +107,62 @@ export function AnnotatorV3SignaturePanel({
       .catch(() => {});
   }, [apiBase, elementType, fileName, boxIndex]);
 
-  // Keyboard shortcuts: B = Brush, E = Eraser, [ / ] = brush size, Escape = exit fullscreen / edit mode
+  // Keyboard shortcuts: B=Brush, E=Eraser, [/]=Radius, +/-/0=Zoom, Space=Pan, Ctrl+Z/Y=Undo/Redo, F=FullScreen, Esc=Exit
   useEffect(() => {
     if (!editMode && !fullScreen) return;
-    const onKey = (e: KeyboardEvent) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        setSpaceDown(true);
+        return;
+      }
       const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && k === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) handleRedoMask();
+        else handleUndoMask();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && k === 'y') {
+        e.preventDefault();
+        handleRedoMask();
+        return;
+      }
       if (editMode && k === 'b') setTool('brush');
       else if (editMode && k === 'e') setTool('eraser');
       else if (editMode && e.key === '[') setBrushRadius((r) => Math.max(1, r - 2));
       else if (editMode && e.key === ']') setBrushRadius((r) => Math.min(100, r + 2));
-      else if (e.key === 'Escape') {
+      else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        setMaskZoom((z) => Math.min(8, Number((z * 1.25).toFixed(2))));
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        setMaskZoom((z) => Math.max(0.5, Number((z / 1.25).toFixed(2))));
+      } else if (e.key === '0') {
+        e.preventDefault();
+        setMaskZoom(1);
+        setMaskPan({ x: 0, y: 0 });
+      } else if (k === 'f') {
+        setFullScreen((v) => !v);
+      } else if (e.key === 'Escape') {
         if (fullScreen) setFullScreen(false);
         else setEditMode(false);
       }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.code === 'Space') {
+        setSpaceDown(false);
+        setIsPanning(false);
+        panStartRef.current = null;
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+    };
   }, [editMode, fullScreen]);
 
   const callSegmentApi = async (autoClean: boolean) => {
@@ -467,55 +516,137 @@ export function AnnotatorV3SignaturePanel({
                 >
                   {beforeAfter ? 'After' : 'Before'}
                 </button>
+                <div className="flex items-center gap-0.5 rounded bg-slate-800/80 px-1 py-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setMaskZoom((z) => Math.max(0.5, Number((z / 1.25).toFixed(2))))}
+                    className="rounded px-1 text-[11px] hover:bg-slate-700"
+                    title="Zoom Out (-)"
+                  >
+                    −
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMaskZoom(1);
+                      setMaskPan({ x: 0, y: 0 });
+                    }}
+                    className="px-1 text-[10px] font-mono text-slate-300 hover:text-white"
+                    title="Reset Zoom & Pan (0)"
+                  >
+                    {Math.round(maskZoom * 100)}%
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMaskZoom((z) => Math.min(8, Number((z * 1.25).toFixed(2))))}
+                    className="rounded px-1 text-[11px] hover:bg-slate-700"
+                    title="Zoom In (+)"
+                  >
+                    +
+                  </button>
+                </div>
+                {fullScreen && (
+                  <span className="text-[10px] text-slate-400">
+                    B:Brush · E:Eraser · [/]:Size · +/-/0:Zoom · Space+Drag:Pan · Ctrl+Z/Y:Undo/Redo · F:FullScreen
+                  </span>
+                )}
                 <button
                   type="button"
                   onClick={() => setFullScreen((v) => !v)}
                   className={`ml-auto rounded px-2 py-0.5 text-[10px] font-medium ${
                     fullScreen ? 'bg-rose-600 text-white hover:bg-rose-500' : 'bg-sky-700 text-white hover:bg-sky-600'
                   }`}
-                  title={fullScreen ? 'Exit Full Screen (Esc)' : 'Expand Mask Editor to Full Screen'}
+                  title={fullScreen ? 'Exit Full Screen (Esc / F)' : 'Expand Mask Editor to Full Screen (F)'}
                 >
                   {fullScreen ? '✕ Exit Full Screen' : '⛶ Full Screen'}
                 </button>
               </div>
               <div
-                className="flex items-center justify-center overflow-hidden rounded border border-slate-700 bg-black"
+                ref={viewportRef}
+                className="relative flex items-center justify-center overflow-hidden rounded border border-slate-700 bg-black select-none"
+                style={{ cursor: spaceDown ? (isPanning ? 'grabbing' : 'grab') : undefined }}
                 onWheel={(e) => {
                   e.preventDefault();
-                  setBrushRadius((r) => Math.max(1, Math.min(100, r + (e.deltaY < 0 ? 2 : -2))));
+                  if (e.ctrlKey || e.metaKey) {
+                    setMaskZoom((z) =>
+                      e.deltaY < 0
+                        ? Math.min(8, Number((z * 1.15).toFixed(2)))
+                        : Math.max(0.5, Number((z / 1.15).toFixed(2)))
+                    );
+                  } else {
+                    setBrushRadius((r) => Math.max(1, Math.min(100, r + (e.deltaY < 0 ? 2 : -2))));
+                  }
+                }}
+                onMouseDown={(e) => {
+                  if (spaceDown || e.button === 1) {
+                    e.preventDefault();
+                    setIsPanning(true);
+                    panStartRef.current = { x: e.clientX, y: e.clientY, panX: maskPan.x, panY: maskPan.y };
+                  }
+                }}
+                onMouseMove={(e) => {
+                  const vp = viewportRef.current;
+                  if (vp) {
+                    const vpRect = vp.getBoundingClientRect();
+                    setCursorPos({ x: e.clientX - vpRect.left, y: e.clientY - vpRect.top, visible: !spaceDown });
+                  }
+                  if (panStartRef.current) {
+                    setMaskPan({
+                      x: panStartRef.current.panX + (e.clientX - panStartRef.current.x),
+                      y: panStartRef.current.panY + (e.clientY - panStartRef.current.y),
+                    });
+                  }
+                }}
+                onMouseUp={() => {
+                  if (panStartRef.current) {
+                    panStartRef.current = null;
+                    setIsPanning(false);
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (panStartRef.current) {
+                    panStartRef.current = null;
+                    setIsPanning(false);
+                  }
+                  setCursorPos((c) => ({ ...c, visible: false }));
                 }}
               >
-                {beforeAfter ? (
-                  <img
-                    src={seg.previews.original_crop_b64}
-                    alt="Before original"
-                    className={`${fullScreen ? 'max-h-[70vh]' : 'max-h-36'} max-w-full w-auto h-auto object-contain bg-white`}
-                  />
-                ) : (
-                  <div className="relative inline-block leading-none">
+                <div
+                  className="inline-block leading-none"
+                  style={{
+                    transform: `translate(${maskPan.x}px, ${maskPan.y}px) scale(${maskZoom})`,
+                    transformOrigin: 'center center',
+                  }}
+                >
+                  {beforeAfter ? (
+                    <img
+                      src={seg.previews.original_crop_b64}
+                      alt="Before original"
+                      className={`${fullScreen ? 'max-h-[70vh]' : 'max-h-36'} max-w-full w-auto h-auto object-contain bg-white pointer-events-none`}
+                    />
+                  ) : (
                     <canvas
                       ref={canvasRef}
-                      style={{ opacity: maskOpacity, cursor: 'none' }}
-                      onMouseEnter={() => setCursorPos((c) => ({ ...c, visible: true }))}
+                      style={{ opacity: maskOpacity, cursor: spaceDown ? (isPanning ? 'grabbing' : 'grab') : 'none' }}
                       onMouseLeave={() => {
                         if (drawingRef.current) {
                           drawingRef.current = false;
                           lastPtRef.current = null;
                           scheduleRecomputeFromCanvas();
                         }
-                        setCursorPos((c) => ({ ...c, visible: false }));
                       }}
                       onMouseDown={(e) => {
+                        if (spaceDown || e.button !== 0) return;
                         drawingRef.current = true;
                         lastPtRef.current = null;
                         paintInterpolated(toCanvasCoords(e));
                       }}
                       onMouseMove={(e) => {
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        setCursorPos({ x: e.clientX - rect.left, y: e.clientY - rect.top, visible: true });
+                        if (spaceDown || panStartRef.current) return;
                         if (drawingRef.current) paintInterpolated(toCanvasCoords(e));
                       }}
                       onMouseUp={() => {
+                        if (!drawingRef.current) return;
                         drawingRef.current = false;
                         lastPtRef.current = null;
                         const c = canvasRef.current;
@@ -528,28 +659,28 @@ export function AnnotatorV3SignaturePanel({
                       }}
                       className={`${fullScreen ? 'max-h-[70vh]' : 'max-h-36'} max-w-full w-auto h-auto block`}
                     />
-                    {cursorPos.visible && (() => {
-                      const c = canvasRef.current;
-                      const rect = c?.getBoundingClientRect();
-                      const scale = c && rect && c.width > 0 ? rect.width / c.width : 1;
-                      const visualR = Math.max(2, brushRadius * scale);
-                      return (
-                        <div
-                          style={{
-                            position: 'absolute',
-                            left: cursorPos.x - visualR,
-                            top: cursorPos.y - visualR,
-                            width: visualR * 2,
-                            height: visualR * 2,
-                            borderRadius: '9999px',
-                            border: `2px solid ${tool === 'brush' ? '#38bdf8' : '#fb7185'}`,
-                            pointerEvents: 'none',
-                          }}
-                        />
-                      );
-                    })()}
-                  </div>
-                )}
+                  )}
+                </div>
+                {cursorPos.visible && !beforeAfter && !spaceDown && (() => {
+                  const c = canvasRef.current;
+                  const rect = c?.getBoundingClientRect();
+                  const scale = c && rect && c.width > 0 ? rect.width / c.width : 1;
+                  const visualR = Math.max(2, brushRadius * scale);
+                  return (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        left: cursorPos.x - visualR,
+                        top: cursorPos.y - visualR,
+                        width: visualR * 2,
+                        height: visualR * 2,
+                        borderRadius: '9999px',
+                        border: `2px solid ${tool === 'brush' ? '#38bdf8' : '#fb7185'}`,
+                        pointerEvents: 'none',
+                      }}
+                    />
+                  );
+                })()}
               </div>
             </div>
           )}
