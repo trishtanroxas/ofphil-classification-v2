@@ -67,9 +67,15 @@ export function AnnotatorV3SignaturePanel({
           rotation_angle: selectedBox.rotation_angle ?? 0,
         }),
       });
-      if (!res.ok) return;
+      if (!res.ok) {
+        const errText = await res.text();
+        setSaveMsg(`Segment failed (${res.status}): ${errText.slice(0, 120)}`);
+        return;
+      }
       const data = await res.json();
       setSeg(data);
+    } catch (err) {
+      setSaveMsg(`Backend unreachable (${String(err)}). Make sure FastAPI is running on ${apiBase}`);
     } finally {
       setLoading(false);
     }

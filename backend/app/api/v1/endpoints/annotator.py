@@ -264,7 +264,7 @@ def get_polygon_crop_preview(payload: CropPreviewPayload):
     import cv2
     from app.services import polygon_crop_utils as pcu
 
-    img_path = svc.resolve_image_path(payload.relative_path)
+    img_path = svc.safe_resolve_under(svc.DOC_DIR, payload.relative_path)
     if not img_path or not img_path.exists():
         raise HTTPException(status_code=404, detail="Image not found.")
     img_bgr = cv2.imread(str(img_path))
@@ -331,7 +331,7 @@ def v3_segment_signature(payload: SegmentSignaturePayload):
     from app.services import polygon_crop_utils as pcu
     from app.services import signature_segmentation_service as sig_svc
 
-    img_path = svc.resolve_image_path(payload.relative_path)
+    img_path = svc.safe_resolve_under(svc.DOC_DIR, payload.relative_path)
     if not img_path or not img_path.exists():
         raise HTTPException(status_code=404, detail="Image not found.")
     img_bgr = cv2.imread(str(img_path))
@@ -358,7 +358,7 @@ def v3_save_signature_mask(payload: SaveSignatureMaskPayload):
     from app.services import polygon_crop_utils as pcu
     from app.services import signature_segmentation_service as sig_svc
 
-    img_path = svc.resolve_image_path(payload.relative_path)
+    img_path = svc.safe_resolve_under(svc.DOC_DIR, payload.relative_path)
     if not img_path or not img_path.exists():
         raise HTTPException(status_code=404, detail="Image not found.")
     img_bgr = cv2.imread(str(img_path))
