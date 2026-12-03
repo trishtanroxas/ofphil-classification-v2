@@ -1649,6 +1649,21 @@ export default function DocumentAnnotatorPage() {
                     <span className="text-[9px] mt-0.5">OCR</span>
                   </button>
                 </div>
+                <PolygonCropPreviewPanel
+                  apiBase={API_BASE}
+                  relativePath={selectedImage?.relative_path || ''}
+                  selectedBox={selectedBox}
+                  allBoxes={boxes}
+                  onUpdateBox={(patch) => {
+                    if (primaryIdx === null) return;
+                    setIsDirty(true);
+                    setBoxes(boxes.map((b, i) => (i === primaryIdx ? { ...b, ...patch } : b)));
+                  }}
+                  onFlagOverlaps={(flaggedIdx) => {
+                    const fset = new Set(flaggedIdx);
+                    setBoxes(boxes.map((b, i) => ({ ...b, overlap_flagged: fset.has(i) })));
+                  }}
+                />
                 <div className="flex flex-wrap gap-1">
                   {['[✓]', '[ ]', '[signature]', '[seal]', '[stamp]', '[thumbmark]', '[logo]'].map((tok) => (
                     <button
