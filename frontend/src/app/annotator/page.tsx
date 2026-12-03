@@ -766,36 +766,15 @@ export default function DocumentAnnotatorPage() {
       const { cx, cy } = getCanvasCoords(e);
 
       if (rotDragRef.current) {
-        const { idx, centerX, centerY } = rotDragRef.current;
-        let deg = (Math.atan2(cx - centerX, -(cy - centerY)) * 180) / Math.PI;
-        if (e.shiftKey) deg = Math.round(deg / 5) * 5;
-        deg = Math.max(-45, Math.min(45, Math.round(deg * 2) / 2));
+        rotDragRef.current = null;
+        setCanvasCursor('default');
         setIsDirty(true);
-        setBoxes((prev) => prev.map((b, i) => (i === idx ? { ...b, rotation_angle: deg } : b)));
         return;
       }
       if (polyCornerDragRef.current) {
-        const { idx, cornerIdx } = polyCornerDragRef.current;
+        polyCornerDragRef.current = null;
+        setCanvasCursor('default');
         setIsDirty(true);
-        setBoxes((prev) =>
-          prev.map((b, i) => {
-            if (i !== idx || !b.polygon_points || b.polygon_points.length !== 4) return b;
-            const nextPoly = b.polygon_points.map((p) => [...p] as [number, number]);
-            nextPoly[cornerIdx] = [Math.round(cx), Math.round(cy)];
-            const xs = nextPoly.map((p) => p[0]);
-            const ys = nextPoly.map((p) => p[1]);
-            const nx = Math.min(...xs);
-            const ny = Math.min(...ys);
-            return {
-              ...b,
-              polygon_points: nextPoly,
-              x: nx,
-              y: ny,
-              w: Math.max(5, Math.max(...xs) - nx),
-              h: Math.max(5, Math.max(...ys) - ny),
-            };
-          })
-        );
         return;
       }
       if (resizeRef.current) {
@@ -874,36 +853,15 @@ export default function DocumentAnnotatorPage() {
         return;
       }
       if (rotDragRef.current) {
-        const { idx, centerX, centerY } = rotDragRef.current;
-        let deg = (Math.atan2(cx - centerX, -(cy - centerY)) * 180) / Math.PI;
-        if (e.shiftKey) deg = Math.round(deg / 5) * 5;
-        deg = Math.max(-45, Math.min(45, Math.round(deg * 2) / 2));
+        rotDragRef.current = null;
+        setCanvasCursor('default');
         setIsDirty(true);
-        setBoxes((prev) => prev.map((b, i) => (i === idx ? { ...b, rotation_angle: deg } : b)));
         return;
       }
       if (polyCornerDragRef.current) {
-        const { idx, cornerIdx } = polyCornerDragRef.current;
+        polyCornerDragRef.current = null;
+        setCanvasCursor('default');
         setIsDirty(true);
-        setBoxes((prev) =>
-          prev.map((b, i) => {
-            if (i !== idx || !b.polygon_points || b.polygon_points.length !== 4) return b;
-            const nextPoly = b.polygon_points.map((p) => [...p] as [number, number]);
-            nextPoly[cornerIdx] = [Math.round(cx), Math.round(cy)];
-            const xs = nextPoly.map((p) => p[0]);
-            const ys = nextPoly.map((p) => p[1]);
-            const nx = Math.min(...xs);
-            const ny = Math.min(...ys);
-            return {
-              ...b,
-              polygon_points: nextPoly,
-              x: nx,
-              y: ny,
-              w: Math.max(5, Math.max(...xs) - nx),
-              h: Math.max(5, Math.max(...ys) - ny),
-            };
-          })
-        );
         return;
       }
       if (resizeRef.current) {
