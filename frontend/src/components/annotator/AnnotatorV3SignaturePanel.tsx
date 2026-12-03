@@ -52,6 +52,7 @@ export function AnnotatorV3SignaturePanel({
   const [showSkeleton, setShowSkeleton] = useState(true);
   const [beforeAfter, setBeforeAfter] = useState(false);
   const [saveMsg, setSaveMsg] = useState('');
+  const [savedInfo, setSavedInfo] = useState<{ exists: boolean; mask_path?: string; csv_path?: string; mask_b64?: string } | null>(null);
   const [cursorPos, setCursorPos] = useState<{ x: number; y: number; visible: boolean }>({
     x: 0,
     y: 0,
@@ -66,7 +67,7 @@ export function AnnotatorV3SignaturePanel({
   const abortRef = useRef<AbortController | null>(null);
   const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Immediately clear stale state & abort outdated requests when switching annotations/documents
+  // Immediately clear stale state, abort outdated requests, and check if a saved mask already exists
   useEffect(() => {
     abortRef.current?.abort();
     if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
@@ -74,9 +75,19 @@ export function AnnotatorV3SignaturePanel({
     setEditMode(false);
     setBeforeAfter(false);
     setSaveMsg('');
+    setSavedInfo(null);
     undoStackRef.current = [];
     redoStackRef.current = [];
-  }, [fileName, boxIndex]);
+    if (!fileName || boxIndex === null) return;
+    fetch(
+      `${apiBase}/annotations/element/saved-mask?element_type=${encodeURIComponent(elementType)}&file_name=${encodeURIComponent(fileName)}&box_index=${boxIndex}`
+    )
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d) setSavedInfo(d);
+      })
+      .catch(() => {});
+  }, [apiBase, elementType, fileName, boxIndex]);
 
   // Keyboard shortcuts: B = Brush, E = Eraser, [ / ] = brush size, Ctrl+Z / Ctrl+Y, Escape
   useEffect(() => {
@@ -275,7 +286,19 @@ export function AnnotatorV3SignaturePanel({
           verification_status: 'VERIFIED',
         }),
       });
-      if (res.ok) setSaveMsg('Verified edited mask & stroke features saved!');
+      if (res.ok) {
+        const data = await res.json();
+        setSaveMsg('Verified edited mask & stroke features saved!');
+        setSavedInfo({
+          exists: true,
+          mask_path: data?.record?.mask_path,
+          csv_path:
+            elementType === 'signature'
+              ? 'data/interim/document_processing/signature_masks/signature_stroke_features.csv'
+              : `data/interim/document_processing/${elementType}_masks/${elementType}_features.csv`,
+          mask_b64: maskB64,
+        });
+      }
     } catch (err) {
       setSaveMsg(`Save failed: ${String(err)}`);
     }
@@ -532,6 +555,32 @@ export function AnnotatorV3SignaturePanel({
         </>
       )}
       {saveMsg && <div className="text-[11px] text-amber-300">{saveMsg}</div>}
+      {savedInfo?.exists && (
+        <div className="rounded border border-emerald-700/60 bg-emerald-950/40 p-2 text-[10px] text-emerald-200 space-y-1">
+          <div className="flex items-center justify-between">
+            <span className="font-semibold text-emerald-300">✓ SAVED MASK ON DISK</span>
+            {elementType === 'signature' && (
+              <a
+                href={`${apiBase}/annotator/v3/export_features`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sky-300 underline hover:text-sky-200"
+              >
+                Download CSV
+              </a>
+            )}
+          </div>
+          {savedInfo.mask_b64 && !seg && (
+            <img src={savedInfo.mask_b64} alt="Saved mask" className="max-h-16 w-full object-contain bg-black rounded" />
+          )}
+          <div className="truncate font-mono text-slate-300" title={savedInfo.mask_path}>
+            Mask: {savedInfo.mask_path}
+          </div>
+          <div className="truncate font-mono text-slate-300" title={savedInfo.csv_path}>
+            CSV: {savedInfo.csv_path}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

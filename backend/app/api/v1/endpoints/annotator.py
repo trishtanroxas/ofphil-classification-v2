@@ -464,6 +464,35 @@ def api_element_save_mask(payload: ElementSaveMaskPayload):
     return {"status": "ok", "record": rec}
 
 
+@annotations_router.get("/element/saved-mask")
+def api_element_get_saved_mask(
+    element_type: str = Query(default="signature"),
+    file_name: str = Query(...),
+    box_index: int = Query(default=0),
+):
+    """Return previously saved mask PNG + CSV/JSON paths if this element was already saved."""
+    import cv2
+    from app.services import element_segmentation_service as elem_svc
+    from app.services import signature_segmentation_service as sig_svc
+
+    et = element_type.lower().strip()
+    out_dir = elem_svc.ELEMENT_DIRS.get(et)
+    if out_dir is None:
+        return {"exists": False}
+    stem = Path(file_name).stem
+    mask_path = out_dir / (f"{stem}_sig{box_index:02d}_mask.png" if et == "signature" else f"{stem}_{et}{box_index:02d}_mask.png")
+    csv_path = sig_svc.FEATURES_CSV if et == "signature" else (out_dir / f"{et}_features.csv")
+    if not mask_path.exists():
+        return {"exists": False, "csv_path": str(csv_path.relative_to(sig_svc.ROOT))}
+    mask_u8 = cv2.imread(str(mask_path), cv2.IMREAD_GRAYSCALE)
+    return {
+        "exists": True,
+        "mask_path": str(mask_path.relative_to(sig_svc.ROOT)),
+        "csv_path": str(csv_path.relative_to(sig_svc.ROOT)),
+        "mask_b64": sig_svc._encode_png_b64(mask_u8) if mask_u8 is not None else "",
+    }
+
+
 @annotations_router.post("/signature/recompute-from-mask")
 def api_signature_recompute_from_mask(payload: RecomputeMaskPayload):
     """Recompute all previews (mask, overlay, isolated, skeleton), features, and quality from edited mask."""
