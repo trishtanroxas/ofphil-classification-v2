@@ -348,10 +348,15 @@ export function AnnotatorV3SignaturePanel({
               {syncing ? ' · syncing…' : ''}
             </span>
             <span className="text-slate-300">
-              Rem. Printed: {(seg.printed_text_contamination_ratio * 100).toFixed(0)}% | Overlap:{' '}
+              Removed Printed: {((seg.printed_text_removed_ratio ?? 0) * 100).toFixed(0)}% | Overlap:{' '}
               {(seg.ambiguous_overlap_ratio * 100).toFixed(0)}%
             </span>
           </div>
+          {(seg.printed_text_removed_ratio ?? 0) < 0.02 && seg.printed_text_contamination_ratio > 0.05 && (
+            <div className="rounded border border-amber-600/60 bg-amber-950/50 px-2 py-1 text-[11px] text-amber-300">
+              Warning: Auto Clean could not separate all printed text automatically. Use the circular Eraser (E) to clean remaining text.
+            </div>
+          )}
 
           {editMode && (
             <div className="space-y-1.5 rounded border border-emerald-700/50 bg-slate-950/80 p-2">

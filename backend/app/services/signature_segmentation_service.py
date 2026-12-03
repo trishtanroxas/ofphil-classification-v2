@@ -100,7 +100,16 @@ def _detect_printed_and_overlap(
 
     printed_prior = cv2.bitwise_or(known_printed_region, bottom_band)
 
-    num_lbl, labels, stats, _ = cv2.connectedComponentsWithStats(fg_u8, connectivity=8)
+    # Pixel-level overlap-aware subtraction inside known printed_boxes / dense bottom printed band:
+    # Achromatic pixels inside known_printed_region are printed text, UNLESS they are colored pen ink.
+    achromatic_fg = cv2.bitwise_and(fg_u8, cv2.bitwise_not(colored_ink_u8))
+    if np.count_nonzero(known_printed_region) > 0:
+        printed_in_known = cv2.bitwise_and(achromatic_fg, known_printed_region)
+        printed_mask = cv2.bitwise_or(printed_mask, printed_in_known)
+
+    # Also detect aligned printed-text glyph components outside known_printed_region
+    remaining_fg = cv2.bitwise_and(fg_u8, cv2.bitwise_not(printed_mask))
+    num_lbl, labels, stats, _ = cv2.connectedComponentsWithStats(remaining_fg, connectivity=8)
     printed_candidates = []
     for i in range(1, num_lbl):
         area = int(stats[i, cv2.CC_STAT_AREA])
@@ -113,14 +122,10 @@ def _detect_printed_and_overlap(
         colored_frac = float(np.count_nonzero(colored_ink_u8[comp])) / float(max(1, area))
         prior_frac = float(np.count_nonzero(printed_prior[comp])) / float(max(1, area))
 
-        # Case A: Component is achromatic and mostly inside a known printed-text region or dense printed band
-        if colored_frac < 0.20 and prior_frac >= 0.65 and ch <= int(0.42 * h):
+        if colored_frac < 0.20 and prior_frac >= 0.55 and ch <= int(0.45 * h):
             printed_mask[comp] = 255
-        # Case B: Compact achromatic glyph candidate for baseline alignment
         elif colored_frac < 0.15 and 8 <= ch <= max(36, int(0.38 * h)) and cw <= max(44, int(0.28 * w)):
             printed_candidates.append((i, cy, ch))
-        else:
-            sig_mask[comp] = 255
 
     used_printed = set()
     for (i, cy_i, ch_i) in printed_candidates:
@@ -132,11 +137,11 @@ def _detect_printed_and_overlap(
             used_printed.update(aligned)
 
     for (i, _, _) in printed_candidates:
-        comp = (labels == i)
         if i in used_printed:
-            printed_mask[comp] = 255
-        else:
-            sig_mask[comp] = 255
+            printed_mask[labels == i] = 255
+
+    # Final cleaned signature mask = fg_u8 AND NOT printed_mask (preserves all colored/non-printed strokes!)
+    sig_mask = cv2.bitwise_and(fg_u8, cv2.bitwise_not(printed_mask))
 
     # Ambiguous overlap: signature pixels within 3px of printed_mask OR inside known_printed_region
     if np.count_nonzero(sig_mask) > 0:

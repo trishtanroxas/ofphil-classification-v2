@@ -627,6 +627,30 @@ export default function DocumentAnnotatorPage() {
       return null;
     };
 
+    const rotDragRef = useRef<{ idx: number; centerX: number; centerY: number } | null>(null);
+    const polyCornerDragRef = useRef<{ idx: number; cornerIdx: number } | null>(null);
+
+    const hitTestRotateHandle = (b: BoxItem, cx: number, cy: number): boolean => {
+      if (Array.isArray(b.polygon_points) && b.polygon_points.length === 4) return false;
+      const rad = ((b.rotation_angle ?? 0) * Math.PI) / 180;
+      const centerX = b.x + b.w / 2;
+      const centerY = b.y + b.h / 2;
+      const rotHx = centerX + Math.sin(rad) * (b.h / 2 + 22 / zoom);
+      const rotHy = centerY - Math.cos(rad) * (b.h / 2 + 22 / zoom);
+      const tol = 12 / zoom;
+      return Math.hypot(cx - rotHx, cy - rotHy) <= tol;
+    };
+
+    const hitTestPolyCorner = (b: BoxItem, cx: number, cy: number): number => {
+      if (!Array.isArray(b.polygon_points) || b.polygon_points.length !== 4) return -1;
+      const tol = 12 / zoom;
+      for (let i = 0; i < 4; i++) {
+        const [px, py] = b.polygon_points[i];
+        if (Math.hypot(cx - px, cy - py) <= tol) return i;
+      }
+      return -1;
+    };
+
     const getCanvasCoords = (e: React.MouseEvent<HTMLCanvasElement>) => {
       const rect = e.currentTarget.getBoundingClientRect();
       const scaleX = e.currentTarget.width / (rect.width || 1);
@@ -661,11 +685,36 @@ export default function DocumentAnnotatorPage() {
       }
       const { cx, cy } = getCanvasCoords(e);
 
-      // 1. Allow resizing the selected box from its 8 handles in any mode
+      // 1. Direct rotation handle, 4-pt polygon corner drag (or Shift + corner drag), or 8-handle resize
       if (primaryIdx !== null && boxes[primaryIdx]) {
-        const hDir = hitTestHandle(boxes[primaryIdx], cx, cy);
+        const selB = boxes[primaryIdx];
+        if (hitTestRotateHandle(selB, cx, cy)) {
+          rotDragRef.current = { idx: primaryIdx, centerX: selB.x + selB.w / 2, centerY: selB.y + selB.h / 2 };
+          setCanvasCursor('grabbing');
+          return;
+        }
+        const polyIdx = hitTestPolyCorner(selB, cx, cy);
+        if (polyIdx >= 0) {
+          polyCornerDragRef.current = { idx: primaryIdx, cornerIdx: polyIdx };
+          setCanvasCursor('crosshair');
+          return;
+        }
+        const hDir = hitTestHandle(selB, cx, cy);
         if (hDir) {
-          resizeRef.current = { idx: primaryIdx, dir: hDir, orig: { ...boxes[primaryIdx] }, startX: cx, startY: cy };
+          const cornerMap: Record<string, number> = { nw: 0, ne: 1, se: 2, sw: 3 };
+          if (e.shiftKey && hDir in cornerMap) {
+            const initPoly: [number, number][] = [
+              [selB.x, selB.y],
+              [selB.x + selB.w, selB.y],
+              [selB.x + selB.w, selB.y + selB.h],
+              [selB.x, selB.y + selB.h],
+            ];
+            setBoxes((prev) => prev.map((b, i) => (i === primaryIdx ? { ...b, polygon_points: initPoly, rotation_angle: 0 } : b)));
+            polyCornerDragRef.current = { idx: primaryIdx, cornerIdx: cornerMap[hDir] };
+            setCanvasCursor('crosshair');
+            return;
+          }
+          resizeRef.current = { idx: primaryIdx, dir: hDir, orig: { ...selB }, startX: cx, startY: cy };
           return;
         }
       }
@@ -716,6 +765,39 @@ export default function DocumentAnnotatorPage() {
       }
       const { cx, cy } = getCanvasCoords(e);
 
+      if (rotDragRef.current) {
+        const { idx, centerX, centerY } = rotDragRef.current;
+        let deg = (Math.atan2(cx - centerX, -(cy - centerY)) * 180) / Math.PI;
+        if (e.shiftKey) deg = Math.round(deg / 5) * 5;
+        deg = Math.max(-45, Math.min(45, Math.round(deg * 2) / 2));
+        setIsDirty(true);
+        setBoxes((prev) => prev.map((b, i) => (i === idx ? { ...b, rotation_angle: deg } : b)));
+        return;
+      }
+      if (polyCornerDragRef.current) {
+        const { idx, cornerIdx } = polyCornerDragRef.current;
+        setIsDirty(true);
+        setBoxes((prev) =>
+          prev.map((b, i) => {
+            if (i !== idx || !b.polygon_points || b.polygon_points.length !== 4) return b;
+            const nextPoly = b.polygon_points.map((p) => [...p] as [number, number]);
+            nextPoly[cornerIdx] = [Math.round(cx), Math.round(cy)];
+            const xs = nextPoly.map((p) => p[0]);
+            const ys = nextPoly.map((p) => p[1]);
+            const nx = Math.min(...xs);
+            const ny = Math.min(...ys);
+            return {
+              ...b,
+              polygon_points: nextPoly,
+              x: nx,
+              y: ny,
+              w: Math.max(5, Math.max(...xs) - nx),
+              h: Math.max(5, Math.max(...ys) - ny),
+            };
+          })
+        );
+        return;
+      }
       if (resizeRef.current) {
         const { idx, dir, orig, startX, startY } = resizeRef.current;
         const dx = Math.round(cx - startX);
@@ -791,8 +873,43 @@ export default function DocumentAnnotatorPage() {
         panStartRef.current = null;
         return;
       }
+      if (rotDragRef.current) {
+        const { idx, centerX, centerY } = rotDragRef.current;
+        let deg = (Math.atan2(cx - centerX, -(cy - centerY)) * 180) / Math.PI;
+        if (e.shiftKey) deg = Math.round(deg / 5) * 5;
+        deg = Math.max(-45, Math.min(45, Math.round(deg * 2) / 2));
+        setIsDirty(true);
+        setBoxes((prev) => prev.map((b, i) => (i === idx ? { ...b, rotation_angle: deg } : b)));
+        return;
+      }
+      if (polyCornerDragRef.current) {
+        const { idx, cornerIdx } = polyCornerDragRef.current;
+        setIsDirty(true);
+        setBoxes((prev) =>
+          prev.map((b, i) => {
+            if (i !== idx || !b.polygon_points || b.polygon_points.length !== 4) return b;
+            const nextPoly = b.polygon_points.map((p) => [...p] as [number, number]);
+            nextPoly[cornerIdx] = [Math.round(cx), Math.round(cy)];
+            const xs = nextPoly.map((p) => p[0]);
+            const ys = nextPoly.map((p) => p[1]);
+            const nx = Math.min(...xs);
+            const ny = Math.min(...ys);
+            return {
+              ...b,
+              polygon_points: nextPoly,
+              x: nx,
+              y: ny,
+              w: Math.max(5, Math.max(...xs) - nx),
+              h: Math.max(5, Math.max(...ys) - ny),
+            };
+          })
+        );
+        return;
+      }
       if (resizeRef.current) {
         const { orig } = resizeRef.current;
+        rotDragRef.current = null;
+        polyCornerDragRef.current = null;
         resizeRef.current = null;
         setHistory((h) => [...h.slice(-(MAX_HISTORY - 1)), boxes.map((b, i) => (i === primaryIdx ? orig : b))]);
         setRedoStack([]);

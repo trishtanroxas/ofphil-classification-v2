@@ -37,6 +37,19 @@ export function PolygonCropPreviewPanel({
   const [loading, setLoading] = useState(false);
   const [overlapCount, setOverlapCount] = useState<number | null>(null);
 
+  // Keyboard shortcuts: R = Rotate, P = 4-Pt Polygon (disabled while typing in inputs)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (k === 'r') setShapeMode('rotated');
+      else if (k === 'p') setShapeMode('polygon');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   useEffect(() => {
     if (!selectedBox || !relativePath) {
       setPreviewSrc('');
