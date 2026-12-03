@@ -14,7 +14,10 @@ from typing import Any, Dict, List, Optional, Tuple
 import cv2
 import numpy as np
 
-ROOT = next(p for p in Path(__file__).resolve().parents if (p / "data").is_dir() and (p / "models").is_dir())
+ROOT = next(
+    (p for p in Path(__file__).resolve().parents if (p / "data").is_dir() and (p / "backend").is_dir()),
+    Path(__file__).resolve().parents[3],
+)
 MASK_OUT_DIR = ROOT / "data/interim/document_processing/element_masks/signature"
 FEATURES_CSV = MASK_OUT_DIR / "signature_stroke_features.csv"
 FEATURES_JSON = MASK_OUT_DIR / "signature_stroke_features.json"
