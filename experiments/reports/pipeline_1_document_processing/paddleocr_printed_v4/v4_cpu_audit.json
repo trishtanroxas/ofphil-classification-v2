@@ -1,0 +1,8 @@
+{
+  "total_crops": 9885,
+  "lines_gt_70_chars_truncated_at_T80": 155,
+  "pct_truncated_at_T80": 1.57,
+  "max_text_len": 251,
+  "p95_text_len": 55,
+  "val_loss_47_root_cause": "In eval(), CTCHead.forward() applies softmax; passing post-softmax probs into nn.CTCLoss applies log_softmax twice, inflating val_loss to ~47.09. Fixed in V4 via forward_raw_ctc_logits() (pre-softmax fc output)."
+}

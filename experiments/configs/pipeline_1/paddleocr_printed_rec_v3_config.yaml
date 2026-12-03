@@ -9,7 +9,7 @@ input_shape:
 - 640
 batch_size: 8
 head_lr: 1.0e-05
-max_epochs: 20
+max_epochs: 50
 early_stopping_patience: 5
 bn_locked_eval: true
 seed: 42

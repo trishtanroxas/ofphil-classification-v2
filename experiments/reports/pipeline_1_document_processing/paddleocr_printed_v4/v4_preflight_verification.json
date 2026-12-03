@@ -1,0 +1,20 @@
+{
+  "check1_raw_logits_consistent": true,
+  "check2_raw_vs_orig_decode_identical": true,
+  "check3_v3_best_corrected_val_loss": 0.7489,
+  "check3_v3_best_val_cer": 0.2247,
+  "check3_v3_best_val_char_acc": 0.7753,
+  "check4_ctc_infeasible_train_rows": 0,
+  "check5_max_batchnorm_drift_all_layers": 0.0,
+  "check6_blocks6_weight_l2_diff": 0.0,
+  "check6_frozen_backbone_weight_l2_diff": 0.0,
+  "check6_head_weight_l2_diff": 0.00293898,
+  "check7_differential_lr": {
+    "head": 1e-05,
+    "blocks6": 2e-06
+  },
+  "check8_smoke_train_loss": 1.4373,
+  "check8_peak_vram_mb": 805.7,
+  "check9_leakage_status": "PASS",
+  "ALL_CHECKS_PASS": false
+}

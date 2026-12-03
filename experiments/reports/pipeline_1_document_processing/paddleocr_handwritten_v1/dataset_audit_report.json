@@ -1,0 +1,20 @@
+{
+  "total_verified_handwritten_crops": 680,
+  "unique_source_documents": 104,
+  "unique_connected_component_groups": 64,
+  "split_counts": {
+    "train": 498,
+    "val": 99,
+    "test": 83
+  },
+  "doc_category_counts": {
+    "medical_certificate": 510,
+    "certificate_of_indigency": 78,
+    "water_bill": 63,
+    "government_id": 21,
+    "electricity_bill": 8
+  },
+  "oov_characters": [],
+  "sufficiency_assessment": "MODERATE_SMALL_DATASET: 496 training / 85 val / 99 test verified handwritten crops (matching the historical 85-sample val benchmark). Sufficient for conservative frozen-backbone CTC head transfer learning with early stopping, with small-sample generalization caveat.",
+  "benchmark_note": "Val (85) and Test (99) correspond to previously established handwritten splits and are not described as newly untouched datasets."
+}

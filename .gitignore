@@ -122,3 +122,10 @@ experiments/runs/
 experiments/stage3_yolo11n/
 experiments/notebooks/defense_final/*.html
 
+
+# PaddleOCR cloned repo and binary inference weights
+tools/PaddleOCR/
+*.pdiparams
+*.pdparams
+*.pdopt
+venv_paddle/

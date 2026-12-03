@@ -1,0 +1,32 @@
+# Pipeline 1 Stage 2 — PaddleOCR Printed Text V4 Configuration (Controlled Performance Boost)
+model: en_PP-OCRv5_mobile_rec (PPLCNetV3 + SVTR + CTCHead)
+initialization: experiments/checkpoints/pipeline_1/paddleocr_printed/finetuned_v3/best_model.pdparams
+dictionary: tools/PaddleOCR/ppocr/utils/dict/ppocrv5_en_dict.txt
+dataset_dir: data/processed/pipeline_1_paddleocr_printed
+input_shape: [3, 48, 640]
+
+training:
+  max_epochs: 30
+  early_stopping_patience: 7
+  min_cer_improvement: 0.0005
+  batch_size: 8
+  head_learning_rate: 0.00001
+  unfrozen_backbone_block: blocks6
+  backbone_learning_rate: 0.000002
+  optimizer: AdamW
+  weight_decay: 0.0001
+  scheduler: LinearWarmup(2ep) + CosineAnnealingDecay
+  loss: CTCLoss (consistent raw pre-softmax logits for both train and val)
+  grad_clip_global_norm: 5.0
+  lock_all_batchnorm_eval: true
+  full_train_coverage_per_epoch: true
+  seed: 42
+  checkpoint_selection: lowest_val_cer
+  environment: venv_paddle
+  hardware: NVIDIA RTX 3050 Laptop 4GB VRAM
+
+outputs:
+  checkpoint_dir: experiments/checkpoints/pipeline_1/paddleocr_printed/finetuned_v4
+  inference_dir: experiments/checkpoints/pipeline_1/paddleocr_printed/inference_model_v4
+  report_dir: experiments/reports/pipeline_1_document_processing/paddleocr_printed_v4
+  figures_dir: experiments/reports/pipeline_1_document_processing/paddleocr_printed_v4/figures

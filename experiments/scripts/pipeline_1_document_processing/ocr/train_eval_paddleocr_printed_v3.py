@@ -69,12 +69,19 @@ def main() -> None:
     tr_mask = [0 < len(v2.encode_label(v2.norm_raw(t), c2i, 70)) <= 70 for t in df_tr["text"]]
     df_tr = df_tr[tr_mask].reset_index(drop=True)
 
-    # Initialize from original official pretrained weights (never V2)
+    # Resume from saved best_model.pdparams (Epoch 9) if present; otherwise load official pretrained
     model = v2.build_ppocrv5_en_model(len(chars))
-    state = paddle.load(str(v2.PRETRAINED_PATH))
-    m_state = model.state_dict()
-    matched = {k: v for k, v in state.items() if k in m_state and list(v.shape) == list(m_state[k].shape)}
-    model.set_state_dict(matched)
+    resume_ckpt = CKPT_DIR / "best_model.pdparams"
+    start_epoch = 1
+    if resume_ckpt.exists():
+        model.set_state_dict(paddle.load(str(resume_ckpt)))
+        start_epoch = 10
+        print(f"Resumed from {resume_ckpt.name} -> starting at Epoch {start_epoch:02d}/{50}", flush=True)
+    else:
+        state = paddle.load(str(v2.PRETRAINED_PATH))
+        m_state = model.state_dict()
+        matched = {k: v for k, v in state.items() if k in m_state and list(v.shape) == list(m_state[k].shape)}
+        model.set_state_dict(matched)
 
     # Freeze PPLCNetV3 backbone & lock BatchNorm stats
     for p in model.backbone.parameters():
@@ -83,7 +90,7 @@ def main() -> None:
     set_frozen_bn_eval(model)
 
     batch_size = 8
-    max_epochs = 20
+    max_epochs = 50
     patience = 5
     lr = 1e-5
 
@@ -133,7 +140,7 @@ def main() -> None:
     no_improve = 0
     best_epoch = 0
 
-    for ep in range(1, max_epochs + 1):
+    for ep in range(start_epoch, max_epochs + 1):
         model.train()
         set_frozen_bn_eval(model)
         order = list(range(len(tr_paths)))
@@ -179,6 +186,7 @@ def main() -> None:
             "val_exact_match": val_m["exact_match_acc"],
         }
         history.append(rec)
+        pd.DataFrame(history).to_csv(REPORT_DIR / "training_history_v3.csv", index=False)
         print(
             f"Epoch {ep:02d}/{max_epochs} [DONE] | train_loss={rec['train_loss']:.4f} | val_loss={rec['val_loss']:.4f} | cer={rec['val_cer']:.4f} | wer={rec['val_wer']:.4f} | char_acc={rec['val_char_acc']*100:.2f}%",
             flush=True,

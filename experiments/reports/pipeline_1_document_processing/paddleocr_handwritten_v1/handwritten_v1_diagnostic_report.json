@@ -1,0 +1,13 @@
+{
+  "mode": "CPU_ONLY",
+  "pretrained_weights_exist": true,
+  "dictionary_classes": 438,
+  "ctc_blank_index": 0,
+  "dataset_splits": {
+    "train": 498,
+    "val": 99,
+    "test": 83
+  },
+  "leakage_status": "PASS",
+  "all_crops_exist": true
+}

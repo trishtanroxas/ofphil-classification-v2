@@ -1,0 +1,43 @@
+# Pipeline 1 Stage 2 — PaddleOCR Handwritten Recognition V1 Configuration
+model: en_PP-OCRv5_mobile_rec (PPLCNetV3 + SVTR + CTCHead)
+initialization: experiments/checkpoints/pipeline_1/paddleocr_printed/pretrained/en_PP-OCRv5_mobile_rec_pretrained.pdparams
+dictionary: tools/PaddleOCR/ppocr/utils/dict/ppocrv5_en_dict.txt
+dataset_dir: data/processed/pipeline_1_paddleocr_handwritten_v1
+input_shape: [3, 48, 640]
+
+training:
+  max_epochs: 50
+  early_stopping_patience: 10
+  min_cer_improvement: 0.0005
+  batch_size: 8
+  fallback_batch_size: 4
+  head_learning_rate: 0.00001
+  optimizer: AdamW
+  weight_decay: 0.0001
+  scheduler: LinearWarmup + CosineAnnealingDecay
+  loss: CTCLoss
+  grad_clip_global_norm: 5.0
+  freeze_backbone: true
+  lock_backbone_batchnorm_eval: true
+  seed: 42
+  checkpoint_selection: lowest_val_cer
+  environment: venv_paddle
+  hardware: NVIDIA RTX 3050 Laptop 4GB VRAM
+
+augmentation:
+  mild_rotation_deg: [-2.0, 2.0]
+  brightness_range: [0.85, 1.15]
+  contrast_range: [0.85, 1.20]
+  mild_gaussian_blur: true
+  jpeg_compression_quality: [55, 85]
+  mild_perspective: true
+  background_illumination_variation: true
+  mild_ink_intensity_variation: true
+  horizontal_flip: false
+  vertical_flip: false
+
+outputs:
+  checkpoint_dir: experiments/checkpoints/pipeline_1/paddleocr_handwritten_v1
+  inference_dir: experiments/checkpoints/pipeline_1/paddleocr_handwritten_v1/inference_model
+  report_dir: experiments/reports/pipeline_1_document_processing/paddleocr_handwritten_v1
+  figures_dir: experiments/reports/pipeline_1_document_processing/paddleocr_handwritten_v1/figures

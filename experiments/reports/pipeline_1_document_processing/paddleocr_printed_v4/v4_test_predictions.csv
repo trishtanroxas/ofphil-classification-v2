@@ -1,0 +1,1482 @@
+crop_rel_path,file_name,doc_category,authenticity,text,v4_pred,v4_latency_ms
+crops/test/test_00000.png,med_f_053.png,medical_certificate,SYNTHETIC,BAYVIEW EYE CARE,BAYVIEW EYE CARE,43.58
+crops/test/test_00001.png,med_f_053.png,medical_certificate,SYNTHETIC,PATIENT MEDICAL RECORD,PATIENT MEDICAL RECORD,43.58
+crops/test/test_00002.png,med_f_053.png,medical_certificate,SYNTHETIC,Cataract Extraction with IOL Implantation (OD/OS); Medical Treatment; Further Evaluation / Clearance; Others:,Chtra t tn 010,43.58
+crops/test/test_00003.png,philid_f_010.png,other_supporting_doc,SYNTHETIC,PSN-1234-5678-9012-3456,PSN-1234-5678-9012-3456,43.58
+crops/test/test_00004.png,philid_f_010.png,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,43.58
+crops/test/test_00005.png,philid_f_010.png,other_supporting_doc,SYNTHETIC,JHARENZ,JHARENZ,43.58
+crops/test/test_00006.png,philid_f_010.png,other_supporting_doc,SYNTHETIC,SANTOS,SANTOS,43.58
+crops/test/test_00007.png,philid_f_010.png,other_supporting_doc,SYNTHETIC,"MAY 09, 2004","MAY 09, 2004",43.58
+crops/test/test_00008.png,philid_f_010.png,other_supporting_doc,SYNTHETIC,QUEZON citY,QUEZON CITY,43.58
+crops/test/test_00009.png,philid_f_010.png,other_supporting_doc,SYNTHETIC,"123 P. TUAZON BLVD , CUBAO_ QUEZON CITY METRO MANILA","123P. TUAZON BLVD., CUBAO, QUEZON CITY,",43.58
+crops/test/test_00010.png,philid_f_010.png,other_supporting_doc,SYNTHETIC,MALE,MALE,43.58
+crops/test/test_00011.png,philid_f_010.png,other_supporting_doc,SYNTHETIC,"NawTg F agkakalad FEB 01, 2020","FEB 01,2020",43.58
+crops/test/test_00012.png,philid_f_023.png,other_supporting_doc,SYNTHETIC,RS-7843-5629-0196,RS-7843-5629-0196,43.58
+crops/test/test_00013.png,philid_f_023.png,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,43.58
+crops/test/test_00014.png,philid_f_023.png,other_supporting_doc,SYNTHETIC,MA. ISABEL,MA. ISABEL,43.58
+crops/test/test_00015.png,philid_f_023.png,other_supporting_doc,SYNTHETIC,SANTOS,SANTOS,43.58
+crops/test/test_00016.png,philid_f_023.png,other_supporting_doc,SYNTHETIC,"AUGUST 14, 1996","AUGUST 14, 1996",44.1
+crops/test/test_00017.png,philid_f_023.png,other_supporting_doc,SYNTHETIC,FEMALE,FEMALE,44.1
+crops/test/test_00018.png,philid_f_023.png,other_supporting_doc,SYNTHETIC,"DUMAGUETE CITY, NEGROS ORIENTAL","DUMAGUETE CITY, NEGROS ORIENTAL",44.1
+crops/test/test_00019.png,philid_f_023.png,other_supporting_doc,SYNTHETIC,RS-7843-5629-0196,RS-7843-5629-0196,44.1
+crops/test/test_00020.png,philid_f_024.png,other_supporting_doc,SYNTHETIC,RSID-4827-1063-5591,RSID-4827-1063-5591,44.1
+crops/test/test_00021.png,philid_f_024.png,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,44.1
+crops/test/test_00022.png,philid_f_024.png,other_supporting_doc,SYNTHETIC,MARVIN,MARVIN,44.1
+crops/test/test_00023.png,philid_f_024.png,other_supporting_doc,SYNTHETIC,SANTOS,SANTOS,44.1
+crops/test/test_00024.png,philid_f_024.png,other_supporting_doc,SYNTHETIC,"Do AUGUST 14, 1982","AUGUST 14, 1982",44.1
+crops/test/test_00025.png,philid_f_024.png,other_supporting_doc,SYNTHETIC,"LUCENA CITY, QUEZON","LUCENA CITY, QUEZON",44.1
+crops/test/test_00026.png,philid_f_024.png,other_supporting_doc,SYNTHETIC,"BLK 5, LOT 12, RIZAL ST , IBABANG ILOG, LUCENA CITY","BLK A NG TL 12, RIZAEL SAT CITY A A CITY",44.1
+crops/test/test_00027.png,philid_f_024.png,other_supporting_doc,SYNTHETIC,RSID-4827-1063-5591,RSID-4827-1063-5591,44.1
+crops/test/test_00028.png,philid_f_037.png,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,44.1
+crops/test/test_00029.png,philid_f_037.png,other_supporting_doc,SYNTHETIC,PHL-4827-3096-7715,PHL-4827-3096-7715,44.1
+crops/test/test_00030.png,philid_f_037.png,other_supporting_doc,SYNTHETIC,ANDREA MAE,ANDREA MAE,44.1
+crops/test/test_00031.png,philid_f_037.png,other_supporting_doc,SYNTHETIC,FERNANDEZ,FERNANDEZ,44.1
+crops/test/test_00032.png,philid_f_037.png,other_supporting_doc,SYNTHETIC,"JULY 14, 1998","JULY 14, 1998",51.48
+crops/test/test_00033.png,philid_f_037.png,other_supporting_doc,SYNTHETIC,"BLK 5 LOT 12 SAMPAGUITA BRGY. SAN ISIDRO, ANTIPOLO CITY, RIZAL ST""",BLZG. SAT 1I DAMPANUIPAST IT TA A A ITTY,51.48
+crops/test/test_00034.png,philid_f_037.png,other_supporting_doc,SYNTHETIC,PHL-4827-3096-7715,PHL-4827-3096-7715,51.48
+crops/test/test_00035.png,philid_f_037.png,other_supporting_doc,SYNTHETIC,"MAY 10, 2024","MAY 10, 2024",51.48
+crops/test/test_00036.png,philid_f_037.png,other_supporting_doc,SYNTHETIC,"LUCENA CITY, QUEZON","LUCENA CITY, QUEZON",51.48
+crops/test/test_00037.png,philid_f_039.png,other_supporting_doc,SYNTHETIC,RS-4827-9615-3098,RS-4827-9615-3098,51.48
+crops/test/test_00038.png,philid_f_039.png,other_supporting_doc,SYNTHETIC,DE LA CRUZ,DE LA CRUZ,51.48
+crops/test/test_00039.png,philid_f_039.png,other_supporting_doc,SYNTHETIC,MA: ANGELICA,MA. ANGELICA,51.48
+crops/test/test_00040.png,philid_f_039.png,other_supporting_doc,SYNTHETIC,RAMOS,RAMOS,51.48
+crops/test/test_00041.png,philid_f_039.png,other_supporting_doc,SYNTHETIC,"AUGUST 24,1996","AUGUST 24, 1996",51.48
+crops/test/test_00042.png,philid_f_039.png,other_supporting_doc,SYNTHETIC,"LIPA CITY, BATANGAS","LIPA CITY, BATANGAS",51.48
+crops/test/test_00043.png,philid_f_039.png,other_supporting_doc,SYNTHETIC,RS-4827-9615-3098,RS-4827-9615-3098,51.48
+crops/test/test_00044.png,philid_f_044.png,other_supporting_doc,SYNTHETIC,PHL-9274-6153-4087,PHL-9274-6153-4087,51.48
+crops/test/test_00045.png,philid_f_044.png,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,51.48
+crops/test/test_00046.png,philid_f_044.png,other_supporting_doc,SYNTHETIC,MA. ISABEL,MA. ISABEL,51.48
+crops/test/test_00047.png,philid_f_044.png,other_supporting_doc,SYNTHETIC,SANTOS,SANTOS,51.48
+crops/test/test_00048.png,philid_f_044.png,other_supporting_doc,SYNTHETIC,"JULY 14, 1996","JULY 14, 1996",51.03
+crops/test/test_00049.png,philid_f_044.png,other_supporting_doc,SYNTHETIC,"BRGY SAN ROQUE, PILAR_ BATAAN","RGY. SAN ROQUE, PILARBA IA",51.03
+crops/test/test_00050.png,philid_f_044.png,other_supporting_doc,SYNTHETIC,"OLONGAPO CITY, ZAMBALES","OLONGAPO CITY, ZAMBALES",51.03
+crops/test/test_00051.png,philid_f_044.png,other_supporting_doc,SYNTHETIC,PHL-9274-6153-4087,PHL-9274-6153-4087,51.03
+crops/test/test_00052.png,philid_f_054.png,other_supporting_doc,SYNTHETIC,PRI-7843-2209-5631,PRI-7843-2209-5631,51.03
+crops/test/test_00053.png,philid_f_054.png,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,51.03
+crops/test/test_00054.png,philid_f_054.png,other_supporting_doc,SYNTHETIC,TERESITA,TERESITA,51.03
+crops/test/test_00055.png,philid_f_054.png,other_supporting_doc,SYNTHETIC,RAMOS,RAMOS,51.03
+crops/test/test_00056.png,philid_f_054.png,other_supporting_doc,SYNTHETIC,"AUGUST 14, 1958","AUGUST 14, 1958",51.03
+crops/test/test_00057.png,philid_f_054.png,other_supporting_doc,SYNTHETIC,"LUCENA CITY, QUEZON","LUCENA CITY, QUEZON",51.03
+crops/test/test_00058.png,philid_f_054.png,other_supporting_doc,SYNTHETIC,"BRGY. ISABANG, LUCENA CITY, QUEZON","BRUGY. ISABANG, LUCENA CITYT",51.03
+crops/test/test_00059.png,philid_f_054.png,other_supporting_doc,SYNTHETIC,FEMALE,FEMALE,51.03
+crops/test/test_00060.png,philid_f_054.png,other_supporting_doc,SYNTHETIC,PRI-7843-2209-5631,PRI-7843-2209-5631,51.03
+crops/test/test_00061.png,philid_f_064.png,other_supporting_doc,SYNTHETIC,PHL-9876-4321-7654,PHL-9876-4321-7654,51.03
+crops/test/test_00062.png,philid_f_064.png,other_supporting_doc,SYNTHETIC,PHL-9876-4321-7654,PHL-9876-4321-7654,51.03
+crops/test/test_00063.png,philid_f_064.png,other_supporting_doc,SYNTHETIC,TORRES,TORRES,51.03
+crops/test/test_00064.png,philid_f_064.png,other_supporting_doc,SYNTHETIC,JOSHUA MIGUEL,JOSHUA MIGUEL,46.07
+crops/test/test_00065.png,philid_f_064.png,other_supporting_doc,SYNTHETIC,DELA PENA,DELA PENA,46.07
+crops/test/test_00066.png,philid_f_064.png,other_supporting_doc,SYNTHETIC,2001-10-28,2001-10-28,46.07
+crops/test/test_00067.png,philid_f_064.png,other_supporting_doc,SYNTHETIC,ILOILO CITY,ILOILO CITY,46.07
+crops/test/test_00068.png,philid_f_064.png,other_supporting_doc,SYNTHETIC,"BLK 7 LOT 12, BRGY, SAN ISIDRO, JARO, ILOILO CITY, ILOILO","BLK7, LOT 12, BRGY SAN ISIDRO, A A SI",46.07
+crops/test/test_00069.png,elec_f_012.png,electricity_bill,SYNTHETIC,06329481,063294817,46.07
+crops/test/test_00070.png,elec_f_012.png,electricity_bill,SYNTHETIC,"DELA CRUZ, MICHAEL R.","DELA CRUZ, MICHAEL R.",46.07
+crops/test/test_00071.png,elec_f_012.png,electricity_bill,SYNTHETIC,"PUROK 2, BRGY. PANGAO TANAUAN CITY, BATANGAS","PUROK 2, BRGY. PANGASAA",46.07
+crops/test/test_00072.png,elec_f_012.png,electricity_bill,SYNTHETIC,"5,080. 50","5,080.50",46.07
+crops/test/test_00073.png,elec_f_012.png,electricity_bill,SYNTHETIC,"5,080. 50","5,080.50",46.07
+crops/test/test_00074.png,elec_f_012.png,electricity_bill,SYNTHETIC,11/05/2026,11/05/2026,46.07
+crops/test/test_00075.png,elec_f_012.png,electricity_bill,SYNTHETIC,11/10/2026,11/10/2026,46.07
+crops/test/test_00076.png,elec_f_013.png,electricity_bill,SYNTHETIC,06329481,063294817,46.07
+crops/test/test_00077.png,elec_f_013.png,electricity_bill,SYNTHETIC,"DELA CRUZ, MICHAEL R.","DELA CRUZ, MICHAEL R.",46.07
+crops/test/test_00078.png,elec_f_013.png,electricity_bill,SYNTHETIC,"PUROK 2, BRGY. PANGAO TANAUAN CITY, BATANGAS","PUROK 2, BRGY. PANGASAA",46.07
+crops/test/test_00079.png,elec_f_013.png,electricity_bill,SYNTHETIC,"5,080. 50","5,080.50",46.07
+crops/test/test_00080.png,elec_f_013.png,electricity_bill,SYNTHETIC,"5,080. 50","5,080.50",42.16
+crops/test/test_00081.png,elec_f_013.png,electricity_bill,SYNTHETIC,11/05/2026,11/05/2026,42.16
+crops/test/test_00082.png,elec_f_013.png,electricity_bill,SYNTHETIC,11/10/2026,11/10/2026,42.16
+crops/test/test_00083.png,elec_f_046.jpg,electricity_bill,SYNTHETIC,1804567890,1804567890,42.16
+crops/test/test_00084.png,elec_f_046.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",42.16
+crops/test/test_00085.png,elec_f_046.jpg,electricity_bill,SYNTHETIC,22 Jun 2025,22 Jun 2025,42.16
+crops/test/test_00086.png,elec_f_046.jpg,electricity_bill,SYNTHETIC,1804567890,1804567890,42.16
+crops/test/test_00087.png,elec_f_046.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",42.16
+crops/test/test_00088.png,elec_f_046.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",42.16
+crops/test/test_00089.png,elec_f_046.jpg,electricity_bill,SYNTHETIC,07 Jun 2025,07 Jun 2025,42.16
+crops/test/test_00090.png,elec_f_046.jpg,electricity_bill,SYNTHETIC,Juan Miguel R. Dela Cruz,Juan Miguel R. Dela Cruz,42.16
+crops/test/test_00091.png,elec_f_048.jpg,electricity_bill,SYNTHETIC,1804567890,1804567890,42.16
+crops/test/test_00092.png,elec_f_048.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",42.16
+crops/test/test_00093.png,elec_f_048.jpg,electricity_bill,SYNTHETIC,22 Jun 2025,22 Jun 2025,42.16
+crops/test/test_00094.png,elec_f_048.jpg,electricity_bill,SYNTHETIC,1804567890,1804567890,42.16
+crops/test/test_00095.png,elec_f_048.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",42.16
+crops/test/test_00096.png,elec_f_048.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",44.06
+crops/test/test_00097.png,elec_f_048.jpg,electricity_bill,SYNTHETIC,07 Jun 2025,07 Jun 2025,44.06
+crops/test/test_00098.png,elec_f_051.jpg,electricity_bill,SYNTHETIC,1803299942,1803299942,44.06
+crops/test/test_00099.png,elec_f_051.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",44.06
+crops/test/test_00100.png,elec_f_051.jpg,electricity_bill,SYNTHETIC,17 Nov 2024,17 Nov 2024,44.06
+crops/test/test_00101.png,elec_f_051.jpg,electricity_bill,SYNTHETIC,1803299942,1803299942,44.06
+crops/test/test_00102.png,elec_f_051.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",44.06
+crops/test/test_00103.png,elec_f_051.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",44.06
+crops/test/test_00104.png,elec_f_051.jpg,electricity_bill,SYNTHETIC,06 Nov 2024,06 Nov 2024,44.06
+crops/test/test_00105.png,elec_f_053.jpg,electricity_bill,SYNTHETIC,1803299942,1803299942,44.06
+crops/test/test_00106.png,elec_f_053.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",44.06
+crops/test/test_00107.png,elec_f_053.jpg,electricity_bill,SYNTHETIC,17 Nov 2024,17 Nov 2024,44.06
+crops/test/test_00108.png,elec_f_053.jpg,electricity_bill,SYNTHETIC,1803299942,1803299942,44.06
+crops/test/test_00109.png,elec_f_053.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",44.06
+crops/test/test_00110.png,elec_f_053.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",44.06
+crops/test/test_00111.png,elec_f_053.jpg,electricity_bill,SYNTHETIC,06 Nov 2024,06 Nov 2024,44.06
+crops/test/test_00112.png,elec_f_065.jpg,electricity_bill,SYNTHETIC,1803299942,1803299942,45.45
+crops/test/test_00113.png,elec_f_065.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",45.45
+crops/test/test_00114.png,elec_f_065.jpg,electricity_bill,SYNTHETIC,17 Nov 2024,17 Nov 2024,45.45
+crops/test/test_00115.png,elec_f_065.jpg,electricity_bill,SYNTHETIC,1803299942,1803299942,45.45
+crops/test/test_00116.png,elec_f_065.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",45.45
+crops/test/test_00117.png,elec_f_065.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",45.45
+crops/test/test_00118.png,elec_f_065.jpg,electricity_bill,SYNTHETIC,06 Nov 2024,06 Nov 2024,45.45
+crops/test/test_00119.png,elec_f_067.jpg,electricity_bill,SYNTHETIC,1803299942,1803299942,45.45
+crops/test/test_00120.png,elec_f_067.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",45.45
+crops/test/test_00121.png,elec_f_067.jpg,electricity_bill,SYNTHETIC,17 Nov 2024,17 Nov 2024,45.45
+crops/test/test_00122.png,elec_f_067.jpg,electricity_bill,SYNTHETIC,1803299942,1803299942,45.45
+crops/test/test_00123.png,elec_f_067.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",45.45
+crops/test/test_00124.png,elec_f_067.jpg,electricity_bill,SYNTHETIC,"5,081.,36","5,081.36",45.45
+crops/test/test_00125.png,elec_f_067.jpg,electricity_bill,SYNTHETIC,06 Nov2024,06 Nov 2024,45.45
+crops/test/test_00126.png,elec_f_078.jpg,electricity_bill,SYNTHETIC,1804567890,1804567890,45.45
+crops/test/test_00127.png,elec_f_078.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",45.45
+crops/test/test_00128.png,elec_f_078.jpg,electricity_bill,SYNTHETIC,22 Jun 2025,22 Jun 2025,43.63
+crops/test/test_00129.png,elec_f_078.jpg,electricity_bill,SYNTHETIC,1804567890,1804567890,43.63
+crops/test/test_00130.png,elec_f_078.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",43.63
+crops/test/test_00131.png,elec_f_078.jpg,electricity_bill,SYNTHETIC,"'5,081.36","5,876.24",43.63
+crops/test/test_00132.png,elec_f_078.jpg,electricity_bill,SYNTHETIC,07 Jun 2025,07 Jun 2025,43.63
+crops/test/test_00133.png,elec_f_078.jpg,electricity_bill,SYNTHETIC,Juan Miguel R. Dela Cruz,Juan Miguel R. Dela Cruz,43.63
+crops/test/test_00134.png,elec_f_090.jpg,electricity_bill,SYNTHETIC,1804567890,1804567890,43.63
+crops/test/test_00135.png,elec_f_090.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",43.63
+crops/test/test_00136.png,elec_f_090.jpg,electricity_bill,SYNTHETIC,22 Jun 2025,22 Jun 2025,43.63
+crops/test/test_00137.png,elec_f_090.jpg,electricity_bill,SYNTHETIC,1804567890,1804567890,43.63
+crops/test/test_00138.png,elec_f_090.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",43.63
+crops/test/test_00139.png,elec_f_090.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",43.63
+crops/test/test_00140.png,elec_f_090.jpg,electricity_bill,SYNTHETIC,06 Nov 2024,07 Jun 2025,43.63
+crops/test/test_00141.png,elec_f_090.jpg,electricity_bill,SYNTHETIC,Juan Miguel R. Dela Cruz,Juan Miguel R. Dela Cruz,43.63
+crops/test/test_00142.png,elec_f_091.jpg,electricity_bill,SYNTHETIC,1803299942,1803299942,43.63
+crops/test/test_00143.png,elec_f_091.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",43.63
+crops/test/test_00144.png,elec_f_091.jpg,electricity_bill,SYNTHETIC,17 Nov 2024,17 Nov 2024,41.41
+crops/test/test_00145.png,elec_f_091.jpg,electricity_bill,SYNTHETIC,1803299942,1803299942,41.41
+crops/test/test_00146.png,elec_f_091.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",41.41
+crops/test/test_00147.png,elec_f_091.jpg,electricity_bill,SYNTHETIC,"5,081.36","5,081.36",41.41
+crops/test/test_00148.png,elec_f_091.jpg,electricity_bill,SYNTHETIC,06 Nov 2024,06 Nov 2024,41.41
+crops/test/test_00149.png,elec_f_096.jpg,electricity_bill,SYNTHETIC,1804567890,1804567890,41.41
+crops/test/test_00150.png,elec_f_096.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",41.41
+crops/test/test_00151.png,elec_f_096.jpg,electricity_bill,SYNTHETIC,22 Jun 2025,22 Jun 2025,41.41
+crops/test/test_00152.png,elec_f_096.jpg,electricity_bill,SYNTHETIC,1804567890,1804567890,41.41
+crops/test/test_00153.png,elec_f_096.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",41.41
+crops/test/test_00154.png,elec_f_096.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",41.41
+crops/test/test_00155.png,elec_f_096.jpg,electricity_bill,SYNTHETIC,07 Jun 2025,07 Jun 2025,41.41
+crops/test/test_00156.png,elec_f_096.jpg,electricity_bill,SYNTHETIC,Juan Miguel R. Dela Cruz,Juan Miguel R. Dela Cruz,41.41
+crops/test/test_00157.png,elec_f_098.jpg,electricity_bill,SYNTHETIC,1804567890,1804567890,41.41
+crops/test/test_00158.png,elec_f_098.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",41.41
+crops/test/test_00159.png,elec_f_098.jpg,electricity_bill,SYNTHETIC,22 Jun 2025,22 Jun 2025,41.41
+crops/test/test_00160.png,elec_f_098.jpg,electricity_bill,SYNTHETIC,1804567890,1804567890,41.4
+crops/test/test_00161.png,elec_f_098.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",41.4
+crops/test/test_00162.png,elec_f_098.jpg,electricity_bill,SYNTHETIC,"5,876.24","5,876.24",41.4
+crops/test/test_00163.png,elec_f_098.jpg,electricity_bill,SYNTHETIC,07 Jun 2025,07 Jun 2025,41.4
+crops/test/test_00164.png,elec_f_098.jpg,electricity_bill,SYNTHETIC,Juan Miguel R. Dela Cruz,Juan Miguel R. Dela Cruz,41.4
+crops/test/test_00165.png,umid_f_004.png,other_supporting_doc,SYNTHETIC,MP-2025-739418,MP-2025-739418,41.4
+crops/test/test_00166.png,umid_f_004.png,other_supporting_doc,SYNTHETIC,DE GUZMAN,DE GUZMAN,41.4
+crops/test/test_00167.png,umid_f_004.png,other_supporting_doc,SYNTHETIC,ERICA MAE,ERICA MAE,41.4
+crops/test/test_00168.png,umid_f_004.png,other_supporting_doc,SYNTHETIC,SANTOS,SANTOS,41.4
+crops/test/test_00169.png,umid_f_004.png,other_supporting_doc,SYNTHETIC,F,F,41.4
+crops/test/test_00170.png,umid_f_004.png,other_supporting_doc,SYNTHETIC,1999/08/25,1999/08/25,41.4
+crops/test/test_00171.png,umid_f_004.png,other_supporting_doc,SYNTHETIC,"BLK 12 LOT 5 MAPLE ST., BAGONG SILANG, CALOOCAN CITY",BLK 1N L ST A MGAPCLEL ST.CAN CITYAIT,41.4
+crops/test/test_00172.png,umid_f_005.png,other_supporting_doc,SYNTHETIC,RS-2025-78341,RS-2025-78341,41.4
+crops/test/test_00173.png,umid_f_005.png,other_supporting_doc,SYNTHETIC,VALENZUELA,VALENZUELA,41.4
+crops/test/test_00174.png,umid_f_005.png,other_supporting_doc,SYNTHETIC,KRISTINE MAE,KRISTINE MAE,41.4
+crops/test/test_00175.png,umid_f_005.png,other_supporting_doc,SYNTHETIC,SANTOS,SANTOS,41.4
+crops/test/test_00176.png,umid_f_005.png,other_supporting_doc,SYNTHETIC,F,F,47.76
+crops/test/test_00177.png,umid_f_005.png,other_supporting_doc,SYNTHETIC,1997/09/14,1997/09/14,47.76
+crops/test/test_00178.png,umid_f_005.png,other_supporting_doc,SYNTHETIC,"BLK 12 LOT 6, MAPLE RESIDENCES, SAN MATEO, RIZAL","BLK 12 LOT 6, MAPLE RESIDENCES, A AN",47.76
+crops/test/test_00179.png,umid_f_008.png,other_supporting_doc,SYNTHETIC,SMP-2025-73841,SMP-2025-73841,47.76
+crops/test/test_00180.png,umid_f_008.png,other_supporting_doc,SYNTHETIC,VILLAFUERTE,VILLAFUERTE,47.76
+crops/test/test_00181.png,umid_f_008.png,other_supporting_doc,SYNTHETIC,ANGELICA MAE,ANGELICA MAE,47.76
+crops/test/test_00182.png,umid_f_008.png,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,47.76
+crops/test/test_00183.png,umid_f_008.png,other_supporting_doc,SYNTHETIC,F,F,47.76
+crops/test/test_00184.png,umid_f_008.png,other_supporting_doc,SYNTHETIC,12 AUG 1999,12 AUG 1999,47.76
+crops/test/test_00185.png,umid_f_008.png,other_supporting_doc,SYNTHETIC,"BRGY. SAN ISIDRO, ANTIPOLO CITY, RIZAL, PH","RZAY. SAN ISIDRO, ANTIPOLO CITY,T",47.76
+crops/test/test_00186.png,umid_f_013.png,other_supporting_doc,SYNTHETIC,UM-8742-5963-2108,UM-8742-5963-2108,47.76
+crops/test/test_00187.png,umid_f_013.png,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,47.76
+crops/test/test_00188.png,umid_f_013.png,other_supporting_doc,SYNTHETIC,MARIO LEANDRO,MARIO LEANDRO,47.76
+crops/test/test_00189.png,umid_f_013.png,other_supporting_doc,SYNTHETIC,SANTOS,SANTOS,47.76
+crops/test/test_00190.png,umid_f_013.png,other_supporting_doc,SYNTHETIC,M,M,47.76
+crops/test/test_00191.png,umid_f_013.png,other_supporting_doc,SYNTHETIC,1983/07/22,1983/07/22,47.76
+crops/test/test_00192.png,umid_f_013.png,other_supporting_doc,SYNTHETIC,"123 KAMIAS ST., BRGY. MATANDANG BALARA QUEZON CITY, PHILIPPINES 1119","123 KANIAS ST, BRGY. MATA NDANG BALARA T A AA",43.42
+crops/test/test_00193.png,umid_f_015.png,other_supporting_doc,SYNTHETIC,UMP-7845-3291-6672,UMP-7845-3291-6672,43.42
+crops/test/test_00194.png,umid_f_015.png,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,43.42
+crops/test/test_00195.png,umid_f_015.png,other_supporting_doc,SYNTHETIC,EUSEBIO,EUSEBIO,43.42
+crops/test/test_00196.png,umid_f_015.png,other_supporting_doc,SYNTHETIC,MANALO,MANALO,43.42
+crops/test/test_00197.png,umid_f_015.png,other_supporting_doc,SYNTHETIC,M,M,43.42
+crops/test/test_00198.png,umid_f_015.png,other_supporting_doc,SYNTHETIC,"NOV 14, 1954","NOV 14, 1954",43.42
+crops/test/test_00199.png,umid_f_015.png,other_supporting_doc,SYNTHETIC,"PUROK 4, BRGY. SAN ISIDRO LIPA CITY, BATANGAS","LUPR CITY, BBAY. NGN ISIDRO A IO",43.42
+crops/test/test_00200.png,lic_f_013.png,other_supporting_doc,SYNTHETIC,KYLE ANDREI,KYLE ANDREI,43.42
+crops/test/test_00201.png,lic_f_013.png,other_supporting_doc,SYNTHETIC,SANTOS,SANTOS,43.42
+crops/test/test_00202.png,lic_f_013.png,other_supporting_doc,SYNTHETIC,M.,M,43.42
+crops/test/test_00203.png,lic_f_013.png,other_supporting_doc,SYNTHETIC,SYN,SYN,43.42
+crops/test/test_00204.png,lic_f_013.png,other_supporting_doc,SYNTHETIC,M,M,43.42
+crops/test/test_00205.png,lic_f_013.png,other_supporting_doc,SYNTHETIC,2003/11/27,2003/11/27,43.42
+crops/test/test_00206.png,lic_f_013.png,other_supporting_doc,SYNTHETIC,"BLK 7, LOT 20, MAPLE AVE., GREENDALE SUBD, QUEZON CITY","BLKEE LDALES, MBPLEUEZON CITY REA N CITY",43.42
+crops/test/test_00207.png,lic_f_013.png,other_supporting_doc,SYNTHETIC,SR-224-008351,SR-224-008351,43.42
+crops/test/test_00208.png,lic_f_013.png,other_supporting_doc,SYNTHETIC,2029/11/27,2029/11/27,40.89
+crops/test/test_00209.png,lic_f_013.png,other_supporting_doc,SYNTHETIC,ATTY. CARLO M. DELA ROSA,ATTY. CARLO M. DELA ROSA,40.89
+crops/test/test_00210.png,lic_f_037.png,other_supporting_doc,SYNTHETIC,PHL,PHL,40.89
+crops/test/test_00211.png,lic_f_037.png,other_supporting_doc,SYNTHETIC,M,M,40.89
+crops/test/test_00212.png,lic_f_037.png,other_supporting_doc,SYNTHETIC,2004/07/22,2004/07/22,40.89
+crops/test/test_00213.png,lic_f_037.png,other_supporting_doc,SYNTHETIC,"REYES,",REYES,40.89
+crops/test/test_00214.png,lic_f_037.png,other_supporting_doc,SYNTHETIC,ADRIAN MARCO,ADRIAN MARCO,40.89
+crops/test/test_00215.png,lic_f_037.png,other_supporting_doc,SYNTHETIC,SANTILLAN,SANTILLAN,40.89
+crops/test/test_00216.png,lic_f_037.png,other_supporting_doc,SYNTHETIC,"28 MAPLE STREET, SAN ISIDRO, VALENCIA CITY, METRO DISTRICT, 1108","28 MAPLE STRYE M, STAN IDIDRRICT, 118",40.89
+crops/test/test_00217.png,lic_f_037.png,other_supporting_doc,SYNTHETIC,SRC-26-005781,SRC-26-005781,40.89
+crops/test/test_00218.png,lic_f_037.png,other_supporting_doc,SYNTHETIC,2031/07/22,2031/07/22,40.89
+crops/test/test_00219.png,lic_f_038.png,other_supporting_doc,SYNTHETIC,DR: FELIX A. SORIANO,DR. FELIX A. SORIANO,40.89
+crops/test/test_00220.png,lic_f_038.png,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,40.89
+crops/test/test_00221.png,lic_f_038.png,other_supporting_doc,SYNTHETIC,MAE ANN,MAE ANN,40.89
+crops/test/test_00222.png,lic_f_038.png,other_supporting_doc,SYNTHETIC,V.,V.,40.89
+crops/test/test_00223.png,lic_f_038.png,other_supporting_doc,SYNTHETIC,FIC,FIC,40.89
+crops/test/test_00224.png,lic_f_038.png,other_supporting_doc,SYNTHETIC,F,F,41.32
+crops/test/test_00225.png,lic_f_038.png,other_supporting_doc,SYNTHETIC,2004/11/28,2004/11/28,41.32
+crops/test/test_00226.png,lic_f_038.png,other_supporting_doc,SYNTHETIC,"LOT 12, SUNRISE AVENUE, RIVERMONT, LAKEVIEW","LROVE 1, OUT, LIE AVENELI",41.32
+crops/test/test_00227.png,lic_f_038.png,other_supporting_doc,SYNTHETIC,2030/11/28,2030/11/28,41.32
+crops/test/test_00228.png,lic_f_038.png,other_supporting_doc,SYNTHETIC,SR-25-019436,SR-25-019436,41.32
+crops/test/test_00229.png,lic_f_047.png,other_supporting_doc,SYNTHETIC,ENGR RONALD P SANTOS,ENGR RONALD P. SANTOS,41.32
+crops/test/test_00230.png,lic_f_047.png,other_supporting_doc,SYNTHETIC,SR-25-084317,SR-25-084317,41.32
+crops/test/test_00231.png,lic_f_047.png,other_supporting_doc,SYNTHETIC,2030/04/28,2030/04/28,41.32
+crops/test/test_00232.png,lic_f_047.png,other_supporting_doc,SYNTHETIC,"DELA CRUZ,",DELA CRUZ,41.32
+crops/test/test_00233.png,lic_f_047.png,other_supporting_doc,SYNTHETIC,KAYE ANN,KAYE ANN,41.32
+crops/test/test_00234.png,lic_f_047.png,other_supporting_doc,SYNTHETIC,M,M.,41.32
+crops/test/test_00235.png,lic_f_047.png,other_supporting_doc,SYNTHETIC,SYN,SYN,41.32
+crops/test/test_00236.png,lic_f_047.png,other_supporting_doc,SYNTHETIC,F,F,41.32
+crops/test/test_00237.png,lic_f_047.png,other_supporting_doc,SYNTHETIC,2003/04/28,2003/04/28,41.32
+crops/test/test_00238.png,lic_f_047.png,other_supporting_doc,SYNTHETIC,"LOT 12, BLK 8, MANGGA RD RIVERDALE, SyNTHETIC CITY","LROV RD BLK, S MANGTAC D.T OIA A C DITTY",41.32
+crops/test/test_00239.png,lic_f_062.png,other_supporting_doc,SYNTHETIC,ENGR: LUIS P. MERCADO,ENGR. LUIS P. MERCADO,41.32
+crops/test/test_00240.png,lic_f_062.png,other_supporting_doc,SYNTHETIC,R-25-084317,SR-25-084317,52.29
+crops/test/test_00241.png,lic_f_062.png,other_supporting_doc,SYNTHETIC,2030/11/08,2030/11/08,52.29
+crops/test/test_00242.png,lic_f_062.png,other_supporting_doc,SYNTHETIC,"LOT 12, BLK 3, ORCHID ST., RIVERDALE, SYNTHETIC CITY","LOV 1R, BLK 3 ORCHID STTY RA TTY",52.29
+crops/test/test_00243.png,lic_f_062.png,other_supporting_doc,SYNTHETIC,SYN,SYN,52.29
+crops/test/test_00244.png,lic_f_062.png,other_supporting_doc,SYNTHETIC,F,F,52.29
+crops/test/test_00245.png,lic_f_062.png,other_supporting_doc,SYNTHETIC,2002/11/08,2002/11/08,52.29
+crops/test/test_00246.png,lic_f_062.png,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,52.29
+crops/test/test_00247.png,lic_f_062.png,other_supporting_doc,SYNTHETIC,MARIANNE JOY,MARIANNE JOY,52.29
+crops/test/test_00248.png,lic_f_062.png,other_supporting_doc,SYNTHETIC,C,C.,52.29
+crops/test/test_00249.png,lic_f_066.png,other_supporting_doc,SYNTHETIC,ALEXIS M. DELA VEGA,ALEXIS M. DELA VEGA,52.29
+crops/test/test_00250.png,lic_f_066.png,other_supporting_doc,SYNTHETIC,SRC-26-005721,SRC-26-005721,52.29
+crops/test/test_00251.png,lic_f_066.png,other_supporting_doc,SYNTHETIC,2031/08/21,2031/08/21,52.29
+crops/test/test_00252.png,lic_f_066.png,other_supporting_doc,SYNTHETIC,M,M,52.29
+crops/test/test_00253.png,lic_f_066.png,other_supporting_doc,SYNTHETIC,PHL,PHL,52.29
+crops/test/test_00254.png,lic_f_066.png,other_supporting_doc,SYNTHETIC,"27 MAPLE STREET, SAN ISIDRO VALENCIA CITY, METRO DISTRICT, 1105","27 MAPLA STRY, M, SAN DIDROCT, 15 A T",52.29
+crops/test/test_00255.png,lic_f_066.png,other_supporting_doc,SYNTHETIC,2004/08/21,2004/08/21,52.29
+crops/test/test_00256.png,lic_f_066.png,other_supporting_doc,SYNTHETIC,GARCIA,GARCIA,48.59
+crops/test/test_00257.png,lic_f_066.png,other_supporting_doc,SYNTHETIC,JONATHAN RYLE,JONATHAN RYLE,48.59
+crops/test/test_00258.png,lic_f_066.png,other_supporting_doc,SYNTHETIC,'ORTEGA,ORTEGA,48.59
+crops/test/test_00259.png,lic_f_070.png,other_supporting_doc,SYNTHETIC,ATTY. ELMER T. RAMOS,ATTY. ELMER T. RAMOS,48.59
+crops/test/test_00260.png,lic_f_070.png,other_supporting_doc,SYNTHETIC,LTO-25-0947621,LTO-25-094763R,48.59
+crops/test/test_00261.png,lic_f_070.png,other_supporting_doc,SYNTHETIC,2030/04/18,2030/04/18,48.59
+crops/test/test_00262.png,lic_f_070.png,other_supporting_doc,SYNTHETIC,"BLK 12, LOT 6, CAMELIA ST , SAN ISIDRO RODRIGUEZ, RIZAL, 1860","RLK RIG LEZ, 6, CAL, LA T, SAN ISOD O A IT",48.59
+crops/test/test_00263.png,lic_f_070.png,other_supporting_doc,SYNTHETIC,PHL,PHL,48.59
+crops/test/test_00264.png,lic_f_070.png,other_supporting_doc,SYNTHETIC,M,M,48.59
+crops/test/test_00265.png,lic_f_070.png,other_supporting_doc,SYNTHETIC,2002/04/18,2002/04/18,48.59
+crops/test/test_00266.png,lic_f_070.png,other_supporting_doc,SYNTHETIC,"SANTIAGO,",SANTIAGO,48.59
+crops/test/test_00267.png,lic_f_070.png,other_supporting_doc,SYNTHETIC,KYLE ANDREI,KYLE ANDREI,48.59
+crops/test/test_00268.png,lic_f_070.png,other_supporting_doc,SYNTHETIC,I MENDOZA,MENDOZA,48.59
+crops/test/test_00269.png,lic_f_083.png,other_supporting_doc,SYNTHETIC,2030/11/03,2030/11/03,48.59
+crops/test/test_00270.png,lic_f_083.png,other_supporting_doc,SYNTHETIC,SR-25-784920,SR-25-784920,48.59
+crops/test/test_00271.png,lic_f_083.png,other_supporting_doc,SYNTHETIC,DR ALFREDO M. SORIANO,DR. ALFREDO M. SORIANO,48.59
+crops/test/test_00272.png,lic_f_083.png,other_supporting_doc,SYNTHETIC,"BLK 7, LOT 21, RIVERDA SUBD. SAN LORENZO, RIVERMONT","BLK 7, LOT 2, RIVERDALE SUBDRI D",44.77
+crops/test/test_00273.png,lic_f_083.png,other_supporting_doc,SYNTHETIC,FIC,FIC,44.77
+crops/test/test_00274.png,lic_f_083.png,other_supporting_doc,SYNTHETIC,M,M,44.77
+crops/test/test_00275.png,lic_f_083.png,other_supporting_doc,SYNTHETIC,1954/11/03,1954/11/03,44.77
+crops/test/test_00276.png,lic_f_083.png,other_supporting_doc,SYNTHETIC,"VALENZUELA,",VALENZUELA,44.77
+crops/test/test_00277.png,lic_f_083.png,other_supporting_doc,SYNTHETIC,ENRIQUE,ENRIQUE,44.77
+crops/test/test_00278.png,lic_f_083.png,other_supporting_doc,SYNTHETIC,' SANTOS,SANTOS,44.77
+crops/test/test_00279.png,lic_f_087.jpg,other_supporting_doc,SYNTHETIC,ENGR. LORENZO M. CASTILLO,ENGR. LORENZO M. CASTILLO,44.77
+crops/test/test_00280.png,lic_f_087.jpg,other_supporting_doc,SYNTHETIC,N65-27-004561,N65-27-004561,44.77
+crops/test/test_00281.png,lic_f_087.jpg,other_supporting_doc,SYNTHETIC,2030/11/28,2030/11/28,44.77
+crops/test/test_00282.png,lic_f_087.jpg,other_supporting_doc,SYNTHETIC,"12 RIVERSIDE ST , KAMUNING; QUEZON CITY, NCR, 1103","1U RIVER SIDY ST., K AMUNINGE NIN",44.77
+crops/test/test_00283.png,lic_f_087.jpg,other_supporting_doc,SYNTHETIC,M,M,44.77
+crops/test/test_00284.png,lic_f_087.jpg,other_supporting_doc,SYNTHETIC,2004/11/28,2004/11/28,44.77
+crops/test/test_00285.png,lic_f_087.jpg,other_supporting_doc,SYNTHETIC,PHL,PHL,44.77
+crops/test/test_00286.png,lic_f_087.jpg,other_supporting_doc,SYNTHETIC,SANTOS,SANTOS,44.77
+crops/test/test_00287.png,lic_f_087.jpg,other_supporting_doc,SYNTHETIC,ADRIAN MARCO,ADRIAN MARCO,44.77
+crops/test/test_00288.png,lic_f_087.jpg,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,41.9
+crops/test/test_00289.png,lic_f_090.png,other_supporting_doc,SYNTHETIC,M.,M.,41.9
+crops/test/test_00290.png,lic_f_090.png,other_supporting_doc,SYNTHETIC,SANTIAGO,SANTIAGO,41.9
+crops/test/test_00291.png,lic_f_090.png,other_supporting_doc,SYNTHETIC,LARA ISABELLE,LARA ISABELLE,41.9
+crops/test/test_00292.png,lic_f_090.png,other_supporting_doc,SYNTHETIC,PHL,PHL,41.9
+crops/test/test_00293.png,lic_f_090.png,other_supporting_doc,SYNTHETIC,F,F,41.9
+crops/test/test_00294.png,lic_f_090.png,other_supporting_doc,SYNTHETIC,2002/11/26,2002/11/26,41.9
+crops/test/test_00295.png,lic_f_090.png,other_supporting_doc,SYNTHETIC,"BLK 4, LOT 12, SUNRISE VILLAGE SAN MATEO, RIZAL NOT","BLK 4, ALOT 12 SUNRISE VILLAGET LAC",41.9
+crops/test/test_00296.png,lic_f_090.png,other_supporting_doc,SYNTHETIC,LTO-25-083214 E,LTO-25-08321A,41.9
+crops/test/test_00297.png,lic_f_090.png,other_supporting_doc,SYNTHETIC,2030/11/26,2030/11/26,41.9
+crops/test/test_00298.png,lic_f_090.png,other_supporting_doc,SYNTHETIC,ATTY. MARCO P DELA CRUZ,ATTY. MARCO P. DELA CRUZ,41.9
+crops/test/test_00299.png,lic_f_093.png,other_supporting_doc,SYNTHETIC,ATTY. LUIS P RAMOS,ATTY. LUIS P. RAMOS,41.9
+crops/test/test_00300.png,lic_f_093.png,other_supporting_doc,SYNTHETIC,"License ,0 N91-26-004983",N91-26-004983,41.9
+crops/test/test_00301.png,lic_f_093.png,other_supporting_doc,SYNTHETIC,2031/08/14,2031/08/14,41.9
+crops/test/test_00302.png,lic_f_093.png,other_supporting_doc,SYNTHETIC,"#45 RIZAL AVE: _ SAN ISIDRO TAYTAY, RIZAL, 1920","#A5Y RAZA AVE, SAN ISIDRO,A A",41.9
+crops/test/test_00303.png,lic_f_093.png,other_supporting_doc,SYNTHETIC,BAUTISTA_,BAUTISTA,41.9
+crops/test/test_00304.png,lic_f_093.png,other_supporting_doc,SYNTHETIC,ROLANDO,ROLANDO,43.91
+crops/test/test_00305.png,lic_f_093.png,other_supporting_doc,SYNTHETIC,MATEO,MATEO,43.91
+crops/test/test_00306.png,lic_f_093.png,other_supporting_doc,SYNTHETIC,PHL,PHL,43.91
+crops/test/test_00307.png,lic_f_093.png,other_supporting_doc,SYNTHETIC,M,M,43.91
+crops/test/test_00308.png,lic_f_093.png,other_supporting_doc,SYNTHETIC,1968/08/14,1968/08/14,43.91
+crops/test/test_00309.png,lic_f_099.png,other_supporting_doc,SYNTHETIC,ENGR: LUIS M. DEL ROSARIO,ENGR. LUIS M. DEL ROSARIO,43.91
+crops/test/test_00310.png,lic_f_099.png,other_supporting_doc,SYNTHETIC,SRC-26-004921,S C-26-004921,43.91
+crops/test/test_00311.png,lic_f_099.png,other_supporting_doc,SYNTHETIC,2031/11/28,2031/11/28,43.91
+crops/test/test_00312.png,lic_f_099.png,other_supporting_doc,SYNTHETIC,"12 SAMPAGUITA ST, BAGONG SILANG, CALOOCAN CITY, NCR, FOURTH SDISTRiCT, 1400",12 LAMPAGUITA ST. B AGUNT SLIAN T LAO A A 00,43.91
+crops/test/test_00313.png,lic_f_099.png,other_supporting_doc,SYNTHETIC,PHL,PHL,43.91
+crops/test/test_00314.png,lic_f_099.png,other_supporting_doc,SYNTHETIC,M,M,43.91
+crops/test/test_00315.png,lic_f_099.png,other_supporting_doc,SYNTHETIC,2004/11/28,2004/11/28,43.91
+crops/test/test_00316.png,lic_f_099.png,other_supporting_doc,SYNTHETIC,"MARTINEZ,",MARTINEZ,43.91
+crops/test/test_00317.png,lic_f_099.png,other_supporting_doc,SYNTHETIC,ADRIAN KYLE,ADRIAN KYLE,43.91
+crops/test/test_00318.png,lic_f_099.png,other_supporting_doc,SYNTHETIC,VENTURA,VENTURA,43.91
+crops/test/test_00319.png,lic_f_009.png,other_supporting_doc,SYNTHETIC,"123 Sunridge Ave., Maple District, Riverdale City, Fictivia 1001","123 Sunridge Ave., Maple District,",43.91
+crops/test/test_00320.png,lic_f_009.png,other_supporting_doc,SYNTHETIC,Male,Male,44.12
+crops/test/test_00321.png,lic_f_009.png,other_supporting_doc,SYNTHETIC,Fictivia,Fictivia,44.12
+crops/test/test_00322.png,lic_f_009.png,other_supporting_doc,SYNTHETIC,SANTIAGO,SANTIAGO,44.12
+crops/test/test_00323.png,lic_f_009.png,other_supporting_doc,SYNTHETIC,LORENZO MIGUEL,LORENZO MIGUEL,44.12
+crops/test/test_00324.png,lic_f_009.png,other_supporting_doc,SYNTHETIC,R,R,44.12
+crops/test/test_00325.png,pass_f_011.png,other_supporting_doc,SYNTHETIC,SYN-783514,SYN-783514,44.12
+crops/test/test_00326.png,pass_f_011.png,other_supporting_doc,SYNTHETIC,"SANTIAGO, LORENZO MIGUEL R.","SANTIAGO, LORENZO MIGUEL R",44.12
+crops/test/test_00327.png,pass_f_011.png,other_supporting_doc,SYNTHETIC,Fictivia,Fictivia,44.12
+crops/test/test_00328.png,pass_f_011.png,other_supporting_doc,SYNTHETIC,1988-06-17,1988-06-17,44.12
+crops/test/test_00329.png,pass_f_011.png,other_supporting_doc,SYNTHETIC,37,37,44.12
+crops/test/test_00330.png,pass_f_011.png,other_supporting_doc,SYNTHETIC,Male,Male,44.12
+crops/test/test_00331.png,pass_f_011.png,other_supporting_doc,SYNTHETIC,"123 Sunridge Ave., Maple District, Riverdale City, Fictivia 1001","123 Sunridge Avc,Ma leDIstrict ict,",44.12
+crops/test/test_00332.png,pass_f_011.png,other_supporting_doc,SYNTHETIC,2030-06-17,2030-06-17,44.12
+crops/test/test_00333.png,pass_f_037.png,other_supporting_doc,SYNTHETIC,SR-104587,SR-104587,44.12
+crops/test/test_00334.png,pass_f_037.png,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,44.12
+crops/test/test_00335.png,pass_f_037.png,other_supporting_doc,SYNTHETIC,MARC KEVIN,MARC KEVIN,44.12
+crops/test/test_00336.png,pass_f_037.png,other_supporting_doc,SYNTHETIC,SANTOS,SANTOS,42.28
+crops/test/test_00337.png,pass_f_037.png,other_supporting_doc,SYNTHETIC,PHL,PHL,42.28
+crops/test/test_00338.png,pass_f_037.png,other_supporting_doc,SYNTHETIC,14 JUL 1995,14 JUL 1995,42.28
+crops/test/test_00339.png,pass_f_037.png,other_supporting_doc,SYNTHETIC,M,M,42.28
+crops/test/test_00340.png,pass_f_037.png,other_supporting_doc,SYNTHETIC,QUEZON CITY,QUEZON CITY,42.28
+crops/test/test_00341.png,pass_f_037.png,other_supporting_doc,SYNTHETIC,10 JAN 2025,10 JAN 2025,42.28
+crops/test/test_00342.png,pass_f_037.png,other_supporting_doc,SYNTHETIC,10 JAN 2028,10 JAN 2028,42.28
+crops/test/test_00343.png,pass_f_043.png,other_supporting_doc,SYNTHETIC,SR-2025-0319,SR-2025-0319,42.28
+crops/test/test_00344.png,pass_f_043.png,other_supporting_doc,SYNTHETIC,"SANTOS, ISABELLA MAE CRUZ","SANTOS, ISABELLA MAE CRUZ",42.28
+crops/test/test_00345.png,pass_f_043.png,other_supporting_doc,SYNTHETIC,FILIPINO,FILIPINO,42.28
+crops/test/test_00346.png,pass_f_043.png,other_supporting_doc,SYNTHETIC,28 AUG 1998,28 AUG 1998,42.28
+crops/test/test_00347.png,pass_f_043.png,other_supporting_doc,SYNTHETIC,F,F,42.28
+crops/test/test_00348.png,pass_f_043.png,other_supporting_doc,SYNTHETIC,CEBU CITY,CEBU CITY,42.28
+crops/test/test_00349.png,pass_f_043.png,other_supporting_doc,SYNTHETIC,15 JAN 2025,15 JAN 2025,42.28
+crops/test/test_00350.png,pass_f_043.png,other_supporting_doc,SYNTHETIC,15 JAN 2030,15 JAN 2030,42.28
+crops/test/test_00351.png,pass_f_072.png,other_supporting_doc,SYNTHETIC,PS-7842901,PS-7842901,42.28
+crops/test/test_00352.png,pass_f_072.png,other_supporting_doc,SYNTHETIC,"RAMOS, ALYSSA MAE DELA CRUZ","RAMOS, ALYSSA MAE DELA CRUZ",44.77
+crops/test/test_00353.png,pass_f_072.png,other_supporting_doc,SYNTHETIC,FICTITIA,FICTITIA,44.77
+crops/test/test_00354.png,pass_f_072.png,other_supporting_doc,SYNTHETIC,14 APR 1991,14 APR 1991,44.77
+crops/test/test_00355.png,pass_f_072.png,other_supporting_doc,SYNTHETIC,34,34,44.77
+crops/test/test_00356.png,pass_f_072.png,other_supporting_doc,SYNTHETIC,F,F,44.77
+crops/test/test_00357.png,pass_f_072.png,other_supporting_doc,SYNTHETIC,Lakeview City,Lakeview City,44.77
+crops/test/test_00358.png,pass_f_072.png,other_supporting_doc,SYNTHETIC,10 JAN 2025,10 JAN 2025,44.77
+crops/test/test_00359.png,pass_f_072.png,other_supporting_doc,SYNTHETIC,10 JAN 2035,10 JAN 2035,44.77
+crops/test/test_00360.png,pass_f_075.png,other_supporting_doc,SYNTHETIC,"DELA TORRE, MARICEL ANN V.","DELA TORRE, MARICEL ANN V.",44.77
+crops/test/test_00361.png,pass_f_075.png,other_supporting_doc,SYNTHETIC,SYNTHIAN,SYNTHIAN,44.77
+crops/test/test_00362.png,pass_f_075.png,other_supporting_doc,SYNTHETIC,15 APR 1983,15 APR 1983,44.77
+crops/test/test_00363.png,pass_f_075.png,other_supporting_doc,SYNTHETIC,42,42,44.77
+crops/test/test_00364.png,pass_f_075.png,other_supporting_doc,SYNTHETIC,F,F,44.77
+crops/test/test_00365.png,pass_f_075.png,other_supporting_doc,SYNTHETIC,RIVERMONT,RIVERMONT,44.77
+crops/test/test_00366.png,pass_f_075.png,other_supporting_doc,SYNTHETIC,01 MAR 2024,01 MAR 2024,44.77
+crops/test/test_00367.png,pass_f_075.png,other_supporting_doc,SYNTHETIC,01 MAR 2034,01 MAR 2034,44.77
+crops/test/test_00368.png,pass_f_084.png,other_supporting_doc,SYNTHETIC,SPX7405293,SPX7405293,43.2
+crops/test/test_00369.png,pass_f_084.png,other_supporting_doc,SYNTHETIC,TAYAG,TAYAG,43.2
+crops/test/test_00370.png,pass_f_084.png,other_supporting_doc,SYNTHETIC,ELISEO SANTIAGO,ELISEO SANTIAGO,43.2
+crops/test/test_00371.png,pass_f_084.png,other_supporting_doc,SYNTHETIC,MONTEMAYOR,MONTEMAYOR,43.2
+crops/test/test_00372.png,pass_f_084.png,other_supporting_doc,SYNTHETIC,FILIPINO,FILIPINO,43.2
+crops/test/test_00373.png,pass_f_084.png,other_supporting_doc,SYNTHETIC,18 AUG 1966,18 AUG 1966,43.2
+crops/test/test_00374.png,pass_f_084.png,other_supporting_doc,SYNTHETIC,M,M,43.2
+crops/test/test_00375.png,pass_f_084.png,other_supporting_doc,SYNTHETIC,LUCENA CITY QUEZON,"LUCENA CITY, QUEZON",43.2
+crops/test/test_00376.png,pass_f_084.png,other_supporting_doc,SYNTHETIC,27 FEB 2024,27 FEB 2024,43.2
+crops/test/test_00377.png,pass_f_084.png,other_supporting_doc,SYNTHETIC,27 FEB 2034,27 FEB 2034,43.2
+crops/test/test_00378.png,pass_f_084.png,other_supporting_doc,SYNTHETIC,DEMO PASSPORT OFFICE,DEMO PASSPORT OFFICE,43.2
+crops/test/test_00379.png,pass_f_091.png,other_supporting_doc,SYNTHETIC,SRID-2046-873512,SRID-2046-873512,43.2
+crops/test/test_00380.png,pass_f_091.png,other_supporting_doc,SYNTHETIC,"SANTOS, ELENA MARIE DELA CRUZ","SANTOS, ELENA MARIE DELA CRUZ",43.2
+crops/test/test_00381.png,pass_f_091.png,other_supporting_doc,SYNTHETIC,FILIPINO,FILIPINO,43.2
+crops/test/test_00382.png,pass_f_091.png,other_supporting_doc,SYNTHETIC,15 AUG 1978 (46),15 AUG 1978 (46),43.2
+crops/test/test_00383.png,pass_f_091.png,other_supporting_doc,SYNTHETIC,FEMALE,FEMALE,43.2
+crops/test/test_00384.png,pass_f_091.png,other_supporting_doc,SYNTHETIC,ILOILO CITY,ILOILO CITY,41.9
+crops/test/test_00385.png,pass_f_091.png,other_supporting_doc,SYNTHETIC,01 MAR 2024,01 MAR 2024,41.9
+crops/test/test_00386.png,pass_f_091.png,other_supporting_doc,SYNTHETIC,01 MAR 2029,01 MAR 2029,41.9
+crops/test/test_00387.png,pass_f_096.png,other_supporting_doc,SYNTHETIC,SPX729184,SPX729184,41.9
+crops/test/test_00388.png,pass_f_096.png,other_supporting_doc,SYNTHETIC,DELA CRUZ,DELA CRUZ,41.9
+crops/test/test_00389.png,pass_f_096.png,other_supporting_doc,SYNTHETIC,MIGUEL ANTONIO,MIGUEL ANTONIO,41.9
+crops/test/test_00390.png,pass_f_096.png,other_supporting_doc,SYNTHETIC,SANTOS,SANTOS,41.9
+crops/test/test_00391.png,pass_f_096.png,other_supporting_doc,SYNTHETIC,FILIPINO,FILIPINO,41.9
+crops/test/test_00392.png,pass_f_096.png,other_supporting_doc,SYNTHETIC,14 AUG 1993,14 AUG 1993,41.9
+crops/test/test_00393.png,pass_f_096.png,other_supporting_doc,SYNTHETIC,M,M,41.9
+crops/test/test_00394.png,pass_f_096.png,other_supporting_doc,SYNTHETIC,"SAN ISIDRO, PALAWAN","SAN ISIDRO, PALAWAN",41.9
+crops/test/test_00395.png,pass_f_096.png,other_supporting_doc,SYNTHETIC,10 JAN 2024,10 JAN 2024,41.9
+crops/test/test_00396.png,pass_f_096.png,other_supporting_doc,SYNTHETIC,10 JAN 2034,10 JAN 2034,41.9
+crops/test/test_00397.png,pass_f_096.png,other_supporting_doc,SYNTHETIC,DEMO PASSPORT OFFICE,DEMO PASSPORT OFFICE,41.9
+crops/test/test_00398.png,pass_f_100.png,other_supporting_doc,SYNTHETIC,SR-2025-0908,SR-2025-0908,41.9
+crops/test/test_00399.png,pass_f_100.png,other_supporting_doc,SYNTHETIC,"SANTOS, ALTHEA BIANCA","SANTOS, ALTHEA BIANCA",41.9
+crops/test/test_00400.png,pass_f_100.png,other_supporting_doc,SYNTHETIC,FILIPINO,FILIPINO,42.89
+crops/test/test_00401.png,pass_f_100.png,other_supporting_doc,SYNTHETIC,25 OCT 2001,25 OCT 2001,42.89
+crops/test/test_00402.png,pass_f_100.png,other_supporting_doc,SYNTHETIC,F,F,42.89
+crops/test/test_00403.png,pass_f_100.png,other_supporting_doc,SYNTHETIC,DAVAO CITY,DAVAO CITY,42.89
+crops/test/test_00404.png,pass_f_100.png,other_supporting_doc,SYNTHETIC,10 JAN 2025,10 JAN 2025,42.89
+crops/test/test_00405.png,pass_f_100.png,other_supporting_doc,SYNTHETIC,10 JAN 2030,10 JAN 2030,42.89
+crops/test/test_00406.png,water_f_001.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Wate Serves, Inc.",42.89
+crops/test/test_00407.png,water_f_001.jpg,water_bill,SYNTHETIC,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,42.89
+crops/test/test_00408.png,water_f_001.jpg,water_bill,SYNTHETIC,LEA M. FERNANDEZ,LEA M. FERNANDEZ,42.89
+crops/test/test_00409.png,water_f_001.jpg,water_bill,SYNTHETIC,"456 Amethyst St., Brgy. Don Bosco, ParaÃ±aque City 1700","56 Amethyit t. y gy D , 00",42.89
+crops/test/test_00410.png,water_f_001.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",42.89
+crops/test/test_00411.png,water_f_001.jpg,water_bill,SYNTHETIC,0500000000003124579,0500000000003124579,42.89
+crops/test/test_00412.png,water_f_001.jpg,water_bill,SYNTHETIC,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,42.89
+crops/test/test_00413.png,water_f_001.jpg,water_bill,SYNTHETIC,58933877,58933877,42.89
+crops/test/test_00414.png,water_f_001.jpg,water_bill,SYNTHETIC,LEA M. FERNANDEZ,LEA M. FERNANDEZ,42.89
+crops/test/test_00415.png,water_f_001.jpg,water_bill,SYNTHETIC,"456 Amethyst St., Brgy. Don Bosco","456 Amethyst St., Brgy. Don Bosco",42.89
+crops/test/test_00416.png,water_f_001.jpg,water_bill,SYNTHETIC,"PHP 1,563.75","PHP 1,563.75",42.82
+crops/test/test_00417.png,water_f_001.jpg,water_bill,SYNTHETIC,04/30/2025,04/30/2025,42.82
+crops/test/test_00418.png,water_f_007.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynila at res, Inc.",42.82
+crops/test/test_00419.png,water_f_007.jpg,water_bill,SYNTHETIC,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,42.82
+crops/test/test_00420.png,water_f_007.jpg,water_bill,SYNTHETIC,LEA M. FERNANDEZ,LEA M. FERNANDEZ,42.82
+crops/test/test_00421.png,water_f_007.jpg,water_bill,SYNTHETIC,"456 Amethyst St., Brgy. Don Bosco, ParaÃ±aque City 1700",456 Amqthti t h y Do o 00,42.82
+crops/test/test_00422.png,water_f_007.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",42.82
+crops/test/test_00423.png,water_f_007.jpg,water_bill,SYNTHETIC,0500000000003124579,0500000000003124579,42.82
+crops/test/test_00424.png,water_f_007.jpg,water_bill,SYNTHETIC,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,42.82
+crops/test/test_00425.png,water_f_007.jpg,water_bill,SYNTHETIC,58933877,58933877,42.82
+crops/test/test_00426.png,water_f_007.jpg,water_bill,SYNTHETIC,LEA M. FERNANDEZ,LEA M. FERNANDEZ,42.82
+crops/test/test_00427.png,water_f_007.jpg,water_bill,SYNTHETIC,"456 Amethyst St., Brgy. Don Bosco","456 Amethyst St., Brgy. Don Bosco",42.82
+crops/test/test_00428.png,water_f_007.jpg,water_bill,SYNTHETIC,"PHP 1,563.75","PHP 1,563.75",42.82
+crops/test/test_00429.png,water_f_007.jpg,water_bill,SYNTHETIC,04/30/2025,04/30/2025,42.82
+crops/test/test_00430.png,water_f_016.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",42.82
+crops/test/test_00431.png,water_f_016.jpg,water_bill,SYNTHETIC,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,42.82
+crops/test/test_00432.png,water_f_016.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,41.96
+crops/test/test_00433.png,water_f_016.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","a23 Sampa gity St,Brgy. San Sidro",41.96
+crops/test/test_00434.png,water_f_016.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",41.96
+crops/test/test_00435.png,water_f_016.jpg,water_bill,SYNTHETIC,0500000000003124568,0500000000003124568,41.96
+crops/test/test_00436.png,water_f_016.jpg,water_bill,SYNTHETIC,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,41.96
+crops/test/test_00437.png,water_f_016.jpg,water_bill,SYNTHETIC,58922144,58922144,41.96
+crops/test/test_00438.png,water_f_016.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,41.96
+crops/test/test_00439.png,water_f_016.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",41.96
+crops/test/test_00440.png,water_f_016.jpg,water_bill,SYNTHETIC,"PHP 1,248.21","PHP 1,248.21",41.96
+crops/test/test_00441.png,water_f_016.jpg,water_bill,SYNTHETIC,05/15/2025,05/15/2025,41.96
+crops/test/test_00442.png,water_f_022.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc",41.96
+crops/test/test_00443.png,water_f_022.jpg,water_bill,SYNTHETIC,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,41.96
+crops/test/test_00444.png,water_f_022.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,41.96
+crops/test/test_00445.png,water_f_022.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","123 SampeCuity St, g ga sin an 0",41.96
+crops/test/test_00446.png,water_f_022.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",41.96
+crops/test/test_00447.png,water_f_022.jpg,water_bill,SYNTHETIC,0500000000003124568,0500000000003124568,41.96
+crops/test/test_00448.png,water_f_022.jpg,water_bill,SYNTHETIC,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,41.33
+crops/test/test_00449.png,water_f_022.jpg,water_bill,SYNTHETIC,58922144,58922144,41.33
+crops/test/test_00450.png,water_f_022.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,41.33
+crops/test/test_00451.png,water_f_022.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",41.33
+crops/test/test_00452.png,water_f_022.jpg,water_bill,SYNTHETIC,"PHP 1,248.21","PHP 1,248.21",41.33
+crops/test/test_00453.png,water_f_022.jpg,water_bill,SYNTHETIC,05/15/2025,05/15/2025,41.33
+crops/test/test_00454.png,water_f_032.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Naynilad Wate eiees, Iinc,",41.33
+crops/test/test_00455.png,water_f_032.jpg,water_bill,SYNTHETIC,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,41.33
+crops/test/test_00456.png,water_f_032.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,41.33
+crops/test/test_00457.png,water_f_032.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700",CARLO R. SANT Bry Sn ir,41.33
+crops/test/test_00458.png,water_f_032.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",41.33
+crops/test/test_00459.png,water_f_032.jpg,water_bill,SYNTHETIC,0500000000003124568,0500000000003124568,41.33
+crops/test/test_00460.png,water_f_032.jpg,water_bill,SYNTHETIC,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,41.33
+crops/test/test_00461.png,water_f_032.jpg,water_bill,SYNTHETIC,58922144,58922144,41.33
+crops/test/test_00462.png,water_f_032.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,41.33
+crops/test/test_00463.png,water_f_032.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",41.33
+crops/test/test_00464.png,water_f_032.jpg,water_bill,SYNTHETIC,"PHP 1,248.21","PHP 1,248.21",43.0
+crops/test/test_00465.png,water_f_032.jpg,water_bill,SYNTHETIC,05/15/2025,05/15/2025,43.0
+crops/test/test_00466.png,water_f_040.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc",43.0
+crops/test/test_00467.png,water_f_040.jpg,water_bill,SYNTHETIC,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,43.0
+crops/test/test_00468.png,water_f_040.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,43.0
+crops/test/test_00469.png,water_f_040.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","Pa23 Saqpauity St, Brgy gan sinn 10",43.0
+crops/test/test_00470.png,water_f_040.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",43.0
+crops/test/test_00471.png,water_f_040.jpg,water_bill,SYNTHETIC,0500000000003124568,0500000000003124568,43.0
+crops/test/test_00472.png,water_f_040.jpg,water_bill,SYNTHETIC,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,43.0
+crops/test/test_00473.png,water_f_040.jpg,water_bill,SYNTHETIC,58922144,58922144,43.0
+crops/test/test_00474.png,water_f_040.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,43.0
+crops/test/test_00475.png,water_f_040.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",43.0
+crops/test/test_00476.png,water_f_040.jpg,water_bill,SYNTHETIC,"PHP 1,248.21","PHP 1,248.21",43.0
+crops/test/test_00477.png,water_f_040.jpg,water_bill,SYNTHETIC,05/15/2025,05/15/2025,43.0
+crops/test/test_00478.png,water_f_048.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc",43.0
+crops/test/test_00479.png,water_f_048.jpg,water_bill,SYNTHETIC,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,43.0
+crops/test/test_00480.png,water_f_048.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,43.87
+crops/test/test_00481.png,water_f_048.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","Pa2 Sampe Ciy 7t, rgy gan sin a, i0ro",43.87
+crops/test/test_00482.png,water_f_048.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",43.87
+crops/test/test_00483.png,water_f_048.jpg,water_bill,SYNTHETIC,0500000000003124568,0500000000003124568,43.87
+crops/test/test_00484.png,water_f_048.jpg,water_bill,SYNTHETIC,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,43.87
+crops/test/test_00485.png,water_f_048.jpg,water_bill,SYNTHETIC,58922144,58922144,43.87
+crops/test/test_00486.png,water_f_048.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,43.87
+crops/test/test_00487.png,water_f_048.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",43.87
+crops/test/test_00488.png,water_f_048.jpg,water_bill,SYNTHETIC,"PHP 1,248.21","PHP 1,248.21",43.87
+crops/test/test_00489.png,water_f_048.jpg,water_bill,SYNTHETIC,05/15/2025,05/15/2025,43.87
+crops/test/test_00490.png,water_f_054.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynlad Water Services,Inn.",43.87
+crops/test/test_00491.png,water_f_054.jpg,water_bill,SYNTHETIC,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,43.87
+crops/test/test_00492.png,water_f_054.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,43.87
+crops/test/test_00493.png,water_f_054.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","123 SapeCit t, r g in an 1r0",43.87
+crops/test/test_00494.png,water_f_054.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",43.87
+crops/test/test_00495.png,water_f_054.jpg,water_bill,SYNTHETIC,0500000000003124568,0500000000003124568,43.87
+crops/test/test_00496.png,water_f_054.jpg,water_bill,SYNTHETIC,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,42.62
+crops/test/test_00497.png,water_f_054.jpg,water_bill,SYNTHETIC,58922144,58922144,42.62
+crops/test/test_00498.png,water_f_054.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,42.62
+crops/test/test_00499.png,water_f_054.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",42.62
+crops/test/test_00500.png,water_f_054.jpg,water_bill,SYNTHETIC,"PHP 1,248.21","PHP 1,248.21",42.62
+crops/test/test_00501.png,water_f_054.jpg,water_bill,SYNTHETIC,05/15/2025,05/15/2025,42.62
+crops/test/test_00502.png,water_f_063.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Waesrves, Inc.",42.62
+crops/test/test_00503.png,water_f_063.jpg,water_bill,SYNTHETIC,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,42.62
+crops/test/test_00504.png,water_f_063.jpg,water_bill,SYNTHETIC,LEA M. FERNANDEZ,LEA M. FERNANDEZ,42.62
+crops/test/test_00505.png,water_f_063.jpg,water_bill,SYNTHETIC,"456 Amethyst St., Brgy. Don Bosco, ParaÃ±aque City 1700",456 Amuthyst t. r gy a 00,42.62
+crops/test/test_00506.png,water_f_063.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",42.62
+crops/test/test_00507.png,water_f_063.jpg,water_bill,SYNTHETIC,0500000000003124579,0500000000003124579,42.62
+crops/test/test_00508.png,water_f_063.jpg,water_bill,SYNTHETIC,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,42.62
+crops/test/test_00509.png,water_f_063.jpg,water_bill,SYNTHETIC,58933877,58933877,42.62
+crops/test/test_00510.png,water_f_063.jpg,water_bill,SYNTHETIC,LEA M. FERNANDEZ,LEA M. FERNANDEZ,42.62
+crops/test/test_00511.png,water_f_063.jpg,water_bill,SYNTHETIC,"456 Amethyst St., Brgy. Don Bosco","456 Amethyst St., Brgy. Don Bosco",42.62
+crops/test/test_00512.png,water_f_063.jpg,water_bill,SYNTHETIC,"PHP 1,563.75","PHP 1,563.75",40.59
+crops/test/test_00513.png,water_f_063.jpg,water_bill,SYNTHETIC,04/30/2025,04/30/2025,40.59
+crops/test/test_00514.png,water_f_072.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc",40.59
+crops/test/test_00515.png,water_f_072.jpg,water_bill,SYNTHETIC,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,40.59
+crops/test/test_00516.png,water_f_072.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,40.59
+crops/test/test_00517.png,water_f_072.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","123 Sampg ity t, r gn sin a 1r0",40.59
+crops/test/test_00518.png,water_f_072.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",40.59
+crops/test/test_00519.png,water_f_072.jpg,water_bill,SYNTHETIC,0500000000003124568,0500000000003124568,40.59
+crops/test/test_00520.png,water_f_072.jpg,water_bill,SYNTHETIC,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,40.59
+crops/test/test_00521.png,water_f_072.jpg,water_bill,SYNTHETIC,58922144,58922144,40.59
+crops/test/test_00522.png,water_f_072.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,40.59
+crops/test/test_00523.png,water_f_072.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",40.59
+crops/test/test_00524.png,water_f_072.jpg,water_bill,SYNTHETIC,"PHP 1,248.21","PHP 1,248.21",40.59
+crops/test/test_00525.png,water_f_072.jpg,water_bill,SYNTHETIC,05/15/2025,05/15/2025,40.59
+crops/test/test_00526.png,water_f_077.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Sevieses, Inc.",40.59
+crops/test/test_00527.png,water_f_077.jpg,water_bill,SYNTHETIC,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,40.59
+crops/test/test_00528.png,water_f_077.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,43.02
+crops/test/test_00529.png,water_f_077.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","CARLO R.SANTo Brgy.gns, ir0",43.02
+crops/test/test_00530.png,water_f_077.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",43.02
+crops/test/test_00531.png,water_f_077.jpg,water_bill,SYNTHETIC,0500000000003124568,0500000000003124568,43.02
+crops/test/test_00532.png,water_f_077.jpg,water_bill,SYNTHETIC,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,43.02
+crops/test/test_00533.png,water_f_077.jpg,water_bill,SYNTHETIC,58922144,58922144,43.02
+crops/test/test_00534.png,water_f_077.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,43.02
+crops/test/test_00535.png,water_f_077.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",43.02
+crops/test/test_00536.png,water_f_077.jpg,water_bill,SYNTHETIC,"PHP 1,248.21","PHP 1,248.21",43.02
+crops/test/test_00537.png,water_f_077.jpg,water_bill,SYNTHETIC,05/15/2025,05/15/2025,43.02
+crops/test/test_00538.png,water_f_084.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc",43.02
+crops/test/test_00539.png,water_f_084.jpg,water_bill,SYNTHETIC,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,43.02
+crops/test/test_00540.png,water_f_084.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,43.02
+crops/test/test_00541.png,water_f_084.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","123 Sampaguta S., Brgy. San Ssidro",43.02
+crops/test/test_00542.png,water_f_084.jpg,water_bill,SYNTHETIC,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",43.02
+crops/test/test_00543.png,water_f_084.jpg,water_bill,SYNTHETIC,0500000000003124568,0500000000003124568,43.02
+crops/test/test_00544.png,water_f_084.jpg,water_bill,SYNTHETIC,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,46.03
+crops/test/test_00545.png,water_f_084.jpg,water_bill,SYNTHETIC,58922144,58922144,46.03
+crops/test/test_00546.png,water_f_084.jpg,water_bill,SYNTHETIC,CARLO R. SANTOS,CARLO R. SANTOS,46.03
+crops/test/test_00547.png,water_f_084.jpg,water_bill,SYNTHETIC,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",46.03
+crops/test/test_00548.png,water_f_084.jpg,water_bill,SYNTHETIC,"PHP 1,248.21","PHP 1,248.21",46.03
+crops/test/test_00549.png,water_f_084.jpg,water_bill,SYNTHETIC,05/15/2025,05/15/2025,46.03
+crops/test/test_00550.png,water_f_091.jpg,water_bill,SYNTHETIC,"MANILA WATER COMPANY, INC.","MANILA WATER COMPANY, INC.",46.03
+crops/test/test_00551.png,water_f_091.jpg,water_bill,SYNTHETIC,INVOICE,INVOICE,46.03
+crops/test/test_00552.png,water_f_091.jpg,water_bill,SYNTHETIC,ELLA M. VILLANUEVA,ELLA M. VILLANUEVA,46.03
+crops/test/test_00553.png,water_f_091.jpg,water_bill,SYNTHETIC,"Blk 12 Lot 5, Narra St., Brgy. Santa Lucia, Pasig City",Blk 12 Lt 5. to . a ta Lca,46.03
+crops/test/test_00554.png,water_f_091.jpg,water_bill,SYNTHETIC,ELLA M. VILLANUEVA,ELLAM. VILLANUEVA,46.03
+crops/test/test_00555.png,water_f_091.jpg,water_bill,SYNTHETIC,30987654,30987654,46.03
+crops/test/test_00556.png,water_f_091.jpg,water_bill,SYNTHETIC,"â‚±5,214.75","±5,214.75",46.03
+crops/test/test_00557.png,water_f_091.jpg,water_bill,SYNTHETIC,20 Jan 2025,20 Jan 2025,46.03
+crops/test/test_00558.png,water_f_091.jpg,water_bill,SYNTHETIC,PAS2501-9876543210,PAS2501-9876543210,46.03
+crops/test/test_00559.png,water_f_091.jpg,water_bill,SYNTHETIC,05 Jan 2025,05 Jan 2025,46.03
+crops/test/test_00560.png,water_f_096.jpg,water_bill,SYNTHETIC,"MANILA WATER COMPANY, INC.","MANILA WATER COMPANY, INC.",40.47
+crops/test/test_00561.png,water_f_096.jpg,water_bill,SYNTHETIC,INVOICE,INVOICE,40.47
+crops/test/test_00562.png,water_f_096.jpg,water_bill,SYNTHETIC,ELLA M. VILLANUEVA,ELLA M. VILLANUEVA,40.47
+crops/test/test_00563.png,water_f_096.jpg,water_bill,SYNTHETIC,"Blk 12 Lot 5, Narra St., Brgy. Santa Lucia, Pasig City","Blk i2 . T , a. sa , ta Luica",40.47
+crops/test/test_00564.png,water_f_096.jpg,water_bill,SYNTHETIC,ELLA M. VILLANUEVA,ELLA M. VILLANUEVA,40.47
+crops/test/test_00565.png,water_f_096.jpg,water_bill,SYNTHETIC,30987654,30987654,40.47
+crops/test/test_00566.png,water_f_096.jpg,water_bill,SYNTHETIC,"â‚±5,214.75","5,214.75",40.47
+crops/test/test_00567.png,water_f_096.jpg,water_bill,SYNTHETIC,20 Jan 2025,20 Jan 2025,40.47
+crops/test/test_00568.png,water_f_096.jpg,water_bill,SYNTHETIC,PAS2501-9876543210,PAS2501-9876543210,40.47
+crops/test/test_00569.png,water_f_096.jpg,water_bill,SYNTHETIC,05 Jan 2025,05 Jan 2025,40.47
+crops/test/test_00570.png,med_p_009.jpg,medical_certificate,AUTHENTIC,PASIG CITY HEALTH OFFICE,PASIG CITY HEATHOFFICEE,40.47
+crops/test/test_00571.png,med_p_009.jpg,medical_certificate,AUTHENTIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,40.47
+crops/test/test_00572.png,med_p_009.jpg,medical_certificate,AUTHENTIC,"Rosario George S. Lucas, M.D.\nLic. No. 0116812",,40.47
+crops/test/test_00573.png,med_p_009.jpg,medical_certificate,AUTHENTIC,PASIG CITY HEALTH OFFICE,PASIG CITY HEALTH OFFICE,40.47
+crops/test/test_00574.png,med_p_009.jpg,medical_certificate,AUTHENTIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,40.47
+crops/test/test_00575.png,med_p_014.jpg,medical_certificate,AUTHENTIC,"GILBERT FLORENTINO, MD., FPCP, FPCC, FPHRS",CREFR M ON N,40.47
+crops/test/test_00576.png,med_p_014.jpg,medical_certificate,AUTHENTIC,ADULT CARDIOLOGY AND ELECTROPHYSIOLOGY,DUI RA PNDIOTD P LO POCY,41.78
+crops/test/test_00577.png,med_p_014.jpg,medical_certificate,AUTHENTIC,"Suite 210, Asian Hospital and Medical Center, Alabang Muntinlupa City",,41.78
+crops/test/test_00578.png,med_p_014.jpg,medical_certificate,AUTHENTIC,"March 3, 2026","March 3, 2026",41.78
+crops/test/test_00579.png,med_p_014.jpg,medical_certificate,AUTHENTIC,Edgardo Balaoro,Edgardo Balaoro,41.78
+crops/test/test_00580.png,med_p_014.jpg,medical_certificate,AUTHENTIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,41.78
+crops/test/test_00581.png,med_p_014.jpg,medical_certificate,AUTHENTIC,55,55,41.78
+crops/test/test_00582.png,med_p_014.jpg,medical_certificate,AUTHENTIC,M,M,41.78
+crops/test/test_00583.png,med_p_014.jpg,medical_certificate,AUTHENTIC,Diabetes Mellitus type 2 and Dyslipidemia,ibeta,41.78
+crops/test/test_00584.png,med_p_014.jpg,medical_certificate,AUTHENTIC,He is currently asymptomatic with good functional capacity. Recent test showed unremarkable results.,1e mememee n,41.78
+crops/test/test_00585.png,med_p_014.jpg,medical_certificate,AUTHENTIC,He has intermediate cardiovascular risk for perioperative complications for a low risk non-cardiac procedure (Cataract sx),h,41.78
+crops/test/test_00586.png,med_p_014.jpg,medical_certificate,AUTHENTIC,Gilbert Florentino MD,Gilber r,41.78
+crops/test/test_00587.png,med_p_014.jpg,medical_certificate,AUTHENTIC,Lic. 087374,Lic 1017574,41.78
+crops/test/test_00588.png,med_p_014.jpg,medical_certificate,AUTHENTIC,PTR 28477173,PTR10477173,41.78
+crops/test/test_00589.png,med_p_019.jpg,medical_certificate,AUTHENTIC,ASIAN EYE,ASIANE,41.78
+crops/test/test_00590.png,med_p_019.jpg,medical_certificate,AUTHENTIC,Issued upon the request of whatever purpose it may serve. *NOTHING FOLLOWS*,iter fu it ye,41.78
+crops/test/test_00591.png,med_p_019.jpg,medical_certificate,AUTHENTIC,149465,L4G44S,41.78
+crops/test/test_00592.png,med_p_020.jpg,medical_certificate,AUTHENTIC,CITY GOVERNMENT OF ANTIPOLO,CITY GOVERNMENT OF ANTIPOLO,42.79
+crops/test/test_00593.png,med_p_020.jpg,medical_certificate,AUTHENTIC,ANTIPOLO CITY HOSPITAL SYSTEM IV-MAMBUGAN,"ANTIPOLO ITY HOSPITAL, SYSTEM IVMAMBUAN",42.79
+crops/test/test_00594.png,med_p_020.jpg,medical_certificate,AUTHENTIC,#224 Sumulong Hi-way Brgy. Mambugan,#224 Sumulong Hi-way Brgy. Mambugan,42.79
+crops/test/test_00595.png,med_p_020.jpg,medical_certificate,AUTHENTIC,(8) 687-1118 / (8) 687-1118,8) 687-1118/(8) 687-1110,42.79
+crops/test/test_00596.png,med_p_020.jpg,medical_certificate,AUTHENTIC,achsmambugan@yahoo.com,ahmambugandoyahoo com,42.79
+crops/test/test_00597.png,med_p_020.jpg,medical_certificate,AUTHENTIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,42.79
+crops/test/test_00598.png,med_p_023.jpg,medical_certificate,AUTHENTIC,SAN JUAN MEDICAL CENTER (Dr. Lorenzo M. Hocson Memorial Hospital),N JUAN MEDICAL CENTER,42.79
+crops/test/test_00599.png,med_p_023.jpg,medical_certificate,AUTHENTIC,SJMC,SM,42.79
+crops/test/test_00600.png,med_p_023.jpg,medical_certificate,AUTHENTIC,"71 N. Domingo St., Balong Bato, San Juan City",(r Lorenzo M Hocson Memorial Hosptal,42.79
+crops/test/test_00601.png,med_p_023.jpg,medical_certificate,AUTHENTIC,8725-9412/ 8725-3765/ 87254064,"71 N. Domingo St, Balong Bato, San Juan City",42.79
+crops/test/test_00602.png,med_p_023.jpg,medical_certificate,AUTHENTIC,Email: sanjuan.medicalcenter@yahoo.com,8725-9412/8725-3765/87254064,42.79
+crops/test/test_00603.png,med_p_023.jpg,medical_certificate,AUTHENTIC,MEDICAL CERTIFICATE,sajuan.medicalcenter@yhoo.com,42.79
+crops/test/test_00604.png,med_p_023.jpg,medical_certificate,AUTHENTIC,"Cassandra Joy P. Areglado, RMT, MD / Internal Medicine / Lic No: 0157182",MEDICAL CERTIFICATE,42.79
+crops/test/test_00605.png,med_p_023.jpg,medical_certificate,AUTHENTIC,"Cassandra Joy P. Areglado, RMT, MD / Internal Medicine / Lic No: 0157182",Cr,42.79
+crops/test/test_00606.png,med_p_023.jpg,medical_certificate,AUTHENTIC,"Cassandra Joy P. Areglado, RMT, MD / Internal Medicine / Lic No: 0157182",A,42.79
+crops/test/test_00607.png,med_p_023.jpg,medical_certificate,AUTHENTIC,SJMC,SJM,42.79
+crops/test/test_00608.png,med_p_023.jpg,medical_certificate,AUTHENTIC,SAN JUAN MEDICAL CENTER (Dr. Lorenzo M. Hocson Memorial Hospital),SAN JUAN MEDICAL CENTER,45.41
+crops/test/test_00609.png,med_p_023.jpg,medical_certificate,AUTHENTIC,"71 N. Domingo St., Balong Bato, San Juan City","71 N. Domingo St., Balong Bato, San Juan City",45.41
+crops/test/test_00610.png,med_p_023.jpg,medical_certificate,AUTHENTIC,8725-9412/ 8725-3765/ 87254064,8725-9412/8725-3765/87254064,45.41
+crops/test/test_00611.png,med_p_023.jpg,medical_certificate,AUTHENTIC,Email: sanjuan.medicalcenter@yahoo.com,anjuan.medicalcenter@yahoo.com,45.41
+crops/test/test_00612.png,med_p_023.jpg,medical_certificate,AUTHENTIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,45.41
+crops/test/test_00613.png,med_p_023.jpg,medical_certificate,AUTHENTIC,"Cassandra Joy P. Areglado, RMT, MD / Internal Medicine / Lic No: 0157182",,45.41
+crops/test/test_00614.png,elec_p_006.jpg,electricity_bill,AUTHENTIC,AVENIDO,AVENIDO,45.41
+crops/test/test_00615.png,elec_p_006.jpg,electricity_bill,AUTHENTIC,ROGELIO,ROGELIO,45.41
+crops/test/test_00616.png,elec_p_006.jpg,electricity_bill,AUTHENTIC,M,M,45.41
+crops/test/test_00617.png,elec_p_006.jpg,electricity_bill,AUTHENTIC,425954830101,425954830101,45.41
+crops/test/test_00618.png,elec_p_006.jpg,electricity_bill,AUTHENTIC,0001 LE CATHERINE STA TERESITA VILL MALANDAY MARIKINA METRO MANIL,0OOL LE CA THERINE STA TERESITA VILL TA,45.41
+crops/test/test_00619.png,elec_p_006.jpg,electricity_bill,AUTHENTIC,"2,496.25",2496.25,45.41
+crops/test/test_00620.png,elec_p_006.jpg,electricity_bill,AUTHENTIC,"2,496.56","2,496.56",45.41
+crops/test/test_00621.png,elec_p_006.jpg,electricity_bill,AUTHENTIC,25076058044,Bill Reference No.: 25076058044,45.41
+crops/test/test_00622.png,id_p_054.jpg,government_id,AUTHENTIC,Republic of the Philippines Social Security System,COE TN A A,45.41
+crops/test/test_00623.png,id_p_054.jpg,government_id,AUTHENTIC,Republic of the Philippines Social Security System,Sodal Sedurly Sstem,45.41
+crops/test/test_00624.png,id_p_054.jpg,government_id,AUTHENTIC,JONATHAN,MANALO JE,42.02
+crops/test/test_00625.png,id_p_054.jpg,government_id,AUTHENTIC,34-7790502-4,03-7290502-4,42.02
+crops/test/test_00626.png,id_p_054.jpg,government_id,AUTHENTIC,DELA CRUZ,MANALO,42.02
+crops/test/test_00627.png,id_p_054.jpg,government_id,AUTHENTIC,LALIC,NOLASCO JR,42.02
+crops/test/test_00628.png,id_p_054.jpg,government_id,AUTHENTIC,"BLK 3 LOT 5, ZONE 1, SIGNAL VILLAGE, TAGUIG CITY",BL5 L0T67IS TN A NE1,42.02
+crops/test/test_00629.png,id_p_054.jpg,government_id,AUTHENTIC,"MAY 06, 1980",MAY6. 1964,42.02
+crops/test/test_00630.png,id_p_054.jpg,government_id,AUTHENTIC,MALE,AU21.2005,42.02
+crops/test/test_00631.png,id_p_054.jpg,government_id,AUTHENTIC,ISSUE DATE: 2021-08-10,,42.02
+crops/test/test_00632.png,water_p_001.jpg,water_bill,AUTHENTIC,MANILA WATER COMPANY INC,MANILA WATER COMPANY INC,42.02
+crops/test/test_00633.png,water_p_001.jpg,water_bill,AUTHENTIC,INVOICE,INVOICE,42.02
+crops/test/test_00634.png,water_p_001.jpg,water_bill,AUTHENTIC,17345598,17345598,42.02
+crops/test/test_00635.png,water_p_001.jpg,water_bill,AUTHENTIC,COLITA G. EGARGO,COLITA 6. EGARGO,42.02
+crops/test/test_00636.png,water_p_001.jpg,water_bill,AUTHENTIC,417 Busilak BARANGKA DRIVE Mandaluyong,417 BuSIIak BARANGKA DRIVE,42.02
+crops/test/test_00637.png,water_p_001.jpg,water_bill,AUTHENTIC,03 May 2025,03 May 2025,42.02
+crops/test/test_00638.png,water_p_001.jpg,water_bill,AUTHENTIC,"16,635.83","16,635.83",42.02
+crops/test/test_00639.png,water_p_002.jpg,water_bill,AUTHENTIC,"SOUTHERN UTILITY MANAGEMENT & SERVICES, INC.","SOUTHERN PEST ANACTENT HERI ER ENLRIC, INC.",42.02
+crops/test/test_00640.png,water_p_002.jpg,water_bill,AUTHENTIC,WATER BILLING STATEMENT,WATER BILLING STATEMENT,41.72
+crops/test/test_00641.png,water_p_002.jpg,water_bill,AUTHENTIC,Due Date : 07/16/2025,fue Date07/16/2025,41.72
+crops/test/test_00642.png,water_p_002.jpg,water_bill,AUTHENTIC,ACOSTA LUZ,ACOSTA LUZ,41.72
+crops/test/test_00643.png,water_p_002.jpg,water_bill,AUTHENTIC,PHASE 1 BLK 7 LOT 22,PHASE I BLK 7 LOT 22,41.72
+crops/test/test_00644.png,water_p_002.jpg,water_bill,AUTHENTIC,1551.50,1526.50,41.72
+crops/test/test_00645.png,water_p_002.jpg,water_bill,AUTHENTIC,1526.50,1551.50,41.72
+crops/test/test_00646.png,water_p_002.jpg,water_bill,AUTHENTIC,Disconnection Date : 07/22/2025,Disconnection Date :07/22/2025,41.72
+crops/test/test_00647.png,water_p_002.jpg,water_bill,AUTHENTIC,02-0110007022,02-0110007022,41.72
+crops/test/test_00648.png,water_p_006.jpg,water_bill,AUTHENTIC,"Manila Water Company, Inc.","Manila Water Company, Inc.",41.72
+crops/test/test_00649.png,water_p_006.jpg,water_bill,AUTHENTIC,12838183,12838183,41.72
+crops/test/test_00650.png,water_p_006.jpg,water_bill,AUTHENTIC,ROGELIO AVENIDO,ROGELIO AVENIDO,41.72
+crops/test/test_00651.png,water_p_006.jpg,water_bill,AUTHENTIC,0001 Catherine Sta. Teresita Village SANTO NINO 1805 Marikina,001 Cathe ine Sta ereita Si iges ie AntO,41.72
+crops/test/test_00652.png,water_p_006.jpg,water_bill,AUTHENTIC,11 Jun 2025,11 Jun 2025,41.72
+crops/test/test_00653.png,water_p_006.jpg,water_bill,AUTHENTIC,"1,735.94","1,735.94",41.72
+crops/test/test_00654.png,water_p_006.jpg,water_bill,AUTHENTIC,17 Jul 2025,17 Jul 2025,41.72
+crops/test/test_00655.png,water_p_006.jpg,water_bill,AUTHENTIC,INVOICE,INVOICE,41.72
+crops/test/test_00656.png,water_p_006.jpg,water_bill,AUTHENTIC,10 Jul 2025,10 Jul 2025,43.23
+crops/test/test_00657.png,water_p_010.jpeg,water_bill,AUTHENTIC,63213065,63213065,43.23
+crops/test/test_00658.png,water_p_010.jpeg,water_bill,AUTHENTIC,JULIUS PUNO,JULIUS PUNO,43.23
+crops/test/test_00659.png,water_p_010.jpeg,water_bill,AUTHENTIC,63213065,0321303,43.23
+crops/test/test_00660.png,water_p_010.jpeg,water_bill,AUTHENTIC,B5 L109 CHERRY ST EAST ST SUN VALLEY STA ANA PARANAQUE,BS LEY CHERY STEAST ST SJIN EA N,43.23
+crops/test/test_00661.png,water_p_010.jpeg,water_bill,AUTHENTIC,03/13/2025,03132025,43.23
+crops/test/test_00662.png,water_p_010.jpeg,water_bill,AUTHENTIC,03/20/2025,03.202025,43.23
+crops/test/test_00663.png,water_p_010.jpeg,water_bill,AUTHENTIC,PHP 345.31,PHP 345.31,43.23
+crops/test/test_00664.png,water_p_011.jpg,water_bill,AUTHENTIC,Maynilad Water Services Inc.,Maynilad Water Services Inc.,43.23
+crops/test/test_00665.png,water_p_011.jpg,water_bill,AUTHENTIC,66214405,66214405,43.23
+crops/test/test_00666.png,water_p_011.jpg,water_bill,AUTHENTIC,INVOICE,INVOICE,43.23
+crops/test/test_00667.png,water_p_011.jpg,water_bill,AUTHENTIC,PATRICIA MAE TIBERIO,PATRICIA MAE TIBERIO,43.23
+crops/test/test_00668.png,water_p_011.jpg,water_bill,AUTHENTIC,93 STA MARIA ST HOLY SPIRIT NEW MANILA QUEZON,MA STA MORIA T HOLY SPIRIT NEW,43.23
+crops/test/test_00669.png,water_p_011.jpg,water_bill,AUTHENTIC,"6,268.56","6,268.56",43.23
+crops/test/test_00670.png,water_p_011.jpg,water_bill,AUTHENTIC,07/28/2025,07/28/2025,43.23
+crops/test/test_00671.png,elec_p_014.jpg,electricity_bill,AUTHENTIC,704-12-592,Account No.704-12-592,43.23
+crops/test/test_00672.png,elec_p_014.jpg,electricity_bill,AUTHENTIC,RHEA,RHEA,42.7
+crops/test/test_00673.png,elec_p_014.jpg,electricity_bill,AUTHENTIC,BADILLO,BADILLO,42.7
+crops/test/test_00674.png,elec_p_014.jpg,electricity_bill,AUTHENTIC,35 PALSARA BALETE BATANGAS,35 PALSARA BALETE BATS,42.7
+crops/test/test_00675.png,elec_p_014.jpg,electricity_bill,AUTHENTIC,797.35,797.35,42.7
+crops/test/test_00676.png,elec_p_014.jpg,electricity_bill,AUTHENTIC,704-12-592,704-12-592,42.7
+crops/test/test_00677.png,elec_p_014.jpg,electricity_bill,AUTHENTIC,RHEA,RHEA,42.7
+crops/test/test_00678.png,elec_p_014.jpg,electricity_bill,AUTHENTIC,BADILLO,BADILLO,42.7
+crops/test/test_00679.png,elec_p_014.jpg,electricity_bill,AUTHENTIC,35 PALSARA BALETE BATANGAS,35 PALSARA BALETE BATS.,42.7
+crops/test/test_00680.png,elec_p_014.jpg,electricity_bill,AUTHENTIC,797.35,Pp 797.35,42.7
+crops/test/test_00681.png,elec_p_014.jpg,electricity_bill,AUTHENTIC,01/21/2026 12/17/2025,01/212026,42.7
+crops/test/test_00682.png,id_p_051.jpg,government_id,AUTHENTIC,11-175396696-6,11-175396696-6,42.7
+crops/test/test_00683.png,id_p_051.jpg,government_id,AUTHENTIC,JAYOTAS,BAYOTAS,42.7
+crops/test/test_00684.png,id_p_051.jpg,government_id,AUTHENTIC,MANA,MARIA,42.7
+crops/test/test_00685.png,id_p_051.jpg,government_id,AUTHENTIC,DE JUAN,DE JUAN,42.7
+crops/test/test_00686.png,id_p_051.jpg,government_id,AUTHENTIC,Republic of the Philippines Philippine Health Insurance Corporation,REPUBLIC OF THE PI APINS,42.7
+crops/test/test_00687.png,id_p_051.jpg,government_id,AUTHENTIC,FEMALE,FEMALE,42.7
+crops/test/test_00688.png,id_p_051.jpg,government_id,AUTHENTIC,"MARCH 12, 1949","MARCH 12, 1949",43.6
+crops/test/test_00689.png,id_p_051.jpg,government_id,AUTHENTIC,"TABON, BATAN, AKLAN 5615","TABON BATAN, AKLAN 5615",43.6
+crops/test/test_00690.png,id_p_055.jpg,government_id,AUTHENTIC,"KM. 14 EAST SERVICE ROAD, WESTERN BICUTAN, TAGUIG CITY 1630",EHOLOGCGA CIGSIT P P CAN ILPIN,43.6
+crops/test/test_00691.png,id_p_055.jpg,government_id,AUTHENTIC,NOLI,NOLI JADE,43.6
+crops/test/test_00692.png,id_p_055.jpg,government_id,AUTHENTIC,JESSIE,N.,43.6
+crops/test/test_00693.png,id_p_055.jpg,government_id,AUTHENTIC,SANTOS,SEREZO,43.6
+crops/test/test_00694.png,id_p_055.jpg,government_id,AUTHENTIC,TUPT-23-1046,TUPT-23-1045,43.6
+crops/test/test_00695.png,ind_p_006.jpeg,certificate_of_indigency,AUTHENTIC,"SANTIAGO, BERNARD LINDAYAH","SANTIAGO, BERNARD, LINDAYAG",43.6
+crops/test/test_00696.png,ind_p_006.jpeg,certificate_of_indigency,AUTHENTIC,"644 T. SANTIAGO STREET, LINGUNAN, VALENZUELA CITY","644 T.SANTIAGO STREET UINGUNAN, VALENZUELA CITY",43.6
+crops/test/test_00697.png,ind_p_006.jpeg,certificate_of_indigency,AUTHENTIC,5/20/1985,520/1985,43.6
+crops/test/test_00698.png,ind_p_006.jpeg,certificate_of_indigency,AUTHENTIC,VALENZUELA,VALENZUELA,43.6
+crops/test/test_00699.png,ind_p_006.jpeg,certificate_of_indigency,AUTHENTIC,INDEIGENCY FOR MEDICAL ASSISTANCE,INDIGENCY FOR MEDICAL ASSISTANCE,43.6
+crops/test/test_00700.png,ind_p_006.jpeg,certificate_of_indigency,AUTHENTIC,Valenzuela,Valenzuela,43.6
+crops/test/test_00701.png,ind_p_006.jpeg,certificate_of_indigency,AUTHENTIC,"Abril 12, 2022","Abril 12, 2022",43.6
+crops/test/test_00702.png,ind_p_006.jpeg,certificate_of_indigency,AUTHENTIC,02478207,02478207,43.6
+crops/test/test_00703.png,ind_p_006.jpeg,certificate_of_indigency,AUTHENTIC,HON. DANILO S. DELESMO,HON. DANILO S. DELESMO,43.6
+crops/test/test_00704.png,ind_p_006.jpeg,certificate_of_indigency,AUTHENTIC,Punong Barangay,Punong Barangay,43.56
+crops/test/test_00705.png,ind_p_006.jpeg,certificate_of_indigency,AUTHENTIC,BARANGAY CLEARANCE,BARANGAY CLEARANCE,43.56
+crops/test/test_00706.png,ind_p_006.jpeg,certificate_of_indigency,AUTHENTIC,"Pebrero 15, 2023",A1 20,43.56
+crops/test/test_00707.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,M.,M.,43.56
+crops/test/test_00708.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,UNIT-2123 PARK AVENUE,UNIT-2123 PARK AVENUE,43.56
+crops/test/test_00709.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,"MANSION, BRGY.81 ZONE 10 PASAY CITY.","MANSION, BRGY.81 ZONE 10 PASAY CITY.",43.56
+crops/test/test_00710.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,MEDICAL ASSISTANCE.,MEDICAL ASSISTANCE,43.56
+crops/test/test_00711.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Patulandong,Patulandong,43.56
+crops/test/test_00712.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,"PATULANDONG,",PATULANDONG,43.56
+crops/test/test_00713.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,BERNARDO,BERNARDO,43.56
+crops/test/test_00714.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,G.,G.,43.56
+crops/test/test_00715.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,kabilang sa isang mahira[ na pamilya,kabilang sa isang mahirap na pamilya,43.56
+crops/test/test_00716.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,"ika-25 ng sept, 2025","ika-25 ng Sept, 2025",43.56
+crops/test/test_00717.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,"Sangguniang Barangay, #211 H. Domingo","Sangguniang Barangay, #211 H. Domingo",43.56
+crops/test/test_00718.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,"St., Pasay City, Metro Manila.","St Pasay City, Metro Manila",43.56
+crops/test/test_00719.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,2025-0439,2025-0439,43.56
+crops/test/test_00720.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,SERTIPIKASYON NG KAHIRAPAN,SERTIPIKASYON NG KAHIRAPAN,45.79
+crops/test/test_00721.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,"Sept. 25, 2025","Sept. 25, 2025",45.79
+crops/test/test_00722.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,KGG. CHERRY P. PINEDA,KGG. CHERRY P. PINEDA,45.79
+crops/test/test_00723.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Kgg. CHERRY P. PINEDA,Kgg. CHERRY P. PINEDA,45.79
+crops/test/test_00724.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Kgg. JEFFREY G. VELUZ,Kgg. JEFFREY G. VELUZ,45.79
+crops/test/test_00725.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Kgg. DANILO M. LEBITE,K. DANILO M. LEBITE,45.79
+crops/test/test_00726.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,"Kgg. JANET A,.ANDO",Kgg. JANET A. ANDO,45.79
+crops/test/test_00727.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Kgg. STEVE A. ALOVERA,Kgg. STEVE A. ALOVERA,45.79
+crops/test/test_00728.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Kgg. ALFREDO C. GO,Kgg. ALFREDO C. GO,45.79
+crops/test/test_00729.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Kgg. MA. LUISA L. CARDINAL,Kgg. MA. LUISA L. CARDINAL,45.79
+crops/test/test_00730.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Kgg. JOSEPHINE L. SUMULONG,Kgg JOSEPHINE L. SUMULONG,45.79
+crops/test/test_00731.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,CATHYRINE GEA ABOGADIE,CATHYRINE GEA ABOGADIE,45.79
+crops/test/test_00732.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,PRICELA M. OCLARIT,PRICELA M. OCLARIT,45.79
+crops/test/test_00733.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,JOHN MICHAEL B. EBARLE,JOHN MICHAEL B. EBARLE,45.79
+crops/test/test_00734.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Punong Barangay,Punong Barangay,45.79
+crops/test/test_00735.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Barangay Kagawad,Barangay Kagawad,45.79
+crops/test/test_00736.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Kalihim,Kalihim,40.82
+crops/test/test_00737.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Ingat-Yaman,Ingat-Yaman,40.82
+crops/test/test_00738.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Tagapangulo ng SK,Tagapangulo ng SK,40.82
+crops/test/test_00739.png,ind_p_007.jpeg,certificate_of_indigency,AUTHENTIC,Punong Barangay,Punong Barangay,40.82
+crops/test/test_00740.png,ind_p_011.jpg,certificate_of_indigency,AUTHENTIC,# 354 F. Roman,# 354 F. Roman,40.82
+crops/test/test_00741.png,ind_p_011.jpg,certificate_of_indigency,AUTHENTIC,"St., Brgy. Balong Bato, San Juan City","St. Brgy. Balong Bato, San Juan City",40.82
+crops/test/test_00742.png,ind_p_011.jpg,certificate_of_indigency,AUTHENTIC,ERLINDA,ERLINDA,40.82
+crops/test/test_00743.png,ind_p_011.jpg,certificate_of_indigency,AUTHENTIC,BALUYOT,BALUYOT,40.82
+crops/test/test_00744.png,ind_p_011.jpg,certificate_of_indigency,AUTHENTIC,medical purpose.,medical purpose,40.82
+crops/test/test_00745.png,ind_p_011.jpg,certificate_of_indigency,AUTHENTIC,19th day of May 2025.,19th day f May 2025,40.82
+crops/test/test_00746.png,ind_p_011.jpg,certificate_of_indigency,AUTHENTIC,City of San Juan,City of San Juan,40.82
+crops/test/test_00747.png,ind_p_011.jpg,certificate_of_indigency,AUTHENTIC,NO property,NO property,40.82
+crops/test/test_00748.png,ind_p_011.jpg,certificate_of_indigency,AUTHENTIC,CERTIFICATION,CERIIEICAIION,40.82
+crops/test/test_00749.png,ind_p_011.jpg,certificate_of_indigency,AUTHENTIC,ROMMEL T. AGUILAR,ROMMEL T. AGUILAR,40.82
+crops/test/test_00750.png,ind_p_011.jpg,certificate_of_indigency,AUTHENTIC,MARIAN D. OLAVIDEZ,MARIAN DOLAVIDEZ,40.82
+crops/test/test_00751.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,MANUEL,MANUEL,40.82
+crops/test/test_00752.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,LENTE,LENTE,43.63
+crops/test/test_00753.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,LAMBONAO,LAMBONAO,43.63
+crops/test/test_00754.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,BLOCK 4 LOT 11 ORCHID,BLOCK 4 LOT 11 ORCHID,43.63
+crops/test/test_00755.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,"ST.NATIVIDAD SUBD PHASE 2, BARANGAY 168 DEPARO,","ST.NATIVIDAD SUBD PHASE 2, BARANGAY 168 DEPARO",43.63
+crops/test/test_00756.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,"ZONE 15, DISTRICT 1, CALOOCAN CITY.","ZONE 15, DISTRICT 1, CALOOCAN CITY",43.63
+crops/test/test_00757.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,no income,no income,43.63
+crops/test/test_00758.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,barely enough to meet his/her daily expenses.,barely enough to meet his/er daily expenses.,43.63
+crops/test/test_00759.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,MEDICAL/FINANCIAL ASSISTANCE.,MEDICAL/FINANCIAL ASSISTANCE,43.63
+crops/test/test_00760.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,14TH Day of FEBRUARY 2025,14tH Day of FEBRUARY 2025,43.63
+crops/test/test_00761.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,office of the Punong,office of the Punong,43.63
+crops/test/test_00762.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,"Barangay,Barangay 168, Zone 15, Distrct, Deparo, Caloocan City.","Barangay, Brangay 168, Zone 15, Disrict 1, Deparo, alocan ity",43.63
+crops/test/test_00763.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,JOSEPHINE A. MARTIN,JOSEPHINE A. MARTIN,43.63
+crops/test/test_00764.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,FRANCIA D.R. ANDES,FRANCIA D.R. ANDES,43.63
+crops/test/test_00765.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,BARANGAY TREASURER,BARANGAY TREASURER,43.63
+crops/test/test_00766.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,BARANGAY SECRETARY,BARANGAY SECRETARY,43.63
+crops/test/test_00767.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,PRECIOUS XENA L. BOLICHE,PRECIOUS XENA L. BOLICHE,43.63
+crops/test/test_00768.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,SK-CHAIRPERSON,SK-CHAIRPERSON,42.59
+crops/test/test_00769.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,KGD. CECILIA L. MATIAS,KGD. CECILA L. MATIAS,42.59
+crops/test/test_00770.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,KGD. FERNANDO A. DAYA JR.,KGD. FERNANDO A. DAYA JR.,42.59
+crops/test/test_00771.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,KGD. JULIUS D.R. ROQUE JR.,KGD. JULIUS D.R. ROQUE JR.,42.59
+crops/test/test_00772.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,KGD. GLORIA ASARAL ARELLANO,KGD. GLORIA ASARAL ARELLANO,42.59
+crops/test/test_00773.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,KGD. CHRISTOPHER M. PACHECO,KGD. CHRISTOPHER M. ACHECO,42.59
+crops/test/test_00774.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,KGD. PHILIP DG DOMINGO,KGD.PHILIP DG DOMINGO,42.59
+crops/test/test_00775.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,KGD. TRISTAN JOHN A. CASTILLO,KGD. TRISTAN JOHN A. CSTILSTILLO,42.59
+crops/test/test_00776.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,42.59
+crops/test/test_00777.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,JOSEPHINE A. MARTIN,JOSEPHINE A. MARTIN,42.59
+crops/test/test_00778.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,BARANGAY SECRETARY,BARANGAY SECRETARY,42.59
+crops/test/test_00779.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,HON. CRISANTA S. DEL ROSARIO,HON. CRISANTA S. DEL ROSARIO,42.59
+crops/test/test_00780.png,ind_p_023.jpeg,certificate_of_indigency,AUTHENTIC,PUNONG BARANGAY,PUNONG BARANGAY,42.59
+crops/test/test_00781.png,ind_p_043.jpg,certificate_of_indigency,AUTHENTIC,"FALMAR APT,F. ASUNCION ST.","Barangay Batis, San Juan City",42.59
+crops/test/test_00782.png,ind_p_043.jpg,certificate_of_indigency,AUTHENTIC,barangay dela paz main,Barangay Batis,42.59
+crops/test/test_00783.png,ind_p_043.jpg,certificate_of_indigency,AUTHENTIC,"hall, dela paz, antipolo city",San Juan City,42.59
+crops/test/test_00784.png,ind_p_046.jpg,certificate_of_indigency,AUTHENTIC,Noli Jade,Noli Jade,41.58
+crops/test/test_00785.png,ind_p_046.jpg,certificate_of_indigency,AUTHENTIC,N.,N.,41.58
+crops/test/test_00786.png,ind_p_046.jpg,certificate_of_indigency,AUTHENTIC,Serezo,Serezo,41.58
+crops/test/test_00787.png,ind_p_046.jpg,certificate_of_indigency,AUTHENTIC,"7th street, north signal village, taguig city","7hStreet, North Signal Village, Taguig City,",41.58
+crops/test/test_00788.png,ind_p_046.jpg,certificate_of_indigency,AUTHENTIC,"family income is below poverty level, thus one of the indigent families","fmilyncomebelo over eve,us one f hendienfmlie",41.58
+crops/test/test_00789.png,ind_p_046.jpg,certificate_of_indigency,AUTHENTIC,medical assistance,Medical Assistance,41.58
+crops/test/test_00790.png,ind_p_046.jpg,certificate_of_indigency,AUTHENTIC,N.,N.,41.58
+crops/test/test_00791.png,ind_p_046.jpg,certificate_of_indigency,AUTHENTIC,Serezo,Serezo,41.58
+crops/test/test_00792.png,ind_p_046.jpg,certificate_of_indigency,AUTHENTIC,Noli Jade,Noli Jade,41.58
+crops/test/test_00793.png,ind_p_046.jpg,certificate_of_indigency,AUTHENTIC,6th day of October 2025,6th day of October 2025,41.58
+crops/test/test_00794.png,ind_p_047.jpg,certificate_of_indigency,AUTHENTIC,LORNA,ARNULFO,41.58
+crops/test/test_00795.png,ind_p_047.jpg,certificate_of_indigency,AUTHENTIC,L.,C.,41.58
+crops/test/test_00796.png,ind_p_047.jpg,certificate_of_indigency,AUTHENTIC,DURAN,LONTOK,41.58
+crops/test/test_00797.png,ind_p_047.jpg,certificate_of_indigency,AUTHENTIC,49 years of age,60 years,41.58
+crops/test/test_00798.png,ind_p_047.jpg,certificate_of_indigency,AUTHENTIC,200 Pasadena St.,FELMAR APT. F. ASUNCION ST,41.58
+crops/test/test_00799.png,ind_p_047.jpg,certificate_of_indigency,AUTHENTIC,"Barangay Dela Paz, Antipolo City.","Barangay Dela Paz, Antipolo City.",41.58
+crops/test/test_00800.png,ind_p_047.jpg,certificate_of_indigency,AUTHENTIC,"proof of residency, medical assistance",MEDICAL ASSISTANCE,43.61
+crops/test/test_00801.png,ind_p_047.jpg,certificate_of_indigency,AUTHENTIC,LONTOK,LONTOK,43.61
+crops/test/test_00802.png,ind_p_047.jpg,certificate_of_indigency,AUTHENTIC,ARNULFO,ARNULFO,43.61
+crops/test/test_00803.png,ind_p_047.jpg,certificate_of_indigency,AUTHENTIC,C,C,43.61
+crops/test/test_00804.png,ind_p_047.jpg,certificate_of_indigency,AUTHENTIC,"8th day of july, 2025",2 day ofDECEMBER 2025,43.61
+crops/test/test_00805.png,ind_p_047.jpg,certificate_of_indigency,AUTHENTIC,"hall of brgy. pasadena, san juan city",Barangay Dela Paz Main,43.61
+crops/test/test_00806.png,ind_p_047.jpg,certificate_of_indigency,AUTHENTIC,"Hall, Dela Paz, Antipolo City.","Hall, Dela Paz, Antipolo City.",43.61
+crops/test/test_00807.png,ind_p_049.jpg,certificate_of_indigency,AUTHENTIC,RODOLFO,VARGAS,43.61
+crops/test/test_00808.png,ind_p_049.jpg,certificate_of_indigency,AUTHENTIC,RODOLFO,RODOLFO,43.61
+crops/test/test_00809.png,ind_p_049.jpg,certificate_of_indigency,AUTHENTIC,MARTINEZ,MARTIREZ,43.61
+crops/test/test_00810.png,ind_p_049.jpg,certificate_of_indigency,AUTHENTIC,43,43,43.61
+crops/test/test_00811.png,ind_p_049.jpg,certificate_of_indigency,AUTHENTIC,B6 L8 P1 P200,B6 L8 S8 P1 P2000,43.61
+crops/test/test_00812.png,ind_p_049.jpg,certificate_of_indigency,AUTHENTIC,"Brgy Muzon South, City of San Jose Del Monte, Bulacan.","Brgy Muzon South, ity o San Jose del Monte, Bulacan",43.61
+crops/test/test_00813.png,ind_p_049.jpg,certificate_of_indigency,AUTHENTIC,MEDICAL/FINANCIAL ASSISTANCE PURPOSES,MEDICAL/FINANCIAL ASSISTANCE,43.61
+crops/test/test_00814.png,ind_p_049.jpg,certificate_of_indigency,AUTHENTIC,27 day of april year 2026,27 day ofAPRIL year 2026,43.61
+crops/test/test_00815.png,ind_p_049.jpg,certificate_of_indigency,AUTHENTIC,"barangay chairmain, barangay muzon south, city of ssan jose del monte, bulacan","arnga aan, Bngauzon Sth, aty n Jose del onte, n.",43.61
+crops/test/test_00816.png,ind_p_049.jpg,certificate_of_indigency,AUTHENTIC,2026-04-07,2026-04-27,40.99
+crops/test/test_00817.png,ind_p_049.jpg,certificate_of_indigency,AUTHENTIC,brgy. Muzon south,Brgy. Muzon South,40.99
+crops/test/test_00818.png,ind_p_049.jpg,certificate_of_indigency,AUTHENTIC,00004121,00004121,40.99
+crops/test/test_00819.png,ind_p_054.jpg,certificate_of_indigency,AUTHENTIC,GAUDENCIO,PAGUIO,40.99
+crops/test/test_00820.png,ind_p_054.jpg,certificate_of_indigency,AUTHENTIC,MAGPANTAY,CHRISTOPHER,40.99
+crops/test/test_00821.png,ind_p_054.jpg,certificate_of_indigency,AUTHENTIC,"BARANGAY PALSARA, BALETE, BATANGAS",Barangay Pd.t .BuS CSt o na,40.99
+crops/test/test_00822.png,ind_p_054.jpg,certificate_of_indigency,AUTHENTIC,belonging to the indigent sector,a low-income earner,40.99
+crops/test/test_00823.png,ind_p_054.jpg,certificate_of_indigency,AUTHENTIC,"January 5, 2026",4TH day of FEBRUARY 2026,40.99
+crops/test/test_00824.png,ind_p_054.jpg,certificate_of_indigency,AUTHENTIC,Office of the Punong Barangay,"Barangay Pedro Cruz, City of San Juan",40.99
+crops/test/test_00825.png,ind_p_057.jpg,certificate_of_indigency,AUTHENTIC,CELSO,T.,40.99
+crops/test/test_00826.png,ind_p_057.jpg,certificate_of_indigency,AUTHENTIC,M.,GAUDENCIO,40.99
+crops/test/test_00827.png,ind_p_057.jpg,certificate_of_indigency,AUTHENTIC,KATIGBAK,MAGPANTAY,40.99
+crops/test/test_00828.png,ind_p_057.jpg,certificate_of_indigency,AUTHENTIC,56 years old,56 years,40.99
+crops/test/test_00829.png,ind_p_057.jpg,certificate_of_indigency,AUTHENTIC,Married,single,40.99
+crops/test/test_00830.png,ind_p_057.jpg,certificate_of_indigency,AUTHENTIC,"Brgy. Palsara,","Brgy Malabanan, Balete",40.99
+crops/test/test_00831.png,ind_p_057.jpg,certificate_of_indigency,AUTHENTIC,"Balete, Batangas",Batangas,40.99
+crops/test/test_00832.png,ind_p_057.jpg,certificate_of_indigency,AUTHENTIC,Indigent Family,indgent family of thi municipality,44.89
+crops/test/test_00833.png,ind_p_057.jpg,certificate_of_indigency,AUTHENTIC,"February 9, 2026","th day of August ,2026",44.89
+crops/test/test_00834.png,ind_p_057.jpg,certificate_of_indigency,AUTHENTIC,Barangay Council of Palsara,"Balete, Batangas upon the request",44.89
+crops/test/test_00835.png,ind_p_001.jpeg,certificate_of_indigency,AUTHENTIC,DIZON,DIZON,44.89
+crops/test/test_00836.png,ind_p_001.jpeg,certificate_of_indigency,AUTHENTIC,ALBERTO,ALBERTO,44.89
+crops/test/test_00837.png,ind_p_001.jpeg,certificate_of_indigency,AUTHENTIC,"1065 Cristobal St., Sampaloc, Manila.","1065 Cristobal St., Sampaloc",44.89
+crops/test/test_00838.png,ind_p_001.jpeg,certificate_of_indigency,AUTHENTIC,Manila.,Manila,44.89
+crops/test/test_00839.png,ind_p_001.jpeg,certificate_of_indigency,AUTHENTIC,has no income,has no income,44.89
+crops/test/test_00840.png,ind_p_001.jpeg,certificate_of_indigency,AUTHENTIC,"14th day of March, 2025","14th day of March, 2025",44.89
+crops/test/test_00841.png,ind_p_001.jpeg,certificate_of_indigency,AUTHENTIC,O.,0.,44.89
+crops/test/test_00842.png,ind_p_001.jpeg,certificate_of_indigency,AUTHENTIC,"Barangay 475, Zone 47, District IV","Barangay 475, Zone 47, District IV",44.89
+crops/test/test_00843.png,ind_p_001.jpeg,certificate_of_indigency,AUTHENTIC,"Sampaloc, Manila.","Sampaloc, Manila",44.89
+crops/test/test_00844.png,ind_p_001.jpeg,certificate_of_indigency,AUTHENTIC,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,44.89
+crops/test/test_00845.png,ind_p_001.jpeg,certificate_of_indigency,AUTHENTIC,HON. ROLANDO T. PEREZ,HON. ROLANDO T. PEREZ,44.89
+crops/test/test_00846.png,ind_p_001.jpeg,certificate_of_indigency,AUTHENTIC,PUNONG BARANGAY,PUNONG BARANGAY,44.89
+crops/test/test_00847.png,ind_p_001.jpeg,certificate_of_indigency,AUTHENTIC,ALBERTO M. DIZON,ALDERTO M.,44.89
+crops/test/test_00848.png,phil_p_003.jpg,other_supporting_doc,AUTHENTIC,2502-4591-7564-7283,2502-4591-7564-7283,41.84
+crops/test/test_00849.png,phil_p_003.jpg,other_supporting_doc,AUTHENTIC,QUILALA,QUILALA,41.84
+crops/test/test_00850.png,phil_p_003.jpg,other_supporting_doc,AUTHENTIC,JOSHUA ANREI,JOSHUA ANREI,41.84
+crops/test/test_00851.png,phil_p_003.jpg,other_supporting_doc,AUTHENTIC,LORENZO,LORENZO,41.84
+crops/test/test_00852.png,phil_p_003.jpg,other_supporting_doc,AUTHENTIC,"JUNE 11, 2005","IN311,2005",41.84
+crops/test/test_00853.png,phil_p_003.jpg,other_supporting_doc,AUTHENTIC,"126 L. NADURATA ST. 5TH AVENUE BARANGAY 50, CITY OF CALOOCAN, NCR, THIRD DISTRICT",CAL NAN. RAT. THID DSTRIC N GITOR E,41.84
+crops/test/test_00854.png,elec_p_005.jpg,electricity_bill,AUTHENTIC,"2,496.25","2,496.25",41.84
+crops/test/test_00855.png,elec_p_005.jpg,electricity_bill,AUTHENTIC,"2,496.25","2,496.25",41.84
+crops/test/test_00856.png,elec_p_005.jpg,electricity_bill,AUTHENTIC,1364722973,1364722973,41.84
+crops/test/test_00857.png,elec_p_005.jpg,electricity_bill,AUTHENTIC,24 Jul 2025,24 Jul 2025,41.84
+crops/test/test_00858.png,elec_p_005.jpg,electricity_bill,AUTHENTIC,13 Jul 2025,13 Jul 2025,41.84
+crops/test/test_00859.png,elec_p_005.jpg,electricity_bill,AUTHENTIC,1364722973,1564729,41.84
+crops/test/test_00860.png,elec_p_005.jpg,electricity_bill,AUTHENTIC,"2,496.25","2,496.255",41.84
+crops/test/test_00861.png,elec_p_019.jpg,electricity_bill,AUTHENTIC,1408549927,14085497,41.84
+crops/test/test_00862.png,elec_p_019.jpg,electricity_bill,AUTHENTIC,28 Jun 2026,28 Jun 2026,41.84
+crops/test/test_00863.png,elec_p_019.jpg,electricity_bill,AUTHENTIC,"11,946.89","11,946.89",41.84
+crops/test/test_00864.png,elec_p_019.jpg,electricity_bill,AUTHENTIC,17 Jun 2026,17 Jun 2026,41.75
+crops/test/test_00865.png,elec_p_019.jpg,electricity_bill,AUTHENTIC,EMERITA,EMERITA,41.75
+crops/test/test_00866.png,elec_p_019.jpg,electricity_bill,AUTHENTIC,B.,B,41.75
+crops/test/test_00867.png,elec_p_019.jpg,electricity_bill,AUTHENTIC,CLARONINO,CLARONINO,41.75
+crops/test/test_00868.png,elec_p_019.jpg,electricity_bill,AUTHENTIC,0004 ST. THERESE ST PENAFRANCIA SUBD PUROK CUPANG ANTIPOLO RIZAL,004 ST. TBS R IPGAN T QPN,41.75
+crops/test/test_00869.png,elec_p_019.jpg,electricity_bill,AUTHENTIC,"11,946.89","11,946.89",41.75
+crops/test/test_00870.png,elec_p_019.jpg,electricity_bill,AUTHENTIC,1408549927,140589,41.75
+crops/test/test_00871.png,elec_p_019.jpg,electricity_bill,AUTHENTIC,"11,946.89","11,946.89",41.75
+crops/test/test_00872.png,elec_p_020.jpg,electricity_bill,AUTHENTIC,17 Jun 2026,17 Jun 2026,41.75
+crops/test/test_00873.png,elec_p_020.jpg,electricity_bill,AUTHENTIC,"11,946.89","11,946.89",41.75
+crops/test/test_00874.png,elec_p_020.jpg,electricity_bill,AUTHENTIC,1408549927,1408549,41.75
+crops/test/test_00875.png,elec_p_020.jpg,electricity_bill,AUTHENTIC,28 Jun 2026,28 Jun 2026,41.75
+crops/test/test_00876.png,elec_p_020.jpg,electricity_bill,AUTHENTIC,CLARONINO,CLARONINO,41.75
+crops/test/test_00877.png,elec_p_020.jpg,electricity_bill,AUTHENTIC,B.,B,41.75
+crops/test/test_00878.png,elec_p_020.jpg,electricity_bill,AUTHENTIC,EMERITA,EMERIT,41.75
+crops/test/test_00879.png,elec_p_020.jpg,electricity_bill,AUTHENTIC,0004 ST. THERESE ST PENAFRANCIA SUBD PUROK CUPANG ANTIPOLO RIZAL,04 S. ST RIPA TE A CPN,41.75
+crops/test/test_00880.png,elec_p_020.jpg,electricity_bill,AUTHENTIC,"11,946.89","11,946.89",53.27
+crops/test/test_00881.png,elec_p_020.jpg,electricity_bill,AUTHENTIC,1408549927,1408549927,53.27
+crops/test/test_00882.png,elec_p_020.jpg,electricity_bill,AUTHENTIC,"11,946.89","11,946.89",53.27
+crops/test/test_00883.png,elec_p_024.jpg,electricity_bill,AUTHENTIC,"2,013.16","2,013.16",53.27
+crops/test/test_00884.png,elec_p_024.jpg,electricity_bill,AUTHENTIC,0515566784,051566784,53.27
+crops/test/test_00885.png,elec_p_024.jpg,electricity_bill,AUTHENTIC,25 Sep 2025,25 Sep 2025,53.27
+crops/test/test_00886.png,elec_p_024.jpg,electricity_bill,AUTHENTIC,13 Sep 2025,13 Sep 2025,53.27
+crops/test/test_00887.png,elec_p_024.jpg,electricity_bill,AUTHENTIC,0164 *(C) ACME RD SAN BARTOLOME Q.C.-SAN BARTOLOME METRO MANILA,0640 M M E M A MANILA,53.27
+crops/test/test_00888.png,elec_p_024.jpg,electricity_bill,AUTHENTIC,DAISY,DALSY,53.27
+crops/test/test_00889.png,elec_p_024.jpg,electricity_bill,AUTHENTIC,P.,P,53.27
+crops/test/test_00890.png,elec_p_024.jpg,electricity_bill,AUTHENTIC,PRONTO,PRONTO,53.27
+crops/test/test_00891.png,elec_p_024.jpg,electricity_bill,AUTHENTIC,"2,013.16","2,013.16",53.27
+crops/test/test_00892.png,elec_p_024.jpg,electricity_bill,AUTHENTIC,0515566784,051556,53.27
+crops/test/test_00893.png,elec_p_024.jpg,electricity_bill,AUTHENTIC,"2,013.16","2,013.16",53.27
+crops/test/test_00894.png,elec_p_028.jpg,electricity_bill,AUTHENTIC,"1,562.68","1,562.68",53.27
+crops/test/test_00895.png,elec_p_028.jpg,electricity_bill,AUTHENTIC,"1,562.68","1,562.68",53.27
+crops/test/test_00896.png,elec_p_028.jpg,electricity_bill,AUTHENTIC,1601590715,160me590,47.39
+crops/test/test_00897.png,elec_p_028.jpg,electricity_bill,AUTHENTIC,22 Nov 2025,22 Nov 2025,47.39
+crops/test/test_00898.png,elec_p_028.jpg,electricity_bill,AUTHENTIC,FEMAR RLTY. & DEVT CORP.,FEMAR RLTY. & DEVT COR,47.39
+crops/test/test_00899.png,elec_p_028.jpg,electricity_bill,AUTHENTIC,0003 24(APT) ASUNCION DELA PAZ ANTIPOLO RIZAL,DEL 24A TASINCIO A ION,47.39
+crops/test/test_00900.png,elec_p_029.jpg,electricity_bill,AUTHENTIC,2201103651,22010365,47.39
+crops/test/test_00901.png,elec_p_029.jpg,electricity_bill,AUTHENTIC,"2,916.87","2,916.87",47.39
+crops/test/test_00902.png,elec_p_029.jpg,electricity_bill,AUTHENTIC,"2,916.87","2,916.87",47.39
+crops/test/test_00903.png,elec_p_029.jpg,electricity_bill,AUTHENTIC,"2,916.87","2,916.87",47.39
+crops/test/test_00904.png,elec_p_029.jpg,electricity_bill,AUTHENTIC,2201103651,2010361,47.39
+crops/test/test_00905.png,elec_p_029.jpg,electricity_bill,AUTHENTIC,04 Apr 2026,04 Apr 2026,47.39
+crops/test/test_00906.png,elec_p_029.jpg,electricity_bill,AUTHENTIC,LOT 0008 BLOCK 6 BLK 508 P1 PABAHAY 2000 MUZON SAN JOSE DEL MONTE CITY BULACAN,LO7 P P PIA TEC MA ACA A UNAC,47.39
+crops/test/test_00907.png,elec_p_029.jpg,electricity_bill,AUTHENTIC,VARGAS RODOLFO JR,VARGAS RODOLFO JR,47.39
+crops/test/test_00908.png,elec_p_029.jpg,electricity_bill,AUTHENTIC,MARTINEZ,MARTINEZ,47.39
+crops/test/test_00909.png,elec_p_029.jpg,electricity_bill,AUTHENTIC,24 Mar 2026,24 Mar 2026,47.39
+crops/test/test_00910.png,id_p_001.jpeg,government_id,AUTHENTIC,REPUBLIKA NG PILIPINAS PAMBANSANG PAGKAKAKILANLAN Philippine Identification Card,PAMBANSANG PAGKKAKILANLAN,47.39
+crops/test/test_00911.png,id_p_001.jpeg,government_id,AUTHENTIC,2835-2017-3109-1270,2835-2017-3109-2704,47.39
+crops/test/test_00912.png,id_p_001.jpeg,government_id,AUTHENTIC,DIZON,DIZON,41.02
+crops/test/test_00913.png,id_p_001.jpeg,government_id,AUTHENTIC,ALBERTO,ALBERTO,41.02
+crops/test/test_00914.png,id_p_001.jpeg,government_id,AUTHENTIC,OQUINDO,OQUINDO,41.02
+crops/test/test_00915.png,id_p_001.jpeg,government_id,AUTHENTIC,"SEPTEMBER 29, 1976","SEPTEMBER 29, 1976",41.02
+crops/test/test_00916.png,id_p_001.jpeg,government_id,AUTHENTIC,"1065 CRISTOBAL ST., SAMPALOC, BARANGAY 472, CITY OF MANILA","1065 CRISTOBAL ST, SAMPALOC, KRANGAY 472, GITY OF",41.02
+crops/test/test_00917.png,id_p_001.jpeg,government_id,AUTHENTIC,MALE,MALE,41.02
+crops/test/test_00918.png,id_p_001.jpeg,government_id,AUTHENTIC,21 JULY 2023,21 JULY 2023,41.02
+crops/test/test_00919.png,id_p_001.jpeg,government_id,AUTHENTIC,SINGLE,SINGLE,41.02
+crops/test/test_00920.png,id_p_001.jpeg,government_id,AUTHENTIC,CITY OF MANILA,CITY OF MANILA,41.02
+crops/test/test_00921.png,id_p_015.jpeg,government_id,AUTHENTIC,FMZ-2022-007141,FMZ-2022-007141,41.02
+crops/test/test_00922.png,id_p_015.jpeg,government_id,AUTHENTIC,REPUBLIC OF THE PHILIPPINES CITY OF SAN JUAN Office of the Senior Citizen Affairs (OSCA),REPULC F HEPHIPNN E TI,41.02
+crops/test/test_00923.png,id_p_015.jpeg,government_id,AUTHENTIC,FRANCISCA,FRANCISCA,41.02
+crops/test/test_00924.png,id_p_015.jpeg,government_id,AUTHENTIC,FALCON,FALCON,41.02
+crops/test/test_00925.png,id_p_015.jpeg,government_id,AUTHENTIC,"505 GEN SAN LUIS ST., BRGY. BATIS, SAN JUAN CITY","505 GEN. SAN LUIS ST., BRGY.BATIS, SAN JUAN CITY",41.02
+crops/test/test_00926.png,id_p_015.jpeg,government_id,AUTHENTIC,FEMALE,FEMALE,41.02
+crops/test/test_00927.png,id_p_015.jpeg,government_id,AUTHENTIC,65,65,41.02
+crops/test/test_00928.png,id_p_015.jpeg,government_id,AUTHENTIC,"NOV 28, 1956","NOV 28, 1956",41.09
+crops/test/test_00929.png,id_p_015.jpeg,government_id,AUTHENTIC,"APR 22, 2022","APR 22, 2022",41.09
+crops/test/test_00930.png,id_p_015.jpeg,government_id,AUTHENTIC,09279313131,09279313131,41.09
+crops/test/test_00931.png,id_p_015.jpeg,government_id,AUTHENTIC,ROMMEL F. STO. DOMINOG,ROMMEL F. STO. DOMINGO,41.09
+crops/test/test_00932.png,id_p_030.jpeg,government_id,AUTHENTIC,Republic of the Philippines Social Security System,Roecial Ser thrity Syste,41.09
+crops/test/test_00933.png,id_p_030.jpeg,government_id,AUTHENTIC,03-6892195-7,03-6892195-7,41.09
+crops/test/test_00934.png,id_p_030.jpeg,government_id,AUTHENTIC,"NOVEMBER 01, 1965","NOVEMBER 1, 1965",41.09
+crops/test/test_00935.png,id_p_030.jpeg,government_id,AUTHENTIC,ROBERTO,R C,41.09
+crops/test/test_00936.png,id_p_030.jpeg,government_id,AUTHENTIC,ANTONIO,ANTONIO,41.09
+crops/test/test_00937.png,id_p_030.jpeg,government_id,AUTHENTIC,P.,P,41.09
+crops/test/test_00938.png,id_p_030.jpeg,government_id,AUTHENTIC,ROGEL,ROGEL,41.09
+crops/test/test_00939.png,id_p_034.jpg,government_id,AUTHENTIC,REPUBLIKA NG PILIPINAS PAMBANSANG PAGKAKAKILANLAN Philippine Identification Card,REULLIP P PIA EA AA AIN,41.09
+crops/test/test_00940.png,id_p_034.jpg,government_id,AUTHENTIC,3607-1346-0168-2569,3607-1346-8157-9669,41.09
+crops/test/test_00941.png,id_p_034.jpg,government_id,AUTHENTIC,ALJO,ALJO,41.09
+crops/test/test_00942.png,id_p_034.jpg,government_id,AUTHENTIC,JESUSA,JESUSA,41.09
+crops/test/test_00943.png,id_p_034.jpg,government_id,AUTHENTIC,NICOLAS,NICOLAS,41.09
+crops/test/test_00944.png,id_p_034.jpg,government_id,AUTHENTIC,"DECEMBER 25, 1969","DECEMBER 25, 1969",44.07
+crops/test/test_00945.png,id_p_034.jpg,government_id,AUTHENTIC,QC CITIZENCARD KASAMA KA SA PAG-UNLAD Persons with Disability Affairs Office,QCA,44.07
+crops/test/test_00946.png,id_p_034.jpg,government_id,AUTHENTIC,NICOLAS,ALIO,44.07
+crops/test/test_00947.png,id_p_034.jpg,government_id,AUTHENTIC,JESUSA,JEBUSA,44.07
+crops/test/test_00948.png,id_p_034.jpg,government_id,AUTHENTIC,ALJO,NECOLAS,44.07
+crops/test/test_00949.png,id_p_034.jpg,government_id,AUTHENTIC,1979126,19691225,44.07
+crops/test/test_00950.png,id_p_034.jpg,government_id,AUTHENTIC,MARRIED,MARRIED,44.07
+crops/test/test_00951.png,id_p_034.jpg,government_id,AUTHENTIC,12/25/1969,2030/12/25,44.07
+crops/test/test_00952.png,id_p_034.jpg,government_id,AUTHENTIC,FEMALE,2025/05129,44.07
+crops/test/test_00953.png,id_p_034.jpg,government_id,AUTHENTIC,1374-0400-0151-2460,137409 000 02549664,44.07
+crops/test/test_00954.png,id_p_034.jpg,government_id,AUTHENTIC,VISUAL DISABILITY,VISUAL DISABUTY,44.07
+crops/test/test_00955.png,id_p_034.jpg,government_id,AUTHENTIC,"248 ROAD 1, TANDANG SORA, QUEZON CITY",UEZAN AT ROAD TANDANG SORA AA ORIA,44.07
+crops/test/test_00956.png,id_p_047.jpg,government_id,AUTHENTIC,19-050507719-2,19-050507719-2,44.07
+crops/test/test_00957.png,id_p_047.jpg,government_id,AUTHENTIC,BELLEZA,BELLEZA,44.07
+crops/test/test_00958.png,id_p_047.jpg,government_id,AUTHENTIC,EDGAR,EDGAR,44.07
+crops/test/test_00959.png,id_p_047.jpg,government_id,AUTHENTIC,CLARONINO,CLARONINO,44.07
+crops/test/test_00960.png,id_p_047.jpg,government_id,AUTHENTIC,"MARCH 15, 1964",March 15. 1964,42.89
+crops/test/test_00961.png,id_p_047.jpg,government_id,AUTHENTIC,MALE,MALE,42.89
+crops/test/test_00962.png,id_p_047.jpg,government_id,AUTHENTIC,"STA. TERESA ST., PENAFRANCIA SUBD., CUPANG, CITY OF ANTIPOLO, RIZAL",CUIA TEG. SA STRE PENARO NCIA SUBS ISON E CI,42.89
+crops/test/test_00963.png,id_p_047.jpg,government_id,AUTHENTIC,03-8215563-1,03-8215563-1,42.89
+crops/test/test_00964.png,id_p_047.jpg,government_id,AUTHENTIC,"MARCH 15, 1964","MARCH 15, 1964",42.89
+crops/test/test_00965.png,id_p_047.jpg,government_id,AUTHENTIC,EDGAR,CLARONINO,42.89
+crops/test/test_00966.png,id_p_047.jpg,government_id,AUTHENTIC,B.,B,42.89
+crops/test/test_00967.png,id_p_047.jpg,government_id,AUTHENTIC,CLARONINO,EDGAR,42.89
+crops/test/test_00968.png,id_p_047.jpg,government_id,AUTHENTIC,Republic of the Philippines Social Security System,Social Security Syste,42.89
+crops/test/test_00969.png,id_p_063.jpg,government_id,AUTHENTIC,CITY OF ANTIPOLO,CITY OF ANTIOLO,42.89
+crops/test/test_00970.png,id_p_063.jpg,government_id,AUTHENTIC,JOSE,JOSE,42.89
+crops/test/test_00971.png,id_p_063.jpg,government_id,AUTHENTIC,MARIFI,MARIFI,42.89
+crops/test/test_00972.png,id_p_063.jpg,government_id,AUTHENTIC,PACAMARA,PACAMARA,42.89
+crops/test/test_00973.png,id_p_063.jpg,government_id,AUTHENTIC,VISUAL DISABILITY,Visual Disability,42.89
+crops/test/test_00974.png,id_p_063.jpg,government_id,AUTHENTIC,FEMALE,F,42.89
+crops/test/test_00975.png,id_p_063.jpg,government_id,AUTHENTIC,09/10/1973,09/10/1973,42.89
+crops/test/test_00976.png,id_p_063.jpg,government_id,AUTHENTIC,"B-5 L-5 EPHETA-B, BRGY. SAN ISIDRO, ANTIPOLO CITY","B- L-5 PNEIPAL, RGY SAN A ACRAIT",41.7
+crops/test/test_00977.png,id_p_063.jpg,government_id,AUTHENTIC,04-5802-000-0006597,04-5802-000-0006697,41.7
+crops/test/test_00978.png,id_p_063.jpg,government_id,AUTHENTIC,07/18/2024,07/18/2024,41.7
+crops/test/test_00979.png,id_p_063.jpg,government_id,AUTHENTIC,09065579375,92322999020,41.7
+crops/test/test_00980.png,id_p_063.jpg,government_id,AUTHENTIC,JOMARIE P. CANARES,SONANAEPAAARAS,41.7
+crops/test/test_00981.png,umi_p_001.jpg,other_supporting_doc,AUTHENTIC,ROXAS,ROXAS,41.7
+crops/test/test_00982.png,umi_p_001.jpg,other_supporting_doc,AUTHENTIC,CRN 0113-1044110-7,CRN-0113-1044110-9,41.7
+crops/test/test_00983.png,umi_p_001.jpg,other_supporting_doc,AUTHENTIC,JOHN PATRICK,JOHN PATRICK,41.7
+crops/test/test_00984.png,umi_p_001.jpg,other_supporting_doc,AUTHENTIC,DAYRIT,DAYRIT,41.7
+crops/test/test_00985.png,umi_p_001.jpg,other_supporting_doc,AUTHENTIC,M,M,41.7
+crops/test/test_00986.png,umi_p_001.jpg,other_supporting_doc,AUTHENTIC,1988/04/08,1988/04/08,41.7
+crops/test/test_00987.png,umi_p_001.jpg,other_supporting_doc,AUTHENTIC,11 BICOL BRIGADE TATALON QUEZON CITY NCR PHL 1113,QUEZONOLIBRIGARE PHATALON,41.7
+crops/test/test_00988.png,water_p_015.jpg,water_bill,AUTHENTIC,Maynilad Water Services Inc.,Maynilad Water Services Inc.,41.7
+crops/test/test_00989.png,water_p_015.jpg,water_bill,AUTHENTIC,INVOICE,INVOICE,41.7
+crops/test/test_00990.png,water_p_015.jpg,water_bill,AUTHENTIC,57852492,57852492,41.7
+crops/test/test_00991.png,water_p_015.jpg,water_bill,AUTHENTIC,ERLINDA AGUSTIN,ERL INDA AGUETIN,41.7
+crops/test/test_00992.png,water_p_015.jpg,water_bill,AUTHENTIC,39 KAMAGONG ST BRGY 145 MARICABAN PASAY,AIAAN PST CY RO 15,43.31
+crops/test/test_00993.png,water_p_015.jpg,water_bill,AUTHENTIC,"2,868.65","2,868.65",43.31
+crops/test/test_00994.png,water_p_015.jpg,water_bill,AUTHENTIC,11/25/2025,11/25/2025,43.31
+crops/test/test_00995.png,water_p_018.jpg,water_bill,AUTHENTIC,LUSTRAI MULTI-PURPOSE COOPERATIVE,LUSRAI MULTI-PURPOSE COOPERATIVE,43.31
+crops/test/test_00996.png,water_p_018.jpg,water_bill,AUTHENTIC,"Montemar, Edna C.","Montemar, Edna C.",43.31
+crops/test/test_00997.png,water_p_018.jpg,water_bill,AUTHENTIC,E 4,EA,43.31
+crops/test/test_00998.png,water_p_018.jpg,water_bill,AUTHENTIC,St. Therese Peñafrancia,S.TheresePeiafranciaRes.,43.31
+crops/test/test_00999.png,water_p_018.jpg,water_bill,AUTHENTIC,"4,416.99","4,416.99",43.31
+crops/test/test_01000.png,water_p_018.jpg,water_bill,AUTHENTIC,"13 July, 2026",13July.2026,43.31
+crops/test/test_01001.png,water_p_018.jpg,water_bill,AUTHENTIC,"4,416.99","4,416.99",43.31
+crops/test/test_01002.png,water_p_018.jpg,water_bill,AUTHENTIC,"Montemar, Edna C.","Montemar, Edna C.",43.31
+crops/test/test_01003.png,water_p_023.jpg,water_bill,AUTHENTIC,FEMAR REALITY & DEVELOPMENT COPR,FEMAN REALTY & DEVELOPMENT CORP,43.31
+crops/test/test_01004.png,water_p_023.jpg,water_bill,AUTHENTIC,"MANILA WATER COMPANY, INC.","MAPLA WATER COMPANY, INC.",43.31
+crops/test/test_01005.png,water_p_023.jpg,water_bill,AUTHENTIC,24 F. ASUNCION FEMAR APT DELA PAZ (POB.) ANTIPOLO,"24, ALUNCIONTEMARAPI DELA PA PO",43.31
+crops/test/test_01006.png,water_p_023.jpg,water_bill,AUTHENTIC,254.49,"254,23",43.31
+crops/test/test_01007.png,water_p_023.jpg,water_bill,AUTHENTIC,17027995,17027995,43.31
+crops/test/test_01008.png,water_p_023.jpg,water_bill,AUTHENTIC,25 Nov 2025,25 Nov 2025,43.16
+crops/test/test_01009.png,water_p_023.jpg,water_bill,AUTHENTIC,17 Nov 2025,17 Nnv 2025,43.16
+crops/test/test_01010.png,water_p_023.jpg,water_bill,AUTHENTIC,20 Oct 2025 to 17 Nov 2025,20 Qcl 2025 to 17 oy 2025,43.16
+crops/test/test_01011.png,water_p_023.jpg,water_bill,AUTHENTIC,254.49,251.19,43.16
+crops/test/test_01012.png,water_p_023.jpg,water_bill,AUTHENTIC,254.49,254.49,43.16
+crops/test/test_01013.png,water_p_023.jpg,water_bill,AUTHENTIC,INVOICE,INVOICE,43.16
+crops/test/test_01014.png,water_p_023.jpg,water_bill,AUTHENTIC,24 Oct 2025,24 Oc1 2026,43.16
+crops/test/test_01015.png,water_p_027.jpg,water_bill,AUTHENTIC,ABELARDO LAUNIO,ABELARDO LAUNIO,43.16
+crops/test/test_01016.png,water_p_027.jpg,water_bill,AUTHENTIC,INVOICE,INVOICE,43.16
+crops/test/test_01017.png,water_p_027.jpg,water_bill,AUTHENTIC,"MANILA WATER COMPANY, INC.","MANILA WATER COMPANY, INC.",43.16
+crops/test/test_01018.png,water_p_027.jpg,water_bill,AUTHENTIC,05 Jan 2026,05 Jan 2026,43.16
+crops/test/test_01019.png,water_p_027.jpg,water_bill,AUTHENTIC,353.88,353.88,43.16
+crops/test/test_01020.png,water_p_027.jpg,water_bill,AUTHENTIC,14448911,14448911,43.16
+crops/test/test_01021.png,water_p_027.jpg,water_bill,AUTHENTIC,14448911,14448911,43.16
+crops/test/test_01022.png,water_p_027.jpg,water_bill,AUTHENTIC,353.88,353.88,43.16
+crops/test/test_01023.png,water_p_027.jpg,water_bill,AUTHENTIC,05 Jan 2026,05 Jan 2026,43.16
+crops/test/test_01024.png,water_p_027.jpg,water_bill,AUTHENTIC,14448911,14448911,42.71
+crops/test/test_01025.png,water_p_027.jpg,water_bill,AUTHENTIC,353.88,"353,88",42.71
+crops/test/test_01026.png,water_p_027.jpg,water_bill,AUTHENTIC,05 Jan 2026,05 Jan 2026,42.71
+crops/test/test_01027.png,water_p_027.jpg,water_bill,AUTHENTIC,53 DURIAN QUIRINO 2-C QUEZON CITY,53 DURIAN QUIRINO 2-C QUEZON CITY,42.71
+crops/test/test_01028.png,water_p_027.jpg,water_bill,AUTHENTIC,ABELARDO LAUNIO,ABELARDO LAUNIO,42.71
+crops/test/test_01029.png,water_p_027.jpg,water_bill,AUTHENTIC,53 DURIAN QUIRINO 2-C QUEZON CITY,53 URIAN QUIRINO 2-C QUEZON CITY,42.71
+crops/test/test_01030.png,ind_f_059.jpg,certificate_of_indigency,SYNTHETIC,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,42.71
+crops/test/test_01031.png,ind_f_059.jpg,certificate_of_indigency,SYNTHETIC,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,42.71
+crops/test/test_01032.png,ind_f_059.jpg,certificate_of_indigency,SYNTHETIC,Juan Miguel,Juan Miguel,42.71
+crops/test/test_01033.png,ind_f_059.jpg,certificate_of_indigency,SYNTHETIC,Santiago,Santiago,42.71
+crops/test/test_01034.png,ind_f_059.jpg,certificate_of_indigency,SYNTHETIC,R.,R.,42.71
+crops/test/test_01035.png,ind_f_059.jpg,certificate_of_indigency,SYNTHETIC,27 years old,27 years old,42.71
+crops/test/test_01036.png,ind_f_059.jpg,certificate_of_indigency,SYNTHETIC,"Blk. 12 Lot 4, Sampaguita St., Brgy. San Isidro, Caloocan City","Blk 12 Lot 4, Samaguitast, gy. an sidro, 27 as oi",42.71
+crops/test/test_01037.png,ind_f_059.jpg,certificate_of_indigency,SYNTHETIC,"Blk. 12 Lot 4, Sampaguita St., Brgy. San Isidro, Caloocan City",of,42.71
+crops/test/test_01038.png,ind_f_059.jpg,certificate_of_indigency,SYNTHETIC,known to be an indigent,be an indigent,42.71
+crops/test/test_01039.png,ind_f_059.jpg,certificate_of_indigency,SYNTHETIC,known to be an indigent,known to,42.71
+crops/test/test_01040.png,ind_f_059.jpg,certificate_of_indigency,SYNTHETIC,medical assistance purposes,medical assistance purposes,40.62
+crops/test/test_01041.png,ind_f_059.jpg,certificate_of_indigency,SYNTHETIC,10th day of June 2026,10th day of June 2026,40.62
+crops/test/test_01042.png,ind_f_068.jpg,certificate_of_indigency,SYNTHETIC,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,40.62
+crops/test/test_01043.png,ind_f_068.jpg,certificate_of_indigency,SYNTHETIC,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,40.62
+crops/test/test_01044.png,ind_f_068.jpg,certificate_of_indigency,SYNTHETIC,"Barangay San Isidro, Quezon City",of Barangay,40.62
+crops/test/test_01045.png,ind_f_068.jpg,certificate_of_indigency,SYNTHETIC,single,single,40.62
+crops/test/test_01046.png,ind_f_068.jpg,certificate_of_indigency,SYNTHETIC,27 years old,27 years old,40.62
+crops/test/test_01047.png,ind_f_068.jpg,certificate_of_indigency,SYNTHETIC,D.,D.,40.62
+crops/test/test_01048.png,ind_f_068.jpg,certificate_of_indigency,SYNTHETIC,Reyes,Reyes,40.62
+crops/test/test_01049.png,ind_f_068.jpg,certificate_of_indigency,SYNTHETIC,Carlos,Carlos,40.62
+crops/test/test_01050.png,ind_f_068.jpg,certificate_of_indigency,SYNTHETIC,"Barangay San Isidro, Quezon City","San Isidro, Quezon City",40.62
+crops/test/test_01051.png,ind_f_068.jpg,certificate_of_indigency,SYNTHETIC,known to be indigent in this barangay,knowntobeindigentinthi,40.62
+crops/test/test_01052.png,ind_f_068.jpg,certificate_of_indigency,SYNTHETIC,known to be indigent in this barangay,barangay,40.62
+crops/test/test_01053.png,ind_f_068.jpg,certificate_of_indigency,SYNTHETIC,12th day of May 2026,hs 12th day of May 2026,40.62
+crops/test/test_01054.png,ind_f_069.jpg,certificate_of_indigency,SYNTHETIC,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,40.62
+crops/test/test_01055.png,ind_f_069.jpg,certificate_of_indigency,SYNTHETIC,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,40.62
+crops/test/test_01056.png,ind_f_069.jpg,certificate_of_indigency,SYNTHETIC,"Barangay San Isidro, Quezon City",of Barangay,41.88
+crops/test/test_01057.png,ind_f_069.jpg,certificate_of_indigency,SYNTHETIC,D.,D,41.88
+crops/test/test_01058.png,ind_f_069.jpg,certificate_of_indigency,SYNTHETIC,Reyes,Reyes,41.88
+crops/test/test_01059.png,ind_f_069.jpg,certificate_of_indigency,SYNTHETIC,Marco,Marco,41.88
+crops/test/test_01060.png,ind_f_069.jpg,certificate_of_indigency,SYNTHETIC,known to be indigent,and sknown to be indigent,41.88
+crops/test/test_01061.png,ind_f_069.jpg,certificate_of_indigency,SYNTHETIC,"Barangay San Isidro, Quezon City","San Isidro, Quezon City",41.88
+crops/test/test_01062.png,ind_f_069.jpg,certificate_of_indigency,SYNTHETIC,medical assistance purposes,for medical assistance purposes,41.88
+crops/test/test_01063.png,ind_f_069.jpg,certificate_of_indigency,SYNTHETIC,15th day of July 2026,15th day of July 2026,41.88
+crops/test/test_01064.png,ind_f_084.jpg,certificate_of_indigency,SYNTHETIC,BARANGAY MABINI,BARANGAY MABINI,41.88
+crops/test/test_01065.png,ind_f_084.jpg,certificate_of_indigency,SYNTHETIC,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,41.88
+crops/test/test_01066.png,ind_f_084.jpg,certificate_of_indigency,SYNTHETIC,JUAN,JUAN,41.88
+crops/test/test_01067.png,ind_f_084.jpg,certificate_of_indigency,SYNTHETIC,P.,P.,41.88
+crops/test/test_01068.png,ind_f_084.jpg,certificate_of_indigency,SYNTHETIC,DELA CRUZ,DELA CRUZ,41.88
+crops/test/test_01069.png,ind_f_084.jpg,certificate_of_indigency,SYNTHETIC,of legal age,of legal age,41.88
+crops/test/test_01070.png,ind_f_084.jpg,certificate_of_indigency,SYNTHETIC,single,single,41.88
+crops/test/test_01071.png,ind_f_084.jpg,certificate_of_indigency,SYNTHETIC,"Barangay Mabini, Caloocan City","Barangay Mabini, Caloocan City, is",41.88
+crops/test/test_01072.png,ind_f_084.jpg,certificate_of_indigency,SYNTHETIC,belongs to a low-income family,belongs to,45.38
+crops/test/test_01073.png,ind_f_084.jpg,certificate_of_indigency,SYNTHETIC,belongs to a low-income family,low-income family,45.38
+crops/test/test_01074.png,ind_f_084.jpg,certificate_of_indigency,SYNTHETIC,medical assistance purposes,medical assistance purposes only,45.38
+crops/test/test_01075.png,ind_f_084.jpg,certificate_of_indigency,SYNTHETIC,10th day of June 2026,10th day of June 2026,45.38
+crops/test/test_01076.png,ind_f_086.jpg,certificate_of_indigency,SYNTHETIC,BARANGAY HOLY SPIRIT,BARANGAY HOLY SPIRIT,45.38
+crops/test/test_01077.png,ind_f_086.jpg,certificate_of_indigency,SYNTHETIC,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,45.38
+crops/test/test_01078.png,ind_f_086.jpg,certificate_of_indigency,SYNTHETIC,Dela Cruz,Dela Cruz,45.38
+crops/test/test_01079.png,ind_f_086.jpg,certificate_of_indigency,SYNTHETIC,Juan Carlos,r Juan Carlos,45.38
+crops/test/test_01080.png,ind_f_086.jpg,certificate_of_indigency,SYNTHETIC,M.,M.,45.38
+crops/test/test_01081.png,ind_f_086.jpg,certificate_of_indigency,SYNTHETIC,"123 Sampaguita St., Barangay Holy Spirit, Quezon City",of 123 Sampaguita St.,45.38
+crops/test/test_01082.png,ind_f_086.jpg,certificate_of_indigency,SYNTHETIC,single,single,45.38
+crops/test/test_01083.png,ind_f_086.jpg,certificate_of_indigency,SYNTHETIC,29 years old,29 years old,45.38
+crops/test/test_01084.png,ind_f_086.jpg,certificate_of_indigency,SYNTHETIC,known to be indigent,known to be indigent,45.38
+crops/test/test_01085.png,ind_f_086.jpg,certificate_of_indigency,SYNTHETIC,"123 Sampaguita St., Barangay Holy Spirit, Quezon City","Barangay Holy Spirit, Quezon City",45.38
+crops/test/test_01086.png,ind_f_086.jpg,certificate_of_indigency,SYNTHETIC,for whatever legal purpose,for whatever legal purpose,45.38
+crops/test/test_01087.png,ind_f_086.jpg,certificate_of_indigency,SYNTHETIC,20th day of May 2025,20th day of May 2025,45.38
+crops/test/test_01088.png,ind_f_088.jpg,certificate_of_indigency,SYNTHETIC,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,41.82
+crops/test/test_01089.png,ind_f_088.jpg,certificate_of_indigency,SYNTHETIC,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,41.82
+crops/test/test_01090.png,ind_f_088.jpg,certificate_of_indigency,SYNTHETIC,27 years old,27 years old,41.82
+crops/test/test_01091.png,ind_f_088.jpg,certificate_of_indigency,SYNTHETIC,Santos,Santos,41.82
+crops/test/test_01092.png,ind_f_088.jpg,certificate_of_indigency,SYNTHETIC,Juan Miguel,r Juan Miguel,41.82
+crops/test/test_01093.png,ind_f_088.jpg,certificate_of_indigency,SYNTHETIC,R.,R.,41.82
+crops/test/test_01094.png,ind_f_088.jpg,certificate_of_indigency,SYNTHETIC,"#214 Sampaguita St., Barangay San Isidro, Quezon City","214 Sampaguita St., Barangay San Isidro",41.82
+crops/test/test_01095.png,ind_f_088.jpg,certificate_of_indigency,SYNTHETIC,single,single,41.82
+crops/test/test_01096.png,ind_f_088.jpg,certificate_of_indigency,SYNTHETIC,"#214 Sampaguita St., Barangay San Isidro, Quezon City",Quezon City,41.82
+crops/test/test_01097.png,ind_f_088.jpg,certificate_of_indigency,SYNTHETIC,bonafide indigent of this barangay,bonafide indigent ofthis barangay,41.82
+crops/test/test_01098.png,ind_f_088.jpg,certificate_of_indigency,SYNTHETIC,medical assistance and other social welfare services,mial sisanceand oer scil welfae services.,41.82
+crops/test/test_01099.png,ind_f_088.jpg,certificate_of_indigency,SYNTHETIC,20th day of May 2025,20th day of May 2025,41.82
+crops/test/test_01100.png,ind_f_014.jpg,certificate_of_indigency,SYNTHETIC,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,41.82
+crops/test/test_01101.png,ind_f_014.jpg,certificate_of_indigency,SYNTHETIC,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,41.82
+crops/test/test_01102.png,ind_f_014.jpg,certificate_of_indigency,SYNTHETIC,Juan Miguel,of Barangay,41.82
+crops/test/test_01103.png,ind_f_014.jpg,certificate_of_indigency,SYNTHETIC,R.,D,41.82
+crops/test/test_01104.png,ind_f_014.jpg,certificate_of_indigency,SYNTHETIC,"Santos,",Reyes,40.88
+crops/test/test_01105.png,ind_f_014.jpg,certificate_of_indigency,SYNTHETIC,27 years old,Marco,40.88
+crops/test/test_01106.png,ind_f_014.jpg,certificate_of_indigency,SYNTHETIC,"single,",and sknown tobeindigent.,40.88
+crops/test/test_01107.png,ind_f_014.jpg,certificate_of_indigency,SYNTHETIC,"Sampaguita St., Barangay #214","San Isidro, Quezon City",40.88
+crops/test/test_01108.png,ind_f_014.jpg,certificate_of_indigency,SYNTHETIC,"San Isidro,",medical assistance purposes,40.88
+crops/test/test_01109.png,ind_f_014.jpg,certificate_of_indigency,SYNTHETIC,"Quezon City, 1",15th day of July 2026,40.88
+crops/test/test_01110.png,ind_f_025.jpg,certificate_of_indigency,SYNTHETIC,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,40.88
+crops/test/test_01111.png,ind_f_025.jpg,certificate_of_indigency,SYNTHETIC,Office of the Barangay Captain,CERTIFICATE OF INDIGENCY,40.88
+crops/test/test_01112.png,ind_f_025.jpg,certificate_of_indigency,SYNTHETIC,OF INDIGENCY CERTIFICATE,of Barangay,40.88
+crops/test/test_01113.png,ind_f_025.jpg,certificate_of_indigency,SYNTHETIC,Juan Miguel,D,40.88
+crops/test/test_01114.png,ind_f_025.jpg,certificate_of_indigency,SYNTHETIC,R.,Reyes,40.88
+crops/test/test_01115.png,ind_f_025.jpg,certificate_of_indigency,SYNTHETIC,"Santos,",Marco,40.88
+crops/test/test_01116.png,ind_f_025.jpg,certificate_of_indigency,SYNTHETIC,27 years old T,known to be indigent,40.88
+crops/test/test_01117.png,ind_f_025.jpg,certificate_of_indigency,SYNTHETIC,"single,","San Isidro, Quezon City",40.88
+crops/test/test_01118.png,ind_f_025.jpg,certificate_of_indigency,SYNTHETIC,"Barangay San Isidro, Sampaguita St., #214",medical assistance purposes,40.88
+crops/test/test_01119.png,ind_f_025.jpg,certificate_of_indigency,SYNTHETIC,"lmgrc Quezon City,",15th day of July 2026,40.88
+crops/test/test_01120.png,ind_f_025.jpg,certificate_of_indigency,SYNTHETIC,bonafide indigent of this barangay.,in,43.63
+crops/test/test_01121.png,ind_f_029.jpg,certificate_of_indigency,SYNTHETIC,"Barangay Mabini, Caloocan City",Caloocan City,43.63
+crops/test/test_01122.png,ind_f_070.jpg,certificate_of_indigency,SYNTHETIC,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENC,43.63
+crops/test/test_01123.png,ind_f_070.jpg,certificate_of_indigency,SYNTHETIC,Juan Miguel R. Santiago,Juan Miguel R. Santiago,43.63
+crops/test/test_01124.png,ind_f_070.jpg,certificate_of_indigency,SYNTHETIC,27,27,43.63
+crops/test/test_01125.png,ind_f_070.jpg,certificate_of_indigency,SYNTHETIC,"Blk. 12 Lot 4, Sampaguita St., Brgy. San Isidro, Caloocan City","Blk 12 Lot 4, Sampaguita St., Brgy. an sidro, Caloocan City",43.63
+crops/test/test_01126.png,ind_f_070.jpg,certificate_of_indigency,SYNTHETIC,10th day of June 2026,10th day of June 2026,43.63
+crops/test/test_01127.png,ind_f_070.jpg,certificate_of_indigency,SYNTHETIC,"Barangay San Isidro, Caloocan City.","Barangay San Isidro, Caloocan City",43.63
+crops/test/test_01128.png,ind_f_080.jpg,certificate_of_indigency,SYNTHETIC,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,43.63
+crops/test/test_01129.png,ind_f_080.jpg,certificate_of_indigency,SYNTHETIC,Marco D. Reyes,Marco D. Reyes,43.63
+crops/test/test_01130.png,ind_f_080.jpg,certificate_of_indigency,SYNTHETIC,"San Isidro, Quezon City","San Isidro, Quezon City",43.63
+crops/test/test_01131.png,ind_f_080.jpg,certificate_of_indigency,SYNTHETIC,15th day of July 2026,15th day of July 2026,43.63
+crops/test/test_01132.png,ind_f_080.jpg,certificate_of_indigency,SYNTHETIC,"Barangay San Isidro Hall,",Barangay San Isidro Hall,43.63
+crops/test/test_01133.png,ind_f_080.jpg,certificate_of_indigency,SYNTHETIC,Quezon City.,Quezon City,43.63
+crops/test/test_01134.png,ind_s_001.jpg,certificate_of_indigency,AUTHENTIC,DIZON,DIZON,43.63
+crops/test/test_01135.png,ind_s_001.jpg,certificate_of_indigency,AUTHENTIC,ALBERTO,ALBERTO,43.63
+crops/test/test_01136.png,ind_s_001.jpg,certificate_of_indigency,AUTHENTIC,"1065 Cristobal St., Sampaloc, Manila.","1065 Cristobal St., Sampaloc",44.55
+crops/test/test_01137.png,ind_s_001.jpg,certificate_of_indigency,AUTHENTIC,Manila.,Manila,44.55
+crops/test/test_01138.png,ind_s_001.jpg,certificate_of_indigency,AUTHENTIC,has no income,has no Income,44.55
+crops/test/test_01139.png,ind_s_001.jpg,certificate_of_indigency,AUTHENTIC,"14th day of March, 2025","14th day of March, 2025",44.55
+crops/test/test_01140.png,ind_s_001.jpg,certificate_of_indigency,AUTHENTIC,O.,O.,44.55
+crops/test/test_01141.png,ind_s_001.jpg,certificate_of_indigency,AUTHENTIC,"Barangay 475, Zone 47, District IV","Barangay 475, Zone 47, District IV",44.55
+crops/test/test_01142.png,ind_s_001.jpg,certificate_of_indigency,AUTHENTIC,"Sampaloc, Manila.","Sampaloc, Manila",44.55
+crops/test/test_01143.png,ind_s_006.jpg,certificate_of_indigency,AUTHENTIC,LINDAYAG,JINDAYAG,44.55
+crops/test/test_01144.png,ind_s_006.jpg,certificate_of_indigency,AUTHENTIC,"644 T. SANTIAGO ST., LINGUNAN VALENZUELA CITY","TSANTIAGO STREET UINGUNAN, VALENZUELA CITY",44.55
+crops/test/test_01145.png,ind_s_006.jpg,certificate_of_indigency,AUTHENTIC,INDEIGENCY FOR MEDICAL ASSISTANCE,INDIGENCY FOR MEDICAL ASSISTANCE,44.55
+crops/test/test_01146.png,ind_s_006.jpg,certificate_of_indigency,AUTHENTIC,SANTIAGO,BANTIAGO,44.55
+crops/test/test_01147.png,ind_s_006.jpg,certificate_of_indigency,AUTHENTIC,BERNARD,BERNARD,44.55
+crops/test/test_01148.png,ind_s_006.jpg,certificate_of_indigency,AUTHENTIC,"Abril 12, 2022","Abril 12, 2022",44.55
+crops/test/test_01149.png,ind_s_006.jpg,certificate_of_indigency,AUTHENTIC,Clearance No. 163781,Cearance Ndap,44.55
+crops/test/test_01150.png,ind_s_006.jpg,certificate_of_indigency,AUTHENTIC,5/20/1985,5/20/1985,44.55
+crops/test/test_01151.png,ind_s_006.jpg,certificate_of_indigency,AUTHENTIC,VALENZUELA,VALENZUELA,44.55
+crops/test/test_01152.png,ind_s_006.jpg,certificate_of_indigency,AUTHENTIC,02478207,02478207,41.3
+crops/test/test_01153.png,ind_s_006.jpg,certificate_of_indigency,AUTHENTIC,Valenzuela,Valenzuela,41.3
+crops/test/test_01154.png,ind_s_007.jpg,certificate_of_indigency,AUTHENTIC,M.,M.,41.3
+crops/test/test_01155.png,ind_s_007.jpg,certificate_of_indigency,AUTHENTIC,UNIT-2123 PARK AVENUE,UNIT-2123 PARK AVENUE,41.3
+crops/test/test_01156.png,ind_s_007.jpg,certificate_of_indigency,AUTHENTIC,"MANSION, BRGY.81 ZONE 10 PASAY CITY.","MANSION, BRGY.81 PASAY CITY,",41.3
+crops/test/test_01157.png,ind_s_007.jpg,certificate_of_indigency,AUTHENTIC,MEDICAL ASSISTANCE.,FINANCIAL/MEDICAL ASSISTANCE.,41.3
+crops/test/test_01158.png,ind_s_007.jpg,certificate_of_indigency,AUTHENTIC,Patulandong,Patulandong,41.3
+crops/test/test_01159.png,ind_s_007.jpg,certificate_of_indigency,AUTHENTIC,"PATULANDONG,",PATULANDONG,41.3
+crops/test/test_01160.png,ind_s_007.jpg,certificate_of_indigency,AUTHENTIC,BERNARDO,BERNARDO,41.3
+crops/test/test_01161.png,ind_s_007.jpg,certificate_of_indigency,AUTHENTIC,G.,C.,41.3
+crops/test/test_01162.png,ind_s_007.jpg,certificate_of_indigency,AUTHENTIC,kabilang sa isang mahira[ na pamilya,abilang sa iang mahirap na pamilya,41.3
+crops/test/test_01163.png,ind_s_007.jpg,certificate_of_indigency,AUTHENTIC,"ika-25 ng sept, 2025","ika- 11 ng Marso, 2025",41.3
+crops/test/test_01164.png,ind_s_007.jpg,certificate_of_indigency,AUTHENTIC,"Sangguniang Barangay, #211 H. Domingo","Sangguniang Barangay, #211 H. Domingo",41.3
+crops/test/test_01165.png,ind_s_007.jpg,certificate_of_indigency,AUTHENTIC,"St., Pasay City, Metro Manila.","St., Pasay City, Metro Manila",41.3
+crops/test/test_01166.png,ind_s_007.jpg,certificate_of_indigency,AUTHENTIC,bilang: 2025-00105,Bilang: 2025-00105,41.3
+crops/test/test_01167.png,ind_s_011.jpeg,certificate_of_indigency,AUTHENTIC,# 354 F. Roman,# 354 F. Roman,41.3
+crops/test/test_01168.png,ind_s_011.jpeg,certificate_of_indigency,AUTHENTIC,"St., Brgy. Balong Bato, San Juan City","St, Brgy. Balong Bato, San Juan City",40.63
+crops/test/test_01169.png,ind_s_011.jpeg,certificate_of_indigency,AUTHENTIC,ERLINDA,ERLINDA,40.63
+crops/test/test_01170.png,ind_s_011.jpeg,certificate_of_indigency,AUTHENTIC,BALUYOT,BALUYOT,40.63
+crops/test/test_01171.png,ind_s_011.jpeg,certificate_of_indigency,AUTHENTIC,medical purpose.,medical purpose,40.63
+crops/test/test_01172.png,ind_s_011.jpeg,certificate_of_indigency,AUTHENTIC,19th day of May 2025.,19th day of May 2025,40.63
+crops/test/test_01173.png,ind_s_011.jpeg,certificate_of_indigency,AUTHENTIC,City of San Juan,Cityof San Juan,40.63
+crops/test/test_01174.png,ind_s_011.jpeg,certificate_of_indigency,AUTHENTIC,NO property,NOproperty,40.63
+crops/test/test_01175.png,ind_s_023.jpg,certificate_of_indigency,AUTHENTIC,MANUEL,MANUEL,40.63
+crops/test/test_01176.png,ind_s_023.jpg,certificate_of_indigency,AUTHENTIC,LENTE,LENTE,40.63
+crops/test/test_01177.png,ind_s_023.jpg,certificate_of_indigency,AUTHENTIC,LAMBONAO,"LAMBONAO,",40.63
+crops/test/test_01178.png,ind_s_023.jpg,certificate_of_indigency,AUTHENTIC,BLOCK 4 LOT 11 ORCHID,BLOCK 4 LOT 11 ORCHID,40.63
+crops/test/test_01179.png,ind_s_023.jpg,certificate_of_indigency,AUTHENTIC,"ST.NATIVIDAD SUBD PHASE 2, BARANGAY 168 DEPARO,","ST.NATIVIDAD SUBD PHASE 2, BARANGAY 168 DEPARO",40.63
+crops/test/test_01180.png,ind_s_023.jpg,certificate_of_indigency,AUTHENTIC,"ZONE 15, DISTRICT 1, CALOOCAN CITY.","ZONE 15, DISTRICT 1, CALOOCAN CITY",40.63
+crops/test/test_01181.png,ind_s_023.jpg,certificate_of_indigency,AUTHENTIC,no income,no income,40.63
+crops/test/test_01182.png,ind_s_023.jpg,certificate_of_indigency,AUTHENTIC,barely enough to meet his/her daily expenses.,brelyenoh to meet his/her daily expenses,40.63
+crops/test/test_01183.png,ind_s_023.jpg,certificate_of_indigency,AUTHENTIC,MEDICAL/FINANCIAL ASSISTANCE.,MEDICAL/FINANCIAL ASSISTANCE,40.63
+crops/test/test_01184.png,ind_s_023.jpg,certificate_of_indigency,AUTHENTIC,14TH Day of FEBRUARY 2025,14th Day of FBRUARY 2025,41.73
+crops/test/test_01185.png,ind_s_023.jpg,certificate_of_indigency,AUTHENTIC,office of the Punong,office of the Punong,41.73
+crops/test/test_01186.png,ind_s_023.jpg,certificate_of_indigency,AUTHENTIC,"Barangay,Barangay 168, Zone 15, Distrct, Deparo, Caloocan City.","Barangay, araga 16g o 5, itic 1, paro, ity.",41.73
+crops/test/test_01187.png,ind_s_043.jpg,certificate_of_indigency,AUTHENTIC,ARNULFO,ARNULFO,41.73
+crops/test/test_01188.png,ind_s_043.jpg,certificate_of_indigency,AUTHENTIC,C.,C.,41.73
+crops/test/test_01189.png,ind_s_043.jpg,certificate_of_indigency,AUTHENTIC,LONTOK,LONTOK,41.73
+crops/test/test_01190.png,ind_s_043.jpg,certificate_of_indigency,AUTHENTIC,"FALMAR APT,F. ASUNCION ST.",FELMAR APT. F. ASUNCION ST.,41.73
+crops/test/test_01191.png,ind_s_043.jpg,certificate_of_indigency,AUTHENTIC,barangay dela paz main,Barangay Dela Paz Main,41.73
+crops/test/test_01192.png,ind_s_043.jpg,certificate_of_indigency,AUTHENTIC,"hall, dela paz, antipolo city","Hall, Dela Paz, Antipolo City",41.73
+crops/test/test_01193.png,ind_s_043.jpg,certificate_of_indigency,AUTHENTIC,"2nd day of december, 2025","2*tday ofDECEMBER , 2025",41.73
+crops/test/test_01194.png,ind_s_043.jpg,certificate_of_indigency,AUTHENTIC,"barangay dela paz, antipolo city","Barangay Dela Paz, Antipolo City",41.73
+crops/test/test_01195.png,ind_s_046.jpg,certificate_of_indigency,AUTHENTIC,Noli Jade,Noli Jade,41.73
+crops/test/test_01196.png,ind_s_046.jpg,certificate_of_indigency,AUTHENTIC,N.,N.,41.73
+crops/test/test_01197.png,ind_s_046.jpg,certificate_of_indigency,AUTHENTIC,Serezo,Serezo,41.73
+crops/test/test_01198.png,ind_s_046.jpg,certificate_of_indigency,AUTHENTIC,"7th street, north signal village, taguig city","7th Stree, North Signal Village, Taguig City,",41.73
+crops/test/test_01199.png,ind_s_046.jpg,certificate_of_indigency,AUTHENTIC,"family income is below poverty level, thus one of the indigent families","famiiom ben poverny en, ne f inmis n",41.73
+crops/test/test_01200.png,ind_s_046.jpg,certificate_of_indigency,AUTHENTIC,medical assistance,Medical Assistance,45.01
+crops/test/test_01201.png,ind_s_046.jpg,certificate_of_indigency,AUTHENTIC,N.,N.,45.01
+crops/test/test_01202.png,ind_s_046.jpg,certificate_of_indigency,AUTHENTIC,Serezo,Serezo,45.01
+crops/test/test_01203.png,ind_s_046.jpg,certificate_of_indigency,AUTHENTIC,Noli Jade,Noli Jade,45.01
+crops/test/test_01204.png,ind_s_046.jpg,certificate_of_indigency,AUTHENTIC,6th day of October 2025,6th day of October 2025.,45.01
+crops/test/test_01205.png,ind_s_047.jpg,certificate_of_indigency,AUTHENTIC,LORNA,LORNA,45.01
+crops/test/test_01206.png,ind_s_047.jpg,certificate_of_indigency,AUTHENTIC,L.,L.,45.01
+crops/test/test_01207.png,ind_s_047.jpg,certificate_of_indigency,AUTHENTIC,DURAN,DURAN,45.01
+crops/test/test_01208.png,ind_s_047.jpg,certificate_of_indigency,AUTHENTIC,49 years of age,49 years of age,45.01
+crops/test/test_01209.png,ind_s_047.jpg,certificate_of_indigency,AUTHENTIC,200 Pasadena St.,"Brgy. Pasadena, San Juan City",45.01
+crops/test/test_01210.png,ind_s_047.jpg,certificate_of_indigency,AUTHENTIC,"proof of residency, medical assistance",XProofad Resiencnc,45.01
+crops/test/test_01211.png,ind_s_047.jpg,certificate_of_indigency,AUTHENTIC,"8th day of july, 2025","8h day of NOVEMBER, 2024",45.01
+crops/test/test_01212.png,ind_s_047.jpg,certificate_of_indigency,AUTHENTIC,"hall of brgy. pasadena, san juan city","Hall of Brgy. Pasadena, San Juan Cily",45.01
+crops/test/test_01213.png,ind_s_047.jpg,certificate_of_indigency,AUTHENTIC,for medical and laboratories,For Mediction and Laboratorles,45.01
+crops/test/test_01214.png,ind_s_047.jpg,certificate_of_indigency,AUTHENTIC,"200 Pasadena St.,",200 Pasadena St,45.01
+crops/test/test_01215.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,VARGAS,VARGAS,45.01
+crops/test/test_01216.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,RODOLFO,RODOLFO,41.81
+crops/test/test_01217.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,MARTINEZ,MARTIREZ,41.81
+crops/test/test_01218.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,"43 ___ years old,",43years old,41.81
+crops/test/test_01219.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,B6 L8 P1 P200,B6 L8 S8 P1 P2000,41.81
+crops/test/test_01220.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,"BRGY MUZON SOUTH, CITY OF SAN JOSE DEL MONTE, BULACAN.","Bgy. Muzon South, City San Jose del Monte, Buacan",41.81
+crops/test/test_01221.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,belongs to indigent resident of the barangay.,belongsto indigent resident of the barangay,41.81
+crops/test/test_01222.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,VARGAS,VARGAS,41.81
+crops/test/test_01223.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,MEDICAL/FINANCIAL ASSISTANCE PURPOSES,MEDICAL/FINANCIAL ASSISTANCE,41.81
+crops/test/test_01224.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,27 day of april year 2026,27 day ofAPRIL year2026,41.81
+crops/test/test_01225.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,"barangay chairmain, barangay muzon south, city of ssan jose del monte, bulacan","Baanhamn aun Sta a e del n, n",41.81
+crops/test/test_01226.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,2026-04-07,2026-04-27,41.81
+crops/test/test_01227.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,brgy. Muzon south,Brgy. Muzon South,41.81
+crops/test/test_01228.png,ind_s_049.jpg,certificate_of_indigency,AUTHENTIC,00004121,00004121,41.81
+crops/test/test_01229.png,ind_s_054.jpg,certificate_of_indigency,AUTHENTIC,MONTEMAR,MONTEMAR,41.81
+crops/test/test_01230.png,ind_s_054.jpg,certificate_of_indigency,AUTHENTIC,N.,N.,41.81
+crops/test/test_01231.png,ind_s_054.jpg,certificate_of_indigency,AUTHENTIC,ELDWIN,ALDWIN,41.81
+crops/test/test_01232.png,ind_s_054.jpg,certificate_of_indigency,AUTHENTIC,"4 Saint Therese St. Penafrancia, barangay cupang,","4 Saint Therese St. Penafrancia, Barangay Cupang",40.31
+crops/test/test_01233.png,ind_s_054.jpg,certificate_of_indigency,AUTHENTIC,married,married,40.31
+crops/test/test_01234.png,ind_s_054.jpg,certificate_of_indigency,AUTHENTIC,Antipolo city,Antipolo City,40.31
+crops/test/test_01235.png,ind_s_054.jpg,certificate_of_indigency,AUTHENTIC,an INDIGENT and,anINDIGENTand,40.31
+crops/test/test_01236.png,ind_s_054.jpg,certificate_of_indigency,AUTHENTIC,belongs to a low-income family.,belongs to a low-income family,40.31
+crops/test/test_01237.png,ind_s_054.jpg,certificate_of_indigency,AUTHENTIC,MEDICAL/FINANCIAL ASSISTANCE,MEDICAL/FINANCIAL ASSISTANCE,40.31
+crops/test/test_01238.png,ind_s_054.jpg,certificate_of_indigency,AUTHENTIC,19th day of march 2026,19thday of MARCH 2026,40.31
+crops/test/test_01239.png,ind_s_054.jpg,certificate_of_indigency,AUTHENTIC,"barangay cupang, Antipolo City","Barangay Cupang, Antipolo City",40.31
+crops/test/test_01240.png,ind_s_054.jpg,certificate_of_indigency,AUTHENTIC,"Rizal, Philippines.","Rizal, Philippines",40.31
+crops/test/test_01241.png,ind_s_057.jpg,certificate_of_indigency,AUTHENTIC,JERRYME,JERRYME,40.31
+crops/test/test_01242.png,ind_s_057.jpg,certificate_of_indigency,AUTHENTIC,A.,A.,40.31
+crops/test/test_01243.png,ind_s_057.jpg,certificate_of_indigency,AUTHENTIC,MONTARIN,MONTARIN,40.31
+crops/test/test_01244.png,ind_s_057.jpg,certificate_of_indigency,AUTHENTIC,MARIALYN CABANIG MONTARIN,MARIALYN CABANIG MONTARIN,40.31
+crops/test/test_01245.png,ind_s_057.jpg,certificate_of_indigency,AUTHENTIC,47/45 YEARS OLD,47 / 45 years ofage,40.31
+crops/test/test_01246.png,ind_s_057.jpg,certificate_of_indigency,AUTHENTIC,"35 CHICO ST., CENENNIAL 2, NAGPAYONG,","35 Chico St., Centennial 2, Nagpayong",40.31
+crops/test/test_01247.png,ind_s_057.jpg,certificate_of_indigency,AUTHENTIC,"BARANGAY PINAGBUHATAN, CITY OF PASIG","Barangay Pinagbuhatan, City of Pasig",40.31
+crops/test/test_01248.png,ind_s_057.jpg,certificate_of_indigency,AUTHENTIC,INDIGENT SECTOR of our community and has no financial,INDIGENT SECTOR of our community nd has no fnancia,45.53
+crops/test/test_01249.png,ind_s_057.jpg,certificate_of_indigency,AUTHENTIC,capabiliteis to support his/her family,capabilities to support his/her family,45.53
+crops/test/test_01250.png,ind_s_057.jpg,certificate_of_indigency,AUTHENTIC,medical assistance,Medical Assistance,45.53
+crops/test/test_01251.png,ind_s_057.jpg,certificate_of_indigency,AUTHENTIC,"5th day of january, 2026","5th day of January, 2026",45.53
+crops/test/test_01252.png,ind_s_057.jpg,certificate_of_indigency,AUTHENTIC,barangay,Barangay,45.53
+crops/test/test_01253.png,ind_s_057.jpg,certificate_of_indigency,AUTHENTIC,"captain, barangay pinagbuhatatan, city og pasig","Captain, Barangay Pinaguhatan, Cty of Paig.",45.53
+crops/test/test_01254.png,elec_s_005.jpg,electricity_bill,AUTHENTIC,"2,496.25","2,496.25",45.53
+crops/test/test_01255.png,elec_s_005.jpg,electricity_bill,AUTHENTIC,"2,496.25","2,496.25",45.53
+crops/test/test_01256.png,elec_s_005.jpg,electricity_bill,AUTHENTIC,1364722973,136472973,45.53
+crops/test/test_01257.png,elec_s_005.jpg,electricity_bill,AUTHENTIC,24 Jul 2025,24 Jul 2025,45.53
+crops/test/test_01258.png,elec_s_005.jpg,electricity_bill,AUTHENTIC,13 Jul 2025,13 Jut 2025,45.53
+crops/test/test_01259.png,elec_s_005.jpg,electricity_bill,AUTHENTIC,1364722973,1364722973CA,45.53
+crops/test/test_01260.png,elec_s_005.jpg,electricity_bill,AUTHENTIC,"2,496.25","2,496.25",45.53
+crops/test/test_01261.png,elec_s_006.jpg,electricity_bill,AUTHENTIC,AVENIDO,AVENIDO,45.53
+crops/test/test_01262.png,elec_s_006.jpg,electricity_bill,AUTHENTIC,ROGELIO,ROGELIO,45.53
+crops/test/test_01263.png,elec_s_006.jpg,electricity_bill,AUTHENTIC,M,M,45.53
+crops/test/test_01264.png,elec_s_006.jpg,electricity_bill,AUTHENTIC,425954830101,425954830101,44.53
+crops/test/test_01265.png,elec_s_006.jpg,electricity_bill,AUTHENTIC,0001 LE CATHERINE STA TERESITA VILL MALANDAY MARIKINA METRO MANIL,MOLA LE CATHERINE S TA TER ESITA VILL TAI,44.53
+crops/test/test_01266.png,elec_s_006.jpg,electricity_bill,AUTHENTIC,"2,496.25","2,496.25",44.53
+crops/test/test_01267.png,elec_s_006.jpg,electricity_bill,AUTHENTIC,"2,496.56","2,496.56",44.53
+crops/test/test_01268.png,elec_s_006.jpg,electricity_bill,AUTHENTIC,25076058044,Bill Ref erence No.: 25076058044,44.53
+crops/test/test_01269.png,elec_s_014.jpg,electricity_bill,AUTHENTIC,704-12-592,Account No. 704-12-592,44.53
+crops/test/test_01270.png,elec_s_014.jpg,electricity_bill,AUTHENTIC,RHEA,RHEA,44.53
+crops/test/test_01271.png,elec_s_014.jpg,electricity_bill,AUTHENTIC,BADILLO,"BADILLO,",44.53
+crops/test/test_01272.png,elec_s_014.jpg,electricity_bill,AUTHENTIC,35 PALSARA BALETE BATANGAS,35 PALSARA BALETE BATS,44.53
+crops/test/test_01273.png,elec_s_014.jpg,electricity_bill,AUTHENTIC,797.35,797.35,44.53
+crops/test/test_01274.png,elec_s_014.jpg,electricity_bill,AUTHENTIC,704-12-592,704-12-592,44.53
+crops/test/test_01275.png,elec_s_014.jpg,electricity_bill,AUTHENTIC,RHEA,RHEA,44.53
+crops/test/test_01276.png,elec_s_014.jpg,electricity_bill,AUTHENTIC,BADILLO,BADILLO,44.53
+crops/test/test_01277.png,elec_s_014.jpg,electricity_bill,AUTHENTIC,35 PALSARA BALETE BATANGAS,000000002061052,44.53
+crops/test/test_01278.png,elec_s_014.jpg,electricity_bill,AUTHENTIC,797.35,Php 797.35,44.53
+crops/test/test_01279.png,elec_s_014.jpg,electricity_bill,AUTHENTIC,01/21/2026 12/17/2025,1/21/2025,44.53
+crops/test/test_01280.png,elec_s_019.jpg,electricity_bill,AUTHENTIC,1408549927,1408549927,44.2
+crops/test/test_01281.png,elec_s_019.jpg,electricity_bill,AUTHENTIC,28 Jun 2026,28 Jun 2026,44.2
+crops/test/test_01282.png,elec_s_019.jpg,electricity_bill,AUTHENTIC,"11,946.89","11,946.89",44.2
+crops/test/test_01283.png,elec_s_019.jpg,electricity_bill,AUTHENTIC,17 Jun 2026,17 Jun 2026,44.2
+crops/test/test_01284.png,elec_s_019.jpg,electricity_bill,AUTHENTIC,0004 ST. THERESE ST PENAFRANCIA SUBD PUROK CUPANG ANTIPOLO RIZAL,P004 ST TH ES S S RI PN TRE CPN,44.2
+crops/test/test_01285.png,elec_s_019.jpg,electricity_bill,AUTHENTIC,"11,946.89","11,946.89",44.2
+crops/test/test_01286.png,elec_s_019.jpg,electricity_bill,AUTHENTIC,1408549927,140854997,44.2
+crops/test/test_01287.png,elec_s_019.jpg,electricity_bill,AUTHENTIC,"11,946.89","11,946.89",44.2
+crops/test/test_01288.png,elec_s_020.jpg,electricity_bill,AUTHENTIC,17 Jun 2026,17 Jun 2026,44.2
+crops/test/test_01289.png,elec_s_020.jpg,electricity_bill,AUTHENTIC,"11,946.89","11,946.89",44.2
+crops/test/test_01290.png,elec_s_020.jpg,electricity_bill,AUTHENTIC,1408549927,1408549927,44.2
+crops/test/test_01291.png,elec_s_020.jpg,electricity_bill,AUTHENTIC,28 Jun 2026,28 Jun 2026,44.2
+crops/test/test_01292.png,elec_s_020.jpg,electricity_bill,AUTHENTIC,CLARONINO,CLARONINO,44.2
+crops/test/test_01293.png,elec_s_020.jpg,electricity_bill,AUTHENTIC,B.,B,44.2
+crops/test/test_01294.png,elec_s_020.jpg,electricity_bill,AUTHENTIC,EMERITA,EMERITA,44.2
+crops/test/test_01295.png,elec_s_020.jpg,electricity_bill,AUTHENTIC,0004 ST. THERESE ST PENAFRANCIA SUBD PUROK CUPANG ANTIPOLO RIZAL,04 T. SE PRPAN TRA CPN,44.2
+crops/test/test_01296.png,elec_s_020.jpg,electricity_bill,AUTHENTIC,"11,946.89","11,946.89",42.49
+crops/test/test_01297.png,elec_s_020.jpg,electricity_bill,AUTHENTIC,1408549927,1408549927,42.49
+crops/test/test_01298.png,elec_s_020.jpg,electricity_bill,AUTHENTIC,"11,946.89","11,946.89",42.49
+crops/test/test_01299.png,id_s_001.jpg,government_id,AUTHENTIC,REPUBLIKA NG PILIPINAS PAMBANSANG PAGKAKAKILANLAN Philippine Identification Card,PAMBARSANG FAGKARAILAPLAN,42.49
+crops/test/test_01300.png,id_s_001.jpg,government_id,AUTHENTIC,2835-2017-3109-1270,2835-2017-9109-2704,42.49
+crops/test/test_01301.png,id_s_001.jpg,government_id,AUTHENTIC,DIZON,DIZON,42.49
+crops/test/test_01302.png,id_s_001.jpg,government_id,AUTHENTIC,ALBERTO,ALBERTO,42.49
+crops/test/test_01303.png,id_s_001.jpg,government_id,AUTHENTIC,OQUINDO,OQUINDO,42.49
+crops/test/test_01304.png,id_s_001.jpg,government_id,AUTHENTIC,"SEPTEMBER 29, 1976","SEPTEMBER 2S, 1976",42.49
+crops/test/test_01305.png,id_s_001.jpg,government_id,AUTHENTIC,"1065 CRISTOBAL ST., SAMPALOC, BARANGAY 472, CITY OF MANILA","10 CRSTBAL S. SAUPALOC SARANGAY 47, A, T O",42.49
+crops/test/test_01306.png,id_s_001.jpg,government_id,AUTHENTIC,MALE,MALE,42.49
+crops/test/test_01307.png,id_s_001.jpg,government_id,AUTHENTIC,21 JULY 2023,24478D,42.49
+crops/test/test_01308.png,id_s_001.jpg,government_id,AUTHENTIC,SINGLE,SINGLE,42.49
+crops/test/test_01309.png,id_s_001.jpg,government_id,AUTHENTIC,CITY OF MANILA,CITY OF MANEL,42.49
+crops/test/test_01310.png,id_s_015.jpg,government_id,AUTHENTIC,FMZ-2022-007141,FMZ-2022-007141,42.49
+crops/test/test_01311.png,id_s_015.jpg,government_id,AUTHENTIC,REPUBLIC OF THE PHILIPPINES CITY OF SAN JUAN Office of the Senior Citizen Affairs (OSCA),CREYIUF AN JUA,42.49
+crops/test/test_01312.png,id_s_015.jpg,government_id,AUTHENTIC,FRANCISCA,FRANCISCA,44.28
+crops/test/test_01313.png,id_s_015.jpg,government_id,AUTHENTIC,F,F.,44.28
+crops/test/test_01314.png,id_s_015.jpg,government_id,AUTHENTIC,FALCON,FALCON,44.28
+crops/test/test_01315.png,id_s_015.jpg,government_id,AUTHENTIC,"505 GEN SAN LUIS ST., BRGY. BATIS, SAN JUAN CITY","505 GEN. SAN LUIS ST., BRGY. BATIS, SAN JUAN CITY",44.28
+crops/test/test_01316.png,id_s_015.jpg,government_id,AUTHENTIC,FEMALE,FEMALE,44.28
+crops/test/test_01317.png,id_s_015.jpg,government_id,AUTHENTIC,65,65,44.28
+crops/test/test_01318.png,id_s_015.jpg,government_id,AUTHENTIC,"NOV 28, 1956","NOV 28, 1956",44.28
+crops/test/test_01319.png,id_s_015.jpg,government_id,AUTHENTIC,"APR 22, 2022",APR 22 2022,44.28
+crops/test/test_01320.png,med_s_009.jpeg,medical_certificate,AUTHENTIC,PASIG CITY HEALTH OFFICE,PASIG CITY HEALTHOFFIC,44.28
+crops/test/test_01321.png,med_s_009.jpeg,medical_certificate,AUTHENTIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICAT,44.28
+crops/test/test_01322.png,med_s_009.jpeg,medical_certificate,AUTHENTIC,"Rosario George S. Lucas, M.D.\nLic. No. 0116812",,44.28
+crops/test/test_01323.png,med_s_009.jpeg,medical_certificate,AUTHENTIC,PASIG CITY HEALTH OFFICE,PASIG CITY HEALTH OFFICE,44.28
+crops/test/test_01324.png,med_s_009.jpeg,medical_certificate,AUTHENTIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,44.28
+crops/test/test_01325.png,med_s_009.jpeg,medical_certificate,AUTHENTIC,"Rosario George S. Lucas, M.D.\nLic. No. 0116812",,44.28
+crops/test/test_01326.png,med_s_014.jpg,medical_certificate,AUTHENTIC,"GILBERT FLORENTINO, MD., FPCP, FPCC, FPHRS","GIBET PTM M P PT TO PC,PIRS",44.28
+crops/test/test_01327.png,med_s_014.jpg,medical_certificate,AUTHENTIC,ADULT CARDIOLOGY AND ELECTROPHYSIOLOGY,ADUITCAR PIRETARP PO ETN POCY,44.28
+crops/test/test_01328.png,med_s_014.jpg,medical_certificate,AUTHENTIC,"Suite 210, Asian Hospital and Medical Center, Alabang Muntinlupa City",S0e 10 N AMA CT P,42.69
+crops/test/test_01329.png,med_s_014.jpg,medical_certificate,AUTHENTIC,"March 3, 2026","March 3, 2026",42.69
+crops/test/test_01330.png,med_s_014.jpg,medical_certificate,AUTHENTIC,Edgardo Balaoro,Edgardo Balaoro,42.69
+crops/test/test_01331.png,med_s_014.jpg,medical_certificate,AUTHENTIC,MEDICAL CERTIFICATE,MEDICAL CETIFICATE,42.69
+crops/test/test_01332.png,med_s_014.jpg,medical_certificate,AUTHENTIC,55,55,42.69
+crops/test/test_01333.png,med_s_014.jpg,medical_certificate,AUTHENTIC,M,M,42.69
+crops/test/test_01334.png,med_s_014.jpg,medical_certificate,AUTHENTIC,Diabetes Mellitus type 2 and Dyslipidemia,Dabete m s s m le a,42.69
+crops/test/test_01335.png,med_s_014.jpg,medical_certificate,AUTHENTIC,He is currently asymptomatic with good functional capacity. Recent test showed unremarkable results.,tit memem reee t.,42.69
+crops/test/test_01336.png,med_s_014.jpg,medical_certificate,AUTHENTIC,He has intermediate cardiovascular risk for perioperative complications for a low risk non-cardiac procedure (Cataract sx),ae o n,42.69
+crops/test/test_01337.png,med_s_014.jpg,medical_certificate,AUTHENTIC,Gilbert Florentino M.D.\nCARDIOLOGIST\nLIC. # 087374,,42.69
+crops/test/test_01338.png,med_s_014.jpg,medical_certificate,AUTHENTIC,Gilbert Florentino MD,Gilbert FrentRDO,42.69
+crops/test/test_01339.png,med_s_014.jpg,medical_certificate,AUTHENTIC,Lic. 087374,Lic 1017574,42.69
+crops/test/test_01340.png,med_s_014.jpg,medical_certificate,AUTHENTIC,PTR 28477173,PTR10477173,42.69
+crops/test/test_01341.png,med_s_019.jpg,medical_certificate,AUTHENTIC,ASIAN EYE,ASIAN EYE,42.69
+crops/test/test_01342.png,med_s_019.jpg,medical_certificate,AUTHENTIC,Issued upon the request of whatever purpose it may serve. *NOTHING FOLLOWS*,Mteur upl y,42.69
+crops/test/test_01343.png,med_s_019.jpg,medical_certificate,AUTHENTIC,149465,AU4GYUER,42.69
+crops/test/test_01344.png,med_s_020.jpg,medical_certificate,AUTHENTIC,CITY GOVERNMENT OF ANTIPOLO,CITY GOVERNMENT OF ANTIPOLO,41.84
+crops/test/test_01345.png,med_s_020.jpg,medical_certificate,AUTHENTIC,ANTIPOLO CITY HOSPITAL SYSTEM IV-MAMBUGAN,ANTIPOLO CITY HOSPITAL SYSTEM IV-MAMBUGAN,41.84
+crops/test/test_01346.png,med_s_020.jpg,medical_certificate,AUTHENTIC,#224 Sumulong Hi-way Brgy. Mambugan,#224 Sumulong Hi-way Brgy. Mambugan,41.84
+crops/test/test_01347.png,med_s_020.jpg,medical_certificate,AUTHENTIC,(8) 687-1118 / (8) 687-1118,(8) 687-1118 /(8) 687-1110,41.84
+crops/test/test_01348.png,med_s_020.jpg,medical_certificate,AUTHENTIC,achsmambugan@yahoo.com,hsmambugan@yah com,41.84
+crops/test/test_01349.png,med_s_020.jpg,medical_certificate,AUTHENTIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,41.84
+crops/test/test_01350.png,med_s_020.jpg,medical_certificate,AUTHENTIC,"RENEE MARI C. GULA, MD Internal Medicine - Nephrology Lic. No. 127596",RENE AI N,41.84
+crops/test/test_01351.png,med_s_023.jpg,medical_certificate,AUTHENTIC,SAN JUAN MEDICAL CENTER,San Juan Medical Center,41.84
+crops/test/test_01352.png,med_s_023.jpg,medical_certificate,AUTHENTIC,(Dr. Lorenzo M. Hocson Memorial Hospital),"N. Domingo SL., San Juan City",41.84
+crops/test/test_01353.png,med_s_023.jpg,medical_certificate,AUTHENTIC,"71 N. Domingo St., Balong Bato, San Juan City",8725-9764 * 8724-9247 8725-3765 * 8725-9412,41.84
+crops/test/test_01354.png,med_s_023.jpg,medical_certificate,AUTHENTIC,8725-9412/ 8725-3765/ 87254064,8725-3923 * 8725-4064,41.84
+crops/test/test_01355.png,med_s_023.jpg,medical_certificate,AUTHENTIC,SJMC,SJM,41.84
+crops/test/test_01356.png,med_s_023.jpg,medical_certificate,AUTHENTIC,Email: sanjuan.medicalcenter@yahoo.com,juan.medacener@yaho.com,41.84
+crops/test/test_01357.png,med_s_023.jpg,medical_certificate,AUTHENTIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,41.84
+crops/test/test_01358.png,med_s_023.jpg,medical_certificate,AUTHENTIC,Internal Medicine,2/021,41.84
+crops/test/test_01359.png,med_s_023.jpg,medical_certificate,AUTHENTIC,SAN JUAN MEDICAL CENTER,San Juan Medical Center,41.84
+crops/test/test_01360.png,med_s_023.jpg,medical_certificate,AUTHENTIC,SJMC,SJM,44.56
+crops/test/test_01361.png,med_s_023.jpg,medical_certificate,AUTHENTIC,(Dr. Lorenzo M. Hocson Memorial Hospital),"N. Domingo St., San Juan City",44.56
+crops/test/test_01362.png,med_s_023.jpg,medical_certificate,AUTHENTIC,"71 N. Domingo St., Balong Bato, San Juan City",8725-9764 * 8724-9247 * 8725-3765 * 8725-9412,44.56
+crops/test/test_01363.png,med_s_023.jpg,medical_certificate,AUTHENTIC,8725-9412/ 8725-3765/ 87254064,8725-3928 * 8725-4064,44.56
+crops/test/test_01364.png,med_s_023.jpg,medical_certificate,AUTHENTIC,Email: sanjuan.medicalcenter@yahoo.com,anuan.medicalcenter@yahoo.com,44.56
+crops/test/test_01365.png,med_s_023.jpg,medical_certificate,AUTHENTIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,44.56
+crops/test/test_01366.png,med_s_023.jpg,medical_certificate,AUTHENTIC,Internal Medicine,JGELA E LE LEON D,44.56
+crops/test/test_01367.png,water_s_001.jpg,water_bill,AUTHENTIC,MANILA WATER COMPANY INC,MANILA WATER COMPANY INC,44.56
+crops/test/test_01368.png,water_s_001.jpg,water_bill,AUTHENTIC,INVOICE,INVOICE,44.56
+crops/test/test_01369.png,water_s_001.jpg,water_bill,AUTHENTIC,17345598,17345598,44.56
+crops/test/test_01370.png,water_s_001.jpg,water_bill,AUTHENTIC,COLITA G. EGARGO,COLITA G. EGARGO,44.56
+crops/test/test_01371.png,water_s_001.jpg,water_bill,AUTHENTIC,417 Busilak BARANGKA DRIVE Mandaluyong,417 BU61k BARANGKA RIVE A DRIE,44.56
+crops/test/test_01372.png,water_s_001.jpg,water_bill,AUTHENTIC,03 May 2025,03 May 2025,44.56
+crops/test/test_01373.png,water_s_001.jpg,water_bill,AUTHENTIC,"16,635.83","16,6358",44.56
+crops/test/test_01374.png,water_s_001.jpg,water_bill,AUTHENTIC,MANILA WATER,MANILA WATER,44.56
+crops/test/test_01375.png,water_s_002.jpeg,water_bill,AUTHENTIC,"SOUTHERN UTILITY MANAGEMENT & SERVICES, INC.","SOUTHERN UTILITY ANGENT SERVICES, IC EAICES INC.",44.56
+crops/test/test_01376.png,water_s_002.jpeg,water_bill,AUTHENTIC,WATER BILLING STATEMENT,WATER BILLING STATEMENT,43.45
+crops/test/test_01377.png,water_s_002.jpeg,water_bill,AUTHENTIC,Due Date : 07/16/2025,Due Date07/16/2025,43.45
+crops/test/test_01378.png,water_s_002.jpeg,water_bill,AUTHENTIC,ACOSTA LUZ,ACOSTA LUZ,43.45
+crops/test/test_01379.png,water_s_002.jpeg,water_bill,AUTHENTIC,PHASE 1 BLK 7 LOT 22,PHASE 1 BLK 7 LOT 22,43.45
+crops/test/test_01380.png,water_s_002.jpeg,water_bill,AUTHENTIC,1551.50,1526.50,43.45
+crops/test/test_01381.png,water_s_002.jpeg,water_bill,AUTHENTIC,1526.50,1551.50,43.45
+crops/test/test_01382.png,water_s_002.jpeg,water_bill,AUTHENTIC,Disconnection Date : 07/22/2025,Disconnect on Date :07/22/2025,43.45
+crops/test/test_01383.png,water_s_002.jpeg,water_bill,AUTHENTIC,02-0110007022,02-0110007022,43.45
+crops/test/test_01384.png,water_s_006.jpg,water_bill,AUTHENTIC,"Manila Water Company, Inc.","Manila Water Company, Inc.",43.45
+crops/test/test_01385.png,water_s_006.jpg,water_bill,AUTHENTIC,12838183,12838183,43.45
+crops/test/test_01386.png,water_s_006.jpg,water_bill,AUTHENTIC,ROGELIO AVENIDO,ROGELIO AVENIDO,43.45
+crops/test/test_01387.png,water_s_006.jpg,water_bill,AUTHENTIC,0001 Catherine Sta. Teresita Village SANTO NINO 1805 Marikina,001 Cthe eahCheiea in ne ANntO,43.45
+crops/test/test_01388.png,water_s_006.jpg,water_bill,AUTHENTIC,11 Jun 2025,11 Jun 2025,43.45
+crops/test/test_01389.png,water_s_006.jpg,water_bill,AUTHENTIC,"1,735.94","1,735.94",43.45
+crops/test/test_01390.png,water_s_006.jpg,water_bill,AUTHENTIC,17 Jul 2025,17 Jul 2025,43.45
+crops/test/test_01391.png,water_s_006.jpg,water_bill,AUTHENTIC,INVOICE,INVOICE,43.45
+crops/test/test_01392.png,water_s_006.jpg,water_bill,AUTHENTIC,10 Jul 2025,10 Jul 2025,41.51
+crops/test/test_01393.png,water_s_010.jpeg,water_bill,AUTHENTIC,MAYNILAD,MMA,41.51
+crops/test/test_01394.png,water_s_010.jpeg,water_bill,AUTHENTIC,63213065,63213065,41.51
+crops/test/test_01395.png,water_s_010.jpeg,water_bill,AUTHENTIC,JULIUS PUNO,JULUSPUNO,41.51
+crops/test/test_01396.png,water_s_010.jpeg,water_bill,AUTHENTIC,63213065,60DD,41.51
+crops/test/test_01397.png,water_s_010.jpeg,water_bill,AUTHENTIC,B5 L109 CHERRY ST EAST ST SUN VALLEY STA ANA PARANAQUE,BLE CHANA STEAS S A A,41.51
+crops/test/test_01398.png,water_s_010.jpeg,water_bill,AUTHENTIC,03/13/2025,1922,41.51
+crops/test/test_01399.png,water_s_010.jpeg,water_bill,AUTHENTIC,03/20/2025,0239,41.51
+crops/test/test_01400.png,water_s_010.jpeg,water_bill,AUTHENTIC,345.31,5E31,41.51
+crops/test/test_01401.png,water_s_011.jpg,water_bill,AUTHENTIC,MAYNILAD,MAYNILA,41.51
+crops/test/test_01402.png,water_s_011.jpg,water_bill,AUTHENTIC,Maynilad Water Services Inc.,Maynilad Wae Servkes Inc.,41.51
+crops/test/test_01403.png,water_s_011.jpg,water_bill,AUTHENTIC,66214405,66214405,41.51
+crops/test/test_01404.png,water_s_011.jpg,water_bill,AUTHENTIC,INVOICE,INVOICE,41.51
+crops/test/test_01405.png,water_s_011.jpg,water_bill,AUTHENTIC,PATRICIA MAE TIBERIO,PATRICIA MAE TIBERIO,41.51
+crops/test/test_01406.png,water_s_011.jpg,water_bill,AUTHENTIC,93 STA MARIA ST HOLY SPIRIT NEW MANILA QUEZON,93 STA MARIA T HOLY SPIRIT NEW,41.51
+crops/test/test_01407.png,water_s_011.jpg,water_bill,AUTHENTIC,"6,268.56","6,268.56",41.51
+crops/test/test_01408.png,water_s_011.jpg,water_bill,AUTHENTIC,07/28/2025,07/28/2025,41.5
+crops/test/test_01409.png,water_s_015.jpg,water_bill,AUTHENTIC,MAYNILAD,MAYNILAD,41.5
+crops/test/test_01410.png,water_s_015.jpg,water_bill,AUTHENTIC,Maynilad Water Services Inc.,Maynilod Water Services Inc.,41.5
+crops/test/test_01411.png,water_s_015.jpg,water_bill,AUTHENTIC,INVOICE,INVOICE,41.5
+crops/test/test_01412.png,water_s_015.jpg,water_bill,AUTHENTIC,57852492,57852492,41.5
+crops/test/test_01413.png,water_s_015.jpg,water_bill,AUTHENTIC,ERLINDA AGUSTIN,ERLINDA AGUSTIN,41.5
+crops/test/test_01414.png,water_s_015.jpg,water_bill,AUTHENTIC,39 KAMAGONG ST BRGY 145 MARICABAN PASAY,39 RAMBGONG ST BRGY 1 5 A AA AT5,41.5
+crops/test/test_01415.png,water_s_015.jpg,water_bill,AUTHENTIC,"2,868.65","2,868.65",41.5
+crops/test/test_01416.png,water_s_015.jpg,water_bill,AUTHENTIC,11/25/2025,11/25/2025,41.5
+crops/test/test_01417.png,water_s_018.jpg,water_bill,AUTHENTIC,LUSTRAI MULTI-PURPOSE COOPERATIVE,LUSRAI MULTI-PURPOSE COOPERATIVE,41.5
+crops/test/test_01418.png,water_s_018.jpg,water_bill,AUTHENTIC,"Montemar, Edna C.","Montemar, Edna C.",41.5
+crops/test/test_01419.png,water_s_018.jpg,water_bill,AUTHENTIC,E 4,E 4,41.5
+crops/test/test_01420.png,water_s_018.jpg,water_bill,AUTHENTIC,"4,416.99","4,416.99",41.5
+crops/test/test_01421.png,water_s_018.jpg,water_bill,AUTHENTIC,"13 July, 2026","13Juiy,2026",41.5
+crops/test/test_01422.png,water_s_018.jpg,water_bill,AUTHENTIC,"Montemar, Edna C.","Montemar,Edna C.",41.5
+crops/test/test_01423.png,water_s_018.jpg,water_bill,AUTHENTIC,130516-23,130516-23,41.5
+crops/test/test_01424.png,water_s_018.jpg,water_bill,AUTHENTIC,130516-23,130516-23,43.12
+crops/test/test_01425.png,water_s_018.jpg,water_bill,AUTHENTIC,"Montemar, Edna C.","4,416.99",43.12
+crops/test/test_01426.png,water_s_018.jpg,water_bill,AUTHENTIC,"13 July, 2026",13 July.2026,43.12
+crops/test/test_01427.png,water_s_023.jpg,water_bill,AUTHENTIC,MANILA WATER,MANILA WATER,43.12
+crops/test/test_01428.png,water_s_023.jpg,water_bill,AUTHENTIC,"MANILA WATER COMPANY, INC.","MANILA WATER COMPANY, INC.",43.12
+crops/test/test_01429.png,water_s_023.jpg,water_bill,AUTHENTIC,"MANILA WATER COMPANY, INC.",INVOICE,43.12
+crops/test/test_01430.png,water_s_023.jpg,water_bill,AUTHENTIC,24483140,24483140,43.12
+crops/test/test_01431.png,water_s_023.jpg,water_bill,AUTHENTIC,NOLASCO M. MANALO JR,NOLASCO M. MANALO JR,43.12
+crops/test/test_01432.png,water_s_023.jpg,water_bill,AUTHENTIC,B3 L6 7TH STREET North Signal Village Taguig,83 L6 7TH StRET NOrT gne S1Ign,43.12
+crops/test/test_01433.png,water_s_023.jpg,water_bill,AUTHENTIC,17 Aug 2025 to 16 Sep 2025,17 Aug 2025 to 16 Sep 2025,43.12
+crops/test/test_01434.png,water_s_023.jpg,water_bill,AUTHENTIC,"2,089.86","2,089.86",43.12
+crops/test/test_01435.png,water_s_023.jpg,water_bill,AUTHENTIC,23-Sep-2025,23-Sep-2025,43.12
+crops/test/test_01436.png,water_s_027.jpg,water_bill,AUTHENTIC,"9,771.27","9,771.27",43.12
+crops/test/test_01437.png,water_s_027.jpg,water_bill,AUTHENTIC,28 March 2026,28 March 2026,43.12
+crops/test/test_01438.png,water_s_027.jpg,water_bill,AUTHENTIC,"5,354.49","5,354.45",43.12
+crops/test/test_01439.png,water_s_027.jpg,water_bill,AUTHENTIC,"Montemar, Edna C.","Montemar, Edna C.",43.12
+crops/test/test_01440.png,water_s_027.jpg,water_bill,AUTHENTIC,E 4,E4,44.93
+crops/test/test_01441.png,water_s_027.jpg,water_bill,AUTHENTIC,St. Therese Peñafrancia Res.,5. R070A 20 25,44.93
+crops/test/test_01442.png,water_s_027.jpg,water_bill,AUTHENTIC,Meralco Phillippines,Meralco Philippines,44.93
+crops/test/test_01443.png,elec_s_024.jpg,electricity_bill,AUTHENTIC,986.04,986.04,44.93
+crops/test/test_01444.png,elec_s_024.jpg,electricity_bill,AUTHENTIC,1850323702,1850323702,44.93
+crops/test/test_01445.png,elec_s_024.jpg,electricity_bill,AUTHENTIC,03 Jul 2025,05 Jul 2025,44.93
+crops/test/test_01446.png,elec_s_024.jpg,electricity_bill,AUTHENTIC,1850323702,1850323702,44.93
+crops/test/test_01447.png,elec_s_024.jpg,electricity_bill,AUTHENTIC,986.04,986.04,44.93
+crops/test/test_01448.png,elec_s_028.jpg,electricity_bill,AUTHENTIC,"25,806.57","25,806.57",44.93
+crops/test/test_01449.png,elec_s_028.jpg,electricity_bill,AUTHENTIC,2124629494,2124629494,44.93
+crops/test/test_01450.png,elec_s_028.jpg,electricity_bill,AUTHENTIC,21 Jul 2025,21 Jul 2025,44.93
+crops/test/test_01451.png,elec_s_028.jpg,electricity_bill,AUTHENTIC,10 Jul 2025,10 Jul 2025,44.93
+crops/test/test_01452.png,elec_s_028.jpg,electricity_bill,AUTHENTIC,"25,806.57","25,806.57",44.93
+crops/test/test_01453.png,elec_s_029.jpg,electricity_bill,AUTHENTIC,"5,354.49",5.354.45,44.93
+crops/test/test_01454.png,elec_s_029.jpg,electricity_bill,AUTHENTIC,"Montemar, Edna C.","Montemar, Edna C.",44.93
+crops/test/test_01455.png,med_f_023.jpg,medical_certificate,SYNTHETIC,oLc METRO BACOLOD MEDICAL CENTER,METRO BACOLOD MEDICAL CENTER,44.93
+crops/test/test_01456.png,med_f_023.jpg,medical_certificate,SYNTHETIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,40.42
+crops/test/test_01457.png,med_f_023.jpg,medical_certificate,SYNTHETIC,"November 15, 2025","November 15, 2025",40.42
+crops/test/test_01458.png,med_f_023.jpg,medical_certificate,SYNTHETIC,38,38,40.42
+crops/test/test_01459.png,med_f_023.jpg,medical_certificate,SYNTHETIC,Eduardo V. Gonzaga,Eduardo V. Gonzaga,40.42
+crops/test/test_01460.png,med_f_023.jpg,medical_certificate,SYNTHETIC,"Purok Malipayon, Brgy. Mandalagan, Bacolod City","Purok Malipayon, Brg. Mandalagan, Bacolod City",40.42
+crops/test/test_01461.png,med_f_023.jpg,medical_certificate,SYNTHETIC,Acute Viral Gastroenteritis; Mild Dehydration,Mute Vin Gasrgnei nterts,40.42
+crops/test/test_01462.png,med_f_023.jpg,medical_certificate,SYNTHETIC,Bed rest at home for 2 days; Oral rehydration salts & soft diet; Continue medications as prescribed; Avoid strenuous activity,Be r etea t a i,40.42
+crops/test/test_01463.png,med_f_023.jpg,medical_certificate,SYNTHETIC,"Dr. Roberto Villaluz, MD.","Dr Roberto L. Vilauz, MD.",40.42
+crops/test/test_01464.png,med_f_023.jpg,medical_certificate,SYNTHETIC,0118432,0118432,40.42
+crops/test/test_01465.png,med_f_023.jpg,medical_certificate,SYNTHETIC,9048123,9048123,40.42
+crops/test/test_01466.png,med_f_028.jpg,medical_certificate,SYNTHETIC,Ophthalmological Foundation of the Phils. Inc. (OFPHIL),Ohhaological Foundation of th hils. Inc. OFPHIL,40.42
+crops/test/test_01467.png,med_f_028.jpg,medical_certificate,SYNTHETIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,40.42
+crops/test/test_01468.png,med_f_030.jpg,medical_certificate,SYNTHETIC,NEW HORIZON OUTPATIENT CLINIC,NEW HORIZON OUTPATIENT CLINIC,40.42
+crops/test/test_01469.png,med_f_030.jpg,medical_certificate,SYNTHETIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,40.42
+crops/test/test_01470.png,med_f_030.jpg,medical_certificate,SYNTHETIC,"Dr. Elena M: Villareal, MD","Dr Elena M. Villareal, MD",40.42
+crops/test/test_01471.png,med_f_049.png,medical_certificate,SYNTHETIC,ClearVision Eye Care Clinic,ClearVision Eye Care Clinic,40.42
+crops/test/test_01472.png,med_f_049.png,medical_certificate,SYNTHETIC,PATIENT CLINICAL RECORD,PATIENT CLINICAL RECORD,74.7
+crops/test/test_01473.png,med_f_005.jpg,medical_certificate,SYNTHETIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,74.7
+crops/test/test_01474.png,med_f_005.jpg,medical_certificate,SYNTHETIC,"Dr. Elena M: Villareal, MD","Dr Elena M. Villareal, MD",74.7
+crops/test/test_01475.png,med_f_006.jpg,medical_certificate,SYNTHETIC,EASTVIEW FAMILY CLINIC,EASTVIEW FAMILY CLINIC,74.7
+crops/test/test_01476.png,med_f_006.jpg,medical_certificate,SYNTHETIC,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,74.7
+crops/test/test_01477.png,med_f_006.jpg,medical_certificate,SYNTHETIC,Dr; Clarissa T Mendoza; MD,"Dr Clarissa T. Mendoza, MD",74.7
+crops/test/test_01478.png,med_f_007.jpg,medical_certificate,SYNTHETIC,ST; JUDE HEALTH CARDIOVAS Quezon CVNTER,ST. JUDE HEATH CARDIOVASCULAR CENTER AA CENTE,74.7
+crops/test/test_01479.png,med_f_007.jpg,medical_certificate,SYNTHETIC,CARDIOPULMONARY CLEARANCE,CARDIOPULMONARY CLEARANCE,74.7
+crops/test/test_01480.png,med_f_007.jpg,medical_certificate,SYNTHETIC,Dr. M: MD,"Dr. Elena M. Vilareal, MD",74.7
