@@ -55,17 +55,43 @@ def _estimate_paper_bg_lab(crop_bgr: np.ndarray) -> np.ndarray:
 def _compute_hog_stats(gray: np.ndarray) -> Tuple[float, float, float]:
     """Compute HOG descriptor mean, std, and L2 energy on a 64x64 normalized crop."""
     resized = cv2.resize(gray, (64, 64), interpolation=cv2.INTER_AREA)
-    hog = cv2.HOGDescriptor(
-        _winSize=(64, 64),
-        _blockSize=(16, 16),
-        _blockStride=(8, 8),
-        _cellSize=(8, 8),
-        _nbins=9,
-    )
-    vec = hog.compute(resized)
-    if vec is None or vec.size == 0:
-        return 0.0, 0.0, 0.0
-    v = vec.ravel().astype(np.float64)
+    if hasattr(cv2, "HOGDescriptor"):
+        hog = cv2.HOGDescriptor(
+            _winSize=(64, 64),
+            _blockSize=(16, 16),
+            _blockStride=(8, 8),
+            _cellSize=(8, 8),
+            _nbins=9,
+        )
+        vec = hog.compute(resized)
+        if vec is None or vec.size == 0:
+            return 0.0, 0.0, 0.0
+        v = vec.ravel().astype(np.float64)
+        return round(float(np.mean(v)), 5), round(float(np.std(v)), 5), round(float(np.linalg.norm(v)), 4)
+
+    # Fallback HOG (64x64, 8x8 cells, 16x16 blocks, 8px stride, 9 unsigned bins)
+    img_f = resized.astype(np.float32)
+    gx = cv2.Sobel(img_f, cv2.CV_32F, 1, 0, ksize=1)
+    gy = cv2.Sobel(img_f, cv2.CV_32F, 0, 1, ksize=1)
+    mag = np.hypot(gx, gy)
+    ang = (np.rad2deg(np.arctan2(gy, gx)) % 180.0)
+    bin_idx = np.clip((ang / 20.0).astype(np.int32), 0, 8)
+    cells = np.zeros((8, 8, 9), dtype=np.float64)
+    for cy in range(8):
+        for cx in range(8):
+            m_cell = mag[cy * 8:(cy + 1) * 8, cx * 8:(cx + 1) * 8]
+            b_cell = bin_idx[cy * 8:(cy + 1) * 8, cx * 8:(cx + 1) * 8]
+            cells[cy, cx] = np.bincount(b_cell.ravel(), weights=m_cell.ravel(), minlength=9)
+    blocks: List[np.ndarray] = []
+    eps = 1e-6
+    for by in range(7):
+        for bx in range(7):
+            blk = cells[by:by + 2, bx:bx + 2].ravel()
+            norm = math.sqrt(float(np.sum(blk * blk)) + eps * eps)
+            blk = np.minimum(blk / norm, 0.2)
+            norm2 = math.sqrt(float(np.sum(blk * blk)) + eps * eps)
+            blocks.append(blk / norm2)
+    v = np.concatenate(blocks)
     return round(float(np.mean(v)), 5), round(float(np.std(v)), 5), round(float(np.linalg.norm(v)), 4)
 
 
