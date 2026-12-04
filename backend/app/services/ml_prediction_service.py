@@ -27,7 +27,7 @@ logger = get_logger("MLPredictionService")
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
 MODELS_DIR = ROOT_DIR / "models"
-PHASE05_DIR = MODELS_DIR / "phase_05"
+PHASE05_DIR = MODELS_DIR / "pipeline_2" / "eligibility_classification" / "phase_05_oof"
 TRAINED_DIR = MODELS_DIR / "trained"
 
 SCHEMA_PATH = PHASE05_DIR / "phase05_split_and_schema.json"

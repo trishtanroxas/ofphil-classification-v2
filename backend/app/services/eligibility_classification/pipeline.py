@@ -22,8 +22,8 @@ class EligibilityClassificationPipeline:
     Output is purely decision-support for MSWs.
     """
 
-    UNIFIED_MODEL_DIR = "models/pipeline_3_unified"
-    UNIFIED_ENSEMBLE_CONFIG = "models/pipeline_3_unified/ensemble_config.json"
+    UNIFIED_MODEL_DIR = "models/pipeline_2/eligibility_classification/unified"
+    UNIFIED_ENSEMBLE_CONFIG = "models/pipeline_2/eligibility_classification/unified/ensemble_config.json"
 
     def __init__(self, model_name: str = "UnifiedSoftVotingEnsemble"):
         self.model_name = model_name

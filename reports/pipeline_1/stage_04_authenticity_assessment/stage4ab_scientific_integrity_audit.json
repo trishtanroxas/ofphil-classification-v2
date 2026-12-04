@@ -1,0 +1,122 @@
+{
+  "stage4a": {
+    "stage": "stage4a",
+    "total_images": 493,
+    "reported_unique_groups": 493,
+    "cross_split_dhash_near_dups_hamming_le_10": 47,
+    "bias_stats": {
+      "AUTHENTIC": {
+        "count": 210,
+        "median_width": 2256,
+        "median_height": 4000,
+        "median_kb": 2518.6,
+        "median_border_std": 39.66,
+        "extensions": {
+          ".jpg": 182,
+          ".jpeg": 28
+        }
+      },
+      "MANIPULATED": {
+        "count": 283,
+        "median_width": 1536,
+        "median_height": 1024,
+        "median_kb": 3209.2,
+        "median_border_std": 46.51,
+        "extensions": {
+          ".png": 275,
+          ".jpg": 8
+        }
+      }
+    },
+    "val_temperature_T": 0.2011,
+    "shortcut_diagnostic": {
+      "original": {
+        "roc_auc": 0.9974,
+        "pr_auc": 0.9981,
+        "acc_05": 0.9592,
+        "ece_raw": 0.19489,
+        "ece_temp_scaled": 0.04281,
+        "brier_raw": 0.06725,
+        "brier_temp_scaled": 0.02724
+      },
+      "center_crop": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "acc_05": 0.9082,
+        "ece_raw": 0.26068,
+        "ece_temp_scaled": 0.0838,
+        "brier_raw": 0.08392,
+        "brier_temp_scaled": 0.04873
+      },
+      "background_only": {
+        "roc_auc": 0.7147,
+        "pr_auc": 0.7737,
+        "acc_05": 0.449,
+        "ece_raw": 0.23776,
+        "ece_temp_scaled": 0.47871,
+        "brier_raw": 0.27774,
+        "brier_temp_scaled": 0.45428
+      }
+    }
+  },
+  "stage4b": {
+    "stage": "stage4b",
+    "total_images": 650,
+    "reported_unique_groups": 500,
+    "cross_split_dhash_near_dups_hamming_le_10": 134,
+    "bias_stats": {
+      "AUTHENTIC": {
+        "count": 303,
+        "median_width": 2296,
+        "median_height": 4000,
+        "median_kb": 2513.1,
+        "median_border_std": 31.83,
+        "extensions": {
+          ".jpg": 251,
+          ".jpeg": 52
+        }
+      },
+      "MANIPULATED": {
+        "count": 347,
+        "median_width": 864,
+        "median_height": 1333,
+        "median_kb": 248.6,
+        "median_border_std": 58.53,
+        "extensions": {
+          ".jpg": 286,
+          ".png": 61
+        }
+      }
+    },
+    "val_temperature_T": 0.1771,
+    "shortcut_diagnostic": {
+      "original": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "acc_05": 0.9615,
+        "ece_raw": 0.16125,
+        "ece_temp_scaled": 0.03748,
+        "brier_raw": 0.03942,
+        "brier_temp_scaled": 0.02917
+      },
+      "center_crop": {
+        "roc_auc": 0.9979,
+        "pr_auc": 0.9982,
+        "acc_05": 0.9077,
+        "ece_raw": 0.27598,
+        "ece_temp_scaled": 0.10602,
+        "brier_raw": 0.10493,
+        "brier_temp_scaled": 0.06503
+      },
+      "background_only": {
+        "roc_auc": 0.9971,
+        "pr_auc": 0.9977,
+        "acc_05": 0.9462,
+        "ece_raw": 0.20455,
+        "ece_temp_scaled": 0.06477,
+        "brier_raw": 0.07376,
+        "brier_temp_scaled": 0.04499
+      }
+    }
+  }
+}

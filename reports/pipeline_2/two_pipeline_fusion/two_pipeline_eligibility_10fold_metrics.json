@@ -1,0 +1,281 @@
+{
+  "dataset": {
+    "file": "data\\processed\\tabular\\ofphil_authentic_patients.csv",
+    "n_patients": 119,
+    "eligible_count": 75,
+    "ineligible_count": 44,
+    "matched_multimodal_interview_forensic_records": 0,
+    "multimodal_limitation_note": "Authentic patient records contain structured socioeconomic/medical features plus 7 document-availability indicators. Zero matched patient records currently link Pipeline 1 CNN forensic scores and Pipeline 2 SBERT-RF interview transcripts to the same authentic patient IDs; therefore Models C and D are not fabricated."
+  },
+  "model_a_structured_only_20": {
+    "catboost": {
+      "n": 119,
+      "accuracy": 0.9243697478991597,
+      "balanced_accuracy": 0.9118181818181819,
+      "precision": 0.9230769230769231,
+      "recall": 0.96,
+      "specificity": 0.8636363636363636,
+      "f1": 0.9411764705882353,
+      "macro_f1": 0.9176470588235295,
+      "weighted_f1": 0.92377656945131,
+      "roc_auc": 0.9427272727272727,
+      "pr_auc": 0.9385426009662211,
+      "brier_score": 0.06051964919869552,
+      "ece": 0.06173331307390307,
+      "confusion_matrix": [
+        [
+          38,
+          6
+        ],
+        [
+          3,
+          72
+        ]
+      ]
+    },
+    "ebm": {
+      "n": 119,
+      "accuracy": 0.8991596638655462,
+      "balanced_accuracy": 0.8918181818181818,
+      "precision": 0.92,
+      "recall": 0.92,
+      "specificity": 0.8636363636363636,
+      "f1": 0.92,
+      "macro_f1": 0.8918181818181818,
+      "weighted_f1": 0.8991596638655462,
+      "roc_auc": 0.9387878787878788,
+      "pr_auc": 0.9565254106429232,
+      "brier_score": 0.08737936295304188,
+      "ece": 0.09063317220088679,
+      "confusion_matrix": [
+        [
+          38,
+          6
+        ],
+        [
+          6,
+          69
+        ]
+      ]
+    },
+    "soft_voting_50_50": {
+      "n": 119,
+      "accuracy": 0.907563025210084,
+      "balanced_accuracy": 0.8937878787878788,
+      "precision": 0.9102564102564102,
+      "recall": 0.9466666666666667,
+      "specificity": 0.8409090909090909,
+      "f1": 0.9281045751633987,
+      "macro_f1": 0.8993464052287582,
+      "weighted_f1": 0.9068380293293787,
+      "roc_auc": 0.9587878787878787,
+      "pr_auc": 0.9686490361020533,
+      "brier_score": 0.06650144743878114,
+      "ece": 0.06850487924357343,
+      "confusion_matrix": [
+        [
+          37,
+          7
+        ],
+        [
+          4,
+          71
+        ]
+      ]
+    },
+    "cv_summary": {
+      "catboost_acc_mean": 0.9234848484848485,
+      "catboost_acc_std": 0.06083762579670863,
+      "ebm_acc_mean": 0.8984848484848484,
+      "ebm_acc_std": 0.07416508030618434,
+      "ensemble_acc_mean": 0.9068181818181819,
+      "ensemble_acc_std": 0.08017786128260765,
+      "ensemble_macro_f1_mean": 0.8960270774976656,
+      "ensemble_macro_f1_std": 0.08937210371824879
+    }
+  },
+  "model_b_structured_plus_docs_27": {
+    "catboost": {
+      "n": 119,
+      "accuracy": 0.9243697478991597,
+      "balanced_accuracy": 0.9165151515151515,
+      "precision": 0.9342105263157895,
+      "recall": 0.9466666666666667,
+      "specificity": 0.8863636363636364,
+      "f1": 0.9403973509933775,
+      "macro_f1": 0.9184745375656542,
+      "weighted_f1": 0.9241855225762377,
+      "roc_auc": 0.9403030303030302,
+      "pr_auc": 0.9405637324899635,
+      "brier_score": 0.06025915298139632,
+      "ece": 0.07143702789296912,
+      "confusion_matrix": [
+        [
+          39,
+          5
+        ],
+        [
+          4,
+          71
+        ]
+      ]
+    },
+    "ebm": {
+      "n": 119,
+      "accuracy": 0.8571428571428571,
+      "balanced_accuracy": 0.8537878787878788,
+      "precision": 0.9027777777777778,
+      "recall": 0.8666666666666667,
+      "specificity": 0.8409090909090909,
+      "f1": 0.8843537414965986,
+      "macro_f1": 0.8487702773417058,
+      "weighted_f1": 0.858039919264409,
+      "roc_auc": 0.9315151515151515,
+      "pr_auc": 0.9463837252427885,
+      "brier_score": 0.09812847092013412,
+      "ece": 0.09299518711360796,
+      "confusion_matrix": [
+        [
+          37,
+          7
+        ],
+        [
+          10,
+          65
+        ]
+      ]
+    },
+    "soft_voting_50_50": {
+      "n": 119,
+      "accuracy": 0.907563025210084,
+      "balanced_accuracy": 0.8984848484848484,
+      "precision": 0.9210526315789473,
+      "recall": 0.9333333333333333,
+      "specificity": 0.8636363636363636,
+      "f1": 0.9271523178807947,
+      "macro_f1": 0.9003577681357997,
+      "weighted_f1": 0.9073378609265127,
+      "roc_auc": 0.9563636363636363,
+      "pr_auc": 0.9699660528966975,
+      "brier_score": 0.0690748257177779,
+      "ece": 0.0708448891904056,
+      "confusion_matrix": [
+        [
+          38,
+          6
+        ],
+        [
+          5,
+          70
+        ]
+      ]
+    },
+    "cv_summary": {
+      "catboost_acc_mean": 0.925,
+      "catboost_acc_std": 0.05833333333333333,
+      "ebm_acc_mean": 0.8568181818181818,
+      "ebm_acc_std": 0.09943885256502628,
+      "ensemble_acc_mean": 0.9075757575757575,
+      "ensemble_acc_std": 0.07856904340887377,
+      "ensemble_macro_f1_mean": 0.8978998778998779,
+      "ensemble_macro_f1_std": 0.08841954003785535
+    },
+    "fold_records": [
+      {
+        "fold": 1,
+        "n_val": 12,
+        "catboost_acc": 0.9166666666666666,
+        "ebm_acc": 0.75,
+        "ensemble_acc": 0.75,
+        "ensemble_macro_f1": 0.7333333333333334,
+        "ensemble_roc_auc": 0.9375
+      },
+      {
+        "fold": 2,
+        "n_val": 12,
+        "catboost_acc": 0.9166666666666666,
+        "ebm_acc": 1.0,
+        "ensemble_acc": 1.0,
+        "ensemble_macro_f1": 1.0,
+        "ensemble_roc_auc": 1.0
+      },
+      {
+        "fold": 3,
+        "n_val": 12,
+        "catboost_acc": 1.0,
+        "ebm_acc": 0.9166666666666666,
+        "ensemble_acc": 1.0,
+        "ensemble_macro_f1": 1.0,
+        "ensemble_roc_auc": 1.0
+      },
+      {
+        "fold": 4,
+        "n_val": 12,
+        "catboost_acc": 0.9166666666666666,
+        "ebm_acc": 0.75,
+        "ensemble_acc": 0.8333333333333334,
+        "ensemble_macro_f1": 0.8285714285714285,
+        "ensemble_roc_auc": 0.96875
+      },
+      {
+        "fold": 5,
+        "n_val": 12,
+        "catboost_acc": 0.9166666666666666,
+        "ebm_acc": 0.6666666666666666,
+        "ensemble_acc": 0.8333333333333334,
+        "ensemble_macro_f1": 0.7777777777777777,
+        "ensemble_roc_auc": 0.9375
+      },
+      {
+        "fold": 6,
+        "n_val": 12,
+        "catboost_acc": 0.9166666666666666,
+        "ebm_acc": 0.9166666666666666,
+        "ensemble_acc": 0.9166666666666666,
+        "ensemble_macro_f1": 0.9111111111111111,
+        "ensemble_roc_auc": 0.942857142857143
+      },
+      {
+        "fold": 7,
+        "n_val": 12,
+        "catboost_acc": 1.0,
+        "ebm_acc": 0.9166666666666666,
+        "ensemble_acc": 1.0,
+        "ensemble_macro_f1": 1.0,
+        "ensemble_roc_auc": 1.0
+      },
+      {
+        "fold": 8,
+        "n_val": 12,
+        "catboost_acc": 0.8333333333333334,
+        "ebm_acc": 0.9166666666666666,
+        "ensemble_acc": 0.9166666666666666,
+        "ensemble_macro_f1": 0.9111111111111111,
+        "ensemble_roc_auc": 0.9142857142857144
+      },
+      {
+        "fold": 9,
+        "n_val": 12,
+        "catboost_acc": 0.8333333333333334,
+        "ebm_acc": 0.9166666666666666,
+        "ensemble_acc": 0.9166666666666666,
+        "ensemble_macro_f1": 0.9111111111111111,
+        "ensemble_roc_auc": 0.942857142857143
+      },
+      {
+        "fold": 10,
+        "n_val": 11,
+        "catboost_acc": 1.0,
+        "ebm_acc": 0.8181818181818182,
+        "ensemble_acc": 0.9090909090909091,
+        "ensemble_macro_f1": 0.905982905982906,
+        "ensemble_roc_auc": 1.0
+      }
+    ],
+    "latency_ms_per_patient": {
+      "catboost": 0.252,
+      "ebm": 0.034,
+      "ensemble_total": 0.286
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "stage1_total_usable": 1254,
+  "stage1_train_all": 878,
+  "stage1_train_balanced": 719,
+  "stage1_val": 171,
+  "stage1_test": 205,
+  "yolo_v1_boxes": 68,
+  "yolo_v2_recovered_boxes": 1369,
+  "yolo_v2_class_counts": {
+    "SIGNATURE": 685,
+    "SEAL_OR_STAMP": 413,
+    "LOGO": 271
+  },
+  "ocr_audit": {
+    "total_matched_ocr_rows": 12362,
+    "excluded_non_text_elements": 1407,
+    "excluded_empty_gt_text_regions": 204,
+    "excluded_unreadable_markers": 2,
+    "eligible_printed_crops": 9732,
+    "eligible_printed_sources": 755,
+    "eligible_handwritten_crops": 1017,
+    "eligible_handwritten_real_authentic": 784,
+    "eligible_handwritten_synthetic": 233,
+    "eligible_handwritten_sources": 182
+  },
+  "s1_manifest_v2_sha256": "ed4ecda15acfd83100eb97a29a5bf63b92add76bf2ae209867938b9f118bdf62",
+  "yolo_manifest_v2_sha256": "adcda6f29018b86ad5947fd8520645590f96dbf27a816db9f41a9bb6fe1bbf8b"
+}

@@ -55,7 +55,7 @@ class ResNet50DocumentClassifier:
         elif env_path:
             self.weights_path = Path(env_path)
         else:
-            self.weights_path = PROJECT_ROOT / "models" / "phase_04" / "resnet50" / "best_model.pt"
+            self.weights_path = PROJECT_ROOT / "models" / "pipeline_1" / "stage_01_document_classification" / "resnet50" / "final_v2" / "best_model.pt"
 
         self._model = None
         self._transform = None

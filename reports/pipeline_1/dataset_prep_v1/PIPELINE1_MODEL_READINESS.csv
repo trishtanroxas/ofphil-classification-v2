@@ -1,0 +1,8 @@
+stage,verdict,usable_samples,unique_sources,notes
+Stage 1 — ResNet-50 (Doc Classification),READY FOR TRAINING,1254,1009,0 cross-split leakage; exact backend 5-class mapping; 100 Auth + 100 Synth medical_certificate & electricity_bill.
+Stage 2A — PaddleOCR Printed,READY WITH DOCUMENTED LIMITATIONS,10460,755,1436 empty/null transcriptions flagged; source-group-aligned splits created.
+Stage 2B — PaddleOCR Handwritten,READY WITH DOCUMENTED LIMITATIONS,1902,440,Prioritize real handwritten entries in evaluation; exclude unverifiable transcriptions.
+Stage 3 — YOLO11n Element Localization,REQUIRES TARGETED CORRECTION,68,56,"Element counts: {'SEAL': 57, 'SIGNATURE': 6, 'THUMBMARK': 5}. Preserve 3 classes (SIGNATURE, SEAL_OR_STAMP, LOGO)."
+Stage 4A — EfficientNetV2-S (ID Forgery),ON HOLD,512,469,"Retain V3 calibrated baseline (97.96% acc, 0.0367 ECE). Acquisition-domain gap (camera JPG vs synthetic PNG) & unverified physical ID-holder provenance."
+Stage 4B — EfficientNetV2-S (Doc Manip),ON HOLD,775,540,Retain V4 calibrated baseline (100% synthetic benchmark). Do not retrain until matched-acquisition paired manipulations exist.
+Stage 4C — Random Forest (Element Auth),INSUFFICIENT VERIFIED DATA,68,0,Do not inherit parent-document authenticity labels as element-level truth; requires element-level verified labels.

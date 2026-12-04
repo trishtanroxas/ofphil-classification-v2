@@ -1,0 +1,6 @@
+document_category,document_subtype,image_count,current_auto_groups,filename_range,action_required
+government_id,UNKNOWN,72,71,photo_a_001.jpeg .. photo_a_072.jpg,Confirm physical ID-holder grouping (batch range assignment) in Source Grouping panel
+government_id,license,50,47,lic_a_001.jpg .. lic_a_050.jpg,Confirm physical ID-holder grouping (batch range assignment) in Source Grouping panel
+government_id,passport,25,25,pass_a_001.jpg .. pass_a_025.jpg,Confirm physical ID-holder grouping (batch range assignment) in Source Grouping panel
+government_id,philid,50,50,philid_a_001.jpg .. philid_a_050.jpg,Confirm physical ID-holder grouping (batch range assignment) in Source Grouping panel
+government_id,umid,25,25,umid_a_001.jpg .. umid_a_025.jpg,Confirm physical ID-holder grouping (batch range assignment) in Source Grouping panel

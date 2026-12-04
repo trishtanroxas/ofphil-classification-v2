@@ -18,8 +18,8 @@ from app.core.paths import PROJECT_ROOT
 
 logger = logging.getLogger(__name__)
 
-PRINTED_MODEL_DIR = PROJECT_ROOT / "models" / "phase_04" / "paddleocr_recognition" / "best_accuracy"
-HANDWRITTEN_V1_DIR = PROJECT_ROOT / "models" / "phase_04" / "paddleocr_recognition" / "best_accuracy"
+PRINTED_MODEL_DIR = PROJECT_ROOT / "models" / "pipeline_1" / "stage_02_text_recognition" / "paddleocr_recognition" / "best_accuracy"
+HANDWRITTEN_V1_DIR = PROJECT_ROOT / "models" / "pipeline_1" / "stage_02_text_recognition" / "paddleocr_recognition" / "best_accuracy"
 HANDWRITTEN_V2_DIR = PROJECT_ROOT / "models" / "phase_04" / "paddleocr_handwritten_v2" / "best_accuracy"
 
 _RECOGNIZERS: Dict[str, Any] = {}

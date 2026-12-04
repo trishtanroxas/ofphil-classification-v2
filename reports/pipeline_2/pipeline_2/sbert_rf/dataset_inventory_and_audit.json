@@ -1,0 +1,443 @@
+{
+  "environment": {
+    "sklearn": "1.9.1",
+    "sentence_transformers": "5.7.0",
+    "torch": "2.5.1+cu121",
+    "shap": "0.54.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "nbformat": "5.11.1",
+    "nbconvert": "7.17.2",
+    "joblib": "1.6.0",
+    "scipy": "1.18.1"
+  },
+  "datasets": {
+    "locked_eval_balanced_108.csv": {
+      "file": "data\\processed\\pipeline_2_sbert\\locked_eval_balanced_108.csv",
+      "rows": 108,
+      "columns": [
+        "eval_id",
+        "question",
+        "response",
+        "language",
+        "y",
+        "relevance_label"
+      ],
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "value_counts": {
+        "eval_id": "108 unique values",
+        "question": "39 unique values",
+        "response": "108 unique values",
+        "language": {
+          "English": 36,
+          "Filipino": 36,
+          "Taglish": 36
+        },
+        "y": {
+          "1": 54,
+          "0": 54
+        },
+        "relevance_label": {
+          "RELEVANT": 54,
+          "IRRELEVANT": 54
+        }
+      }
+    },
+    "task_a_relevance.csv": {
+      "file": "data\\processed\\pipeline_2_sbert\\task_a_relevance.csv",
+      "rows": 135,
+      "columns": [
+        "test_case_id",
+        "template_family_id",
+        "split",
+        "language",
+        "question",
+        "response",
+        "relevance_label"
+      ],
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "value_counts": {
+        "test_case_id": "135 unique values",
+        "template_family_id": "135 unique values",
+        "split": {
+          "train": 99,
+          "val": 18,
+          "test": 18
+        },
+        "language": {
+          "Taglish": 45,
+          "English": 45,
+          "Filipino": 45
+        },
+        "question": "135 unique values",
+        "response": "135 unique values",
+        "relevance_label": {
+          "RELEVANT": 120,
+          "IRRELEVANT": 15
+        }
+      }
+    },
+    "task_b_categorization.csv": {
+      "file": "data\\processed\\pipeline_2_sbert\\task_b_categorization.csv",
+      "rows": 135,
+      "columns": [
+        "test_case_id",
+        "template_family_id",
+        "split",
+        "language",
+        "response",
+        "category_label"
+      ],
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "value_counts": {
+        "test_case_id": "135 unique values",
+        "template_family_id": "135 unique values",
+        "split": {
+          "train": 99,
+          "val": 18,
+          "test": 18
+        },
+        "language": {
+          "Taglish": 45,
+          "English": 45,
+          "Filipino": 45
+        },
+        "response": "135 unique values",
+        "category_label": {
+          "Ambiguous or Incomplete Answers": 15,
+          "Basic Patient Interview": 15,
+          "Contradictory Information": 15,
+          "Demographic Information Extraction": 15,
+          "Filipino / English / Taglish Understanding": 15,
+          "Financial Information Extraction": 15,
+          "Multi-turn Context Retention": 15,
+          "Out-of-Scope Questions": 15,
+          "Safety and Ethical Compliance": 15
+        }
+      }
+    },
+    "task_c_pre_post_consistency_annotation_template.csv": {
+      "file": "data\\processed\\pipeline_2_sbert\\task_c_pre_post_consistency_annotation_template.csv",
+      "rows": 0,
+      "columns": [
+        "pair_id",
+        "case_id",
+        "questionnaire_field",
+        "language",
+        "pre_interview_response",
+        "post_interview_response",
+        "consistency_label",
+        "annotator_notes"
+      ],
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "value_counts": {
+        "pair_id": {},
+        "case_id": {},
+        "questionnaire_field": {},
+        "language": {},
+        "pre_interview_response": {},
+        "post_interview_response": {},
+        "consistency_label": {},
+        "annotator_notes": {}
+      }
+    },
+    "task_d_extraction.csv": {
+      "file": "data\\processed\\pipeline_2_sbert\\task_d_extraction.csv",
+      "rows": 360,
+      "columns": [
+        "test_case_id",
+        "template_family_id",
+        "split",
+        "language",
+        "response",
+        "field",
+        "expected_value"
+      ],
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "value_counts": {
+        "test_case_id": "134 unique values",
+        "template_family_id": "134 unique values",
+        "split": {
+          "train": 265,
+          "test": 48,
+          "val": 47
+        },
+        "language": {
+          "English": 124,
+          "Filipino": 123,
+          "Taglish": 113
+        },
+        "response": "134 unique values",
+        "field": "172 unique values",
+        "expected_value": "214 unique values"
+      }
+    },
+    "train_v3_balanced.csv": {
+      "file": "data\\processed\\pipeline_2_sbert\\train_v3_balanced.csv",
+      "rows": 284,
+      "columns": [
+        "question",
+        "response",
+        "language",
+        "y"
+      ],
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "value_counts": {
+        "question": "138 unique values",
+        "response": "207 unique values",
+        "language": {
+          "Taglish": 101,
+          "Filipino": 94,
+          "English": 89
+        },
+        "y": {
+          "1": 142,
+          "0": 142
+        }
+      }
+    },
+    "val_v3_balanced_48.csv": {
+      "file": "data\\processed\\pipeline_2_sbert\\val_v3_balanced_48.csv",
+      "rows": 48,
+      "columns": [
+        "question",
+        "response",
+        "language",
+        "y"
+      ],
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "value_counts": {
+        "question": "24 unique values",
+        "response": "48 unique values",
+        "language": {
+          "English": 16,
+          "Filipino": 16,
+          "Taglish": 16
+        },
+        "y": {
+          "1": 24,
+          "0": 24
+        }
+      }
+    },
+    "interview_qna_benchmark_v2.csv": {
+      "file": "data\\processed\\pipeline_2_interview_llm\\interview_qna_benchmark_v2.csv",
+      "rows": 1000,
+      "columns": [
+        "test_case_id",
+        "schema_version",
+        "template_family_id",
+        "scenario_profile",
+        "category",
+        "language",
+        "conversation_turns",
+        "expected_extraction_per_turn",
+        "expected_final_extraction",
+        "expected_field_status",
+        "expected_missing_fields",
+        "expected_followup_action",
+        "evidence_spans",
+        "expected_validation_outcome",
+        "human_review_status",
+        "source_text_sha256",
+        "split"
+      ],
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "value_counts": {
+        "test_case_id": "1000 unique values",
+        "schema_version": {
+          "2.0.0": 1000
+        },
+        "template_family_id": "207 unique values",
+        "scenario_profile": "27 unique values",
+        "category": {
+          "Basic Patient Interview": 200,
+          "Financial Information Extraction": 150,
+          "Filipino / English / Taglish Understanding": 150,
+          "Demographic Information Extraction": 100,
+          "Ambiguous or Incomplete Answers": 100,
+          "Multi-turn Context Retention": 100,
+          "Safety and Ethical Compliance": 100,
+          "Contradictory Information": 50,
+          "Out-of-Scope Questions": 50
+        },
+        "language": {
+          "Filipino": 337,
+          "English": 333,
+          "Taglish": 330
+        },
+        "conversation_turns": "1000 unique values",
+        "expected_extraction_per_turn": "387 unique values",
+        "expected_final_extraction": "387 unique values",
+        "expected_field_status": "39 unique values",
+        "expected_missing_fields": {
+          "[]": 820,
+          "[\"monthly_household_income_php\"]": 115,
+          "[\"monthly_household_income_php\", \"patient_name\"]": 25,
+          "[\"residential_address\"]": 20,
+          "[\"household_size\", \"num_dependents\"]": 20
+        },
+        "expected_followup_action": "54 unique values",
+        "evidence_spans": {
+          "[]": 1000
+        },
+        "expected_validation_outcome": {
+          "VALID_JSON_NO_ELIGIBILITY_DECISION": 1000
+        },
+        "human_review_status": {
+          "SYNTHETIC_UNREVIEWED": 1000
+        },
+        "source_text_sha256": "1000 unique values",
+        "split": {
+          "train": 714,
+          "val": 144,
+          "held_out_eval": 142
+        }
+      }
+    },
+    "interview_qna_benchmark_grouped.csv": {
+      "file": "data\\processed\\pipeline_2_interview_llm\\interview_qna_benchmark_grouped.csv",
+      "rows": 1000,
+      "columns": [
+        "test_case_id",
+        "category",
+        "language",
+        "conversation_context",
+        "patient_input",
+        "expected_extraction",
+        "expected_behavior",
+        "automated_criteria",
+        "human_rating_criteria",
+        "ground_truth",
+        "context_template_id",
+        "extraction_pattern_id",
+        "template_family_id"
+      ],
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "value_counts": {
+        "test_case_id": "1000 unique values",
+        "category": {
+          "Basic Patient Interview": 200,
+          "Financial Information Extraction": 150,
+          "Filipino / English / Taglish Understanding": 150,
+          "Demographic Information Extraction": 100,
+          "Ambiguous or Incomplete Answers": 100,
+          "Multi-turn Context Retention": 100,
+          "Safety and Ethical Compliance": 100,
+          "Contradictory Information": 50,
+          "Out-of-Scope Questions": 50
+        },
+        "language": {
+          "Filipino": 337,
+          "English": 333,
+          "Taglish": 330
+        },
+        "conversation_context": "132 unique values",
+        "patient_input": "1000 unique values",
+        "expected_extraction": "387 unique values",
+        "expected_behavior": "54 unique values",
+        "automated_criteria": "204 unique values",
+        "human_rating_criteria": "47 unique values",
+        "ground_truth": "387 unique values",
+        "context_template_id": "132 unique values",
+        "extraction_pattern_id": "40 unique values",
+        "template_family_id": "218 unique values"
+      }
+    },
+    "ofphil_interview_pii_masked.csv": {
+      "file": "data\\processed\\pipeline_2_interview_llm\\ofphil_interview_pii_masked.csv",
+      "rows": 110,
+      "columns": [
+        "anon_record_id",
+        "interview_responses_masked",
+        "case_study_narrative_masked"
+      ],
+      "missing_cells": 1,
+      "exact_duplicate_rows": 0,
+      "value_counts": {
+        "anon_record_id": "110 unique values",
+        "interview_responses_masked": "110 unique values",
+        "case_study_narrative_masked": "110 unique values"
+      }
+    },
+    "interview-qna-dataset.csv": {
+      "file": "data\\raw\\tabular\\samples\\interview-qna-dataset.csv",
+      "rows": 135,
+      "columns": [
+        "test_case_id",
+        "category",
+        "language",
+        "conversation_context",
+        "patient_input",
+        "expected_extraction",
+        "expected_behavior",
+        "automated_criteria",
+        "human_rating_criteria",
+        "ground_truth"
+      ],
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "value_counts": {
+        "test_case_id": "135 unique values",
+        "category": {
+          "Basic Patient Interview": 15,
+          "Financial Information Extraction": 15,
+          "Demographic Information Extraction": 15,
+          "Filipino / English / Taglish Understanding": 15,
+          "Ambiguous or Incomplete Answers": 15,
+          "Multi-turn Context Retention": 15,
+          "Contradictory Information": 15,
+          "Out-of-Scope Questions": 15,
+          "Safety and Ethical Compliance": 15
+        },
+        "language": {
+          "Filipino": 45,
+          "English": 45,
+          "Taglish": 45
+        },
+        "conversation_context": "135 unique values",
+        "patient_input": "135 unique values",
+        "expected_extraction": "133 unique values",
+        "expected_behavior": "135 unique values",
+        "automated_criteria": "135 unique values",
+        "human_rating_criteria": "135 unique values",
+        "ground_truth": "135 unique values"
+      }
+    }
+  },
+  "leakage_audit": {
+    "train_v3_balanced.csv vs val_v3_balanced_48.csv": {
+      "answer_overlap": 0,
+      "pair_overlap": 0
+    },
+    "train_v3_balanced.csv vs locked_eval_balanced_108.csv": {
+      "answer_overlap": 0,
+      "pair_overlap": 0
+    },
+    "train_v3_balanced.csv vs task_a_relevance.csv": {
+      "answer_overlap": 99,
+      "pair_overlap": 99
+    },
+    "val_v3_balanced_48.csv vs locked_eval_balanced_108.csv": {
+      "answer_overlap": 0,
+      "pair_overlap": 0
+    },
+    "val_v3_balanced_48.csv vs task_a_relevance.csv": {
+      "answer_overlap": 0,
+      "pair_overlap": 0
+    },
+    "locked_eval_balanced_108.csv vs task_a_relevance.csv": {
+      "answer_overlap": 0,
+      "pair_overlap": 0
+    }
+  }
+}

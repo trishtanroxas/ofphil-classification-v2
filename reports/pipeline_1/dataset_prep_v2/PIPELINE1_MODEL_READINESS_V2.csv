@@ -1,0 +1,8 @@
+stage,v1_verdict,v2_verdict,usable_samples,unique_sources,notes
+Stage 1 — ResNet-50 (Doc Classification),READY FOR TRAINING,READY FOR TRAINING,1254 (bal train=719),1009,100% reconciled splits; GovID train balanced (~200); exact backend 5-class mapping.
+Stage 2A — PaddleOCR Printed,READY WITH LIMITATIONS,READY FOR TRAINING,9732,755,Non-text elements & empty GT cleanly excluded; 0 empty transcriptions in V2 manifest.
+Stage 2B — PaddleOCR Handwritten,READY WITH LIMITATIONS,READY WITH DOCUMENTED LIMITATIONS,1017 (784 real / 233 synth),182,Cleanly filtered; evaluate primarily on real authentic handwriting cohort.
+Stage 3 — YOLO11n Element Localization,REQUIRES TARGETED CORRECTION,READY FOR TRAINING,1369,446,"Recovered 1369 boxes: {'SIGNATURE': 685, 'SEAL_OR_STAMP': 413, 'LOGO': 271} (THUMBMARK excluded)."
+Stage 4A — EfficientNetV2-S (ID Forgery),ON HOLD,ON HOLD,512,469,Baseline V3 locked; batch-confirmation queue created for physical ID-holder provenance.
+Stage 4B — EfficientNetV2-S (Doc Manip),ON HOLD,ON HOLD,775,540,Baseline V4 locked; newly added fake medical_certificates tagged as SYNTHETIC_RESEARCH_SPECIMEN.
+Stage 4C — Random Forest (Element Auth),INSUFFICIENT VERIFIED DATA,INSUFFICIENT VERIFIED DATA,68,0,Requires element-level authenticity labels.

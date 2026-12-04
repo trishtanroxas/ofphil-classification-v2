@@ -1,8 +1,9 @@
 """
-Interview Scoring & 4-Dimension Percentage Assessment Engine.
-Stage 2: MSW Clinical Intake Interview and Assessment (Prototype System Decision-Support)
+Interview Semantic Assessment & 4-Dimension Weighted Rubric Scoring Engine.
+Pipeline 2: MSW Clinical Intake Interview Assessment (SBERT v3 + Random Forest v1.0.0)
 
-Approved Assessment Dimensions and Weights:
+Approved Assessment Dimensions and Weights (Provisional Research-Developed Framework —
+not an official DOH scoring methodology):
 1. Information Consistency: 35% (0-100)
 2. Response Completeness: 25% (0-100)
 3. Cross-Field Consistency: 25% (0-100)
@@ -14,22 +15,30 @@ Overall Interview Consistency Score =
     (Cross-Field Consistency * 0.25) +
     (Clarification Resolution * 0.15)
 
-Provisional Interpretation Thresholds (Prototype only):
-- 85-100%: Generally Consistent
-- 70-84%: Minor Inconsistencies
-- 50-69%: Requires Clarification
-- 0-49%: Significant Unresolved Inconsistencies
+Continuous, Non-Overlapping Interpretation Boundaries:
+- [85.0, 100.0]: Generally Consistent
+- [70.0, 85.0): Minor Inconsistencies
+- [50.0, 70.0): Requires Clarification
+- [0.0, 50.0): Significant Unresolved Issues
 
 IMPORTANT:
-- This is a supporting assessment tool for MSW decision-support.
-- It NEVER independently determines patient eligibility or automatically rejects patients.
-- Prototype environment only: Execution mode is strictly PROTOTYPE_SIMULATED.
-- No changes to the approved 27 eligibility predictors or model training pipelines.
+- This is a supporting assessment tool for licensed MSW decision-support.
+- It NEVER represents patient truthfulness, financial capacity, or eligibility probability.
+- It NEVER automatically rejects patients or replaces MSW clinical judgment.
+- Random Forest predictions are kept strictly distinct from rubric scores.
 """
 from typing import Any, Dict, List, Optional, Tuple
 import re
 from datetime import datetime, timezone
 from pydantic import BaseModel, Field
+
+from app.services.sbert_rf_classifier_service import sbert_rf_classifier_service
+
+# PSA 2023 Full Year Official Poverty Statistics (Philippines, National)
+# Monthly poverty threshold for a family of 5 = PHP 13,873 -> PHP 2,774.60 per capita/month
+PSA_REFERENCE_YEAR = 2023
+PSA_GEOGRAPHY = "Philippines (National, PSA 2023 Full Year Official Poverty Statistics)"
+PSA_MONTHLY_PER_CAPITA_THRESHOLD_PHP = 2774.60
 
 
 class PerQuestionAssessment(BaseModel):
@@ -41,6 +50,39 @@ class PerQuestionAssessment(BaseModel):
     assessment_status: str = "EVALUATED"  # EVALUATED, NOT_EVALUATED, INSUFFICIENT_DATA
     explanation: str
     msw_verification_status: str = "PENDING_VERIFICATION"  # PENDING_VERIFICATION, VERIFIED, FLAGGED
+    # Distinct ML & Semantic Analysis fields (kept separate from rubric scores)
+    rf_predicted_class: Optional[str] = None  # RELEVANT, IRRELEVANT, or None
+    rf_display_label: Optional[str] = None
+    rf_relevance_probability: Optional[float] = None
+    sbert_cosine_similarity: Optional[float] = None
+    uncertainty_flag: bool = False
+
+
+class MLClassificationSummary(BaseModel):
+    model_name: str = "SBERT v3 + Random Forest Classifier"
+    model_version: str = "sbert_rf_v1.0.0"
+    active_status: str = "ACTIVE"  # ACTIVE, UNAVAILABLE
+    target: str = "response_relevance"
+    total_evaluated: int = 0
+    relevant_count: int = 0
+    needs_clarification_count: int = 0
+    uncertain_count: int = 0
+    mean_sbert_similarity: Optional[float] = None
+
+
+class SocioeconomicIndicators(BaseModel):
+    total_monthly_income_php: Optional[float] = None
+    household_size: Optional[int] = None
+    monthly_per_capita_income_php: Optional[float] = None
+    monthly_expenses_php: Optional[float] = None
+    remaining_household_income_php: Optional[float] = None
+    estimated_treatment_cost_php: Optional[float] = None
+    treatment_cost_to_income_ratio: Optional[float] = None
+    psa_poverty_threshold_monthly_php: Optional[float] = None
+    income_to_psa_threshold_ratio: Optional[float] = None
+    income_status_note: str = "Financial details not yet recorded."
+    psa_reference: str = PSA_GEOGRAPHY
+    psa_reference_year: int = PSA_REFERENCE_YEAR
 
 
 class DiscrepancyItem(BaseModel):
@@ -71,13 +113,13 @@ class InterviewConsistencyAssessmentResult(BaseModel):
     status: str = "ASSESSED"  # ASSESSED, INSUFFICIENT_DATA, NOT_EVALUATED
     interpretation_label: str = "Generally Consistent"
     provisional_interpretation: str = "Generally Consistent"
-    
+
     # 4 Weighted Dimensions (0 - 100)
     information_consistency: Optional[float] = None
     response_completeness: Optional[float] = None
     cross_field_consistency: Optional[float] = None
     clarification_resolution: Optional[float] = None
-    
+
     dimension_weights: Dict[str, float] = Field(
         default_factory=lambda: {
             "information_consistency": 0.35,
@@ -86,30 +128,33 @@ class InterviewConsistencyAssessmentResult(BaseModel):
             "clarification_resolution": 0.15,
         }
     )
-    
+
     per_question_assessments: List[PerQuestionAssessment] = Field(default_factory=list)
     cross_field_discrepancies: List[DiscrepancyItem] = Field(default_factory=list)
     clarification_history: List[ClarificationItem] = Field(default_factory=list)
     unresolved_questions: List[str] = Field(default_factory=list)
     missing_information: List[str] = Field(default_factory=list)
-    
-    execution_mode: str = "PROTOTYPE_SIMULATED"
-    model_representation: str = "Qwen3-4B-Instruct-2507 (Simulated Prototype Representation)"
+
+    ml_classification_summary: Optional[MLClassificationSummary] = None
+    socioeconomic_indicators: Optional[SocioeconomicIndicators] = None
+
+    execution_mode: str = "SBERT_RF_ACTIVE"
+    model_representation: str = "Interview Semantic Assessment (SBERT v3 + Random Forest v1.0.0)"
     assessment_timestamp: str = Field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat()
     )
     score_label: str = "INTERVIEW CONSISTENCY SCORE"
     msw_verification_status: str = "PENDING_MSW_VERIFICATION"
     disclaimer: str = (
-        "PROTOTYPE ASSESSMENT FRAMEWORK PENDING EMPIRICAL VALIDATION. "
-        "This score is a supporting decision-aid for licensed MSW intake review. "
-        "It is NOT a validated psychological/clinical instrument, does NOT represent "
-        "patient truthfulness or eligibility probability, and NEVER automatically "
-        "rejects patients or replaces professional human judgment."
+        "PROVISIONAL RESEARCH-DEVELOPED RUBRIC (NOT AN OFFICIAL DOH SCORING METHODOLOGY). "
+        "This assessment is a supporting decision-aid for licensed MSW intake review. "
+        "It does NOT represent patient truthfulness, financial capacity, or eligibility probability, "
+        "and NEVER automatically rejects patients or replaces professional MSW judgment."
     )
 
 
 def interpret_score(score: Optional[float]) -> str:
+    """Continuous, non-overlapping boundaries for decimal scores."""
     if score is None:
         return "INSUFFICIENT_DATA"
     if score >= 85.0:
@@ -118,7 +163,63 @@ def interpret_score(score: Optional[float]) -> str:
         return "Minor Inconsistencies"
     if score >= 50.0:
         return "Requires Clarification"
-    return "Significant Unresolved Inconsistencies"
+    return "Significant Unresolved Issues"
+
+
+def compute_socioeconomic_indicators(
+    total_household_income: Optional[float] = None,
+    household_size: Optional[int] = None,
+    monthly_expenses: Optional[float] = None,
+    estimated_treatment_cost: Optional[float] = None,
+) -> SocioeconomicIndicators:
+    """
+    Compute socioeconomic indicators cleanly without division-by-zero or infinite ratios.
+    Explicitly handles zero household income and missing values.
+    """
+    inc = float(total_household_income) if total_household_income is not None else None
+    hh = int(household_size) if (household_size is not None and int(household_size) > 0) else None
+    exp = float(monthly_expenses) if monthly_expenses is not None else None
+    tx = float(estimated_treatment_cost) if estimated_treatment_cost is not None else None
+
+    per_capita = round(inc / hh, 2) if (inc is not None and hh is not None) else None
+    remaining = round(inc - exp, 2) if (inc is not None and exp is not None) else None
+    psa_thresh = round(PSA_MONTHLY_PER_CAPITA_THRESHOLD_PHP * hh, 2) if hh is not None else None
+
+    # Safe ratios (no division by zero or infinity)
+    tx_ratio: Optional[float] = None
+    if tx is not None and inc is not None:
+        if inc > 0:
+            tx_ratio = round(tx / inc, 4)
+        else:
+            tx_ratio = None  # Zero income: ratio undefined, explicitly noted below
+
+    psa_ratio: Optional[float] = None
+    if inc is not None and psa_thresh is not None and psa_thresh > 0:
+        psa_ratio = round(inc / psa_thresh, 4)
+
+    if inc is None:
+        note = "Monthly household income not yet recorded."
+    elif inc == 0:
+        note = "Zero reported monthly household income (financial ratios undefined; requires MSW verification)."
+    elif psa_ratio is not None and psa_ratio < 1.0:
+        note = f"Reported income is below the PSA {PSA_REFERENCE_YEAR} monthly household poverty threshold (PHP {psa_thresh:,.2f})."
+    elif psa_ratio is not None:
+        note = f"Reported income is at or above the PSA {PSA_REFERENCE_YEAR} monthly household poverty threshold (PHP {psa_thresh:,.2f}); MSW determines final classification."
+    else:
+        note = "Household size needed to compute per-capita income and PSA poverty threshold comparison."
+
+    return SocioeconomicIndicators(
+        total_monthly_income_php=inc,
+        household_size=hh,
+        monthly_per_capita_income_php=per_capita,
+        monthly_expenses_php=exp,
+        remaining_household_income_php=remaining,
+        estimated_treatment_cost_php=tx,
+        treatment_cost_to_income_ratio=tx_ratio,
+        psa_poverty_threshold_monthly_php=psa_thresh,
+        income_to_psa_threshold_ratio=psa_ratio,
+        income_status_note=note,
+    )
 
 
 def _evaluate_single_question_completeness(question_key: str, answer: str) -> Tuple[Optional[float], str]:
@@ -179,40 +280,76 @@ def evaluate_interview_assessment(
     medical_difficulties: Optional[Dict[str, Any]] = None,
     psychosocial: Optional[Dict[str, Any]] = None,
     clarification_items: Optional[List[Dict[str, Any]]] = None,
-    patient_id: str = "PATIENT_PROTOTYPE",
+    patient_id: str = "PATIENT_RECORD",
     total_household_income: Optional[float] = None,
     household_size: Optional[int] = None,
+    monthly_expenses: Optional[float] = None,
+    estimated_treatment_cost: Optional[float] = None,
 ) -> InterviewConsistencyAssessmentResult:
     """
-    Core implementation of the 4-dimension interview consistency assessment algorithm.
-    Strictly isolated prototype scoring engine.
+    Core implementation of the 4-dimension interview semantic assessment engine.
+    Combines SBERT v3 semantic feature extraction, Random Forest v1.0.0 relevance
+    classification, deterministic structured checks, and weighted rubric scoring.
     """
-    # 1. Per-question assessment & Response Completeness / Information Consistency
+    socio_indicators = compute_socioeconomic_indicators(
+        total_household_income=total_household_income,
+        household_size=household_size,
+        monthly_expenses=monthly_expenses,
+        estimated_treatment_cost=estimated_treatment_cost,
+    )
+
+    # 1. Per-question assessment & Response Completeness / Information Consistency / SBERT-RF Classification
     evaluated_questions: List[PerQuestionAssessment] = []
     completeness_scores: List[float] = []
     consistency_scores: List[float] = []
     unresolved_questions: List[str] = []
     missing_info: List[str] = []
-    
+
+    ml_total = 0
+    ml_relevant = 0
+    ml_needs_clarification = 0
+    ml_uncertain = 0
+    sbert_sims: List[float] = []
+    ml_active = sbert_rf_classifier_service.is_available
+
     for item in interview_answers:
         q_key = str(item.get("question_key") or "")
         q_txt = str(item.get("question_text") or q_key.replace("_", " ").title())
         ans = str(item.get("patient_answer") or "").strip()
         obs = str(item.get("msw_observation") or "").strip()
-        
+
         comp_score, comp_exp = _evaluate_single_question_completeness(q_key, ans)
         if comp_score is not None:
             completeness_scores.append(comp_score)
             if comp_score < 50.0:
                 missing_info.append(f"{q_txt}: Incomplete or missing answer")
-        
+
         cons_score, cons_status, cons_exp = _evaluate_single_question_consistency(q_key, ans, obs)
         if cons_score is not None:
             consistency_scores.append(cons_score)
-        
+
+        # Supervised SBERT + Random Forest relevance classification (kept distinct from rubric scores)
+        ml_res = sbert_rf_classifier_service.classify_qa_pair(q_txt, ans) if ans else {}
+        rf_class = ml_res.get("predicted_class")
+        rf_label = ml_res.get("display_label")
+        rf_prob = ml_res.get("relevance_probability")
+        sbert_sim = ml_res.get("sbert_cosine_similarity")
+        uncertain = bool(ml_res.get("uncertainty_flag", False))
+
+        if ml_res.get("status") == "EVALUATED":
+            ml_total += 1
+            if sbert_sim is not None:
+                sbert_sims.append(float(sbert_sim))
+            if uncertain:
+                ml_uncertain += 1
+            elif rf_class == "RELEVANT":
+                ml_relevant += 1
+            else:
+                ml_needs_clarification += 1
+
         status = cons_status if cons_status != "NOT_EVALUATED" else ("NOT_EVALUATED" if not ans else "EVALUATED")
         explanation = f"{comp_exp} {cons_exp}".strip()
-        
+
         evaluated_questions.append(
             PerQuestionAssessment(
                 question_key=q_key,
@@ -223,9 +360,33 @@ def evaluate_interview_assessment(
                 assessment_status=status,
                 explanation=explanation,
                 msw_verification_status="PENDING_VERIFICATION",
+                rf_predicted_class=rf_class,
+                rf_display_label=rf_label,
+                rf_relevance_probability=rf_prob,
+                sbert_cosine_similarity=sbert_sim,
+                uncertainty_flag=uncertain,
             )
         )
-    
+
+    ml_summary = MLClassificationSummary(
+        model_name="SBERT v3 + Random Forest Classifier",
+        model_version=sbert_rf_classifier_service.model_version,
+        active_status="ACTIVE" if ml_active else "UNAVAILABLE",
+        target="response_relevance",
+        total_evaluated=ml_total,
+        relevant_count=ml_relevant,
+        needs_clarification_count=ml_needs_clarification,
+        uncertain_count=ml_uncertain,
+        mean_sbert_similarity=round(sum(sbert_sims) / len(sbert_sims), 4) if sbert_sims else None,
+    )
+
+    exec_mode = "SBERT_RF_ACTIVE" if ml_active else "DETERMINISTIC_FALLBACK"
+    model_rep = (
+        f"Interview Semantic Assessment (SBERT v3 + Random Forest {sbert_rf_classifier_service.model_version})"
+        if ml_active
+        else "Interview Semantic Assessment (Deterministic Fallback — Model Unavailable)"
+    )
+
     # Check if there is enough data
     non_empty_answers = [item for item in interview_answers if str(item.get("patient_answer") or "").strip()]
     if len(non_empty_answers) < 2 and not background:
@@ -244,6 +405,10 @@ def evaluate_interview_assessment(
             clarification_history=[],
             unresolved_questions=["Interview requires additional responses before percentage calculation."],
             missing_information=["Substantive patient interview answers not yet recorded."],
+            ml_classification_summary=ml_summary,
+            socioeconomic_indicators=socio_indicators,
+            execution_mode=exec_mode,
+            model_representation=model_rep,
         )
         
     avg_completeness = round(sum(completeness_scores) / len(completeness_scores), 1) if completeness_scores else 0.0
@@ -467,15 +632,15 @@ def evaluate_interview_assessment(
                 )
             )
         else:
-            clarification_resolution_score = 95.0
+            clarification_resolution_score = 100.0
             clarification_history.append(
                 ClarificationItem(
                     original_answer="Primary intake answers clear and descriptive.",
                     clarification_question="No additional clarification questions required.",
-                    patient_clarification="Not applicable — baseline intake complete.",
+                    patient_clarification="Not applicable — no clarification required.",
                     resolution_status="NO_CLARIFICATION_NEEDED",
-                    resolution_percentage=95.0,
-                    explanation="Documented rule: 95.0% assigned as no ambiguous answers required follow-up clarification probe.",
+                    resolution_percentage=100.0,
+                    explanation="Documented aggregation policy: 100.0% assigned when no clarification was required so patients are not penalized for clear initial responses.",
                 )
             )
 
@@ -491,9 +656,9 @@ def evaluate_interview_assessment(
         1
     )
     overall_score = max(0.0, min(100.0, overall_score))
-    
+
     interp = interpret_score(overall_score)
-    
+
     return InterviewConsistencyAssessmentResult(
         patient_id=patient_id,
         overall_consistency_score=overall_score,
@@ -509,8 +674,10 @@ def evaluate_interview_assessment(
         clarification_history=clarification_history,
         unresolved_questions=unresolved_questions,
         missing_information=missing_info,
-        execution_mode="PROTOTYPE_SIMULATED",
-        model_representation="Qwen3-4B-Instruct-2507 (Simulated Prototype Representation)",
+        ml_classification_summary=ml_summary,
+        socioeconomic_indicators=socio_indicators,
+        execution_mode=exec_mode,
+        model_representation=model_rep,
         score_label="INTERVIEW CONSISTENCY SCORE",
         msw_verification_status="PENDING_MSW_VERIFICATION",
     )
