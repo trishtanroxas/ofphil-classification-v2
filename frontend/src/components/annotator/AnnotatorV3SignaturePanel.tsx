@@ -5,12 +5,13 @@ import { PolygonBoxLike } from './PolygonCropPreviewPanel';
 
 interface Props {
   apiBase: string;
-  elementType?: 'signature' | 'stamp' | 'seal';
+  elementType?: 'signature' | 'stamp' | 'seal' | 'logo';
   fileName: string;
   relativePath: string;
   boxIndex: number | null;
   selectedBox: PolygonBoxLike | null;
   printedBoxes?: { x: number; y: number; w: number; h: number }[];
+  onMaskSaved?: () => void;
 }
 
 interface SegResult {
@@ -22,12 +23,19 @@ interface SegResult {
   ambiguous_overlap_ratio: number;
   ink_ratio: number;
   connected_components_kept: number;
+  seal_type?: string;
+  estimated_seal_type?: string;
+  quality_warnings?: string[];
   previews: {
     original_crop_b64: string;
     mask_b64: string;
     overlay_b64?: string;
     isolated_signature_b64: string;
     skeleton_b64: string;
+    contrast_enhanced_b64?: string;
+    gradient_magnitude_b64?: string;
+    edge_map_b64?: string;
+    contour_edge_b64?: string;
   };
   stroke_features: Record<string, number | string>;
 }
@@ -40,6 +48,7 @@ export function AnnotatorV3SignaturePanel({
   boxIndex,
   selectedBox,
   printedBoxes = [],
+  onMaskSaved,
 }: Props) {
   const [seg, setSeg] = useState<SegResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -57,6 +66,9 @@ export function AnnotatorV3SignaturePanel({
   const [spaceDown, setSpaceDown] = useState(false);
   const [isPanning, setIsPanning] = useState(false);
   const [saveMsg, setSaveMsg] = useState('');
+  const [sealTypeOverride, setSealTypeOverride] = useState<string>('AUTO');
+  const [captureType, setCaptureType] = useState<string>('ORIGINAL');
+  const [manipulationLabel, setManipulationLabel] = useState<'UNVERIFIED' | 'AUTHENTIC' | 'MANIPULATED'>('UNVERIFIED');
   const [savedInfo, setSavedInfo] = useState<{
     exists: boolean;
     mask_path?: string;
@@ -191,6 +203,11 @@ export function AnnotatorV3SignaturePanel({
           rotation_angle: selectedBox.rotation_angle ?? 0,
           auto_clean: autoClean,
           printed_boxes: printedBoxes,
+          seal_type: elementType === 'seal' && sealTypeOverride !== 'AUTO' ? sealTypeOverride : undefined,
+          capture_condition:
+            elementType === 'seal' || elementType === 'logo'
+              ? { document_capture_type: captureType }
+              : undefined,
         }),
       });
       if (!res.ok) {
@@ -209,7 +226,7 @@ export function AnnotatorV3SignaturePanel({
     }
   };
 
-  // Authoritative sync: recompute ALL 4 previews + features + quality from edited canvas mask
+  // Authoritative sync: recompute element-specific previews + features + quality from edited canvas mask
   const scheduleRecomputeFromCanvas = () => {
     if (!selectedBox || !canvasRef.current || !relativePath) return;
     if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
@@ -217,10 +234,17 @@ export function AnnotatorV3SignaturePanel({
     syncTimerRef.current = setTimeout(async () => {
       setSyncing(true);
       try {
-        const res = await fetch(`${apiBase}/annotations/signature/recompute-from-mask`, {
+        const activeSealType =
+          elementType === 'seal'
+            ? sealTypeOverride !== 'AUTO'
+              ? sealTypeOverride
+              : seg?.seal_type
+            : undefined;
+        const res = await fetch(`${apiBase}/annotations/element/recompute-from-mask`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            element_type: elementType,
             relative_path: relativePath,
             mask_png_b64: maskB64,
             polygon_points:
@@ -233,6 +257,11 @@ export function AnnotatorV3SignaturePanel({
             h: selectedBox.h,
             rotation_angle: selectedBox.rotation_angle ?? 0,
             printed_boxes: printedBoxes,
+            seal_type: activeSealType,
+            capture_condition:
+              elementType === 'seal' || elementType === 'logo'
+                ? { document_capture_type: captureType }
+                : undefined,
           }),
         });
         if (!res.ok) return;
@@ -344,23 +373,67 @@ export function AnnotatorV3SignaturePanel({
           rotation_angle: selectedBox.rotation_angle ?? 0,
           polygon_points: selectedBox.polygon_points,
           verification_status: 'VERIFIED',
+          manipulation_label: manipulationLabel,
+          seal_type:
+            elementType === 'seal'
+              ? sealTypeOverride !== 'AUTO'
+                ? sealTypeOverride
+                : seg?.seal_type
+              : undefined,
+          capture_condition:
+            elementType === 'seal' || elementType === 'logo'
+              ? { document_capture_type: captureType }
+              : undefined,
         }),
       });
       if (res.ok) {
         const data = await res.json();
-        setSaveMsg('Verified edited mask & stroke features saved!');
+        const rec = data?.record || {};
+        const savedElem = String(rec.element_type || elementType);
+        const recQual = String(rec.segmentation_quality || seg.quality_status);
+        setSeg((prev) =>
+          prev
+            ? {
+                ...prev,
+                quality_status: (recQual === 'CLEAN' ? 'UNVERIFIED_CLEAN' : recQual) as SegResult['quality_status'],
+              }
+            : prev
+        );
+        setSaveMsg(`Saved! Quality=${recQual} · Mask=VERIFIED · Auth=${manipulationLabel}`);
         setSavedInfo({
           exists: true,
-          mask_path: data?.record?.mask_path,
+          mask_path: rec.mask_path,
           csv_path:
-            elementType === 'signature'
+            savedElem === 'signature'
               ? 'data/interim/document_processing/element_masks/signature/signature_stroke_features.csv'
-              : `data/interim/document_processing/element_masks/${elementType}/${elementType}_features.csv`,
+              : `data/interim/document_processing/element_masks/${savedElem}/${savedElem}_features.csv`,
           mask_b64: maskB64,
+          record: rec,
         });
+        onMaskSaved?.();
       }
     } catch (err) {
       setSaveMsg(`Save failed: ${String(err)}`);
+    }
+  };
+
+  const handleDeleteSavedRecord = async () => {
+    if (!fileName || boxIndex === null) return;
+    if (!window.confirm(`Delete saved ${elementType} segmentation record for ${fileName} #${boxIndex}?`)) return;
+    try {
+      const res = await fetch(
+        `${apiBase}/annotations/element/delete-record?element_type=${encodeURIComponent(elementType)}&file_name=${encodeURIComponent(fileName)}&box_index=${boxIndex}`,
+        { method: 'DELETE' }
+      );
+      if (res.ok) {
+        setSavedInfo(null);
+        setSaveMsg(`Deleted ${elementType} segmentation record.`);
+        onMaskSaved?.();
+      } else {
+        setSaveMsg(`Delete failed (${res.status}).`);
+      }
+    } catch (err) {
+      setSaveMsg(`Delete failed: ${String(err)}`);
     }
   };
 
@@ -685,7 +758,118 @@ export function AnnotatorV3SignaturePanel({
             </div>
           )}
 
-          {showMask && (
+          {showMask && elementType === 'seal' && (
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                <label className="text-slate-400">Seal Type:</label>
+                <select
+                  value={sealTypeOverride}
+                  onChange={(e) => setSealTypeOverride(e.target.value)}
+                  className="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] text-slate-200"
+                >
+                  <option value="AUTO">Auto ({seg.estimated_seal_type || 'Detect'})</option>
+                  <option value="INKED_SEAL">INKED_SEAL</option>
+                  <option value="DRY_EMBOSSED_SEAL">DRY_EMBOSSED_SEAL</option>
+                  <option value="PRINTED_SEAL">PRINTED_SEAL</option>
+                  <option value="PHOTOCOPIED_SEAL">PHOTOCOPIED_SEAL</option>
+                  <option value="UNKNOWN">UNKNOWN</option>
+                </select>
+                <select
+                  value={captureType}
+                  onChange={(e) => setCaptureType(e.target.value)}
+                  className="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] text-slate-200"
+                >
+                  <option value="ORIGINAL">Original</option>
+                  <option value="PHOTOCOPIED">Photocopied</option>
+                  <option value="SCANNED">Scanned</option>
+                  <option value="MULTI_ANGLE_PHOTO">Multi-angle Photo</option>
+                </select>
+              </div>
+              {seg.quality_warnings && seg.quality_warnings.length > 0 && (
+                <div className="rounded bg-amber-950/50 border border-amber-700/60 px-2 py-1 text-[10px] text-amber-200">
+                  {seg.quality_warnings.join(' ')}
+                </div>
+              )}
+              <div className={`grid ${fullScreen ? 'grid-cols-3 gap-3' : 'grid-cols-2 gap-1.5'}`}>
+                <div className="rounded bg-black/40 p-1">
+                  <div className="text-[10px] text-slate-400 mb-0.5">1. Original Seal Crop</div>
+                  <img src={seg.previews.original_crop_b64} alt="Original seal" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-white rounded`} />
+                </div>
+                <div className="rounded bg-black/40 p-1">
+                  <div className="text-[10px] text-slate-400 mb-0.5">2. Contrast-Enhanced (CLAHE)</div>
+                  <img src={seg.previews.contrast_enhanced_b64 || seg.previews.original_crop_b64} alt="CLAHE" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-black rounded`} />
+                </div>
+                <div className="rounded bg-black/40 p-1">
+                  <div className="text-[10px] text-slate-400 mb-0.5">3. Gradient Magnitude</div>
+                  <img src={seg.previews.gradient_magnitude_b64 || seg.previews.skeleton_b64} alt="Gradient" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-black rounded`} />
+                </div>
+                <div className="rounded bg-black/40 p-1">
+                  <div className="text-[10px] text-slate-400 mb-0.5">4. Edge Map (Canny)</div>
+                  <img src={seg.previews.edge_map_b64 || seg.previews.skeleton_b64} alt="Edge map" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-black rounded`} />
+                </div>
+                <div className="rounded bg-black/40 p-1">
+                  <div className="text-[10px] text-slate-400 mb-0.5">5. Segmentation Mask</div>
+                  <img src={seg.previews.mask_b64} alt="Mask" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-black rounded`} />
+                </div>
+                <div className="rounded bg-black/40 p-1">
+                  <div className="text-[10px] text-slate-400 mb-0.5">6. Isolated Visible Seal</div>
+                  <img src={seg.previews.isolated_signature_b64} alt="Isolated seal" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-white rounded`} />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {showMask && elementType === 'logo' && (
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                <label className="text-slate-400">Capture:</label>
+                <select
+                  value={captureType}
+                  onChange={(e) => setCaptureType(e.target.value)}
+                  className="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] text-slate-200"
+                >
+                  <option value="ORIGINAL">Original</option>
+                  <option value="PHOTOCOPIED">Photocopied</option>
+                  <option value="SCANNED">Scanned</option>
+                  <option value="MULTI_ANGLE_PHOTO">Multi-angle Photo</option>
+                </select>
+                {seg.stroke_features?.logo_color_mode && (
+                  <span className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">
+                    {String(seg.stroke_features.logo_color_mode)}
+                  </span>
+                )}
+              </div>
+              {seg.quality_warnings && seg.quality_warnings.length > 0 && (
+                <div className="rounded bg-amber-950/50 border border-amber-700/60 px-2 py-1 text-[10px] text-amber-200">
+                  {seg.quality_warnings.join(' ')}
+                </div>
+              )}
+              <div className={`grid ${fullScreen ? 'grid-cols-5 gap-2' : 'grid-cols-2 gap-1.5'}`}>
+                <div className="rounded bg-black/40 p-1">
+                  <div className="text-[10px] text-slate-400 mb-0.5">1. Original Logo Crop</div>
+                  <img src={seg.previews.original_crop_b64} alt="Original logo" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-white rounded`} />
+                </div>
+                <div className="rounded bg-black/40 p-1">
+                  <div className="text-[10px] text-slate-400 mb-0.5">2. Segmentation Overlay</div>
+                  <img src={seg.previews.overlay_b64 || seg.previews.original_crop_b64} alt="Overlay" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-white rounded`} />
+                </div>
+                <div className="rounded bg-black/40 p-1">
+                  <div className="text-[10px] text-slate-400 mb-0.5">3. Binary Mask</div>
+                  <img src={seg.previews.mask_b64} alt="Mask" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-black rounded`} />
+                </div>
+                <div className="rounded bg-black/40 p-1">
+                  <div className="text-[10px] text-slate-400 mb-0.5">4. Isolated Logo (Color)</div>
+                  <img src={seg.previews.isolated_signature_b64} alt="Isolated logo" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-white rounded`} />
+                </div>
+                <div className="rounded bg-black/40 p-1">
+                  <div className="text-[10px] text-slate-400 mb-0.5">5. Contour &amp; Edge</div>
+                  <img src={seg.previews.contour_edge_b64 || seg.previews.skeleton_b64} alt="Contour edge" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-black rounded`} />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {showMask && elementType !== 'seal' && elementType !== 'logo' && (
             <div className={`grid ${fullScreen ? 'grid-cols-4 gap-3' : 'grid-cols-2 gap-1.5'}`}>
               <div className="rounded bg-black/40 p-1">
                 <div className="text-[10px] text-slate-400 mb-0.5">1. Overlay (G=Sig, R=Print, Y=Overlap)</div>
@@ -712,14 +896,28 @@ export function AnnotatorV3SignaturePanel({
             </div>
           )}
 
-          <div className="flex items-center justify-between">
-            <button
-              type="button"
-              onClick={() => setShowSkeleton((v) => !v)}
-              className="text-[10px] text-slate-400 hover:underline"
-            >
-              {showSkeleton ? 'Hide Skeleton' : 'Show Skeleton'}
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
+            <div className="flex items-center gap-1 text-[10px]">
+              <span className="text-slate-400">Label:</span>
+              {(['UNVERIFIED', 'AUTHENTIC', 'MANIPULATED'] as const).map((lbl) => (
+                <button
+                  key={lbl}
+                  type="button"
+                  onClick={() => setManipulationLabel(lbl)}
+                  className={`rounded px-1.5 py-0.5 font-semibold ${
+                    manipulationLabel === lbl
+                      ? lbl === 'AUTHENTIC'
+                        ? 'bg-emerald-600 text-white'
+                        : lbl === 'MANIPULATED'
+                        ? 'bg-rose-600 text-white'
+                        : 'bg-slate-600 text-white'
+                      : 'bg-slate-800 text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               onClick={handleSaveVerifiedMask}
@@ -733,20 +931,37 @@ export function AnnotatorV3SignaturePanel({
       {saveMsg && <div className="text-[11px] text-amber-300">{saveMsg}</div>}
       {savedInfo?.exists && (
         <div className="rounded border border-emerald-700/60 bg-emerald-950/40 p-2 text-[10px] text-emerald-200 space-y-1">
-          <div className="flex items-center justify-between">
-            <span className="font-semibold text-emerald-300">
-              ✓ SAVED RECORD{savedInfo.record?.verification_status ? ` (${savedInfo.record.verification_status})` : ''}
-            </span>
-            {elementType === 'signature' && (
-              <a
-                href={`${apiBase}/annotator/v3/export_features`}
-                target="_blank"
-                rel="noreferrer"
-                className="text-sky-300 underline hover:text-sky-200"
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <div className="flex flex-wrap items-center gap-1">
+              <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[9px] text-slate-200">
+                Quality: {String(savedInfo.record?.segmentation_quality || 'UNSCORED')}
+              </span>
+              <span className="rounded bg-emerald-800/80 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-100">
+                Mask: {String(savedInfo.record?.mask_verification_status || savedInfo.record?.verification_status || 'UNVERIFIED')}
+              </span>
+              <span className="rounded bg-sky-900/80 px-1.5 py-0.5 text-[9px] font-semibold text-sky-100">
+                Auth: {String(savedInfo.record?.authenticity_label || savedInfo.record?.verified_manipulation_label || 'UNVERIFIED')}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              {elementType === 'signature' && (
+                <a
+                  href={`${apiBase}/annotator/v3/export_features`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sky-300 underline hover:text-sky-200"
+                >
+                  CSV
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={handleDeleteSavedRecord}
+                className="rounded bg-rose-800/80 px-1.5 py-0.5 text-[9px] font-semibold text-rose-100 hover:bg-rose-700"
               >
-                Download CSV
-              </a>
-            )}
+                Delete Record
+              </button>
+            </div>
           </div>
           {savedInfo.mask_b64 && !seg && (
             <img src={savedInfo.mask_b64} alt="Saved mask" className="max-h-16 w-full object-contain bg-black rounded" />

@@ -1,0 +1,109 @@
+file_name,annotation_id,box_id,label_name,box_type,original_transcription,normalized_display_transcription,corrected_ocr_transcription,normalization_reasons,correction_category,reason
+ind_p_031.jpg,DET_ind_p_031_17,17,signatory_name,FORM_SECTION,Hon. PATRICK D. PEÑARANDA,Hon. PATRICK D. PEÑARANDA,Hon. PATRICK D. PENARANDA,normalized_accents_for_paddle_dict(Ñ),UNICODE_NORMALIZATION,
+ind_p_051.jpg,DET_ind_p_051_04,4,address,FORM_SECTION,"4 Saint Therese St. Peñafrancia, Barangay Cupang,","4 Saint Therese St. Peñafrancia, Barangay Cupang,","4 Saint Therese St. Penafrancia, Barangay Cupang,",normalized_accents_for_paddle_dict(ñ),UNICODE_NORMALIZATION,
+ind_p_001.jpeg,DET_ind_p_001_06,6,date_issue,FORM_SECTION,"14ᵗʰ day of March, 2025","14th day of March, 2025","14th day of March, 2025",normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_009.jpg,DET_ind_p_009_39,39,signatory_name,FORM_SECTION,PATRICK D. PEÑARANDA,PATRICK D. PEÑARANDA,PATRICK D. PENARANDA,normalized_accents_for_paddle_dict(Ñ),UNICODE_NORMALIZATION,
+ind_p_013.jpg,DET_ind_p_013_07,7,date_issue,HANDWRITTEN_ENTRY,21ˢᵗ DAY PF MAY 2026,21st DAY PF MAY 2026,21st DAY PF MAY 2026,normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_014.jpeg,DET_ind_p_014_55,55,date_issue,HANDWRITTEN_ENTRY,23ʳᵈ,23rd,23rd,normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_016.jpg,DET_ind_p_016_09,9,date_issue,FORM_SECTION,"28ᵗʰ day of july, 2025","28th day of july, 2025","28th day of july, 2025",normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_017.jpeg,DET_ind_p_017_06,6,date_issue,FORM_SECTION,21ˢᵗ day of March 2025.,21st day of March 2025.,21st day of March 2025.,normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_018.jpeg,DET_ind_p_018_05,5,date_issue,FORM_SECTION,"21ˢᵗday of March, 2025","21stday of March, 2025","21stday of March, 2025",normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_022.jpeg,DET_ind_p_022_07,7,date_issue,HANDWRITTEN_ENTRY,14th day of  MARCH 2025,14th day of MARCH 2025,14th day of MARCH 2025,collapsed_whitespace,UNICODE_NORMALIZATION,
+ind_p_028.jpeg,DET_ind_p_028_40,40,address,FORM_SECTION,"Quezon City, Iˢᵗ District","Quezon City, Ist District","Quezon City, Ist District",normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_030.jpg,DET_ind_p_030_06,6,date_issue,FORM_SECTION,4ᵗʰ day of February 2026,4th day of February 2026,4th day of February 2026,normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_033.jpg,DET_ind_p_033_10,10,date_issue,FORM_SECTION,"30ᵗʰ day of april, 2026","30th day of april, 2026","30th day of april, 2026",normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_034.jpg,DET_ind_p_034_09,9,date_issue,FORM_SECTION,"8ᵗʰ day of January, 2026","8th day of January, 2026","8th day of January, 2026",normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_035.jpg,DET_ind_p_035_11,11,date_issue,FORM_SECTION,27ᵗʰ day of August 2025,27th day of August 2025,27th day of August 2025,normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_036.jpg,DET_ind_p_036_07,7,date_issue,FORM_SECTION,"2ⁿᵈ day of December, 2025","2nd day of December, 2025","2nd day of December, 2025",normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_037.jpg,DET_ind_p_037_08,8,date_issue,FORM_SECTION,"28ᵗʰ day of October, 2025","28th day of October, 2025","28th day of October, 2025",normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_039.jpg,DET_ind_p_039_09,9,date_issue,FORM_SECTION,2ⁿᵈ day of JULY 2026,2nd day of JULY 2026,2nd day of JULY 2026,normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_040.jpg,DET_ind_p_040_09,9,date_issue,FORM_SECTION,2ⁿᵈ of JULY 2026,2nd of JULY 2026,2nd of JULY 2026,normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_041.jpg,DET_ind_p_041_07,7,date_issue,FORM_SECTION,"8ᵀᴴ day of NOVEMBER, 2024","8TH day of NOVEMBER, 2024","8TH day of NOVEMBER, 2024",normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_042.jpg,DET_ind_p_042_08,8,date_issue,FORM_SECTION,"8ᵀᴴ day of NOVEMBER, 2024","8TH day of NOVEMBER, 2024","8TH day of NOVEMBER, 2024",normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_024.jpeg,DET_ind_p_024_18,18,signatory_name,FORM_SECTION,HON. ANGELINE I. PAÑOSO,HON. ANGELINE I. PAÑOSO,HON. ANGELINE I. PANOSO,normalized_accents_for_paddle_dict(Ñ),UNICODE_NORMALIZATION,
+ind_p_024.jpeg,DET_ind_p_024_24,24,signatory_name,FORM_SECTION,HON. JOHN VINCENT A. HOSEÑA,HON. JOHN VINCENT A. HOSEÑA,HON. JOHN VINCENT A. HOSENA,normalized_accents_for_paddle_dict(Ñ),UNICODE_NORMALIZATION,
+ind_p_053.jpg,DET_ind_p_053_07,7,date_issue,HANDWRITTEN_ENTRY,9ᵗʰ,9th,9th,normalized_superscript_or_unicode_punctuation,UNICODE_NORMALIZATION,
+ind_p_048.jpg,DET_ind_p_048_02,2,middle_name,FORM_SECTION,L.,,C.,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'C.' (was 'L.')
+ind_p_050.jpg,DET_ind_p_050_03,3,middle_name,FORM_SECTION,GOSE,,N.,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'N.' (was 'GOSE')
+ind_p_033.jpg,DET_ind_p_033_04,4,address,FORM_SECTION,"37 Ph 2 Abot Kamay Barangay Langkaan 1, City of Dasmarinas Cavite",,Blk 7 Lot,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'Blk 7 Lot' (was misaligned address)
+ind_p_050.jpg,DET_ind_p_050_01,1,surname,FORM_SECTION,SALIMBAGAT,,MONTEMAR,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'MONTEMAR' (was 'SALIMBAGAT')
+ind_p_045.jpg,DET_ind_p_045_01,1,surname,FORM_SECTION,De Juan,,MARAVILLA,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'MARAVILLA' (was 'De Juan')
+ind_p_044.jpg,DET_ind_p_044_02,2,middle_name,FORM_SECTION,CHAVEZ,,Bayotas,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'Bayotas' (was 'CHAVEZ')
+ind_p_045.jpg,DET_ind_p_045_03,3,middle_name,FORM_SECTION,Bayotas,,CHAVEZ,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'CHAVEZ' (was 'Bayotas')
+ind_p_042.jpg,DET_ind_p_042_01,1,surname,FORM_SECTION,LONTOK,,DURAN,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'DURAN' (was 'LONTOK')
+ind_p_048.jpg,DET_ind_p_048_01,1,surname,FORM_SECTION,DURAN,,LONTOK,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'LONTOK' (was 'DURAN')
+ind_p_050.jpg,DET_ind_p_050_04,4,address,FORM_SECTION,"277 Accibal Compound II,",,"married,",,ACTUAL_TRANSCRIPTION_ERROR,"Visually verified crop shows 'married,' (was misaligned address)"
+ind_p_042.jpg,DET_ind_p_042_10,10,purpose,FORM_SECTION,"HALL, DELA PAZ, ANTIPOLO CITY",,For Medication and Laboratories,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'For Medication and Laboratories'
+ind_p_044.jpg,DET_ind_p_044_04,4,address,FORM_SECTION,"22 poinsettia St., parksville residences, alapan II-a, Imus City, cavite,",,"address at # 164 Acme Road , San",,ACTUAL_TRANSCRIPTION_ERROR,"Visually verified crop shows 'address at # 164 Acme Road , San'"
+ind_p_054.jpg,DET_ind_p_054_06,6,issuing_authority,FORM_SECTION,Office of the Punong Barangay,,"Barangay Pedro Cruz, City of San Juan",,ACTUAL_TRANSCRIPTION_ERROR,"Visually verified crop shows 'Barangay Pedro Cruz, City of San Juan'"
+ind_p_047.jpg,DET_ind_p_047_12,12,issuing_authority,FORM_SECTION,"hall of brgy. pasadena, san juan city",,Barangay Dela Paz Main,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'Barangay Dela Paz Main'
+ind_p_042.jpg,DET_ind_p_042_09,9,issuing_authority,FORM_SECTION,BARANGAY DELE PAZ MAIN,,"Hall of Brgy. Pasadena, San Juan City",,ACTUAL_TRANSCRIPTION_ERROR,"Visually verified crop shows 'Hall of Brgy. Pasadena, San Juan City'"
+ind_p_045.jpg,DET_ind_p_045_05,5,address,FORM_SECTION,"bartolome, district v, quezon city",,"22 Poinsettia St., Parksville Residences, Alapan II-A, Imus City, Cavite,",,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows full address
+ind_p_057.jpg,DET_ind_p_057_03,3,marital_status,FORM_SECTION,Married,,"single,",,ACTUAL_TRANSCRIPTION_ERROR,"Visually verified crop shows 'single,' (was 'Married')"
+ind_p_050.jpg,DET_ind_p_050_02,2,first_name,FORM_SECTION,LIBERTY,,ALDWIN,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'ALDWIN' (was 'LIBERTY')
+ind_p_050.jpg,DET_ind_p_050_10,10,date_issue,FORM_SECTION,18th day of February,,19th day of MARCH 2026,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows '19th day of MARCH 2026' (was '18th day of February')
+ind_p_042.jpg,DET_ind_p_042_02,2,first_name,FORM_SECTION,ARNULFO,,LORNA,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'LORNA' (was 'ARNULFO')
+ind_p_005.jpeg,DET_ind_p_005_01,1,patient_name,FORM_SECTION,"SANTIAGO, BERNAD LINDAYAG",,"SANTIAGO, BERNARD LINDAYAG",,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop: fixed typo 'BERNAD' -> 'BERNARD'
+ind_p_005.jpeg,DET_ind_p_005_03,3,date_of_birth,FORM_SECTION,"MAY 20, 1958",,"MAY 20, 1985",,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop: fixed transposed year '1958' -> '1985'
+ind_p_005.jpeg,DET_ind_p_005_05,5,purpose,FORM_SECTION,INDEIGENCY FOR MEDICAL ASSISTANCE,,INDIGENCY FOR MEDICAL ASSISTANCE,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop: fixed typo 'INDEIGENCY' -> 'INDIGENCY'
+ind_p_006.jpeg,DET_ind_p_006_01,1,patient_name,FORM_SECTION,"SANTIAGO, BERNARD LINDAYAH",,"SANTIAGO, BERNARD LINDAYAG",,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop: fixed typo 'LINDAYAH' -> 'LINDAYAG'
+ind_p_006.jpeg,DET_ind_p_006_05,5,purpose,FORM_SECTION,INDEIGENCY FOR MEDICAL ASSISTANCE,,INDIGENCY FOR MEDICAL ASSISTANCE,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop: fixed typo 'INDEIGENCY' -> 'INDIGENCY'
+ind_p_048.jpg,DET_ind_p_048_03,3,first_name,FORM_SECTION,LORNA,,ARNULFO,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'ARNULFO' (was 'LORNA')
+ind_p_047.jpg,DET_ind_p_047_01,1,first_name,FORM_SECTION,LORNA,,ARNULFO,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'ARNULFO' (was 'LORNA')
+ind_p_053.jpg,DET_ind_p_053_09,9,purpose,FORM_SECTION,Financial Assistance,,legal purpose this may serve.,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'legal purpose this may serve.'
+ind_p_043.jpg,DET_ind_p_043_03,3,issuing_authority,FORM_SECTION,"hall, dela paz, antipolo city",,San Juan City.,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'San Juan City.'
+ind_p_015.jpg,DET_ind_p_015_01,1,address,FORM_SECTION,"#11 Catherine St. Sta. Teresita Vill., Malanday, Marikina Cuty.",,#11 Catherine,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows '#11 Catherine' (was full multi-part address)
+ind_p_057.jpg,DET_ind_p_057_07,7,date_issue,FORM_SECTION,"February 9, 2026",,"7th day of August ,2026",,ACTUAL_TRANSCRIPTION_ERROR,"Visually verified crop shows '7th day of August ,2026'"
+ind_p_054.jpg,DET_ind_p_054_05,5,source_of_income,FORM_SECTION,belonging to the indigent sector,,a low-income earner,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'a low-income earner'
+ind_p_057.jpg,DET_ind_p_057_08,8,issuing_authority,FORM_SECTION,Barangay Council of Palsara,,"Balete, Batangas upon the request",,ACTUAL_TRANSCRIPTION_ERROR,"Visually verified crop shows 'Balete, Batangas upon the request'"
+ind_p_044.jpg,DET_ind_p_044_08,8,purpose,FORM_SECTION,FINANCIAL/MEDICAL ASSISTANCE,,medical / financial,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'medical / financial'
+ind_p_022.jpeg,DET_ind_p_022_08,8,issuing_authority,FORM_SECTION,"Balara Hall, Quezon City, Metro Manila.",,Barangay Matandang,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'Barangay Matandang'
+ind_p_045.jpg,DET_ind_p_045_09,9,issuing_authority,FORM_SECTION,"barangay san bartolome,",,Sangguniang Barangay of,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'Sangguniang Barangay of'
+ind_p_044.jpg,DET_ind_p_044_12,12,issuing_authority,FORM_SECTION,"sangguniang barangay of,",,"Barangay San Bartolome,",,ACTUAL_TRANSCRIPTION_ERROR,"Visually verified crop shows 'Barangay San Bartolome,'"
+ind_p_060.jpg,DET_ind_p_060_04,4,address,FORM_SECTION,"# 338 S. VELOSO STREET BARANGAY SALAPAN, SAN JUAN CITY, METRO MANILA",,# 338 S.VELOSO STREET,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows '# 338 S.VELOSO STREET'
+ind_p_045.jpg,DET_ind_p_045_08,8,date_issue,FORM_SECTION,"1st day of october, 2025",,"25th day of April, 2025,",,ACTUAL_TRANSCRIPTION_ERROR,"Visually verified crop shows '25th day of April, 2025,'"
+ind_p_050.jpg,DET_ind_p_050_08,8,address,FORM_SECTION,Quezon City.,,Antipolo City,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'Antipolo City'
+ind_p_045.jpg,DET_ind_p_045_02,2,first_name,FORM_SECTION,Maria,,GLORIA,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'GLORIA' (was 'Maria')
+ind_p_044.jpg,DET_ind_p_044_01,1,first_name,FORM_SECTION,GLORIA,,Maria,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'Maria' (was 'GLORIA')
+ind_p_048.jpg,DET_ind_p_048_04,4,age,FORM_SECTION,50 years of age,,60 years,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows '60 years' (was '50 years of age')
+ind_p_043.jpg,DET_ind_p_043_02,2,issuing_authority,FORM_SECTION,barangay dela paz main,,"Barangay Batis,",,ACTUAL_TRANSCRIPTION_ERROR,"Visually verified crop shows 'Barangay Batis,'"
+ind_p_047.jpg,DET_ind_p_047_07,7,purpose,FORM_SECTION,"proof of residency, medical assistance",,MEDICAL ASSISTANCE.,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'MEDICAL ASSISTANCE.'
+ind_p_050.jpg,DET_ind_p_050_06,6,source_of_income,FORM_SECTION,INDIGENT,,an INDIGENT and,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'an INDIGENT and'
+ind_p_007.jpeg,DET_ind_p_007_25,25,signatory_name,FORM_SECTION,"Kgg. JANET A,.ANDO",,Kgg. JANET A. ANDO,,ACTUAL_TRANSCRIPTION_ERROR,"Visually verified crop: fixed punctuation 'A,.ANDO' -> 'A. ANDO'"
+ind_p_008.jpeg,DET_ind_p_008_22,22,signatory_name,FORM_SECTION,"Kgg. JANET A,.ANDO",,Kgg. JANET A. ANDO,,ACTUAL_TRANSCRIPTION_ERROR,"Visually verified crop: fixed punctuation 'A,.ANDO' -> 'A. ANDO'"
+ind_p_041.jpg,DET_ind_p_041_08,8,issuing_authority,FORM_SECTION,"brgy. batis, san juan city",,"Hall of Brgy. Pasadena, San Juan City",,ACTUAL_TRANSCRIPTION_ERROR,"Visually verified crop shows 'Hall of Brgy. Pasadena, San Juan City'"
+ind_p_045.jpg,DET_ind_p_045_07,7,purpose,FORM_SECTION,medical/financial assistance,,FINANCIAL/MEDICAL ASSISTANCE,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'FINANCIAL/MEDICAL ASSISTANCE'
+ind_p_018.jpeg,DET_ind_p_018_05,5,date_issue,FORM_SECTION,"21stday of March, 2025",,"21st day of March, 2025",,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop: added missing space '21stday' -> '21st day'
+ind_p_057.jpg,DET_ind_p_057_02,2,age,FORM_SECTION,56 years old,,56 years,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows '56 years' (was '56 years old')
+ind_p_018.jpeg,DET_ind_p_018_13,13,document_title,FORM_SECTION,Leifnld Barangay Chairman,,Barangay Chairman,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'Barangay Chairman' (was 'Leifnld Barangay Chairman')
+ind_p_009.jpg,DET_ind_p_009_15,15,purpose,FORM_SECTION,INDIGENCY,,INDIGENT,,ACTUAL_TRANSCRIPTION_ERROR,Visually verified crop shows 'INDIGENT' (was 'INDIGENCY')
+ind_p_018.jpeg,DET_ind_p_018_40,40,document_title,FORM_SECTION,6 ],,Barangay Secretary,,CROSS_DOC_AND_VISUAL_FIX,Visually verified crop shows 'Barangay Secretary' (was '6 ]')
+ind_p_020.jpg,DET_ind_p_020_10,10,issuing_authority,FORM_SECTION,"Of Barangay San Juan, Navotas- City",,"Of Barangay San Jose, Navotas- City.",,CROSS_DOC_AND_VISUAL_FIX,Visually verified: 'San Jose' (was 'San Juan')
+ind_p_022.jpeg,DET_ind_p_022_09,9,issuing_authority,FORM_SECTION,Barangay Matandang,,"Balara Hall, Quezon City, Metro Manila.",,CROSS_DOC_AND_VISUAL_FIX,Visually verified cross-doc swap fix
+ind_p_041.jpg,DET_ind_p_041_01,1,surname,FORM_SECTION,BANAGUA,,DURAN,,CROSS_DOC_AND_VISUAL_FIX,Visually verified cross-doc fix (was 'BANAGUA')
+ind_p_042.jpg,DET_ind_p_042_03,3,middle_name,FORM_SECTION,C.,,L.,,CROSS_DOC_AND_VISUAL_FIX,Visually verified cross-doc fix (was 'C.')
+ind_p_042.jpg,DET_ind_p_042_05,5,address,FORM_SECTION,FELMAR APT. F. ASUNCION ST.,,"200 Pasadena St.,",,CROSS_DOC_AND_VISUAL_FIX,Visually verified cross-doc fix (was 'FELMAR APT. F. ASUNCION ST.')
+ind_p_042.jpg,DET_ind_p_042_06,6,address,FORM_SECTION,"BARANGAY DELA PAZ, ANTIPOLO CITY",,"Brgy. Pasadena, San Juan City",,CROSS_DOC_AND_VISUAL_FIX,"Visually verified cross-doc fix (was 'BARANGAY DELA PAZ, ANTIPOLO CITY')"
+ind_p_042.jpg,DET_ind_p_042_08,8,date_issue,FORM_SECTION,"8TH day of NOVEMBER, 2024",,"30TH day of JULY, 2025",,CROSS_DOC_AND_VISUAL_FIX,"Visually verified cross-doc fix (was '8TH day of NOVEMBER, 2024')"
+ind_p_043.jpg,DET_ind_p_043_01,1,address,FORM_SECTION,"FALMAR APT,F. ASUNCION ST.",,"Barangay Batis, San Juan City",,CROSS_DOC_AND_VISUAL_FIX,"Visually verified cross-doc fix (was 'FALMAR APT,F. ASUNCION ST.')"
+ind_p_044.jpg,DET_ind_p_044_03,3,surname,FORM_SECTION,MARAVILLA,,De Juan,,CROSS_DOC_AND_VISUAL_FIX,Visually verified cross-doc swap with ind_p_045 (was 'MARAVILLA')
+ind_p_044.jpg,DET_ind_p_044_05,5,address,FORM_SECTION,block 18 lot,,"Bartolome, District V, Quezon City,",,CROSS_DOC_AND_VISUAL_FIX,Visually verified cross-doc swap with ind_p_045 (was 'block 18 lot')
+ind_p_044.jpg,DET_ind_p_044_06,6,source_of_income,FORM_SECTION,indigent family group of this barangay,,She belongs to the many indigent,,CROSS_DOC_AND_VISUAL_FIX,Visually verified cross-doc swap with ind_p_045
+ind_p_044.jpg,DET_ind_p_044_11,11,date_issue,FORM_SECTION,"25th day of April, 2025",,"1st day of October, 2025",,CROSS_DOC_AND_VISUAL_FIX,"Visually verified cross-doc swap with ind_p_045 (was '25th day of April, 2025')"
+ind_p_044.jpg,DET_ind_p_044_13,13,issuing_authority,FORM_SECTION,"alapan II-a, city of imus",,"District V, Quezon City.",,CROSS_DOC_AND_VISUAL_FIX,"Visually verified cross-doc swap with ind_p_045 (was 'alapan II-a, city of imus')"
+ind_p_045.jpg,DET_ind_p_045_04,4,address,FORM_SECTION,"# 164 Acme road, san",,Block 18 Lot,,CROSS_DOC_AND_VISUAL_FIX,"Visually verified cross-doc swap with ind_p_044 (was '# 164 Acme road, san')"
+ind_p_045.jpg,DET_ind_p_045_06,6,source_of_income,FORM_SECTION,she belongs to the many indigent,,indigent family group of this Barangay.,,CROSS_DOC_AND_VISUAL_FIX,Visually verified cross-doc swap with ind_p_044
+ind_p_045.jpg,DET_ind_p_045_10,10,issuing_authority,FORM_SECTION,"district v, quezon city",,"Alapan II-A, City of Imus.",,CROSS_DOC_AND_VISUAL_FIX,"Visually verified cross-doc swap with ind_p_044 (was 'district v, quezon city')"
+ind_p_047.jpg,DET_ind_p_047_03,3,surname,FORM_SECTION,DURAN,,LONTOK,,CROSS_DOC_AND_VISUAL_FIX,Visually verified cross-doc fix (was 'DURAN')
+ind_p_047.jpg,DET_ind_p_047_04,4,age,FORM_SECTION,49 years of age,,60 years,,CROSS_DOC_AND_VISUAL_FIX,Visually verified crop shows '60 years' (was '49 years of age')
+ind_p_047.jpg,DET_ind_p_047_11,11,date_issue,FORM_SECTION,"8th day of july, 2025",,"2st day of DECEMBER , 2025",,CROSS_DOC_AND_VISUAL_FIX,"Visually verified cross-doc fix (was '8th day of july, 2025')"
+ind_p_048.jpg,DET_ind_p_048_09,9,date_issue,FORM_SECTION,"30th day of july, 2025",,"2st day of DECEMBER , 2025",,CROSS_DOC_AND_VISUAL_FIX,"Visually verified cross-doc fix (was '30th day of july, 2025')"
+ind_p_049.jpg,DET_ind_p_049_01,1,first_name,FORM_SECTION,RODOLFO,,VARGAS,,CROSS_DOC_AND_VISUAL_FIX,Visually verified cross-doc fix (was 'RODOLFO')
+ind_p_050.jpg,DET_ind_p_050_05,5,address,FORM_SECTION,"Barangay Batasan Hills,",,"4 Saint Therese St. Penafrancia, Barangay Cupang,",,CROSS_DOC_AND_VISUAL_FIX,"Visually verified cross-doc fix (was 'Barangay Batasan Hills,')"
+ind_p_050.jpg,DET_ind_p_050_07,7,source_of_income,FORM_SECTION,FAMILY,,belongs to a low-income family.,,CROSS_DOC_AND_VISUAL_FIX,Visually verified crop (was 'FAMILY')
+ind_p_050.jpg,DET_ind_p_050_11,11,issuing_authority,FORM_SECTION,"New Barangay Hall, Barangay",,"Barangay Cupang, Antipolo City,",,CROSS_DOC_AND_VISUAL_FIX,"Visually verified cross-doc fix (was 'New Barangay Hall, Barangay')"
+ind_p_050.jpg,DET_ind_p_050_12,12,issuing_authority,FORM_SECTION,"Batasan Hills, Quezon City.",,"Rizal, Philippines.",,CROSS_DOC_AND_VISUAL_FIX,"Visually verified cross-doc fix (was 'Batasan Hills, Quezon City.')"
+ind_p_054.jpg,DET_ind_p_054_01,1,first_name,FORM_SECTION,GAUDENCIO,,PAGUIO,,CROSS_DOC_AND_VISUAL_FIX,Visually verified cross-doc fix (was 'GAUDENCIO')
+ind_p_054.jpg,DET_ind_p_054_02,2,surname,FORM_SECTION,MAGPANTAY,,CHRISTOPHER,,CROSS_DOC_AND_VISUAL_FIX,Visually verified cross-doc fix (was 'MAGPANTAY')
+ind_p_057.jpg,DET_ind_p_057_04,4,address,FORM_SECTION,"Brgy. Palsara,",,"Brgy. Malabanan, Balete",,CROSS_DOC_AND_VISUAL_FIX,"Visually verified cross-doc fix (was 'Brgy. Palsara,')"
+ind_p_057.jpg,DET_ind_p_057_06,6,source_of_income,FORM_SECTION,Indigent Family,,indigent family of this municipality.,,CROSS_DOC_AND_VISUAL_FIX,Visually verified crop (was 'Indigent Family')

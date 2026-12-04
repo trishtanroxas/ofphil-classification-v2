@@ -1,0 +1,3 @@
+file_name,annotation_id,box_id,label,box_type,gt,ocr,sim,conf,suspect_reason
+ind_p_009.jpg,DET_ind_p_009_22,22,signatory_title,FORM_SECTION,Hon. MEDARDO E. CABUBAS JR.,Hon. MEDARDO E: CABUBAS JR:,1.0,0.689,signatory_title contains honorific -> signatory_name?
+ind_p_010.jpg,DET_ind_p_010_20,20,signatory_title,FORM_SECTION,HON. ESTER S. MARASIGAN,HON. ESTER $. MARASIGAN,0.95,0.661,signatory_title contains honorific -> signatory_name?

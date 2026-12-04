@@ -1,370 +1,74 @@
-priority,image_filename,image_path,document_category,authenticity_status,missing_annotation_type,required_action,annotation_completion_status
-P1,id_p_062.jpg,data/raw/supporting document/supporting_docu/authentic/government_id/photocopy/id_p_062.jpg,government_id,NEEDS_VERIFICATION,ALL_BOUNDING_BOXES,Complete final authentic ID bounding boxes,PENDING
-P2,ind_f_006.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_006.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_007.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_007.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_051.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_051.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_052.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_052.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_053.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_053.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_054.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_054.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_055.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_055.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_056.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_056.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_057.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_057.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_058.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_058.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_059.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_059.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_060.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_060.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_061.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_061.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_062.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_062.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_063.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_063.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_064.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_064.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_065.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_065.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_066.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_066.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_067.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_067.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_068.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_068.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_069.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_069.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_070.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_070.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_071.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_071.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_072.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_072.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_073.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_073.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_074.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_074.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_075.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_075.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_076.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_076.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_077.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_077.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_078.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_078.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_079.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_079.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_080.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_080.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_081.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_081.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_082.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_082.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_083.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_083.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_084.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_084.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_085.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_085.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_086.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_086.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_087.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_087.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_088.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_088.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_089.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_089.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_090.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_090.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_091.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_091.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_092.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_092.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_093.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_093.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_094.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_094.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_095.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_095.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_096.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_096.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_097.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_097.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_098.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_098.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_099.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_099.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P2,ind_f_100.jpg,data/raw/supporting document/supporting_docu/fake/certificate_of_indigency/ind_f_100.jpg,certificate_of_indigency,UNVERIFIED,ALL_BOUNDING_BOXES,"Annotate text, SIGNATURE, and STAMP_OR_SEAL boxes",PENDING
-P3,umid_f_002.jpg,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_002.jpg,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_003.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_003.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_004.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_004.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_005.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_005.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_006.jpg,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_006.jpg,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_007.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_007.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_008.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_008.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_009.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_010.jpg,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_010.jpg,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_011.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_011.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_012.jpg,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_012.jpg,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_013.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_013.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_014.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_014.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_015.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_015.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_016.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_016.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_017.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_017.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_018.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_018.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_019.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_019.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P3,umid_f_020.png,data/raw/supporting document/supporting_docu/fake/government_id/umid/umid_f_020.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_004.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_004.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_005.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_005.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_006.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_006.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_007.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_007.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_008.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_008.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_009.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_010.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_010.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_011.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_011.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_012.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_012.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_013.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_013.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_014.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_014.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_015.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_015.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_016.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_016.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_017.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_017.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_018.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_018.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_019.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_019.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_020.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_020.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_021.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_021.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_022.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_022.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_023.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_023.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_024.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_024.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_025.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_025.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_026.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_026.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_027.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_027.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_028.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_028.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_029.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_029.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_030.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_030.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_031.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_031.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_032.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_032.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_033.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_033.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_034.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_034.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_035.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_035.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_036.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_036.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_037.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_037.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_038.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_038.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_039.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_039.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_040.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_040.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_041.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_041.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_042.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_042.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_043.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_043.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_044.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_044.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_045.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_045.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_046.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_046.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_047.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_047.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_048.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_048.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_049.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_049.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_050.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_050.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_051.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_051.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_052.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_052.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_053.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_053.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_054.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_054.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_055.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_055.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_056.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_056.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_057.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_057.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_058.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_058.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_059.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_059.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_060.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_060.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_061.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_061.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_062.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_062.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_063.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_063.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_064.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_064.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_065.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_065.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_066.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_066.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_067.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_067.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_068.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_068.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_069.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_069.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_070.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_070.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_071.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_071.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_072.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_072.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_073.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_073.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_074.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_074.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_075.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_075.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_076.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_076.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_077.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_077.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_078.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_078.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_079.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_079.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_080.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_080.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_081.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_081.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_082.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_082.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_083.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_083.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_084.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_084.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_085.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_085.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_086.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_086.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_087.jpg,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_087.jpg,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_088.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_088.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_089.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_089.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_090.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_090.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_091.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_091.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_092.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_092.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_093.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_093.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_094.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_094.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_095.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_095.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_096.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_096.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_097.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_097.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_098.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_098.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_099.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_099.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P4,lic_f_100.png,data/raw/supporting document/supporting_docu/fake/government_id/license/lic_f_100.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate ID fields and SIGNATURE boxes,PENDING
-P5,pass_f_001.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_001.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_002.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_002.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_003.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_003.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_004.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_004.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_005.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_005.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_006.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_006.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_007.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_007.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_008.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_008.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_009.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_009.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_010.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_010.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_011.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_011.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_012.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_012.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_013.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_013.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_014.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_014.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_015.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_015.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_016.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_016.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_017.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_017.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_018.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_018.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_019.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_019.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_020.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_020.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_021.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_021.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_022.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_022.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_023.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_023.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_024.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_024.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_025.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_025.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_026.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_026.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_027.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_027.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_028.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_028.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_029.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_029.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_030.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_030.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_031.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_031.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_032.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_032.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_033.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_033.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_034.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_034.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_035.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_035.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_036.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_036.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_037.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_037.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_038.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_038.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_039.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_039.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_040.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_040.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_041.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_041.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_042.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_042.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_043.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_043.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_044.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_044.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_045.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_045.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_046.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_046.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_047.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_047.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_048.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_048.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_049.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_049.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_050.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_050.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_051.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_051.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_052.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_052.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_053.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_053.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_054.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_054.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_055.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_055.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_056.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_056.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_057.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_057.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_058.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_058.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_059.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_059.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_060.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_060.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_061.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_061.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_062.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_062.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_063.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_063.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_064.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_064.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_065.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_065.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_066.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_066.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_067.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_067.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_068.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_068.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_069.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_069.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_070.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_070.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_071.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_071.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_072.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_072.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_073.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_073.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_074.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_074.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_075.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_075.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_076.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_076.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_077.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_077.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_078.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_078.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_079.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_079.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_080.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_080.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_081.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_081.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_082.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_082.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_083.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_083.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_084.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_084.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_085.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_085.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_086.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_086.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_087.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_087.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_088.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_088.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_089.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_089.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_090.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_090.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_091.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_091.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_092.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_092.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_093.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_093.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_094.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_094.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_095.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_095.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_096.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_096.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_097.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_097.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_098.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_098.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_099.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_099.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P5,pass_f_100.png,data/raw/supporting document/supporting_docu/fake/government_id/passport/pass_f_100.png,government_id,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate Passport bio fields,PENDING
-P6,water_f_001.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_001.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_002.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_002.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_003.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_003.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_004.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_004.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_005.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_005.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_006.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_006.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_007.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_007.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_008.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_008.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_009.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_009.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_010.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_010.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_011.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_011.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_012.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_012.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_013.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_013.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_014.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_014.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_015.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_015.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_016.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_016.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_017.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_017.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_018.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_018.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_019.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_019.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_020.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_020.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_021.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_021.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_022.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_022.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_023.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_023.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_024.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_024.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_025.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_025.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_026.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_026.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_027.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_027.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_028.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_028.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_029.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_029.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_030.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_030.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_031.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_031.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_032.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_032.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_033.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_033.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_034.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_034.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_035.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_035.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_036.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_036.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_037.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_037.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_038.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_038.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_039.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_039.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_040.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_040.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_041.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_041.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_042.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_042.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_043.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_043.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_044.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_044.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_045.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_045.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_046.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_046.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_047.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_047.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_048.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_048.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_049.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_049.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_050.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_050.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_051.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_051.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_052.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_052.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_053.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_053.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_054.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_054.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_055.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_055.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_056.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_056.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_057.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_057.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_058.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_058.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_059.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_059.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_060.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_060.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_061.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_061.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_062.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_062.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_063.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_063.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_064.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_064.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_065.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_065.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_066.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_066.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_067.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_067.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_068.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_068.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_069.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_069.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_070.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_070.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_071.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_071.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_072.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_072.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_073.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_073.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_074.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_074.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_075.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_075.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_076.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_076.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_077.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_077.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_078.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_078.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_079.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_079.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_080.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_080.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_081.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_081.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_082.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_082.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_083.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_083.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_084.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_084.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_085.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_085.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_086.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_086.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_087.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_087.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_088.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_088.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_089.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_089.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_090.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_090.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_091.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_091.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_092.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_092.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_093.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_093.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_094.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_094.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_095.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_095.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_096.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_096.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_097.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_097.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_098.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_098.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_099.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_099.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
-P6,water_f_100.jpg,data/raw/supporting document/supporting_docu/fake/water_bill/water_f_100.jpg,water_bill,UNVERIFIED,ALL_BOUNDING_BOXES,Annotate utility bill fields,PENDING
+priority,image_filename,image_path,document_category,authenticity_status,missing_annotation_type,required_action,annotation_completion_status,file_name,annotation_id,box_id,label_name,issue_type,reason,status
+P1,id_p_062.jpg,data/raw/supporting document/supporting_docu/authentic/government_id/photocopy/id_p_062.jpg,government_id,NEEDS_VERIFICATION,ALL_BOUNDING_BOXES,Complete final authentic ID bounding boxes,PENDING,,,,,,,
+,,,,,,,,ind_p_022.jpeg,DET_ind_p_022_15,15.0,signatory_title,EMPTY_TEXT_TRANSCRIPTION,Recognition box has empty ground_truth_transcription,NEEDS_REVIEW
+,,,,,,,,ind_p_022.jpeg,DET_ind_p_022_20,20.0,patient_name,EMPTY_TEXT_TRANSCRIPTION,Recognition box has empty ground_truth_transcription,NEEDS_REVIEW
+,,,,,,,,ind_p_028.jpeg,DET_ind_p_028_13,13.0,patient_name,EMPTY_TEXT_TRANSCRIPTION,Recognition box has empty ground_truth_transcription,NEEDS_REVIEW
+,,,,,,,,ind_p_049.jpg,DET_ind_p_049_07,7.0,purpose,EMPTY_TEXT_TRANSCRIPTION,Recognition box has empty ground_truth_transcription,NEEDS_REVIEW
+,,,,,,,,ind_p_048.jpg,DET_ind_p_048_03,3.0,first_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=1.0, sim=0.333) predicted 'ARNULFO' vs GT 'LORNA'",NEEDS_REVIEW
+,,,,,,,,ind_p_047.jpg,DET_ind_p_047_01,1.0,first_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.959, sim=0.333) predicted 'ARNULFO' vs GT 'LORNA'",NEEDS_REVIEW
+,,,,,,,,ind_p_053.jpg,DET_ind_p_053_09,9.0,purpose,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.921, sim=0.333) predicted 'legal purpose this may serve:' vs GT 'Financial Assistance'",NEEDS_REVIEW
+,,,,,,,,ind_p_043.jpg,DET_ind_p_043_03,3.0,issuing_authority,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.99, sim=0.35) predicted 'San Juan City_' vs GT 'hall, dela paz, antipolo city'",NEEDS_REVIEW
+,,,,,,,,ind_p_015.jpg,DET_ind_p_015_01,1.0,address,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.989, sim=0.353) predicted '#11 Catherine' vs GT '#11 Catherine St. Sta. Teresita Vill., Malanday, Marikina Cuty.'",NEEDS_REVIEW
+,,,,,,,,ind_p_057.jpg,DET_ind_p_057_07,7.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.87, sim=0.378) predicted '7th of August ,2026 day' vs GT 'February 9, 2026'",NEEDS_REVIEW
+,,,,,,,,ind_p_054.jpg,DET_ind_p_054_05,5.0,source_of_income,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.983, sim=0.4) predicted 'a low-income earner' vs GT 'belonging to the indigent sector'",NEEDS_REVIEW
+,,,,,,,,ind_p_057.jpg,DET_ind_p_057_08,8.0,issuing_authority,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.891, sim=0.407) predicted 'Batangas upon the request Balete,' vs GT 'Barangay Council of Palsara'",NEEDS_REVIEW
+,,,,,,,,ind_p_044.jpg,DET_ind_p_044_08,8.0,purpose,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=1.0, sim=0.409) predicted 'medical financial' vs GT 'FINANCIAL/MEDICAL ASSISTANCE'",NEEDS_REVIEW
+,,,,,,,,ind_p_022.jpeg,DET_ind_p_022_08,8.0,issuing_authority,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=1.0, sim=0.444) predicted 'Barangay Matandang' vs GT 'Balara Hall, Quezon City, Metro Manila.'",NEEDS_REVIEW
+,,,,,,,,ind_p_014.jpeg,DET_ind_p_014_55,55.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.988, sim=0.444) predicted 'rd 23' vs GT '23rd'",NEEDS_REVIEW
+,,,,,,,,ind_p_045.jpg,DET_ind_p_045_09,9.0,issuing_authority,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.929, sim=0.444) predicted 'Sangguniang Barangay of' vs GT 'barangay san bartolome,'",NEEDS_REVIEW
+,,,,,,,,ind_p_044.jpg,DET_ind_p_044_12,12.0,issuing_authority,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.923, sim=0.444) predicted 'Barangay San Bartolome;' vs GT 'sangguniang barangay of,'",NEEDS_REVIEW
+,,,,,,,,ind_p_060.jpg,DET_ind_p_060_04,4.0,address,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.87, sim=0.444) predicted '# 338 S.VELOSO STREET' vs GT '# 338 S. VELOSO STREET BARANGAY SALAPAN, SAN JUAN CITY, METRO MANILA'",NEEDS_REVIEW
+,,,,,,,,ind_p_045.jpg,DET_ind_p_045_08,8.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.828, sim=0.489) predicted '25th of April, 2025 day' vs GT '1st day of october, 2025'",NEEDS_REVIEW
+,,,,,,,,ind_p_060.jpg,DET_ind_p_060_18,18.0,signatory_title,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.952, sim=0.5) predicted 'Kgawad BBarangay' vs GT 'Barangay Kagawad'",NEEDS_REVIEW
+,,,,,,,,ind_p_050.jpg,DET_ind_p_050_08,8.0,address,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.903, sim=0.5) predicted 'Antipolo City' vs GT 'Quezon City.'",NEEDS_REVIEW
+,,,,,,,,ind_p_008.jpeg,DET_ind_p_008_13,13.0,issuing_authority,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.837, sim=0.5) predicted 'Metro Manila: St , Pasay City;' vs GT 'St., Pasay City, Metro Manila.'",NEEDS_REVIEW
+,,,,,,,,ind_p_006.jpeg,DET_ind_p_006_11,11.0,signatory_title,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.993, sim=0.533) predicted 'Barangay Punong' vs GT 'Punong Barangay'",NEEDS_REVIEW
+,,,,,,,,ind_p_045.jpg,DET_ind_p_045_02,2.0,first_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=1.0, sim=0.545) predicted 'GLORIA' vs GT 'Maria'",NEEDS_REVIEW
+,,,,,,,,ind_p_044.jpg,DET_ind_p_044_01,1.0,first_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.998, sim=0.545) predicted 'Maria' vs GT 'GLORIA'",NEEDS_REVIEW
+,,,,,,,,ind_p_048.jpg,DET_ind_p_048_04,4.0,age,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.983, sim=0.545) predicted '60_years' vs GT '50 years of age'",NEEDS_REVIEW
+,,,,,,,,ind_p_024.jpeg,DET_ind_p_024_15,15.0,signatory_title,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.87, sim=0.545) predicted 'Puna ay' vs GT 'Punong Barangay'",NEEDS_REVIEW
+,,,,,,,,ind_p_012.jpg,DET_ind_p_012_06,6.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.836, sim=0.55) predicted 'of May 2025 1gth day' vs GT '19th day of May 2025'",NEEDS_REVIEW
+,,,,,,,,ind_p_052.jpg,DET_ind_p_052_05,5.0,address,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.881, sim=0.558) predicted 'Batasan Hill, Barangay' vs GT 'Barangay Batasan Hills,'",NEEDS_REVIEW
+,,,,,,,,ind_p_041.jpg,DET_ind_p_041_04,4.0,age,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.957, sim=0.6) predicted '49 of age, years' vs GT '49 years of age,'",NEEDS_REVIEW
+,,,,,,,,ind_p_011.jpg,DET_ind_p_011_06,6.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.912, sim=0.6) predicted '19th of 2025 day May' vs GT '19th day of May 2025.'",NEEDS_REVIEW
+,,,,,,,,ind_p_039.jpg,DET_ind_p_039_09,9.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.89, sim=0.6) predicted 'of JULY 2026 2nd day' vs GT '2nd day of JULY 2026'",NEEDS_REVIEW
+,,,,,,,,ind_p_043.jpg,DET_ind_p_043_02,2.0,issuing_authority,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.999, sim=0.611) predicted 'Barangay Batis,' vs GT 'barangay dela paz main'",NEEDS_REVIEW
+,,,,,,,,ind_p_015.jpg,DET_ind_p_015_06,6.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.928, sim=0.619) predicted '31st of 2025 day July,' vs GT '31st day of july, 2025'",NEEDS_REVIEW
+,,,,,,,,ind_p_047.jpg,DET_ind_p_047_07,7.0,purpose,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.962, sim=0.655) predicted 'MEDICAL ASSISTANCE' vs GT 'proof of residency, medical assistance'",NEEDS_REVIEW
+,,,,,,,,ind_p_050.jpg,DET_ind_p_050_06,6.0,source_of_income,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.879, sim=0.696) predicted 'an INDIGENT and' vs GT 'INDIGENT'",NEEDS_REVIEW
+,,,,,,,,ind_p_007.jpeg,DET_ind_p_007_25,25.0,signatory_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.89, sim=0.71) predicted 'JANET A: ANDO Kgg:' vs GT 'Kgg. JANET A,.ANDO'",NEEDS_REVIEW
+,,,,,,,,ind_p_008.jpeg,DET_ind_p_008_22,22.0,signatory_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.819, sim=0.71) predicted 'JANET A ANDO Kgg:' vs GT 'Kgg. JANET A,.ANDO'",NEEDS_REVIEW
+,,,,,,,,ind_p_041.jpg,DET_ind_p_041_08,8.0,issuing_authority,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.959, sim=0.712) predicted 'Hall of Brgy. Pasadena, San Juan City' vs GT 'brgy. batis, san juan city'",NEEDS_REVIEW
+,,,,,,,,ind_p_059.jpg,DET_ind_p_059_01,1.0,surname,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.834, sim=0.714) predicted 'IQVILLO' vs GT 'TOVILLO'",NEEDS_REVIEW
+,,,,,,,,ind_p_045.jpg,DET_ind_p_045_07,7.0,purpose,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.957, sim=0.741) predicted 'FINANCIAL/MEDICAL ASSISTANCE' vs GT 'medical/financial assistance'",NEEDS_REVIEW
+,,,,,,,,ind_p_008.jpeg,DET_ind_p_008_23,23.0,signatory_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.879, sim=0.75) predicted 'ALFREDO C. GO Kgg' vs GT 'Kgg. ALFREDO C. GO'",NEEDS_REVIEW
+,,,,,,,,ind_p_007.jpeg,DET_ind_p_007_27,27.0,signatory_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.847, sim=0.75) predicted 'ALFREDO C. GO Kgg:' vs GT 'Kgg. ALFREDO C. GO'",NEEDS_REVIEW
+,,,,,,,,ind_p_022.jpeg,DET_ind_p_022_03,3.0,address,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.946, sim=0.762) predicted 'Matandang Balara Brgy:' vs GT 'Brgy. Matandang Balara'",NEEDS_REVIEW
+,,,,,,,,ind_p_035.jpg,DET_ind_p_035_01,1.0,first_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.979, sim=0.769) predicted 'ANTONQ' vs GT 'ANTONIO'",NEEDS_REVIEW
+,,,,,,,,ind_p_028.jpeg,DET_ind_p_028_06,6.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.908, sim=0.773) predicted 'O5th of March 2025 day' vs GT '05th day of March 2025'",NEEDS_REVIEW
+,,,,,,,,ind_p_018.jpeg,DET_ind_p_018_04,4.0,issuing_authority,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.989, sim=0.783) predicted 'San Antonio, Quezon Pury,' vs GT 'Pury, San Antonio, Quezon'",NEEDS_REVIEW
+,,,,,,,,ind_p_019.jpeg,DET_ind_p_019_09,9.0,issuing_authority,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.803, sim=0.786) predicted 'Pamahalaan of Barangay Bahay' vs GT 'Bahay Pamahalaan of Barangay'",NEEDS_REVIEW
+,,,,,,,,ind_p_008.jpeg,DET_ind_p_008_17,17.0,signatory_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.985, sim=0.789) predicted 'CHERRY P PINEDA Kgg:' vs GT 'Kgg. CHERRY P. PINEDA'",NEEDS_REVIEW
+,,,,,,,,ind_p_008.jpeg,DET_ind_p_008_19,19.0,signatory_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.973, sim=0.789) predicted 'JEFFREY G. VELUZ Kgg' vs GT 'Kgg. JEFFREY G. VELUZ'",NEEDS_REVIEW
+,,,,,,,,ind_p_007.jpeg,DET_ind_p_007_26,26.0,signatory_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.95, sim=0.789) predicted 'STEVE A ALOVERA Kgg:' vs GT 'Kgg. STEVE A. ALOVERA'",NEEDS_REVIEW
+,,,,,,,,ind_p_007.jpeg,DET_ind_p_007_22,22.0,signatory_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.804, sim=0.789) predicted 'CHERRY P PINEDA Kgg:' vs GT 'Kgg. CHERRY P. PINEDA'",NEEDS_REVIEW
+,,,,,,,,ind_p_018.jpeg,DET_ind_p_018_05,5.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.807, sim=0.791) predicted '21st of Marcb 2025 day' vs GT '21stday of March, 2025'",NEEDS_REVIEW
+,,,,,,,,ind_p_057.jpg,DET_ind_p_057_02,2.0,age,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.999, sim=0.8) predicted '56 years' vs GT '56 years old'",NEEDS_REVIEW
+,,,,,,,,ind_p_057.jpg,DET_ind_p_057_15,15.0,license_no,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.989, sim=0.8) predicted 'Lcense 0011961 No::' vs GT 'License No.: 0011961'",NEEDS_REVIEW
+,,,,,,,,ind_p_010.jpg,DET_ind_p_010_03,3.0,middle_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.964, sim=0.8) predicted 'PASCQ' vs GT 'PASCO'",NEEDS_REVIEW
+,,,,,,,,ind_p_049.jpg,DET_ind_p_049_14,14.0,document_number,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.907, sim=0.8) predicted '00 0 0 412 1' vs GT '00004121'",NEEDS_REVIEW
+,,,,,,,,ind_p_054.jpg,DET_ind_p_054_17,17.0,signatory_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.836, sim=0.8) predicted 'ANTONN A ALAMQ' vs GT 'ANTONINO E. ALAMO'",NEEDS_REVIEW
+,,,,,,,,ind_p_018.jpeg,DET_ind_p_018_13,13.0,document_title,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.999, sim=0.81) predicted 'Barangay Chairman' vs GT 'Leifnld Barangay Chairman'",NEEDS_REVIEW
+,,,,,,,,ind_p_031.jpg,DET_ind_p_031_08,8.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.978, sim=0.81) predicted '30th of July 2026, day' vs GT '30th day of july 2026,'",NEEDS_REVIEW
+,,,,,,,,ind_p_022.jpeg,DET_ind_p_022_07,7.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.966, sim=0.818) predicted '14TH of MARCH 2025 day' vs GT '14th day of MARCH 2025'",NEEDS_REVIEW
+,,,,,,,,ind_p_001.jpeg,DET_ind_p_001_06,6.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.805, sim=0.818) predicted '14th of March, 2025 day' vs GT '14th day of March, 2025'",NEEDS_REVIEW
+,,,,,,,,ind_p_009.jpg,DET_ind_p_009_15,15.0,purpose,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.995, sim=0.824) predicted 'INDIGENT' vs GT 'INDIGENCY'",NEEDS_REVIEW
+,,,,,,,,ind_p_034.jpg,DET_ind_p_034_09,9.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.916, sim=0.826) predicted '8th of January, 2026 day' vs GT '8th day of January, 2026'",NEEDS_REVIEW
+,,,,,,,,ind_p_056.jpg,DET_ind_p_056_11,11.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.817, sim=0.826) predicted '5th of January, 2026 day' vs GT '5th day of January, 2026'",NEEDS_REVIEW
+,,,,,,,,ind_p_037.jpg,DET_ind_p_037_08,8.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.999, sim=0.833) predicted '28th of October, 2025 day' vs GT '28th day of October, 2025'",NEEDS_REVIEW
+,,,,,,,,ind_p_008.jpeg,DET_ind_p_008_25,25.0,signatory_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.94, sim=0.833) predicted 'JOSEPHINE L. SUMULONG Kgg' vs GT 'Kgg. JOSEPHINE L. SUMULONG'",NEEDS_REVIEW
+,,,,,,,,ind_p_007.jpeg,DET_ind_p_007_29,29.0,signatory_name,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.908, sim=0.833) predicted 'JOSEPHINE L: SUMULONG Kgg' vs GT 'Kgg. JOSEPHINE L. SUMULONG'",NEEDS_REVIEW
+,,,,,,,,ind_p_036.jpg,DET_ind_p_036_07,7.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.882, sim=0.833) predicted 'day of December, 2025 2nd' vs GT '2nd day of December, 2025'",NEEDS_REVIEW
+,,,,,,,,ind_p_030.jpg,DET_ind_p_030_06,6.0,date_issue,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.844, sim=0.833) predicted '4th of February 2026 day' vs GT '4th day of February 2026'",NEEDS_REVIEW
+,,,,,,,,ind_p_018.jpeg,DET_ind_p_018_03,3.0,address,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.998, sim=0.844) predicted 'Barangay San Antonio, Quezon Pury,' vs GT 'Barangay Pury, San Antonio, Quezon'",NEEDS_REVIEW
+,,,,,,,,ind_p_011.jpg,DET_ind_p_011_02,2.0,address,OCR_GT_DISCREPANCY_REVIEW,"EasyOCR (conf=0.881, sim=0.848) predicted 'St , Balong Bato, San Juan City Brgy:' vs GT 'St., Brgy. Balong Bato, San Juan City'",NEEDS_REVIEW

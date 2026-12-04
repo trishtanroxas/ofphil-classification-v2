@@ -1,0 +1,89 @@
+file_name,annotation_id,box_id,label,box_type,gt,ocr,sim,conf
+ind_p_048.jpg,DET_ind_p_048_02,2,middle_name,FORM_SECTION,L.,C,0.0,0.998
+ind_p_050.jpg,DET_ind_p_050_03,3,middle_name,FORM_SECTION,GOSE,N_,0.0,0.893
+ind_p_033.jpg,DET_ind_p_033_04,4,address,FORM_SECTION,"37 Ph 2 Abot Kamay Barangay Langkaan 1, City of Dasmarinas Cavite",Blk 7 Lot,0.11,0.989
+ind_p_050.jpg,DET_ind_p_050_01,1,surname,FORM_SECTION,SALIMBAGAT,MONTEMAR,0.111,1.0
+ind_p_045.jpg,DET_ind_p_045_01,1,surname,FORM_SECTION,De Juan,MARAVILLA,0.125,0.999
+ind_p_044.jpg,DET_ind_p_044_02,2,middle_name,FORM_SECTION,CHAVEZ,Bayotas,0.154,1.0
+ind_p_045.jpg,DET_ind_p_045_03,3,middle_name,FORM_SECTION,Bayotas,CHAVEZ,0.154,1.0
+ind_p_042.jpg,DET_ind_p_042_01,1,surname,FORM_SECTION,LONTOK,DURAN,0.182,1.0
+ind_p_048.jpg,DET_ind_p_048_01,1,surname,FORM_SECTION,DURAN,LONTOK,0.182,1.0
+ind_p_050.jpg,DET_ind_p_050_04,4,address,FORM_SECTION,"277 Accibal Compound II,","married,",0.2,0.95
+ind_p_042.jpg,DET_ind_p_042_10,10,purpose,FORM_SECTION,"HALL, DELA PAZ, ANTIPOLO CITY",For Medication and Laboratories,0.207,0.963
+ind_p_044.jpg,DET_ind_p_044_04,4,address,FORM_SECTION,"22 poinsettia St., parksville residences, alapan II-a, Imus City, cavite,",address at # 164 Acme Road San,0.234,0.941
+ind_p_054.jpg,DET_ind_p_054_06,6,issuing_authority,FORM_SECTION,Office of the Punong Barangay,"Barangay Pedro Cruz, of San Juan City",0.246,0.868
+ind_p_047.jpg,DET_ind_p_047_12,12,issuing_authority,FORM_SECTION,"hall of brgy. pasadena, san juan city",Barangay Dela Paz Main,0.246,0.84
+ind_p_042.jpg,DET_ind_p_042_09,9,issuing_authority,FORM_SECTION,BARANGAY DELE PAZ MAIN,"Hall of Pasadena, San Juan Citv Brgy:",0.281,0.837
+ind_p_045.jpg,DET_ind_p_045_05,5,address,FORM_SECTION,"bartolome, district v, quezon city","22 Poinsettia St, Parksville Residences, Alapan II-A, Imus Cavite, City,",0.306,0.838
+ind_p_057.jpg,DET_ind_p_057_03,3,marital_status,FORM_SECTION,Married,single,0.308,1.0
+ind_p_050.jpg,DET_ind_p_050_02,2,first_name,FORM_SECTION,LIBERTY,ALDWIN,0.308,0.907
+ind_p_050.jpg,DET_ind_p_050_10,10,date_issue,FORM_SECTION,18th day of February,5 of MARCH 2026 19th day,0.318,0.88
+ind_p_042.jpg,DET_ind_p_042_02,2,first_name,FORM_SECTION,ARNULFO,LORNA,0.333,1.0
+ind_p_048.jpg,DET_ind_p_048_03,3,first_name,FORM_SECTION,LORNA,ARNULFO,0.333,1.0
+ind_p_047.jpg,DET_ind_p_047_01,1,first_name,FORM_SECTION,LORNA,ARNULFO,0.333,0.959
+ind_p_053.jpg,DET_ind_p_053_09,9,purpose,FORM_SECTION,Financial Assistance,legal purpose this may serve:,0.333,0.921
+ind_p_043.jpg,DET_ind_p_043_03,3,issuing_authority,FORM_SECTION,"hall, dela paz, antipolo city",San Juan City_,0.35,0.99
+ind_p_015.jpg,DET_ind_p_015_01,1,address,FORM_SECTION,"#11 Catherine St. Sta. Teresita Vill., Malanday, Marikina Cuty.",#11 Catherine,0.353,0.989
+ind_p_057.jpg,DET_ind_p_057_07,7,date_issue,FORM_SECTION,"February 9, 2026","7th of August ,2026 day",0.378,0.87
+ind_p_054.jpg,DET_ind_p_054_05,5,source_of_income,FORM_SECTION,belonging to the indigent sector,a low-income earner,0.4,0.983
+ind_p_057.jpg,DET_ind_p_057_08,8,issuing_authority,FORM_SECTION,Barangay Council of Palsara,"Batangas upon the request Balete,",0.407,0.891
+ind_p_044.jpg,DET_ind_p_044_08,8,purpose,FORM_SECTION,FINANCIAL/MEDICAL ASSISTANCE,medical financial,0.409,1.0
+ind_p_022.jpeg,DET_ind_p_022_08,8,issuing_authority,FORM_SECTION,"Balara Hall, Quezon City, Metro Manila.",Barangay Matandang,0.444,1.0
+ind_p_014.jpeg,DET_ind_p_014_55,55,date_issue,HANDWRITTEN_ENTRY,23rd,rd 23,0.444,0.988
+ind_p_045.jpg,DET_ind_p_045_09,9,issuing_authority,FORM_SECTION,"barangay san bartolome,",Sangguniang Barangay of,0.444,0.929
+ind_p_044.jpg,DET_ind_p_044_12,12,issuing_authority,FORM_SECTION,"sangguniang barangay of,",Barangay San Bartolome;,0.444,0.923
+ind_p_060.jpg,DET_ind_p_060_04,4,address,FORM_SECTION,"# 338 S. VELOSO STREET BARANGAY SALAPAN, SAN JUAN CITY, METRO MANILA",# 338 S.VELOSO STREET,0.444,0.87
+ind_p_045.jpg,DET_ind_p_045_08,8,date_issue,FORM_SECTION,"1st day of october, 2025","25th of April, 2025 day",0.489,0.828
+ind_p_060.jpg,DET_ind_p_060_18,18,signatory_title,FORM_SECTION,Barangay Kagawad,Kgawad BBarangay,0.5,0.952
+ind_p_050.jpg,DET_ind_p_050_08,8,address,FORM_SECTION,Quezon City.,Antipolo City,0.5,0.903
+ind_p_008.jpeg,DET_ind_p_008_13,13,issuing_authority,FORM_SECTION,"St., Pasay City, Metro Manila.","Metro Manila: St , Pasay City;",0.5,0.837
+ind_p_006.jpeg,DET_ind_p_006_11,11,signatory_title,FORM_SECTION,Punong Barangay,Barangay Punong,0.533,0.993
+ind_p_045.jpg,DET_ind_p_045_02,2,first_name,FORM_SECTION,Maria,GLORIA,0.545,1.0
+ind_p_044.jpg,DET_ind_p_044_01,1,first_name,FORM_SECTION,GLORIA,Maria,0.545,0.998
+ind_p_048.jpg,DET_ind_p_048_04,4,age,FORM_SECTION,50 years of age,60_years,0.545,0.983
+ind_p_024.jpeg,DET_ind_p_024_15,15,signatory_title,FORM_SECTION,Punong Barangay,Puna ay,0.545,0.87
+ind_p_012.jpg,DET_ind_p_012_06,6,date_issue,FORM_SECTION,19th day of May 2025,of May 2025 1gth day,0.55,0.836
+ind_p_052.jpg,DET_ind_p_052_05,5,address,HANDWRITTEN_ENTRY,"Barangay Batasan Hills,","Batasan Hill, Barangay",0.558,0.881
+ind_p_041.jpg,DET_ind_p_041_04,4,age,FORM_SECTION,"49 years of age,","49 of age, years",0.6,0.957
+ind_p_011.jpg,DET_ind_p_011_06,6,date_issue,HANDWRITTEN_ENTRY,19th day of May 2025.,19th of 2025 day May,0.6,0.912
+ind_p_039.jpg,DET_ind_p_039_09,9,date_issue,FORM_SECTION,2nd day of JULY 2026,of JULY 2026 2nd day,0.6,0.89
+ind_p_043.jpg,DET_ind_p_043_02,2,issuing_authority,FORM_SECTION,barangay dela paz main,"Barangay Batis,",0.611,0.999
+ind_p_015.jpg,DET_ind_p_015_06,6,date_issue,FORM_SECTION,"31st day of july, 2025","31st of 2025 day July,",0.619,0.928
+ind_p_047.jpg,DET_ind_p_047_07,7,purpose,FORM_SECTION,"proof of residency, medical assistance",MEDICAL ASSISTANCE,0.655,0.962
+ind_p_050.jpg,DET_ind_p_050_06,6,source_of_income,FORM_SECTION,INDIGENT,an INDIGENT and,0.696,0.879
+ind_p_007.jpeg,DET_ind_p_007_25,25,signatory_name,FORM_SECTION,"Kgg. JANET A,.ANDO",JANET A: ANDO Kgg:,0.71,0.89
+ind_p_008.jpeg,DET_ind_p_008_22,22,signatory_name,FORM_SECTION,"Kgg. JANET A,.ANDO",JANET A ANDO Kgg:,0.71,0.819
+ind_p_041.jpg,DET_ind_p_041_08,8,issuing_authority,FORM_SECTION,"brgy. batis, san juan city","Hall of Brgy. Pasadena, San Juan City",0.712,0.959
+ind_p_059.jpg,DET_ind_p_059_01,1,surname,FORM_SECTION,TOVILLO,IQVILLO,0.714,0.834
+ind_p_045.jpg,DET_ind_p_045_07,7,purpose,FORM_SECTION,medical/financial assistance,FINANCIAL/MEDICAL ASSISTANCE,0.741,0.957
+ind_p_008.jpeg,DET_ind_p_008_23,23,signatory_name,FORM_SECTION,Kgg. ALFREDO C. GO,ALFREDO C. GO Kgg,0.75,0.879
+ind_p_007.jpeg,DET_ind_p_007_27,27,signatory_name,FORM_SECTION,Kgg. ALFREDO C. GO,ALFREDO C. GO Kgg:,0.75,0.847
+ind_p_022.jpeg,DET_ind_p_022_03,3,address,HANDWRITTEN_ENTRY,Brgy. Matandang Balara,Matandang Balara Brgy:,0.762,0.946
+ind_p_035.jpg,DET_ind_p_035_01,1,first_name,FORM_SECTION,ANTONIO,ANTONQ,0.769,0.979
+ind_p_028.jpeg,DET_ind_p_028_06,6,date_issue,FORM_SECTION,05th day of March 2025,O5th of March 2025 day,0.773,0.908
+ind_p_018.jpeg,DET_ind_p_018_04,4,issuing_authority,FORM_SECTION,"Pury, San Antonio, Quezon","San Antonio, Quezon Pury,",0.783,0.989
+ind_p_019.jpeg,DET_ind_p_019_09,9,issuing_authority,FORM_SECTION,Bahay Pamahalaan of Barangay,Pamahalaan of Barangay Bahay,0.786,0.803
+ind_p_008.jpeg,DET_ind_p_008_17,17,signatory_name,FORM_SECTION,Kgg. CHERRY P. PINEDA,CHERRY P PINEDA Kgg:,0.789,0.985
+ind_p_008.jpeg,DET_ind_p_008_19,19,signatory_name,FORM_SECTION,Kgg. JEFFREY G. VELUZ,JEFFREY G. VELUZ Kgg,0.789,0.973
+ind_p_007.jpeg,DET_ind_p_007_26,26,signatory_name,FORM_SECTION,Kgg. STEVE A. ALOVERA,STEVE A ALOVERA Kgg:,0.789,0.95
+ind_p_007.jpeg,DET_ind_p_007_22,22,signatory_name,FORM_SECTION,Kgg. CHERRY P. PINEDA,CHERRY P PINEDA Kgg:,0.789,0.804
+ind_p_018.jpeg,DET_ind_p_018_05,5,date_issue,FORM_SECTION,"21stday of March, 2025",21st of Marcb 2025 day,0.791,0.807
+ind_p_057.jpg,DET_ind_p_057_02,2,age,FORM_SECTION,56 years old,56 years,0.8,0.999
+ind_p_057.jpg,DET_ind_p_057_15,15,license_no,FORM_SECTION,License No.: 0011961,Lcense 0011961 No::,0.8,0.989
+ind_p_010.jpg,DET_ind_p_010_03,3,middle_name,HANDWRITTEN_ENTRY,PASCO,PASCQ,0.8,0.964
+ind_p_049.jpg,DET_ind_p_049_14,14,document_number,HANDWRITTEN_ENTRY,00004121,00 0 0 412 1,0.8,0.907
+ind_p_054.jpg,DET_ind_p_054_17,17,signatory_name,FORM_SECTION,ANTONINO E. ALAMO,ANTONN A ALAMQ,0.8,0.836
+ind_p_018.jpeg,DET_ind_p_018_13,13,document_title,FORM_SECTION,Leifnld Barangay Chairman,Barangay Chairman,0.81,0.999
+ind_p_031.jpg,DET_ind_p_031_08,8,date_issue,HANDWRITTEN_ENTRY,"30th day of july 2026,","30th of July 2026, day",0.81,0.978
+ind_p_022.jpeg,DET_ind_p_022_07,7,date_issue,HANDWRITTEN_ENTRY,14th day of MARCH 2025,14TH of MARCH 2025 day,0.818,0.966
+ind_p_001.jpeg,DET_ind_p_001_06,6,date_issue,FORM_SECTION,"14th day of March, 2025","14th of March, 2025 day",0.818,0.805
+ind_p_009.jpg,DET_ind_p_009_15,15,purpose,FORM_SECTION,INDIGENCY,INDIGENT,0.824,0.995
+ind_p_034.jpg,DET_ind_p_034_09,9,date_issue,FORM_SECTION,"8th day of January, 2026","8th of January, 2026 day",0.826,0.916
+ind_p_056.jpg,DET_ind_p_056_11,11,date_issue,FORM_SECTION,"5th day of January, 2026","5th of January, 2026 day",0.826,0.817
+ind_p_037.jpg,DET_ind_p_037_08,8,date_issue,FORM_SECTION,"28th day of October, 2025","28th of October, 2025 day",0.833,0.999
+ind_p_008.jpeg,DET_ind_p_008_25,25,signatory_name,FORM_SECTION,Kgg. JOSEPHINE L. SUMULONG,JOSEPHINE L. SUMULONG Kgg,0.833,0.94
+ind_p_007.jpeg,DET_ind_p_007_29,29,signatory_name,FORM_SECTION,Kgg. JOSEPHINE L. SUMULONG,JOSEPHINE L: SUMULONG Kgg,0.833,0.908
+ind_p_036.jpg,DET_ind_p_036_07,7,date_issue,FORM_SECTION,"2nd day of December, 2025","day of December, 2025 2nd",0.833,0.882
+ind_p_030.jpg,DET_ind_p_030_06,6,date_issue,FORM_SECTION,4th day of February 2026,4th of February 2026 day,0.833,0.844
+ind_p_018.jpeg,DET_ind_p_018_03,3,address,FORM_SECTION,"Barangay Pury, San Antonio, Quezon","Barangay San Antonio, Quezon Pury,",0.844,0.998
+ind_p_011.jpg,DET_ind_p_011_02,2,address,HANDWRITTEN_ENTRY,"St., Brgy. Balong Bato, San Juan City","St , Balong Bato, San Juan City Brgy:",0.848,0.881

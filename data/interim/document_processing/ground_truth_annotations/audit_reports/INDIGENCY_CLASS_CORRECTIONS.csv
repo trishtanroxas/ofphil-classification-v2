@@ -1,0 +1,14 @@
+file_name,annotation_id,box_id,previous_class,corrected_class,previous_box_type,corrected_box_type,reason
+ind_p_001.jpeg,DET_ind_p_001_04,4,barangay_seal,barangay_seal,STAMP,SEAL,barangay_seal aligned to SEAL box_type for seal segmentation module
+ind_p_040.jpg,DET_ind_p_040_15,15,picture,picture,FORM_SECTION,LOGO,Non-text picture region should not be FORM_SECTION (OCR printed text)
+ind_p_040.jpg,DET_ind_p_040_16,16,picture,picture,FORM_SECTION,LOGO,Non-text picture region should not be FORM_SECTION (OCR printed text)
+ind_p_040.jpg,DET_ind_p_040_17,17,picture,picture,FORM_SECTION,LOGO,Non-text picture region should not be FORM_SECTION (OCR printed text)
+ind_p_009.jpg,DET_ind_p_009_22,22,signatory_title,signatory_name,FORM_SECTION,FORM_SECTION,Visually verified crop shows 'Hon. MEDARDO E. CABUBAS JR.' (was signatory_title)
+ind_p_010.jpg,DET_ind_p_010_20,20,signatory_title,signatory_name,FORM_SECTION,FORM_SECTION,Visually verified crop shows 'HON. ESTER S. MARASIGAN' (was signatory_title)
+ind_p_050.jpg,DET_ind_p_050_04,4,address,marital_status,FORM_SECTION,FORM_SECTION,"Visually verified crop shows 'married,' (was address)"
+ind_p_005.jpeg,DET_ind_p_005_06,6,date_issue,issuing_authority,FORM_SECTION,FORM_SECTION,Visually verified crop shows 'VALENZUELA CITY' (was date_issue)
+ind_p_018.jpeg,DET_ind_p_018_13,13,document_title,signatory_title,FORM_SECTION,FORM_SECTION,Visually verified crop shows 'Barangay Chairman' (was document_title)
+ind_p_018.jpeg,DET_ind_p_018_40,40,document_title,signatory_title,FORM_SECTION,FORM_SECTION,Visually verified crop shows 'Barangay Secretary' (was document_title)
+ind_p_049.jpg,DET_ind_p_049_01,1,first_name,surname,FORM_SECTION,FORM_SECTION,Visually verified crop shows surname 'VARGAS' (was first_name)
+ind_p_054.jpg,DET_ind_p_054_01,1,first_name,surname,FORM_SECTION,FORM_SECTION,Visually verified crop shows surname 'PAGUIO' (was first_name)
+ind_p_054.jpg,DET_ind_p_054_02,2,surname,first_name,FORM_SECTION,FORM_SECTION,Visually verified crop shows first name 'CHRISTOPHER' (was surname)

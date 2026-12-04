@@ -1,0 +1,1125 @@
+file_name,annotation_id,box_id,label_name,box_type,status,reason
+ind_p_005.jpeg,DET_ind_p_005_01,1,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_005.jpeg,DET_ind_p_005_02,2,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_005.jpeg,DET_ind_p_005_03,3,date_of_birth,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_005.jpeg,DET_ind_p_005_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_005.jpeg,DET_ind_p_005_05,5,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_005.jpeg,DET_ind_p_005_06,6,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_005.jpeg,DET_ind_p_005_07,7,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_005.jpeg,DET_ind_p_005_11,11,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_005.jpeg,DET_ind_p_005_12,12,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_005.jpeg,DET_ind_p_005_13,13,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_005.jpeg,DET_ind_p_005_14,14,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_006.jpeg,DET_ind_p_006_01,1,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_006.jpeg,DET_ind_p_006_02,2,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_006.jpeg,DET_ind_p_006_03,3,date_of_birth,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_006.jpeg,DET_ind_p_006_04,4,place_of_birth,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_006.jpeg,DET_ind_p_006_05,5,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_006.jpeg,DET_ind_p_006_06,6,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_006.jpeg,DET_ind_p_006_07,7,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_006.jpeg,DET_ind_p_006_09,9,document_number,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_006.jpeg,DET_ind_p_006_10,10,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_006.jpeg,DET_ind_p_006_11,11,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_006.jpeg,DET_ind_p_006_12,12,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_006.jpeg,DET_ind_p_006_14,14,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_02,2,middle_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_007.jpeg,DET_ind_p_007_03,3,address,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_007.jpeg,DET_ind_p_007_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_05,5,purpose,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_007.jpeg,DET_ind_p_007_06,6,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_07,7,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_08,8,first_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.88)"
+ind_p_007.jpeg,DET_ind_p_007_09,9,middle_name,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_007.jpeg,DET_ind_p_007_10,10,total_family_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_11,11,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_12,12,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_13,13,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_16,16,document_number,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_17,17,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_20,20,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.89)"
+ind_p_007.jpeg,DET_ind_p_007_22,22,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_007.jpeg,DET_ind_p_007_23,23,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_24,24,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_25,25,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_26,26,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_27,27,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_28,28,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_29,29,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_30,30,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_31,31,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_32,32,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_33,33,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_34,34,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_35,35,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_36,36,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_37,37,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_007.jpeg,DET_ind_p_007_38,38,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_04,4,sex,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_06,6,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_07,7,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_08,8,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_09,9,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_12,12,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_14,14,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_031.jpg,DET_ind_p_031_18,18,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_031.jpg,DET_ind_p_031_20,20,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_044.jpg,DET_ind_p_044_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_044.jpg,DET_ind_p_044_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_044.jpg,DET_ind_p_044_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_044.jpg,DET_ind_p_044_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_044.jpg,DET_ind_p_044_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_044.jpg,DET_ind_p_044_06,6,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_044.jpg,DET_ind_p_044_07,7,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_044.jpg,DET_ind_p_044_08,8,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_044.jpg,DET_ind_p_044_09,9,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_044.jpg,DET_ind_p_044_10,10,purpose,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_044.jpg,DET_ind_p_044_11,11,date_issue,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_044.jpg,DET_ind_p_044_12,12,issuing_authority,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_044.jpg,DET_ind_p_044_13,13,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_044.jpg,DET_ind_p_044_18,18,document_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (3 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_044.jpg,DET_ind_p_044_19,19,signatory_name,FORM_SECTION,EXCLUDED_UNREADABLE,Heavy ink signature + 'Punong Barangay' overlap on 'RIZZA R. PASCUAL'
+ind_p_044.jpg,DET_ind_p_044_20,20,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_045.jpg,DET_ind_p_045_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_045.jpg,DET_ind_p_045_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_045.jpg,DET_ind_p_045_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_045.jpg,DET_ind_p_045_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_045.jpg,DET_ind_p_045_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_045.jpg,DET_ind_p_045_06,6,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_045.jpg,DET_ind_p_045_07,7,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_045.jpg,DET_ind_p_045_08,8,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_045.jpg,DET_ind_p_045_09,9,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_045.jpg,DET_ind_p_045_10,10,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_045.jpg,DET_ind_p_045_15,15,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_045.jpg,DET_ind_p_045_16,16,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_045.jpg,DET_ind_p_045_17,17,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_046.jpg,DET_ind_p_046_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_046.jpg,DET_ind_p_046_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_046.jpg,DET_ind_p_046_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_046.jpg,DET_ind_p_046_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_046.jpg,DET_ind_p_046_05,5,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_046.jpg,DET_ind_p_046_06,6,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_046.jpg,DET_ind_p_046_07,7,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_046.jpg,DET_ind_p_046_08,8,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_046.jpg,DET_ind_p_046_09,9,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_046.jpg,DET_ind_p_046_10,10,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_046.jpg,DET_ind_p_046_14,14,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_046.jpg,DET_ind_p_046_16,16,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_046.jpg,DET_ind_p_046_17,17,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_04,4,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_07,7,purpose,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_047.jpg,DET_ind_p_047_08,8,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_09,9,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_10,10,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_11,11,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_12,12,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_13,13,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_047.jpg,DET_ind_p_047_17,17,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_050.jpg,DET_ind_p_050_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_050.jpg,DET_ind_p_050_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_050.jpg,DET_ind_p_050_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_050.jpg,DET_ind_p_050_04,4,marital_status,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_050.jpg,DET_ind_p_050_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_050.jpg,DET_ind_p_050_06,6,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_050.jpg,DET_ind_p_050_07,7,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_050.jpg,DET_ind_p_050_08,8,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_050.jpg,DET_ind_p_050_09,9,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_050.jpg,DET_ind_p_050_10,10,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_050.jpg,DET_ind_p_050_11,11,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_050.jpg,DET_ind_p_050_12,12,issuing_authority,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_050.jpg,DET_ind_p_050_16,16,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_050.jpg,DET_ind_p_050_17,17,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_02,2,middle_initial,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_03,3,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_05,5,marital_status,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_07,7,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_08,8,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_09,9,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_10,10,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_11,11,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_14,14,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_051.jpg,DET_ind_p_051_18,18,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_051.jpg,DET_ind_p_051_19,19,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_04,4,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_05,5,marital_status,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_06,6,date_of_birth,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_07,7,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_08,8,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_09,9,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_10,10,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_11,11,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_12,12,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_13,13,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_15,15,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_16,16,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_055.jpg,DET_ind_p_055_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.97)"
+ind_p_055.jpg,DET_ind_p_055_20,20,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_055.jpg,DET_ind_p_055_23,23,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_056.jpg,DET_ind_p_056_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_056.jpg,DET_ind_p_056_02,2,middle_initial,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_056.jpg,DET_ind_p_056_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_056.jpg,DET_ind_p_056_04,4,family_member_name,TABLE_CELL,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_056.jpg,DET_ind_p_056_05,5,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_056.jpg,DET_ind_p_056_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_056.jpg,DET_ind_p_056_07,7,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_056.jpg,DET_ind_p_056_08,8,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_056.jpg,DET_ind_p_056_09,9,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_056.jpg,DET_ind_p_056_10,10,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_056.jpg,DET_ind_p_056_11,11,date_issue,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_056.jpg,DET_ind_p_056_12,12,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_056.jpg,DET_ind_p_056_13,13,issuing_authority,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_056.jpg,DET_ind_p_056_15,15,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_056.jpg,DET_ind_p_056_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_056.jpg,DET_ind_p_056_18,18,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_058.jpg,DET_ind_p_058_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_058.jpg,DET_ind_p_058_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_058.jpg,DET_ind_p_058_03,3,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_058.jpg,DET_ind_p_058_04,4,address,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_058.jpg,DET_ind_p_058_05,5,date_issue,FORM_SECTION,EXCLUDED_UNREADABLE,Severely faded/washed-out print ('11th day of August 2026')
+ind_p_058.jpg,DET_ind_p_058_06,6,document_number,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_058.jpg,DET_ind_p_058_11,11,signatory_name,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_058.jpg,DET_ind_p_058_12,12,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_001.jpeg,DET_ind_p_001_01,1,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_001.jpeg,DET_ind_p_001_02,2,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_001.jpeg,DET_ind_p_001_03,3,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_001.jpeg,DET_ind_p_001_05,5,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_001.jpeg,DET_ind_p_001_06,6,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_001.jpeg,DET_ind_p_001_08,8,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_001.jpeg,DET_ind_p_001_09,9,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_001.jpeg,DET_ind_p_001_13,13,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_001.jpeg,DET_ind_p_001_14,14,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_001.jpeg,DET_ind_p_001_15,15,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_001.jpeg,DET_ind_p_001_16,16,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_001.jpeg,DET_ind_p_001_17,17,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_01,1,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_07,7,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_08,8,issuing_authority,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_002.jpeg,DET_ind_p_002_09,9,family_member_name,TABLE_CELL,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_10,10,relationship,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_002.jpeg,DET_ind_p_002_11,11,purpose,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_002.jpeg,DET_ind_p_002_12,12,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_13,13,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.89)"
+ind_p_002.jpeg,DET_ind_p_002_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_18,18,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_002.jpeg,DET_ind_p_002_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_20,20,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_002.jpeg,DET_ind_p_002_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_22,22,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_23,23,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_24,24,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_25,25,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_002.jpeg,DET_ind_p_002_26,26,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_002.jpeg,DET_ind_p_002_27,27,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_28,28,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_29,29,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_30,30,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_31,31,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_32,32,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_33,33,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_34,34,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_002.jpeg,DET_ind_p_002_35,35,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_36,36,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_002.jpeg,DET_ind_p_002_37,37,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_002.jpeg,DET_ind_p_002_39,39,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_002.jpeg,DET_ind_p_002_40,40,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_03,3,surname,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_008.jpeg,DET_ind_p_008_04,4,middle_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_008.jpeg,DET_ind_p_008_05,5,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_06,6,middle_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_008.jpeg,DET_ind_p_008_07,7,surname,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_008.jpeg,DET_ind_p_008_08,8,total_family_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_09,9,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_10,10,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_11,11,date_issue,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.82)"
+ind_p_008.jpeg,DET_ind_p_008_12,12,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_13,13,issuing_authority,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_008.jpeg,DET_ind_p_008_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_008.jpeg,DET_ind_p_008_18,18,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_20,20,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_22,22,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_23,23,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_24,24,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_25,25,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_26,26,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_27,27,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_008.jpeg,DET_ind_p_008_28,28,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_29,29,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_008.jpeg,DET_ind_p_008_30,30,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_31,31,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_008.jpeg,DET_ind_p_008_32,32,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.97)"
+ind_p_008.jpeg,DET_ind_p_008_33,33,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.93)"
+ind_p_008.jpeg,DET_ind_p_008_34,34,document_number,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_36,36,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_38,38,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_008.jpeg,DET_ind_p_008_39,39,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_008.jpeg,DET_ind_p_008_40,40,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_03,3,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_04,4,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_05,5,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_06,6,sex,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_07,7,address,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_009.jpg,DET_ind_p_009_08,8,address,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.97)"
+ind_p_009.jpg,DET_ind_p_009_09,9,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_10,10,date_issue,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_009.jpg,DET_ind_p_009_11,11,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_13,13,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_15,15,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_17,17,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_20,20,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_22,22,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_23,23,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_24,24,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_25,25,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_26,26,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_27,27,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_28,28,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_29,29,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_30,30,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_31,31,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_32,32,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_33,33,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_34,34,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_35,35,signatory_name,FORM_SECTION,VERIFIED_READY,Recovered 2 aligned child lines (min_sim=1.00)
+ind_p_009.jpg,DET_ind_p_009_36,36,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_37,37,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_009.jpg,DET_ind_p_009_38,38,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_39,39,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_40,40,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_41,41,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_42,42,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_43,43,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_44,44,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_45,45,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_46,46,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_47,47,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_009.jpg,DET_ind_p_009_48,48,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_04,4,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_05,5,sex,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_07,7,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_08,8,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_09,9,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_10,10,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_11,11,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_12,12,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_13,13,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_15,15,document_number,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_16,16,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_17,17,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_18,18,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_20,20,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_21,21,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_25,25,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_26,26,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_27,27,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_28,28,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_29,29,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_30,30,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_31,31,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_32,32,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_33,33,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_34,34,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_35,35,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_36,36,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_38,38,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_39,39,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_010.jpg,DET_ind_p_010_40,40,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_011.jpg,DET_ind_p_011_01,1,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_011.jpg,DET_ind_p_011_02,2,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_011.jpg,DET_ind_p_011_03,3,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_011.jpg,DET_ind_p_011_04,4,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_011.jpg,DET_ind_p_011_05,5,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_011.jpg,DET_ind_p_011_06,6,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_011.jpg,DET_ind_p_011_07,7,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_011.jpg,DET_ind_p_011_11,11,housing_condition,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_011.jpg,DET_ind_p_011_15,15,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_011.jpg,DET_ind_p_011_16,16,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_011.jpg,DET_ind_p_011_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_011.jpg,DET_ind_p_011_18,18,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_011.jpg,DET_ind_p_011_19,19,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_012.jpg,DET_ind_p_012_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_012.jpg,DET_ind_p_012_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_012.jpg,DET_ind_p_012_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_012.jpg,DET_ind_p_012_04,4,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_012.jpg,DET_ind_p_012_05,5,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_012.jpg,DET_ind_p_012_06,6,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_012.jpg,DET_ind_p_012_07,7,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_012.jpg,DET_ind_p_012_11,11,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_012.jpg,DET_ind_p_012_13,13,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_012.jpg,DET_ind_p_012_14,14,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_012.jpg,DET_ind_p_012_15,15,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_012.jpg,DET_ind_p_012_16,16,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_012.jpg,DET_ind_p_012_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_012.jpg,DET_ind_p_012_19,19,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_012.jpg,DET_ind_p_012_20,20,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_012.jpg,DET_ind_p_012_21,21,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_013.jpg,DET_ind_p_013_01,1,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_013.jpg,DET_ind_p_013_02,2,address,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_013.jpg,DET_ind_p_013_03,3,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_013.jpg,DET_ind_p_013_04,4,source_of_income,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_013.jpg,DET_ind_p_013_05,5,purpose,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_013.jpg,DET_ind_p_013_06,6,purpose,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_013.jpg,DET_ind_p_013_07,7,date_issue,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_013.jpg,DET_ind_p_013_08,8,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_013.jpg,DET_ind_p_013_09,9,issuing_authority,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_013.jpg,DET_ind_p_013_13,13,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_013.jpg,DET_ind_p_013_14,14,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_013.jpg,DET_ind_p_013_15,15,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_013.jpg,DET_ind_p_013_16,16,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_013.jpg,DET_ind_p_013_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.93)"
+ind_p_013.jpg,DET_ind_p_013_18,18,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_013.jpg,DET_ind_p_013_23,23,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_02,2,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_03,3,address,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_05,5,date_issue,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_06,6,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_07,7,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_15,15,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_16,16,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_18,18,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_19,19,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_20,20,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_014.jpeg,DET_ind_p_014_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.81)"
+ind_p_014.jpeg,DET_ind_p_014_22,22,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_23,23,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_24,24,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_25,25,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_26,26,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_27,27,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_28,28,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_29,29,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_30,30,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_31,31,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_32,32,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_33,33,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_34,34,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_35,35,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_36,36,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_37,37,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_38,38,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_39,39,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_40,40,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_41,41,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_42,42,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_43,43,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_44,44,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_45,45,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_46,46,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_47,47,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_48,48,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_014.jpeg,DET_ind_p_014_49,49,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_50,50,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_51,51,remarks,HANDWRITTEN_ENTRY,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_014.jpeg,DET_ind_p_014_52,52,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_53,53,remarks,HANDWRITTEN_ENTRY,EXCLUDED_UNREADABLE,Clipped handwritten remark with overlapping lines above and below
+ind_p_014.jpeg,DET_ind_p_014_54,54,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_014.jpeg,DET_ind_p_014_55,55,date_issue,HANDWRITTEN_ENTRY,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.89)"
+ind_p_015.jpg,DET_ind_p_015_01,1,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_02,2,address,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_015.jpg,DET_ind_p_015_03,3,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_04,4,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_05,5,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_06,6,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_07,7,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_08,8,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_11,11,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_015.jpg,DET_ind_p_015_12,12,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_13,13,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_17,17,signatory_name,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (3 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_015.jpg,DET_ind_p_015_18,18,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_015.jpg,DET_ind_p_015_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_015.jpg,DET_ind_p_015_20,20,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (3 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_015.jpg,DET_ind_p_015_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_22,22,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_015.jpg,DET_ind_p_015_23,23,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_24,24,signatory_title,FORM_SECTION,VERIFIED_READY,Recovered 2 aligned child lines (min_sim=0.88)
+ind_p_015.jpg,DET_ind_p_015_25,25,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_26,26,signatory_title,FORM_SECTION,VERIFIED_READY,Recovered 3 aligned child lines (min_sim=0.99)
+ind_p_015.jpg,DET_ind_p_015_27,27,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_28,28,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_29,29,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_015.jpg,DET_ind_p_015_30,30,signatory_title,FORM_SECTION,VERIFIED_READY,Recovered 2 aligned child lines (min_sim=0.75)
+ind_p_015.jpg,DET_ind_p_015_31,31,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_32,32,signatory_title,FORM_SECTION,VERIFIED_READY,Recovered 3 aligned child lines (min_sim=0.88)
+ind_p_015.jpg,DET_ind_p_015_33,33,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_34,34,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_35,35,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_36,36,signatory_title,FORM_SECTION,VERIFIED_READY,Recovered 2 aligned child lines (min_sim=0.85)
+ind_p_015.jpg,DET_ind_p_015_37,37,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_015.jpg,DET_ind_p_015_38,38,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (3 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_015.jpg,DET_ind_p_015_39,39,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_016.jpg,DET_ind_p_016_02,2,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_016.jpg,DET_ind_p_016_03,3,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_016.jpg,DET_ind_p_016_04,4,diagnosis,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_016.jpg,DET_ind_p_016_05,5,diagnosis,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_016.jpg,DET_ind_p_016_06,6,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_016.jpg,DET_ind_p_016_07,7,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_016.jpg,DET_ind_p_016_08,8,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_016.jpg,DET_ind_p_016_09,9,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_016.jpg,DET_ind_p_016_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_016.jpg,DET_ind_p_016_16,16,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (3 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_016.jpg,DET_ind_p_016_17,17,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_017.jpeg,DET_ind_p_017_02,2,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_017.jpeg,DET_ind_p_017_03,3,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_017.jpeg,DET_ind_p_017_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_017.jpeg,DET_ind_p_017_05,5,address,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_017.jpeg,DET_ind_p_017_06,6,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_017.jpeg,DET_ind_p_017_07,7,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_017.jpeg,DET_ind_p_017_08,8,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_017.jpeg,DET_ind_p_017_11,11,license_no,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_017.jpeg,DET_ind_p_017_12,12,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_017.jpeg,DET_ind_p_017_13,13,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_017.jpeg,DET_ind_p_017_14,14,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_017.jpeg,DET_ind_p_017_18,18,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_017.jpeg,DET_ind_p_017_19,19,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_017.jpeg,DET_ind_p_017_20,20,remarks,HANDWRITTEN_ENTRY,EXCLUDED_UNREADABLE,Severely clipped/unreadable handwritten remark
+ind_p_018.jpeg,DET_ind_p_018_01,1,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_02,2,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_03,3,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_04,4,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_05,5,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_06,6,purpose,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.98)"
+ind_p_018.jpeg,DET_ind_p_018_11,11,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_12,12,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_13,13,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_14,14,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_15,15,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_16,16,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_17,17,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_18,18,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_19,19,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_20,20,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_21,21,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_22,22,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_23,23,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_24,24,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_25,25,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_26,26,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_27,27,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_28,28,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_29,29,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_30,30,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_31,31,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_32,32,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_33,33,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_34,34,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_35,35,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_36,36,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_37,37,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_38,38,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_39,39,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_40,40,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_018.jpeg,DET_ind_p_018_41,41,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_019.jpeg,DET_ind_p_019_01,1,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_019.jpeg,DET_ind_p_019_02,2,age,HANDWRITTEN_ENTRY,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_019.jpeg,DET_ind_p_019_03,3,address,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_019.jpeg,DET_ind_p_019_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_019.jpeg,DET_ind_p_019_05,5,source_of_income,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_019.jpeg,DET_ind_p_019_06,6,source_of_income,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_019.jpeg,DET_ind_p_019_07,7,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_019.jpeg,DET_ind_p_019_08,8,date_issue,HANDWRITTEN_ENTRY,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_019.jpeg,DET_ind_p_019_09,9,issuing_authority,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_019.jpeg,DET_ind_p_019_10,10,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_019.jpeg,DET_ind_p_019_14,14,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_019.jpeg,DET_ind_p_019_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.89)"
+ind_p_019.jpeg,DET_ind_p_019_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_019.jpeg,DET_ind_p_019_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.95)"
+ind_p_019.jpeg,DET_ind_p_019_18,18,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_019.jpeg,DET_ind_p_019_19,19,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_019.jpeg,DET_ind_p_019_20,20,date_issue,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_02,2,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_06,6,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_07,7,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_08,8,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_09,9,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_10,10,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_15,15,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_16,16,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_17,17,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_18,18,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_19,19,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_20,20,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_22,22,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_23,23,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_24,24,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_020.jpg,DET_ind_p_020_25,25,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_02,2,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_03,3,document_number,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_04,4,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_10,10,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_11,11,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_12,12,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_13,13,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_14,14,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_021.jpeg,DET_ind_p_021_18,18,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_021.jpeg,DET_ind_p_021_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.85)"
+ind_p_021.jpeg,DET_ind_p_021_20,20,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_22,22,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_021.jpeg,DET_ind_p_021_23,23,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_24,24,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_25,25,signatory_name,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_021.jpeg,DET_ind_p_021_26,26,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_27,27,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_28,28,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_29,29,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_30,30,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (3 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_021.jpeg,DET_ind_p_021_31,31,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.88)"
+ind_p_021.jpeg,DET_ind_p_021_32,32,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_021.jpeg,DET_ind_p_021_33,33,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.80)"
+ind_p_021.jpeg,DET_ind_p_021_34,34,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_022.jpeg,DET_ind_p_022_02,2,patient_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_022.jpeg,DET_ind_p_022_03,3,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_022.jpeg,DET_ind_p_022_04,4,address,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_022.jpeg,DET_ind_p_022_05,5,purpose,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_022.jpeg,DET_ind_p_022_06,6,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_022.jpeg,DET_ind_p_022_07,7,date_issue,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_022.jpeg,DET_ind_p_022_08,8,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_022.jpeg,DET_ind_p_022_09,9,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_022.jpeg,DET_ind_p_022_14,14,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_022.jpeg,DET_ind_p_022_15,15,signatory_title,FORM_SECTION,INVALID_CROP,Visually verified empty background/border crop with no text
+ind_p_022.jpeg,DET_ind_p_022_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_022.jpeg,DET_ind_p_022_17,17,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_022.jpeg,DET_ind_p_022_18,18,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_022.jpeg,DET_ind_p_022_20,20,patient_name,HANDWRITTEN_ENTRY,INVALID_CROP,Visually verified empty background/border crop with no text
+ind_p_022.jpeg,DET_ind_p_022_21,21,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_022.jpeg,DET_ind_p_022_22,22,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_022.jpeg,DET_ind_p_022_24,24,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_022.jpeg,DET_ind_p_022_25,25,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_01,1,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_02,2,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_03,3,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_05,5,source_of_income,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_023.jpeg,DET_ind_p_023_06,6,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_07,7,purpose,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.96)"
+ind_p_023.jpeg,DET_ind_p_023_08,8,date_issue,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_023.jpeg,DET_ind_p_023_09,9,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_10,10,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_14,14,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.91)"
+ind_p_023.jpeg,DET_ind_p_023_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_023.jpeg,DET_ind_p_023_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_17,17,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_18,18,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.93)"
+ind_p_023.jpeg,DET_ind_p_023_19,19,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_20,20,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_22,22,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_23,23,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_24,24,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.92)"
+ind_p_023.jpeg,DET_ind_p_023_25,25,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_26,26,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.88)"
+ind_p_023.jpeg,DET_ind_p_023_27,27,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_29,29,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_32,32,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_33,33,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_023.jpeg,DET_ind_p_023_34,34,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.96)"
+ind_p_023.jpeg,DET_ind_p_023_35,35,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_026.jpg,DET_ind_p_026_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_05,5,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_06,6,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_08,8,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_10,10,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_11,11,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_12,12,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_026.jpg,DET_ind_p_026_13,13,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_14,14,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_16,16,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_18,18,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_20,20,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_026.jpg,DET_ind_p_026_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_22,22,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_23,23,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_026.jpg,DET_ind_p_026_24,24,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_25,25,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_026.jpg,DET_ind_p_026_26,26,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_29,29,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_30,30,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_026.jpg,DET_ind_p_026_31,31,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_03,3,surname,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_025.jpg,DET_ind_p_025_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_05,5,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_06,6,issuing_authority,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_025.jpg,DET_ind_p_025_07,7,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_10,10,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_11,11,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_12,12,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_13,13,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_14,14,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_16,16,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_18,18,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_20,20,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_22,22,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_23,23,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_24,24,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_25,25,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_26,26,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_29,29,document_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.96)"
+ind_p_025.jpg,DET_ind_p_025_30,30,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_31,31,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_025.jpg,DET_ind_p_025_32,32,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_04,4,address,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_027.jpeg,DET_ind_p_027_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_06,6,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_07,7,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_08,8,purpose,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.96)"
+ind_p_027.jpeg,DET_ind_p_027_09,9,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_10,10,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_13,13,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_14,14,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_16,16,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_17,17,recipient,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_18,18,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_19,19,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_20,20,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_027.jpeg,DET_ind_p_027_21,21,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_05,5,purpose,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_028.jpeg,DET_ind_p_028_06,6,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_07,7,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_08,8,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_13,13,patient_name,HANDWRITTEN_ENTRY,INVALID_CROP,Visually verified empty background/border crop with no text
+ind_p_028.jpeg,DET_ind_p_028_14,14,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_15,15,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_18,18,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_19,19,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_20,20,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_21,21,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_028.jpeg,DET_ind_p_028_22,22,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_028.jpeg,DET_ind_p_028_23,23,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_028.jpeg,DET_ind_p_028_24,24,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_028.jpeg,DET_ind_p_028_25,25,signatory_name,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_028.jpeg,DET_ind_p_028_26,26,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_028.jpeg,DET_ind_p_028_27,27,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_028.jpeg,DET_ind_p_028_28,28,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_29,29,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_30,30,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_31,31,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_32,32,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_028.jpeg,DET_ind_p_028_33,33,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_34,34,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_35,35,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_36,36,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_37,37,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_38,38,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_028.jpeg,DET_ind_p_028_39,39,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_40,40,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_028.jpeg,DET_ind_p_028_41,41,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_029.jpg,DET_ind_p_029_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_029.jpg,DET_ind_p_029_02,2,middle_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_029.jpg,DET_ind_p_029_03,3,surname,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_029.jpg,DET_ind_p_029_04,4,age,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_029.jpg,DET_ind_p_029_05,5,address,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.96)"
+ind_p_029.jpg,DET_ind_p_029_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_029.jpg,DET_ind_p_029_07,7,purpose,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_029.jpg,DET_ind_p_029_08,8,middle_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_029.jpg,DET_ind_p_029_09,9,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_029.jpg,DET_ind_p_029_10,10,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_029.jpg,DET_ind_p_029_11,11,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_029.jpg,DET_ind_p_029_12,12,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_029.jpg,DET_ind_p_029_15,15,document_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.87)"
+ind_p_029.jpg,DET_ind_p_029_16,16,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.96)"
+ind_p_029.jpg,DET_ind_p_029_17,17,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_030.jpg,DET_ind_p_030_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_030.jpg,DET_ind_p_030_02,2,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_030.jpg,DET_ind_p_030_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_030.jpg,DET_ind_p_030_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_030.jpg,DET_ind_p_030_05,5,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_030.jpg,DET_ind_p_030_06,6,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_030.jpg,DET_ind_p_030_11,11,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_030.jpg,DET_ind_p_030_12,12,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_032.jpg,DET_ind_p_032_01,1,patient_name,HANDWRITTEN_ENTRY,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_032.jpg,DET_ind_p_032_02,2,age,HANDWRITTEN_ENTRY,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_032.jpg,DET_ind_p_032_03,3,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_032.jpg,DET_ind_p_032_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_032.jpg,DET_ind_p_032_05,5,date_issue,HANDWRITTEN_ENTRY,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_032.jpg,DET_ind_p_032_06,6,date_issue,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_032.jpg,DET_ind_p_032_07,7,purpose,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_032.jpg,DET_ind_p_032_10,10,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_032.jpg,DET_ind_p_032_13,13,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_032.jpg,DET_ind_p_032_14,14,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_032.jpg,DET_ind_p_032_15,15,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_06,6,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_07,7,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_08,8,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_09,9,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_10,10,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_11,11,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_12,12,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_18,18,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_033.jpg,DET_ind_p_033_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.93)"
+ind_p_033.jpg,DET_ind_p_033_20,20,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_034.jpg,DET_ind_p_034_01,1,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_034.jpg,DET_ind_p_034_02,2,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_034.jpg,DET_ind_p_034_03,3,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_034.jpg,DET_ind_p_034_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_034.jpg,DET_ind_p_034_05,5,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_034.jpg,DET_ind_p_034_06,6,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_034.jpg,DET_ind_p_034_07,7,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_034.jpg,DET_ind_p_034_08,8,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_034.jpg,DET_ind_p_034_09,9,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_034.jpg,DET_ind_p_034_10,10,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_034.jpg,DET_ind_p_034_13,13,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_034.jpg,DET_ind_p_034_14,14,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_034.jpg,DET_ind_p_034_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_034.jpg,DET_ind_p_034_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.93)"
+ind_p_034.jpg,DET_ind_p_034_18,18,document_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_035.jpg,DET_ind_p_035_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_04,4,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_07,7,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_08,8,source_of_income,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.97)"
+ind_p_035.jpg,DET_ind_p_035_09,9,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_10,10,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_11,11,date_issue,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.93)"
+ind_p_035.jpg,DET_ind_p_035_12,12,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_18,18,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_20,20,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_035.jpg,DET_ind_p_035_22,22,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_036.jpg,DET_ind_p_036_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_036.jpg,DET_ind_p_036_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_036.jpg,DET_ind_p_036_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_036.jpg,DET_ind_p_036_04,4,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_036.jpg,DET_ind_p_036_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_036.jpg,DET_ind_p_036_06,6,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_036.jpg,DET_ind_p_036_07,7,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_036.jpg,DET_ind_p_036_08,8,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_036.jpg,DET_ind_p_036_09,9,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_036.jpg,DET_ind_p_036_14,14,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_036.jpg,DET_ind_p_036_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_036.jpg,DET_ind_p_036_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_037.jpg,DET_ind_p_037_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_037.jpg,DET_ind_p_037_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_037.jpg,DET_ind_p_037_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_037.jpg,DET_ind_p_037_04,4,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_037.jpg,DET_ind_p_037_05,5,marital_status,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_037.jpg,DET_ind_p_037_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_037.jpg,DET_ind_p_037_07,7,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_037.jpg,DET_ind_p_037_08,8,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_037.jpg,DET_ind_p_037_09,9,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_037.jpg,DET_ind_p_037_11,11,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.95)"
+ind_p_037.jpg,DET_ind_p_037_12,12,license_no,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_037.jpg,DET_ind_p_037_13,13,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_037.jpg,DET_ind_p_037_16,16,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_038.jpg,DET_ind_p_038_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_038.jpg,DET_ind_p_038_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_038.jpg,DET_ind_p_038_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_038.jpg,DET_ind_p_038_04,4,sex,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_038.jpg,DET_ind_p_038_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_038.jpg,DET_ind_p_038_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_038.jpg,DET_ind_p_038_07,7,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_038.jpg,DET_ind_p_038_08,8,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_038.jpg,DET_ind_p_038_09,9,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_038.jpg,DET_ind_p_038_14,14,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_038.jpg,DET_ind_p_038_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_038.jpg,DET_ind_p_038_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_039.jpg,DET_ind_p_039_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_039.jpg,DET_ind_p_039_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_039.jpg,DET_ind_p_039_03,3,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_039.jpg,DET_ind_p_039_04,4,marital_status,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_039.jpg,DET_ind_p_039_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_039.jpg,DET_ind_p_039_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_039.jpg,DET_ind_p_039_07,7,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_039.jpg,DET_ind_p_039_08,8,purpose,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_039.jpg,DET_ind_p_039_09,9,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_039.jpg,DET_ind_p_039_10,10,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_039.jpg,DET_ind_p_039_11,11,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_039.jpg,DET_ind_p_039_16,16,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_039.jpg,DET_ind_p_039_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_039.jpg,DET_ind_p_039_18,18,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_040.jpg,DET_ind_p_040_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_040.jpg,DET_ind_p_040_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_040.jpg,DET_ind_p_040_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_040.jpg,DET_ind_p_040_04,4,marital_status,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_040.jpg,DET_ind_p_040_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_040.jpg,DET_ind_p_040_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_040.jpg,DET_ind_p_040_07,7,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_040.jpg,DET_ind_p_040_08,8,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_040.jpg,DET_ind_p_040_09,9,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_040.jpg,DET_ind_p_040_10,10,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_040.jpg,DET_ind_p_040_11,11,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_041.jpg,DET_ind_p_041_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_041.jpg,DET_ind_p_041_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_041.jpg,DET_ind_p_041_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_041.jpg,DET_ind_p_041_04,4,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_041.jpg,DET_ind_p_041_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_041.jpg,DET_ind_p_041_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_041.jpg,DET_ind_p_041_07,7,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_041.jpg,DET_ind_p_041_08,8,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_041.jpg,DET_ind_p_041_09,9,purpose,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_041.jpg,DET_ind_p_041_12,12,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_041.jpg,DET_ind_p_041_13,13,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_041.jpg,DET_ind_p_041_17,17,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_042.jpg,DET_ind_p_042_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_042.jpg,DET_ind_p_042_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_042.jpg,DET_ind_p_042_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_042.jpg,DET_ind_p_042_04,4,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_042.jpg,DET_ind_p_042_05,5,address,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_042.jpg,DET_ind_p_042_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_042.jpg,DET_ind_p_042_07,7,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_042.jpg,DET_ind_p_042_08,8,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_042.jpg,DET_ind_p_042_09,9,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_042.jpg,DET_ind_p_042_10,10,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_042.jpg,DET_ind_p_042_13,13,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_042.jpg,DET_ind_p_042_14,14,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_042.jpg,DET_ind_p_042_18,18,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_043.jpg,DET_ind_p_043_01,1,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_043.jpg,DET_ind_p_043_02,2,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_043.jpg,DET_ind_p_043_03,3,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_043.jpg,DET_ind_p_043_09,9,document_title,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_043.jpg,DET_ind_p_043_10,10,document_title,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_043.jpg,DET_ind_p_043_13,13,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_043.jpg,DET_ind_p_043_14,14,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_043.jpg,DET_ind_p_043_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_043.jpg,DET_ind_p_043_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_043.jpg,DET_ind_p_043_17,17,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_01,1,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_02,2,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_03,3,address,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_024.jpeg,DET_ind_p_024_04,4,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_05,5,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_06,6,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_10,10,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_11,11,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_13,13,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_14,14,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_15,15,signatory_title,FORM_SECTION,EXCLUDED_UNREADABLE,Heavy dark official seal stamp occluding middle of 'Punong Barangay'
+ind_p_024.jpeg,DET_ind_p_024_16,16,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_024.jpeg,DET_ind_p_024_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_18,18,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_20,20,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_22,22,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_23,23,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_24,24,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_25,25,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_26,26,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_27,27,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_024.jpeg,DET_ind_p_024_28,28,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_048.jpg,DET_ind_p_048_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_048.jpg,DET_ind_p_048_02,2,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_048.jpg,DET_ind_p_048_03,3,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_048.jpg,DET_ind_p_048_04,4,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_048.jpg,DET_ind_p_048_05,5,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_048.jpg,DET_ind_p_048_06,6,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_048.jpg,DET_ind_p_048_07,7,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_048.jpg,DET_ind_p_048_08,8,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_048.jpg,DET_ind_p_048_09,9,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_048.jpg,DET_ind_p_048_10,10,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_048.jpg,DET_ind_p_048_11,11,issuing_authority,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_048.jpg,DET_ind_p_048_14,14,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_048.jpg,DET_ind_p_048_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_048.jpg,DET_ind_p_048_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_048.jpg,DET_ind_p_048_17,17,address,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.87)"
+ind_p_049.jpg,DET_ind_p_049_01,1,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_049.jpg,DET_ind_p_049_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_049.jpg,DET_ind_p_049_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_049.jpg,DET_ind_p_049_04,4,age,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_049.jpg,DET_ind_p_049_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_049.jpg,DET_ind_p_049_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_049.jpg,DET_ind_p_049_07,7,purpose,FORM_SECTION,INVALID_CROP,Visually verified empty background/border crop with no text
+ind_p_049.jpg,DET_ind_p_049_08,8,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_049.jpg,DET_ind_p_049_09,9,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_049.jpg,DET_ind_p_049_10,10,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_049.jpg,DET_ind_p_049_12,12,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_049.jpg,DET_ind_p_049_13,13,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_049.jpg,DET_ind_p_049_14,14,document_number,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_049.jpg,DET_ind_p_049_16,16,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_049.jpg,DET_ind_p_049_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_049.jpg,DET_ind_p_049_20,20,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_06,6,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_07,7,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_08,8,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_09,9,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_10,10,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_11,11,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_12,12,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_13,13,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_14,14,issuing_authority,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_052.jpg,DET_ind_p_052_19,19,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_20,20,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_052.jpg,DET_ind_p_052_21,21,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_22,22,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_052.jpg,DET_ind_p_052_23,23,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_053.jpg,DET_ind_p_053_01,1,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_053.jpg,DET_ind_p_053_02,2,age,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_053.jpg,DET_ind_p_053_03,3,marital_status,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_053.jpg,DET_ind_p_053_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_053.jpg,DET_ind_p_053_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_053.jpg,DET_ind_p_053_06,6,source_of_income,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_053.jpg,DET_ind_p_053_07,7,date_issue,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_053.jpg,DET_ind_p_053_08,8,date_issue,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_053.jpg,DET_ind_p_053_09,9,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_053.jpg,DET_ind_p_053_12,12,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_053.jpg,DET_ind_p_053_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.92)"
+ind_p_053.jpg,DET_ind_p_053_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_053.jpg,DET_ind_p_053_17,17,patient_name,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_054.jpg,DET_ind_p_054_01,1,first_name,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_054.jpg,DET_ind_p_054_02,2,surname,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_054.jpg,DET_ind_p_054_03,3,address,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_054.jpg,DET_ind_p_054_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_054.jpg,DET_ind_p_054_05,5,source_of_income,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_054.jpg,DET_ind_p_054_06,6,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_054.jpg,DET_ind_p_054_14,14,document_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_054.jpg,DET_ind_p_054_15,15,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.88)"
+ind_p_054.jpg,DET_ind_p_054_16,16,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_054.jpg,DET_ind_p_054_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_054.jpg,DET_ind_p_054_18,18,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_057.jpg,DET_ind_p_057_01,1,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_057.jpg,DET_ind_p_057_02,2,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_057.jpg,DET_ind_p_057_03,3,marital_status,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_057.jpg,DET_ind_p_057_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_057.jpg,DET_ind_p_057_05,5,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_057.jpg,DET_ind_p_057_06,6,source_of_income,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_057.jpg,DET_ind_p_057_07,7,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_057.jpg,DET_ind_p_057_08,8,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_057.jpg,DET_ind_p_057_12,12,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_057.jpg,DET_ind_p_057_13,13,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_057.jpg,DET_ind_p_057_14,14,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_057.jpg,DET_ind_p_057_15,15,license_no,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_01,1,surname,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_05,5,date_of_birth,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_06,6,sex,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_07,7,place_of_birth,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_08,8,marital_status,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_09,9,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_10,10,purpose,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.98)"
+ind_p_059.jpg,DET_ind_p_059_11,11,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_12,12,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_16,16,document_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.92)"
+ind_p_059.jpg,DET_ind_p_059_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_20,20,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_21,21,signatory_name,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.96)"
+ind_p_059.jpg,DET_ind_p_059_22,22,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_059.jpg,DET_ind_p_059_23,23,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_059.jpg,DET_ind_p_059_24,24,signatory_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=0.93)"
+ind_p_060.jpg,DET_ind_p_060_01,1,surname,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_060.jpg,DET_ind_p_060_02,2,first_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_03,3,middle_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_04,4,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_05,5,date_of_birth,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_06,6,sex,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_07,7,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_08,8,marital_status,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_09,9,place_of_birth,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_10,10,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_11,11,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_12,12,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_17,17,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_18,18,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_19,19,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_20,20,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_060.jpg,DET_ind_p_060_21,21,document_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_003.jpg,DET_ind_p_003_01,1,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_003.jpg,DET_ind_p_003_02,2,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_003.jpg,DET_ind_p_003_03,3,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_003.jpg,DET_ind_p_003_04,4,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_003.jpg,DET_ind_p_003_05,5,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_003.jpg,DET_ind_p_003_06,6,document_number,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_003.jpg,DET_ind_p_003_07,7,document_number,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_003.jpg,DET_ind_p_003_12,12,document_title,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_003.jpg,DET_ind_p_003_13,13,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_003.jpg,DET_ind_p_003_14,14,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_003.jpg,DET_ind_p_003_17,17,date_issue,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_003.jpg,DET_ind_p_003_18,18,date_issue,FORM_SECTION,VERIFIED_READY,"Recovered single-line crop (OCR confirmed 1 line, sim=1.00)"
+ind_p_004.jpg,DET_ind_p_004_01,1,age,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_02,2,address,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_03,3,purpose,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_04,4,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_05,5,issuing_authority,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_07,7,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_08,8,address,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_09,9,address,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_10,10,document_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_11,11,signatory_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_12,12,signatory_title,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_15,15,patient_name,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_16,16,address,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_17,17,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_18,18,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_19,19,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_20,20,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_21,21,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_22,22,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_23,23,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_24,24,remarks,HANDWRITTEN_ENTRY,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset
+ind_p_004.jpg,DET_ind_p_004_25,25,date_issue,FORM_SECTION,VERIFIED_READY,Exported to clean PaddleOCR recognition dataset

@@ -1,0 +1,39 @@
+file_name,annotation_id,box_id,label_name,box_type,status,reason
+ind_p_007.jpeg,DET_ind_p_007_09,9,middle_name,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_044.jpg,DET_ind_p_044_11,11,date_issue,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_044.jpg,DET_ind_p_044_18,18,document_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (3 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_044.jpg,DET_ind_p_044_19,19,signatory_name,FORM_SECTION,EXCLUDED_UNREADABLE,Heavy ink signature + 'Punong Barangay' overlap on 'RIZZA R. PASCUAL'
+ind_p_050.jpg,DET_ind_p_050_12,12,issuing_authority,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_058.jpg,DET_ind_p_058_04,4,address,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_058.jpg,DET_ind_p_058_05,5,date_issue,FORM_SECTION,EXCLUDED_UNREADABLE,Severely faded/washed-out print ('11th day of August 2026')
+ind_p_058.jpg,DET_ind_p_058_11,11,signatory_name,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_008.jpeg,DET_ind_p_008_03,3,surname,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_013.jpg,DET_ind_p_013_16,16,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_014.jpeg,DET_ind_p_014_51,51,remarks,HANDWRITTEN_ENTRY,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_014.jpeg,DET_ind_p_014_53,53,remarks,HANDWRITTEN_ENTRY,EXCLUDED_UNREADABLE,Clipped handwritten remark with overlapping lines above and below
+ind_p_015.jpg,DET_ind_p_015_17,17,signatory_name,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (3 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_015.jpg,DET_ind_p_015_20,20,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (3 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_015.jpg,DET_ind_p_015_22,22,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_015.jpg,DET_ind_p_015_38,38,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (3 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_016.jpg,DET_ind_p_016_16,16,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (3 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_017.jpeg,DET_ind_p_017_05,5,address,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_017.jpeg,DET_ind_p_017_20,20,remarks,HANDWRITTEN_ENTRY,EXCLUDED_UNREADABLE,Severely clipped/unreadable handwritten remark
+ind_p_019.jpeg,DET_ind_p_019_02,2,age,HANDWRITTEN_ENTRY,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_019.jpeg,DET_ind_p_019_08,8,date_issue,HANDWRITTEN_ENTRY,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_021.jpeg,DET_ind_p_021_18,18,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_021.jpeg,DET_ind_p_021_22,22,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_021.jpeg,DET_ind_p_021_25,25,signatory_name,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_021.jpeg,DET_ind_p_021_30,30,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (3 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_021.jpeg,DET_ind_p_021_34,34,signatory_title,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_022.jpeg,DET_ind_p_022_15,15,signatory_title,FORM_SECTION,INVALID_CROP,Visually verified empty background/border crop with no text
+ind_p_022.jpeg,DET_ind_p_022_20,20,patient_name,HANDWRITTEN_ENTRY,INVALID_CROP,Visually verified empty background/border crop with no text
+ind_p_028.jpeg,DET_ind_p_028_05,5,purpose,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_028.jpeg,DET_ind_p_028_13,13,patient_name,HANDWRITTEN_ENTRY,INVALID_CROP,Visually verified empty background/border crop with no text
+ind_p_028.jpeg,DET_ind_p_028_25,25,signatory_name,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_032.jpg,DET_ind_p_032_01,1,patient_name,HANDWRITTEN_ENTRY,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_032.jpg,DET_ind_p_032_05,5,date_issue,HANDWRITTEN_ENTRY,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_042.jpg,DET_ind_p_042_05,5,address,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_024.jpeg,DET_ind_p_024_15,15,signatory_title,FORM_SECTION,EXCLUDED_UNREADABLE,Heavy dark official seal stamp occluding middle of 'Punong Barangay'
+ind_p_049.jpg,DET_ind_p_049_07,7,purpose,FORM_SECTION,INVALID_CROP,Visually verified empty background/border crop with no text
+ind_p_054.jpg,DET_ind_p_054_01,1,first_name,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment
+ind_p_054.jpg,DET_ind_p_054_02,2,surname,FORM_SECTION,REQUIRES_MANUAL_REVIEW,Visually multiline crop (2 lines detected) with single-line GT; requires explicit line-split alignment

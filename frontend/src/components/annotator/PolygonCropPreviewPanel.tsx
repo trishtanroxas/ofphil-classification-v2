@@ -2,12 +2,24 @@
 
 import React, { useEffect, useState } from 'react';
 
+export interface SplitLinePreview {
+  line_index: number;
+  text: string;
+  text_modality?: string;
+  box_type?: string;
+  crop_base64?: string;
+  crop_width?: number;
+  crop_height?: number;
+  transcription_aligned?: boolean;
+}
+
 export interface PolygonBoxLike {
   x: number;
   y: number;
   w: number;
   h: number;
   label: string;
+  box_type?: string;
   text: string;
   polygon_points?: [number, number][];
   rotation_angle?: number;
@@ -21,6 +33,9 @@ interface Props {
   allBoxes: PolygonBoxLike[];
   onUpdateBox: (patch: Partial<PolygonBoxLike>) => void;
   onFlagOverlaps?: (flaggedIndices: number[]) => void;
+  onAutoSplitLines?: () => void;
+  isSplittingLines?: boolean;
+  splitLinePreviews?: SplitLinePreview[];
 }
 
 export function PolygonCropPreviewPanel({
@@ -30,12 +45,49 @@ export function PolygonCropPreviewPanel({
   allBoxes,
   onUpdateBox,
   onFlagOverlaps,
+  onAutoSplitLines,
+  isSplittingLines = false,
+  splitLinePreviews = [],
 }: Props) {
   const [shapeMode, setShapeMode] = useState<'rect' | 'rotated' | 'polygon'>('rect');
   const [previewSrc, setPreviewSrc] = useState<string>('');
   const [cropDims, setCropDims] = useState<{ w: number; h: number } | null>(null);
   const [loading, setLoading] = useState(false);
   const [overlapCount, setOverlapCount] = useState<number | null>(null);
+  const [detectedLineCount, setDetectedLineCount] = useState<number>(0);
+  const [multilineWarning, setMultilineWarning] = useState<string>('');
+
+  const applyShapeMode = (m: 'rect' | 'rotated' | 'polygon') => {
+    setShapeMode(m);
+    if (!selectedBox) return;
+    if (m === 'rect') {
+      // Clear 4-pt polygon & rotation so only standard rectangle handles move/resize
+      if ((selectedBox.polygon_points && selectedBox.polygon_points.length > 0) || (selectedBox.rotation_angle ?? 0) !== 0) {
+        onUpdateBox({ polygon_points: undefined, rotation_angle: 0 });
+      }
+    } else if (m === 'rotated') {
+      // Clear 4-pt polygon so the circular rotation handle appears & works
+      if (selectedBox.polygon_points && selectedBox.polygon_points.length > 0) {
+        onUpdateBox({ polygon_points: undefined, rotation_angle: selectedBox.rotation_angle ?? 0 });
+      }
+    } else if (m === 'polygon') {
+      // Initialize 4-pt polygon corners if not already set
+      if (!selectedBox.polygon_points || selectedBox.polygon_points.length !== 4) {
+        const { x, y, w, h } = selectedBox;
+        const rad = ((selectedBox.rotation_angle ?? 0) * Math.PI) / 180;
+        const cx = x + w / 2;
+        const cy = y + h / 2;
+        const rot = (dx: number, dy: number): [number, number] => [
+          Math.round(cx + dx * Math.cos(rad) - dy * Math.sin(rad)),
+          Math.round(cy + dx * Math.sin(rad) + dy * Math.cos(rad)),
+        ];
+        onUpdateBox({
+          polygon_points: [rot(-w / 2, -h / 2), rot(w / 2, -h / 2), rot(w / 2, h / 2), rot(-w / 2, h / 2)],
+          rotation_angle: 0,
+        });
+      }
+    }
+  };
 
   // Keyboard shortcuts: R = Rotate, P = 4-Pt Polygon (disabled while typing in inputs)
   useEffect(() => {
@@ -43,12 +95,12 @@ export function PolygonCropPreviewPanel({
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toLowerCase();
-      if (k === 'r') setShapeMode('rotated');
-      else if (k === 'p') setShapeMode('polygon');
+      if (k === 'r') applyShapeMode('rotated');
+      else if (k === 'p') applyShapeMode('polygon');
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [selectedBox]);
 
   useEffect(() => {
     if (!selectedBox || !relativePath) {
@@ -81,6 +133,30 @@ export function PolygonCropPreviewPanel({
         if (!cancelled && data.crop_base64) {
           setPreviewSrc(data.crop_base64);
           setCropDims({ w: data.crop_width, h: data.crop_height });
+        }
+
+        // Automatic multiline text-line detection for recognition annotations
+        const bt = (selectedBox.box_type || 'FORM_SECTION').toUpperCase();
+        const isNonRec = ['SIGNATURE', 'SEAL', 'STAMP', 'STAMP_OR_SEAL', 'LOGO', 'THUMBMARK', 'CHECKMARK_OR_CHECKBOX'].includes(bt);
+        if (!isNonRec) {
+          const detRes = await fetch(`${apiBase}/annotator/detect_lines`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              relative_path: relativePath,
+              box: selectedBox,
+              use_paddle: true,
+              include_previews: false,
+            }),
+          });
+          if (detRes.ok && !cancelled) {
+            const detData = await detRes.json();
+            setDetectedLineCount(detData.line_count ?? 0);
+            setMultilineWarning(detData.is_multiline ? (detData.warning || 'Multiple text lines detected.') : '');
+          }
+        } else if (!cancelled) {
+          setDetectedLineCount(0);
+          setMultilineWarning('');
         }
       } catch {
         // Ignore transient preview errors while dragging
@@ -157,7 +233,7 @@ export function PolygonCropPreviewPanel({
             <button
               key={m}
               type="button"
-              onClick={() => setShapeMode(m)}
+              onClick={() => applyShapeMode(m)}
               className={`rounded px-2 py-0.5 text-[11px] font-medium ${
                 shapeMode === m ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
               }`}
@@ -257,6 +333,62 @@ export function PolygonCropPreviewPanel({
           GT: {selectedBox.text || '(empty transcription)'}
         </div>
       </div>
+
+      {/* Multiline Detection Warning & Auto Split Lines Action */}
+      {(multilineWarning || detectedLineCount > 1) && (
+        <div className="rounded border border-amber-500/60 bg-amber-950/50 p-2 text-[11px] text-amber-200 space-y-1.5">
+          <div className="flex items-start justify-between gap-2">
+            <span className="font-semibold text-amber-300">
+              ⚠ Multiline Crop ({detectedLineCount > 1 ? `${detectedLineCount} lines` : 'newline text'})
+            </span>
+          </div>
+          <p className="text-[10px] leading-snug text-amber-100/90">{multilineWarning}</p>
+        </div>
+      )}
+
+      {onAutoSplitLines && (
+        <button
+          type="button"
+          onClick={onAutoSplitLines}
+          disabled={isSplittingLines}
+          title="Detect actual text-line boundaries and split into single-line polygons (Alt+S)"
+          className="w-full rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 px-2.5 py-1.5 text-[11px] font-semibold text-white flex items-center justify-center gap-1.5"
+        >
+          <span>{isSplittingLines ? 'Splitting Lines…' : 'Auto Split Lines'}</span>
+          <kbd className="rounded bg-indigo-800/80 px-1 py-0.5 text-[9px] font-mono text-indigo-100">Alt+S</kbd>
+        </button>
+      )}
+
+      {splitLinePreviews.length > 0 && (
+        <div className="rounded border border-indigo-500/40 bg-slate-950/70 p-2 space-y-1.5">
+          <div className="text-[10px] font-semibold text-indigo-300">
+            Split Line Previews ({splitLinePreviews.length})
+          </div>
+          <div className="max-h-40 overflow-y-auto space-y-1.5">
+            {splitLinePreviews.map((lp) => (
+              <div key={lp.line_index} className="rounded border border-slate-800 bg-slate-900/80 p-1.5 space-y-1">
+                <div className="flex items-center justify-between text-[10px] text-slate-400">
+                  <span>Line #{lp.line_index + 1} ({lp.text_modality || 'printed'})</span>
+                  <span>
+                    {lp.crop_width && lp.crop_height ? `${lp.crop_width}×${lp.crop_height}` : ''}
+                    {lp.transcription_aligned ? ' · ✓ aligned' : ''}
+                  </span>
+                </div>
+                {lp.crop_base64 && (
+                  <img
+                    src={lp.crop_base64}
+                    alt={`Split line ${lp.line_index + 1}`}
+                    className="max-h-12 w-full object-contain rounded bg-white"
+                  />
+                )}
+                {lp.text && (
+                  <div className="truncate font-mono text-[10px] text-emerald-300">{lp.text}</div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

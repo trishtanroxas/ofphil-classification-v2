@@ -1,0 +1,3 @@
+file_name,annotation_id,box_id,old_x,old_y,old_w,old_h,new_x,new_y,new_w,new_h,reason
+ind_p_050.jpg,DET_ind_p_050_05,5,735,1433,987,69,735,1445,987,57,Trimmed top 18% to remove unrelated 'ALDWIN N. MONTEMAR' bleed above address
+ind_p_052.jpg,DET_ind_p_052_05,5,1293,1419,539,85,1293,1427,539,77,"Trimmed top 10% to remove top-edge line bleed above 'Barangay Batasan Hills,'"

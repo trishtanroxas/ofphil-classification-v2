@@ -2,8 +2,10 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { PolygonCropPreviewPanel } from '@/components/annotator/PolygonCropPreviewPanel';
+import { PolygonCropPreviewPanel, SplitLinePreview } from '@/components/annotator/PolygonCropPreviewPanel';
 import { AnnotatorV3SignaturePanel } from '@/components/annotator/AnnotatorV3SignaturePanel';
+import { FullDocumentReviewWorkspace } from '@/components/annotator/FullDocumentReviewWorkspace';
+import { CorrectionQueuePanel, QueueItem } from '@/components/annotator/CorrectionQueuePanel';
 
 interface BoxItem {
   x: number;
@@ -89,6 +91,23 @@ interface BatchSummary {
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api/v1';
 const MAX_HISTORY = 50;
 
+const NON_RECOGNITION_BOX_TYPES = new Set([
+  'SIGNATURE',
+  'SEAL',
+  'STAMP',
+  'STAMP_OR_SEAL',
+  'LOGO',
+  'THUMBMARK',
+  'CHECKMARK_OR_CHECKBOX',
+]);
+
+function hasMultilineTranscription(text: string | undefined, boxType?: string): boolean {
+  if (!text) return false;
+  const bt = (boxType || 'FORM_SECTION').toUpperCase();
+  if (NON_RECOGNITION_BOX_TYPES.has(bt)) return false;
+  return /(\\r\\n|\\n|\\r|\r\n|\n|\r)/.test(text);
+}
+
 const CLASS_COLORS = [
   '#22c55e', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4', '#ef4444', '#84cc16',
 ];
@@ -124,6 +143,44 @@ export default function DocumentAnnotatorPage() {
   const [metaTimestamp, setMetaTimestamp] = useState<string>('');
   const [metaDirty, setMetaDirty] = useState<boolean>(false);
   const [isSavingMeta, setIsSavingMeta] = useState<boolean>(false);
+  const [queueRefreshToken, setQueueRefreshToken] = useState<number>(0);
+  const [autoAdvanceQueue, setAutoAdvanceQueue] = useState<boolean>(true);
+  const queueItemsRef = useRef<QueueItem[]>([]);
+  const pendingQueueBoxRef = useRef<number | null>(null);
+
+  const handleSelectQueueItem = useCallback((item: QueueItem) => {
+    const match = images.find(
+      (im) =>
+        im.relative_path.toLowerCase() === item.relative_path.toLowerCase() ||
+        im.file_name.toLowerCase() === item.source_document.toLowerCase()
+    );
+    if (match) {
+      if (selectedImage?.file_name.toLowerCase() === match.file_name.toLowerCase()) {
+        setSelectedIndices([item.box_index]);
+      } else {
+        pendingQueueBoxRef.current = item.box_index;
+        setSelectedImage(match);
+      }
+    } else {
+      pendingQueueBoxRef.current = item.box_index;
+      setSelectedImage({
+        file_name: item.source_document,
+        relative_path: item.relative_path,
+        category: '',
+        mode: '',
+        is_annotated: true,
+        box_count: 1,
+      });
+    }
+  }, [images, selectedImage]);
+
+  useEffect(() => {
+    if (pendingQueueBoxRef.current !== null && boxes.length > pendingQueueBoxRef.current) {
+      const targetIdx = pendingQueueBoxRef.current;
+      pendingQueueBoxRef.current = null;
+      setSelectedIndices([targetIdx]);
+    }
+  }, [boxes]);
   const importMetaInputRef = useRef<HTMLInputElement | null>(null);
 
   const [activeLabel, setActiveLabel] = useState('patient_name');
@@ -136,11 +193,18 @@ export default function DocumentAnnotatorPage() {
   const [showBoxes, setShowBoxes] = useState(true);
   const [showLabels, setShowLabels] = useState(true);
   const [toolbarCollapsed, setToolbarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [exportCsv, setExportCsv] = useState(true);
   const [exportOcr, setExportOcr] = useState(true);
   const [exportImg, setExportImg] = useState(true);
   const [autoOcr, setAutoOcr] = useState(true);
   const [isOcrLoading, setIsOcrLoading] = useState(false);
+  const [isSplittingLines, setIsSplittingLines] = useState(false);
+  const [splitLinePreviews, setSplitLinePreviews] = useState<SplitLinePreview[]>([]);
+  const [reviewMode, setReviewMode] = useState(false);
+  const [reviewPanelWidth, setReviewPanelWidth] = useState(520);
+  const [docRevision, setDocRevision] = useState<string>('');
+  const [saveState, setSaveState] = useState<'saved' | 'saving' | 'unsaved' | 'conflict' | 'failed'>('saved');
   const [pendingNavAction, setPendingNavAction] = useState<(() => void) | null>(null);
 
   const [zoom, setZoom] = useState(1);
@@ -279,6 +343,8 @@ export default function DocumentAnnotatorPage() {
         .then((r) => r.json())
         .then((d) => {
           setBoxes(d.boxes || []);
+          setDocRevision(d.revision || '');
+          setSaveState('saved');
           setSelectedIndices([]);
           setHistory([]);
           setRedoStack([]);
@@ -512,8 +578,100 @@ export default function DocumentAnnotatorPage() {
     }, [redraw, selectedImage]);
 
     // Keyboard shortcuts
+    const handleAutoSplitLines = useCallback(async () => {
+      if (!selectedImage || primaryIdx === null || !boxes[primaryIdx]) {
+        toast.info('Select a bounding box first to Auto Split Lines (Alt+S).');
+        return;
+      }
+      const targetBox = boxes[primaryIdx];
+      setIsSplittingLines(true);
+      setStatusMsg('Detecting text lines & splitting annotation...');
+      const toastId = toast.loading('Running PaddleOCR text-line detection...');
+      try {
+        const res = await fetch(`${API_BASE}/annotator/auto_split_lines`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            relative_path: selectedImage.relative_path,
+            box: targetBox,
+            use_paddle: true,
+            include_previews: true,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || 'Auto Split Lines failed.');
+        }
+        const detectedLines = Array.isArray(data.lines) ? data.lines : [];
+        if (detectedLines.length <= 1) {
+          setSplitLinePreviews([]);
+          toast.info(
+            `Detected ${detectedLines.length} text line (${data.detector_used || 'detector'}). No split needed.`,
+            { id: toastId },
+          );
+          setStatusMsg('Single text line detected — no split required.');
+          return;
+        }
+
+        const newLineBoxes: BoxItem[] = detectedLines.map((ln: any) => ({
+          x: ln.x,
+          y: ln.y,
+          w: ln.w,
+          h: ln.h,
+          polygon_points: ln.polygon_points,
+          rotation_angle: ln.rotation_angle ?? targetBox.rotation_angle ?? 0,
+          label: ln.label || targetBox.label,
+          box_type: ln.box_type || targetBox.box_type,
+          text: ln.text ?? '',
+          notes: ln.notes ?? targetBox.notes ?? '',
+          image_width: ln.image_width ?? targetBox.image_width ?? imgDims.w,
+          image_height: ln.image_height ?? targetBox.image_height ?? imgDims.h,
+        }));
+
+        // Atomic history update so Undo (Ctrl+Z) / Redo (Ctrl+Y) reverts/re-applies the entire split
+        const nextBoxes = [
+          ...boxes.slice(0, primaryIdx),
+          ...newLineBoxes,
+          ...boxes.slice(primaryIdx + 1),
+        ];
+        pushHistory(nextBoxes);
+        const newIndices = newLineBoxes.map((_, offset) => primaryIdx + offset);
+        setSelectedIndices(newIndices);
+        setSplitLinePreviews(
+          detectedLines.map((ln: any, i: number) => ({
+            line_index: ln.line_index ?? i,
+            text: ln.text ?? '',
+            text_modality: ln.text_modality,
+            box_type: ln.box_type,
+            crop_base64: ln.crop_base64,
+            crop_width: ln.crop_width,
+            crop_height: ln.crop_height,
+            transcription_aligned: ln.transcription_aligned,
+          })),
+        );
+        const alignedNote = data.transcription_aligned
+          ? 'Verified transcriptions aligned automatically.'
+          : 'Please verify per-line transcriptions.';
+        toast.success(`Split into ${newLineBoxes.length} single-line annotations!`, {
+          id: toastId,
+          description: `${alignedNote} Press Ctrl+Z to undo.`,
+        });
+        setStatusMsg(`Auto Split Lines: ${newLineBoxes.length} line(s) created (Ctrl+Z to undo).`);
+      } catch (err: any) {
+        toast.error(err?.message || 'Auto Split Lines failed.', { id: toastId });
+        setStatusMsg('Auto Split Lines failed.');
+      } finally {
+        setIsSplittingLines(false);
+      }
+    }, [selectedImage, primaryIdx, boxes, imgDims.w, imgDims.h, pushHistory]);
+
     useEffect(() => {
       const onKeyDown = (e: KeyboardEvent) => {
+        if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          handleAutoSplitLines();
+          return;
+        }
         const tag = (e.target as HTMLElement)?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
@@ -612,7 +770,7 @@ export default function DocumentAnnotatorPage() {
           mainEl.removeEventListener('wheel', onWheelNative);
         }
       };
-    }, [boxes, selectedIndices, handleUndo, handleRedo, handleCopy, handlePaste, pushHistory]);
+    }, [boxes, selectedIndices, handleUndo, handleRedo, handleCopy, handlePaste, pushHistory, handleAutoSplitLines]);
 
     const hitTestHandle = (b: BoxItem, cx: number, cy: number): HandleDir | null => {
       const tol = 12 / zoom;
@@ -1127,6 +1285,18 @@ export default function DocumentAnnotatorPage() {
           return false;
         }
       }
+      if (exportOcr) {
+        const mlIndices = boxes
+          .map((b, i) => (hasMultilineTranscription(b.text, b.box_type) ? `#${i + 1} (${b.label})` : null))
+          .filter(Boolean);
+        if (mlIndices.length > 0) {
+          const msg = `Export blocked: multiline transcription in ${mlIndices.join(', ')}. Use Auto Split Lines (Alt+S) first.`;
+          toast.error(msg, { duration: 5500 });
+          setStatusMsg(msg);
+          return false;
+        }
+      }
+      setSaveState('saving');
       setStatusMsg('Saving annotations & exporting CSV...');
       const toastId = toast.loading(`Saving annotations for ${selectedImage.file_name}...`);
       try {
@@ -1140,15 +1310,19 @@ export default function DocumentAnnotatorPage() {
             export_csv: exportCsv,
             export_ocr: exportOcr,
             export_img: exportImg,
+            expected_revision: docRevision || undefined,
           }),
         });
         const data = await res.json();
         if (!res.ok) {
           const errMsg = data.detail || 'Unknown error occurred while saving.';
+          setSaveState(res.status === 409 ? 'conflict' : 'failed');
           setStatusMsg(`Save failed: ${errMsg}`);
           toast.error(`Save failed: ${errMsg}`, { id: toastId });
           return false;
         }
+        if (data.revision) setDocRevision(data.revision);
+        setSaveState('saved');
         if (data.status === 'warning') {
           setStatusMsg(data.message);
           toast.warning(data.message, { id: toastId, duration: 5000 });
@@ -1391,6 +1565,7 @@ export default function DocumentAnnotatorPage() {
     return (
       <div className="h-screen w-screen bg-[#0b1120] text-slate-200 flex overflow-hidden select-none text-xs">
         {/* Left Sidebar */}
+        {!sidebarCollapsed && (
         <aside className="w-[330px] bg-[#0f172a] border-r border-slate-800 flex flex-col h-full shrink-0">
           <div className="px-3 py-2.5 border-b border-slate-800 flex items-center justify-between bg-[#0b1120]">
             <div>
@@ -1808,6 +1983,19 @@ export default function DocumentAnnotatorPage() {
                     <span className="text-[9px] mt-0.5">OCR</span>
                   </button>
                 </div>
+                {hasMultilineTranscription(selectedBox.text, selectedBox.box_type) && (
+                  <div className="rounded border border-rose-500/60 bg-rose-950/50 px-2 py-1.5 text-[11px] text-rose-200 flex items-center justify-between gap-2">
+                    <span>⚠ Multiline transcription (newline / \n) blocked from single-line OCR export.</span>
+                    <button
+                      type="button"
+                      onClick={handleAutoSplitLines}
+                      disabled={isSplittingLines}
+                      className="shrink-0 rounded bg-rose-600 hover:bg-rose-500 px-2 py-0.5 text-[10px] font-semibold text-white"
+                    >
+                      Split (Alt+S)
+                    </button>
+                  </div>
+                )}
                 <PolygonCropPreviewPanel
                   apiBase={API_BASE}
                   relativePath={selectedImage?.relative_path || ''}
@@ -1822,13 +2010,29 @@ export default function DocumentAnnotatorPage() {
                     const fset = new Set(flaggedIdx);
                     setBoxes(boxes.map((b, i) => ({ ...b, overlap_flagged: fset.has(i) })));
                   }}
+                  onAutoSplitLines={handleAutoSplitLines}
+                  isSplittingLines={isSplittingLines}
+                  splitLinePreviews={splitLinePreviews}
+                />
+                <CorrectionQueuePanel
+                  apiBase={API_BASE}
+                  refreshToken={queueRefreshToken}
+                  activeFileName={selectedImage?.file_name || ''}
+                  activeBoxIndex={primaryIdx}
+                  autoAdvance={autoAdvanceQueue}
+                  onToggleAutoAdvance={setAutoAdvanceQueue}
+                  onSelectQueueItem={handleSelectQueueItem}
+                  onQueueLoaded={(items) => {
+                    queueItemsRef.current = items;
+                  }}
                 />
                 {selectedBox && (() => {
                   const lbl = `${selectedBox.label} ${selectedBox.box_type}`.toLowerCase();
-                  const elemType: 'signature' | 'stamp' | 'seal' | null =
+                  const elemType: 'signature' | 'stamp' | 'seal' | 'logo' | null =
                     /signature|sign\b/.test(lbl) ? 'signature'
                     : /stamp/.test(lbl) ? 'stamp'
                     : /seal/.test(lbl) ? 'seal'
+                    : /logo|emblem|crest/.test(lbl) ? 'logo'
                     : null;
                   if (!elemType) return null;
                   return (
@@ -1840,8 +2044,33 @@ export default function DocumentAnnotatorPage() {
                       boxIndex={primaryIdx}
                       selectedBox={selectedBox}
                       printedBoxes={boxes
-                        .filter((b, i) => i !== primaryIdx && !/signature|stamp|seal/i.test(`${b.label} ${b.box_type}`))
+                        .filter((b, i) => i !== primaryIdx && !/signature|stamp|seal|logo/i.test(`${b.label} ${b.box_type}`))
                         .map((b) => ({ x: b.x, y: b.y, w: b.w, h: b.h }))}
+                      onMaskSaved={() => {
+                        setQueueRefreshToken((t) => t + 1);
+                        if (autoAdvanceQueue && queueItemsRef.current.length > 0) {
+                          const list = queueItemsRef.current;
+                          const cur = list.findIndex(
+                            (it) =>
+                              it.source_document.toLowerCase() === (selectedImage?.file_name || '').toLowerCase() &&
+                              it.box_index === primaryIdx
+                          );
+                          const start = cur >= 0 ? (cur + 1) % list.length : 0;
+                          for (let s = 0; s < list.length; s++) {
+                            const cand = list[(start + s) % list.length];
+                            if (
+                              !cand.is_completed &&
+                              !(
+                                cand.source_document.toLowerCase() === (selectedImage?.file_name || '').toLowerCase() &&
+                                cand.box_index === primaryIdx
+                              )
+                            ) {
+                              handleSelectQueueItem(cand);
+                              break;
+                            }
+                          }
+                        }
+                      }}
                     />
                   );
                 })()}
@@ -1963,11 +2192,20 @@ export default function DocumentAnnotatorPage() {
             </div>
           </div>
         </aside>
+        )}
 
         {/* Main Workspace */}
         <div className="flex-1 flex flex-col h-full min-w-0">
           {/* Top Toolbar */}
           <header className="bg-[#0f172a] border-b border-slate-800 px-3 py-1.5 flex flex-wrap items-center gap-1.5 shrink-0">
+            <button
+              onClick={() => setSidebarCollapsed((v) => !v)}
+              className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-100 rounded font-bold text-sm leading-none"
+              title={sidebarCollapsed ? 'Expand Left Sidebar' : 'Collapse Left Sidebar'}
+              aria-label="Toggle Left Sidebar"
+            >
+              ☰
+            </button>
             <button onClick={() => setToolbarCollapsed((v) => !v)} className="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded" title="Collapse/Expand Toolbar">
               {toolbarCollapsed ? '▼' : '▲'}
             </button>
@@ -1991,6 +2229,24 @@ export default function DocumentAnnotatorPage() {
                 <button onClick={handleRedo} className="px-2 py-1 bg-slate-800 rounded">Redo</button>
                 <button onClick={handleCopy} className="px-2 py-1 bg-slate-800 rounded">Copy</button>
                 <button onClick={handlePaste} className="px-2 py-1 bg-slate-800 rounded">Paste</button>
+                <div className="h-4 w-px bg-slate-700 mx-1" />
+                <button
+                  onClick={handleAutoSplitLines}
+                  disabled={isSplittingLines || primaryIdx === null}
+                  title="Auto Split Lines (Alt+S)"
+                  className="px-2 py-1 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white rounded font-medium"
+                >
+                  {isSplittingLines ? 'Splitting...' : 'Auto Split Lines (Alt+S)'}
+                </button>
+                <button
+                  onClick={() => setReviewMode((v) => !v)}
+                  title="Open Full Document Annotation Review Workspace"
+                  className={`px-2.5 py-1 rounded font-semibold ${
+                    reviewMode ? 'bg-violet-600 text-white' : 'bg-violet-900/70 hover:bg-violet-700 text-violet-100'
+                  }`}
+                >
+                  {reviewMode ? 'Exit Review Mode' : 'Review All Annotations'}
+                </button>
               </>
             )}
             <div className="flex-1" />
@@ -2009,7 +2265,8 @@ export default function DocumentAnnotatorPage() {
             </button>
           </header>
 
-          {/* Central Canvas */}
+          {/* Central Canvas + Optional Full Document Review Split-View */}
+          <div className="flex-1 flex min-h-0 overflow-hidden">
           <main
             ref={mainRef}
             onMouseDown={(e) => {
@@ -2074,6 +2331,77 @@ export default function DocumentAnnotatorPage() {
               <div className="m-auto text-slate-500">Select a document image from the left sidebar.</div>
             )}
           </main>
+          {reviewMode && selectedImage && (
+            <>
+              <div
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  const startX = e.clientX;
+                  const startW = reviewPanelWidth;
+                  const onMove = (ev: MouseEvent) => {
+                    setReviewPanelWidth(Math.min(820, Math.max(360, startW - (ev.clientX - startX))));
+                  };
+                  const onUp = () => {
+                    window.removeEventListener('mousemove', onMove);
+                    window.removeEventListener('mouseup', onUp);
+                  };
+                  window.addEventListener('mousemove', onMove);
+                  window.addEventListener('mouseup', onUp);
+                }}
+                title="Drag to resize Review Workspace"
+                className="w-1.5 cursor-col-resize bg-slate-800 hover:bg-sky-500 shrink-0"
+              />
+              <div style={{ width: reviewPanelWidth }} className="shrink-0 h-full overflow-hidden">
+                <FullDocumentReviewWorkspace
+                  apiBase={API_BASE}
+                  fileName={selectedImage.file_name}
+                  relativePath={selectedImage.relative_path}
+                  category={selectedImage.category}
+                  boxes={boxes}
+                  labels={labels}
+                  boxTypes={boxTypes}
+                  selectedIndex={primaryIdx}
+                  saveState={isDirty && saveState === 'saved' ? 'unsaved' : saveState}
+                  onSelectIndex={(idx) => setSelectedIndices([idx])}
+                  onUpdateBoxAt={(idx, patch) => {
+                    setIsDirty(true);
+                    setSaveState('unsaved');
+                    setBoxes((prev) => prev.map((b, i) => (i === idx ? { ...b, ...patch } : b)));
+                  }}
+                  onDeleteBoxAt={(idx) => {
+                    pushHistory(boxes.filter((_, i) => i !== idx));
+                    setSelectedIndices([]);
+                    setSaveState('unsaved');
+                  }}
+                  onBulkUpdateBoxes={(indices, updater) => {
+                    const iset = new Set(indices);
+                    pushHistory(boxes.map((b, i) => (iset.has(i) ? updater(b) : b)));
+                    setSaveState('unsaved');
+                  }}
+                  onAutoSplitAt={(idx) => {
+                    setSelectedIndices([idx]);
+                    setTimeout(() => handleAutoSplitLines(), 30);
+                  }}
+                  onSaveAll={handleSave}
+                  onPrevDoc={goPrev}
+                  onNextDoc={goNext}
+                  onReloadDoc={() => {
+                    if (!selectedImage) return;
+                    fetch(`${API_BASE}/annotator/boxes?file_name=${encodeURIComponent(selectedImage.file_name)}`)
+                      .then((r) => r.json())
+                      .then((d) => {
+                        setBoxes(d.boxes || []);
+                        setDocRevision(d.revision || '');
+                        setIsDirty(false);
+                        setSaveState('saved');
+                      });
+                  }}
+                  onClose={() => setReviewMode(false)}
+                />
+              </div>
+            </>
+          )}
+          </div>
 
           {/* Bottom Status Bar */}
           <footer className="bg-[#0f172a] border-t border-slate-800 px-3 py-1 flex items-center justify-between text-[11px] text-slate-400 shrink-0">

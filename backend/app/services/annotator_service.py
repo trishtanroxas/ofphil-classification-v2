@@ -190,6 +190,58 @@ def _infer_box_type(raw_type: str, label_name: str, trans_text: str) -> str:
     return "FORM_SECTION"
 
 
+from contextlib import contextmanager
+
+
+@contextmanager
+def _csv_file_lock(target_csv: Path, timeout_sec: float = 10.0):
+    """Cross-process file lock (msvcrt on Windows, fcntl on POSIX) around CSV read-modify-write."""
+    import os
+    lock_path = target_csv.parent / f".{target_csv.name}.lock"
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    f = open(lock_path, "a+b")
+    acquired = False
+    deadline = time.time() + timeout_sec
+    try:
+        while True:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    f.seek(0)
+                    msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                acquired = True
+                break
+            except OSError:
+                if time.time() >= deadline:
+                    raise HTTPException(status_code=503, detail=f"CSV lock timeout for {target_csv.name}; retry shortly.")
+                time.sleep(0.05)
+        yield
+    finally:
+        if acquired:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    f.seek(0)
+                    msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
+        f.close()
+
+
+def _atomic_write_csv(df: pd.DataFrame, target_csv: Path) -> None:
+    """Write DataFrame atomically via temp file + os.replace to prevent concurrent truncation."""
+    import os
+    tmp_path = target_csv.parent / f".{target_csv.name}.tmp.{os.getpid()}.{int(time.time() * 1000)}"
+    df.to_csv(tmp_path, index=False)
+    os.replace(tmp_path, target_csv)
+
+
 def _create_backup(csv_path: Path) -> Optional[Path]:
     """Create a timestamped backup of an existing CSV before modifying it."""
     if not csv_path.exists() or csv_path.stat().st_size == 0:
@@ -332,6 +384,23 @@ def list_images(category: Optional[str] = None) -> Dict[str, Any]:
     }
 
 
+def _compute_doc_revision(target_csv: Path, target_ocr_csv: Path, file_name: str) -> str:
+    """Compute a deterministic SHA-256 revision token for a document's current DET + OCR rows."""
+    import hashlib
+    h = hashlib.sha256()
+    for path in (target_csv, target_ocr_csv):
+        if path.exists() and path.stat().st_size > 0:
+            try:
+                df = pd.read_csv(path).fillna("")
+                col = "file_name" if "file_name" in df.columns else ("image_name" if "image_name" in df.columns else None)
+                if col:
+                    sub = df[df[col].astype(str) == file_name]
+                    h.update(sub.to_csv(index=False).encode("utf-8", errors="ignore"))
+            except Exception:
+                pass
+    return h.hexdigest()[:16]
+
+
 def get_boxes(file_name: str, csv_path: Optional[Path] = None, ocr_csv_path: Optional[Path] = None) -> Dict[str, Any]:
     target_csv = csv_path or DEFAULT_CSV
     target_ocr_csv = ocr_csv_path or DEFAULT_OCR_CSV
@@ -403,7 +472,26 @@ def get_boxes(file_name: str, csv_path: Optional[Path] = None, ocr_csv_path: Opt
         btype = str(b.get("box_type", "FORM_SECTION") or "FORM_SECTION")
         txt = str(b.get("transcription_text", b.get("ocr_text", "")) or "")
         notes = str(b.get("transcription_quality_notes", "") or "")
-        boxes.append({
+        raw_poly = b.get("polygon_points", "")
+        poly_pts: Optional[List[List[float]]] = None
+        if isinstance(raw_poly, list) and len(raw_poly) == 4:
+            poly_pts = raw_poly
+        elif isinstance(raw_poly, str) and raw_poly.strip().startswith("["):
+            try:
+                parsed = json.loads(raw_poly)
+                if isinstance(parsed, list) and len(parsed) == 4:
+                    poly_pts = parsed
+            except Exception:
+                poly_pts = None
+        try:
+            rot_angle = float(b.get("rotation_angle", 0.0) or 0.0)
+        except Exception:
+            rot_angle = 0.0
+        geom_type = str(b.get("geometry_type", "") or "").strip().lower()
+        if not geom_type:
+            geom_type = "polygon" if poly_pts else ("rotated" if abs(rot_angle) > 1e-3 else "rect")
+
+        box_out: Dict[str, Any] = {
             "x": x,
             "y": y,
             "w": w,
@@ -416,9 +504,15 @@ def get_boxes(file_name: str, csv_path: Optional[Path] = None, ocr_csv_path: Opt
             "box_id": b.get("box_id", ""),
             "image_width": int(float(b.get("image_width", 0) or 0)),
             "image_height": int(float(b.get("image_height", 0) or 0)),
-        })
+            "geometry_type": geom_type,
+            "rotation_angle": rot_angle,
+        }
+        if poly_pts:
+            box_out["polygon_points"] = poly_pts
+        boxes.append(box_out)
 
-    return {"file_name": file_name, "boxes": boxes}
+    rev = _compute_doc_revision(target_csv, target_ocr_csv, file_name)
+    return {"file_name": file_name, "boxes": boxes, "revision": rev}
 
 
 def _render_visualization(img_path: Path, rel_path: str, file_name: str, boxes: List[Dict[str, Any]], vis_dir: Path) -> Optional[Path]:
@@ -479,10 +573,24 @@ def save_boxes(
     csv_path: Optional[Path] = None,
     ocr_csv_path: Optional[Path] = None,
     vis_dir: Optional[Path] = None,
+    expected_revision: Optional[str] = None,
 ) -> Dict[str, Any]:
     target_csv = csv_path or DEFAULT_CSV
     target_ocr_csv = ocr_csv_path or DEFAULT_OCR_CSV
     target_vis_dir = vis_dir or DEFAULT_VIS_DIR
+
+    # Optimistic concurrency guard: reject stale frontend saves
+    if expected_revision:
+        current_rev = _compute_doc_revision(target_csv, target_ocr_csv, file_name)
+        if current_rev != expected_revision:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    f"Stale revision conflict for '{file_name}' "
+                    f"(expected={expected_revision}, current={current_rev}). "
+                    "Reload the document to avoid overwriting newer backend corrections."
+                ),
+            )
 
     doc_category = _infer_doc_category(rel_path)
     stem = Path(file_name).stem
@@ -498,65 +606,105 @@ def save_boxes(
 
     warnings: List[str] = []
 
+    # 0. TRANSCRIPTION VALIDATION GUARD (prevent multiline transcriptions in single-line CTC OCR export)
+    if export_ocr and boxes:
+        from app.services.multiline_line_split import validate_single_line_transcription
+
+        invalid_entries: List[str] = []
+        for idx, b in enumerate(boxes, start=1):
+            lbl = str(b.get("label", b.get("label_name", "unlabeled")) or "unlabeled")
+            trans_raw = str(b.get("text", b.get("transcription_text", "")) or "")
+            raw_type = str(b.get("box_type", "") or "")
+            b_type = _infer_box_type(raw_type, lbl, trans_raw)
+            v = validate_single_line_transcription(trans_raw, b_type)
+            if not v["is_valid"]:
+                invalid_entries.append(f"#{idx} ({lbl}): {v['reason']}")
+        if invalid_entries:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "Export blocked: multiline transcription detected in single-line recognition annotation(s). "
+                    "Use Auto Split Lines (Alt+S) before exporting. Issues: " + " | ".join(invalid_entries)
+                ),
+            )
+
     # 1. SAVE DETECTION CSV
     if export_csv:
         target_csv.parent.mkdir(parents=True, exist_ok=True)
-        _create_backup(target_csv)
-        if target_csv.exists() and target_csv.stat().st_size > 0:
+        with _csv_file_lock(target_csv):
+            _create_backup(target_csv)
+            if target_csv.exists() and target_csv.stat().st_size > 0:
+                try:
+                    df = pd.read_csv(target_csv)
+                    if "file_name" in df.columns:
+                        df = df[df["file_name"].astype(str) != file_name]
+                    elif "image_name" in df.columns:
+                        df = df[df["image_name"].astype(str) != file_name]
+                except Exception as exc:
+                    raise HTTPException(status_code=500, detail=f"Failed to read existing detection CSV: {exc}")
+            else:
+                df = pd.DataFrame()
+
+            if boxes:
+                formatted_records = []
+                for idx, b in enumerate(boxes, start=1):
+                    lbl = str(b.get("label", b.get("label_name", "unlabeled")) or "unlabeled")
+                    trans = str(b.get("text", b.get("transcription_text", "")) or "")
+                    raw_type = str(b.get("box_type", "") or "")
+                    b_type = _infer_box_type(raw_type, lbl, trans)
+                    bw_val = int(b.get("image_width") or img_w or 0)
+                    bh_val = int(b.get("image_height") or img_h or 0)
+                    raw_poly = b.get("polygon_points")
+                    poly_json = ""
+                    if isinstance(raw_poly, list) and len(raw_poly) == 4:
+                        poly_json = json.dumps(raw_poly)
+                    elif isinstance(raw_poly, str) and raw_poly.strip().startswith("["):
+                        poly_json = raw_poly.strip()
+                    try:
+                        rot_angle = float(b.get("rotation_angle", 0.0) or 0.0)
+                    except Exception:
+                        rot_angle = 0.0
+                    geom_type = str(b.get("geometry_type", "") or "").strip().lower()
+                    if not geom_type:
+                        geom_type = "polygon" if poly_json else ("rotated" if abs(rot_angle) > 1e-3 else "rect")
+
+                    formatted_records.append({
+                        "annotation_id": f"DET_{stem}_{idx:02d}",
+                        "file_name": file_name,
+                        "relative_path": rel_path,
+                        "document_category": doc_category,
+                        "box_id": idx,
+                        "bbox_x": int(b.get("x", b.get("bbox_x", 0))),
+                        "bbox_y": int(b.get("y", b.get("bbox_y", 0))),
+                        "bbox_width": int(b.get("w", b.get("bbox_width", 0))),
+                        "bbox_height": int(b.get("h", b.get("bbox_height", 0))),
+                        "box_type": b_type,
+                        "confidence_score": "",
+                        "annotation_status": "VERIFIED",
+                        "label_name": lbl,
+                        "image_name": file_name,
+                        "image_width": bw_val,
+                        "image_height": bh_val,
+                        "geometry_type": geom_type,
+                        "rotation_angle": rot_angle,
+                        "polygon_points": poly_json,
+                    })
+                df = pd.concat([df, pd.DataFrame(formatted_records)], ignore_index=True)
+
             try:
-                df = pd.read_csv(target_csv)
-                if "file_name" in df.columns:
-                    df = df[df["file_name"].astype(str) != file_name]
-                elif "image_name" in df.columns:
-                    df = df[df["image_name"].astype(str) != file_name]
+                _atomic_write_csv(df, target_csv)
+            except PermissionError:
+                fallback_csv = target_csv.parent / f"{target_csv.stem}_saved_{int(time.time())}.csv"
+                df.to_csv(fallback_csv, index=False)
+                return {
+                    "status": "warning",
+                    "message": f"Detection CSV is locked by Excel! Saved to backup: {fallback_csv.name}. Please close Excel.",
+                    "saved_path": str(fallback_csv),
+                    "saved_boxes": len(boxes),
+                    "visualization_saved": False,
+                }
             except Exception as exc:
-                raise HTTPException(status_code=500, detail=f"Failed to read existing detection CSV: {exc}")
-        else:
-            df = pd.DataFrame()
-
-        if boxes:
-            formatted_records = []
-            for idx, b in enumerate(boxes, start=1):
-                lbl = str(b.get("label", b.get("label_name", "unlabeled")) or "unlabeled")
-                trans = str(b.get("text", b.get("transcription_text", "")) or "")
-                raw_type = str(b.get("box_type", "") or "")
-                b_type = _infer_box_type(raw_type, lbl, trans)
-                bw_val = int(b.get("image_width") or img_w or 0)
-                bh_val = int(b.get("image_height") or img_h or 0)
-                formatted_records.append({
-                    "annotation_id": f"DET_{stem}_{idx:02d}",
-                    "file_name": file_name,
-                    "relative_path": rel_path,
-                    "document_category": doc_category,
-                    "box_id": idx,
-                    "bbox_x": int(b.get("x", b.get("bbox_x", 0))),
-                    "bbox_y": int(b.get("y", b.get("bbox_y", 0))),
-                    "bbox_width": int(b.get("w", b.get("bbox_width", 0))),
-                    "bbox_height": int(b.get("h", b.get("bbox_height", 0))),
-                    "box_type": b_type,
-                    "confidence_score": "",
-                    "annotation_status": "VERIFIED",
-                    "label_name": lbl,
-                    "image_name": file_name,
-                    "image_width": bw_val,
-                    "image_height": bh_val,
-                })
-            df = pd.concat([df, pd.DataFrame(formatted_records)], ignore_index=True)
-
-        try:
-            df.to_csv(target_csv, index=False)
-        except PermissionError:
-            fallback_csv = target_csv.parent / f"{target_csv.stem}_saved_{int(time.time())}.csv"
-            df.to_csv(fallback_csv, index=False)
-            return {
-                "status": "warning",
-                "message": f"Detection CSV is locked by Excel! Saved to backup: {fallback_csv.name}. Please close Excel.",
-                "saved_path": str(fallback_csv),
-                "saved_boxes": len(boxes),
-                "visualization_saved": False,
-            }
-        except Exception as exc:
-            raise HTTPException(status_code=500, detail=f"Detection CSV Save Error: {exc}")
+                raise HTTPException(status_code=500, detail=f"Detection CSV Save Error: {exc}")
 
     # 2. SAVE OCR TRANSCRIPTION CSV
     if export_ocr:
@@ -607,7 +755,7 @@ def save_boxes(
             ocr_df = pd.concat([ocr_df, pd.DataFrame(ocr_records)], ignore_index=True)
 
         try:
-            ocr_df.to_csv(target_ocr_csv, index=False)
+            _atomic_write_csv(ocr_df, target_ocr_csv)
         except PermissionError:
             fallback_ocr = target_ocr_csv.parent / f"{target_ocr_csv.stem}_saved_{int(time.time())}.csv"
             ocr_df.to_csv(fallback_ocr, index=False)
@@ -633,10 +781,12 @@ def save_boxes(
         except Exception as exc:
             warnings.append(f"Visualization render failed: {exc}")
 
+    new_rev = _compute_doc_revision(target_csv, target_ocr_csv, file_name)
     return {
         "status": "ok",
         "saved_boxes": len(boxes),
         "saved_count": len(boxes),
+        "revision": new_rev,
         "visualization_saved": vis_saved,
         "visualization_path": vis_path_str,
         "warnings": warnings,
@@ -696,38 +846,37 @@ def get_ocr_reader():
     global _OCR_READER, _OCR_BACKEND
     if _OCR_READER is None:
         try:
-            import easyocr  # type: ignore[import-not-found]
-            _OCR_READER = easyocr.Reader(["en"], gpu=False, verbose=False)
-            _OCR_BACKEND = "easyocr"
-        except Exception as easy_exc:
+            from paddleocr import PaddleOCR  # type: ignore[import-not-found]
+            _OCR_READER = PaddleOCR(lang="en")
+            _OCR_BACKEND = "paddleocr"
+        except Exception as paddle_exc:
             try:
                 from rapidocr_onnxruntime import RapidOCR
                 _OCR_READER = RapidOCR()
                 _OCR_BACKEND = "rapidocr"
             except Exception as rapid_exc:
-                logger.warning(f"OCR reader init failed (easyocr: {easy_exc}; rapidocr: {rapid_exc})")
-                return None
+                try:
+                    import easyocr  # type: ignore[import-not-found]
+                    _OCR_READER = easyocr.Reader(["en"], gpu=False, verbose=False)
+                    _OCR_BACKEND = "easyocr"
+                except Exception as easy_exc:
+                    logger.warning(f"OCR reader init failed (paddleocr: {paddle_exc}; rapidocr: {rapid_exc}; easyocr: {easy_exc})")
+                    return None
     return _OCR_READER
 
 
 def _run_easyocr_on_crop(reader, img_crop) -> Tuple[str, float, int]:
-    """Run EasyOCR on a single orientation crop and return (text, avg_conf, line_count)."""
+    """Run EasyOCR on a single orientation crop and return (text, avg_conf, line_count) in spatial reading order."""
+    from app.services.ocr_reading_order import sort_ocr_detections_reading_order
+
     ch, cw = img_crop.shape[:2]
     work = img_crop
     if ch < 32:
         scale = 32.0 / max(1, ch)
         work = cv2.resize(work, (max(1, int(cw * scale)), 32), interpolation=cv2.INTER_CUBIC)
     results = reader.readtext(work)
-    texts = []
-    confs = []
-    for item in results:
-        t = str(item[1]).strip()
-        if t:
-            texts.append(t)
-            confs.append(float(item[2]))
-    combined = " ".join(texts)
-    avg_conf = float(sum(confs) / len(confs)) if confs else 0.0
-    return combined, avg_conf, len(texts)
+    combined, avg_conf, line_count, _ = sort_ocr_detections_reading_order(results)
+    return combined, avg_conf, line_count
 
 
 def ocr_extract_box(rel_path: str, x: float, y: float, w: float, h: float) -> Dict[str, Any]:

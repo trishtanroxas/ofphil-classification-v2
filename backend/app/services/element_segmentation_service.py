@@ -17,6 +17,8 @@ from typing import Any, Dict, List, Optional, Tuple
 import cv2
 import numpy as np
 
+from app.services import dry_seal_segmentation_service as dry_seal_svc
+from app.services import logo_segmentation_service as logo_svc
 from app.services import signature_segmentation_service as sig_svc
 
 ROOT = sig_svc.ROOT
@@ -24,6 +26,8 @@ ELEMENT_DIRS = {
     "signature": ROOT / "data/interim/document_processing/element_masks/signature",
     "stamp": ROOT / "data/interim/document_processing/element_masks/stamp",
     "seal": ROOT / "data/interim/document_processing/element_masks/seal",
+    "dry_seal": ROOT / "data/interim/document_processing/element_masks/dry_seal",
+    "logo": ROOT / "data/interim/document_processing/element_masks/logo",
 }
 for d in ELEMENT_DIRS.values():
     d.mkdir(parents=True, exist_ok=True)
@@ -234,6 +238,8 @@ def segment_element(
     crop_bgr: np.ndarray,
     auto_clean: bool = True,
     printed_boxes_rel: Optional[List[Tuple[int, int, int, int]]] = None,
+    seal_type: Optional[str] = None,
+    capture_condition: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     et = element_type.lower().strip()
     if et == "signature":
@@ -243,9 +249,267 @@ def segment_element(
         return res
     if et == "stamp":
         return segment_stamp_opencv(crop_bgr, auto_clean=auto_clean)
-    if et == "seal":
-        return segment_seal_opencv(crop_bgr, auto_clean=auto_clean)
+    if et in ("seal", "dry_seal"):
+        return dry_seal_svc.segment_dry_or_typed_seal(
+            crop_bgr,
+            seal_type=seal_type,
+            auto_clean=auto_clean,
+            capture_condition=capture_condition,
+        )
+    if et == "logo":
+        return logo_svc.segment_logo_opencv(
+            crop_bgr,
+            auto_clean=auto_clean,
+            printed_boxes_rel=printed_boxes_rel,
+            capture_condition=capture_condition,
+        )
     raise ValueError(f"Unsupported element_type: {element_type}")
+
+
+def recompute_element_from_mask(
+    element_type: str,
+    crop_bgr: np.ndarray,
+    mask_png_b64: str,
+    printed_boxes_rel: Optional[List[Tuple[int, int, int, int]]] = None,
+    seal_type: Optional[str] = None,
+    capture_condition: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """
+    Unified element-aware mask recomputation after Brush, Eraser, Undo, Redo, or Reset.
+    Recalculates only the appropriate element-specific previews, features, and quality status.
+    """
+    et = element_type.lower().strip()
+    if et == "signature":
+        res = sig_svc.recompute_from_edited_mask(crop_bgr, mask_png_b64, printed_boxes_rel=printed_boxes_rel)
+        res.pop("mask_array", None)
+        res["element_type"] = "signature"
+        return res
+
+    raw_b64 = mask_png_b64.split(",")[-1]
+    mask_u8 = cv2.imdecode(np.frombuffer(base64.b64decode(raw_b64), dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
+    if mask_u8 is None:
+        raise ValueError("Invalid mask PNG.")
+    h, w = crop_bgr.shape[:2]
+    if mask_u8.shape[:2] != (h, w):
+        mask_u8 = cv2.resize(mask_u8, (w, h), interpolation=cv2.INTER_NEAREST)
+    mask_bin = (mask_u8 > 127).astype(np.uint8) * 255
+    cov = float(np.count_nonzero(mask_bin)) / float(max(1, h * w))
+
+    if et == "stamp":
+        gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
+        edges = cv2.Canny(gray, 50, 150)
+        overlay = crop_bgr.copy()
+        overlay[mask_bin > 0] = (0.4 * overlay[mask_bin > 0] + 0.6 * np.array([255, 160, 40])).astype(np.uint8)
+        isolated = np.full_like(crop_bgr, 255)
+        isolated[mask_bin > 0] = crop_bgr[mask_bin > 0]
+        feats = _extract_stamp_seal_features(crop_bgr, mask_bin)
+        status = "INCONCLUSIVE" if (cov < 0.005 or cov > 0.85) else "MANUALLY_EDITED"
+        return {
+            "element_type": "stamp",
+            "segmentation_method": "manual_mask_recompute_stamp_v3.4",
+            "quality_status": status,
+            "segmentation_quality_score": 0.45 if status == "INCONCLUSIVE" else 0.90,
+            "needs_manual_correction": status == "INCONCLUSIVE",
+            "printed_text_contamination_ratio": 0.0,
+            "ambiguous_overlap_ratio": 0.0,
+            "ink_ratio": round(cov, 4),
+            "connected_components_kept": int(feats.get("connected_components", 0)),
+            "previews": {
+                "original_crop_b64": _encode_png(crop_bgr),
+                "mask_b64": _encode_png(mask_bin),
+                "overlay_b64": _encode_png(overlay),
+                "isolated_signature_b64": _encode_png(isolated),
+                "skeleton_b64": _encode_png(edges),
+            },
+            "stroke_features": feats,
+        }
+
+    if et in ("seal", "dry_seal"):
+        est_type, est_diag = dry_seal_svc.estimate_seal_type(crop_bgr)
+        active_type = (seal_type or "").upper().strip()
+        if active_type not in dry_seal_svc.VALID_SEAL_TYPES:
+            active_type = est_type
+        is_dry_pipeline = active_type in ("DRY_EMBOSSED_SEAL", "PHOTOCOPIED_SEAL", "UNKNOWN")
+        gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
+        clahe_gray = cv2.createCLAHE(clipLimit=2.2, tileGridSize=(8, 8)).apply(gray)
+        blur = cv2.GaussianBlur(clahe_gray, (3, 3), 0)
+        sx = cv2.Sobel(blur, cv2.CV_32F, 1, 0, ksize=3)
+        sy = cv2.Sobel(blur, cv2.CV_32F, 0, 1, ksize=3)
+        grad_mag = 0.5 * cv2.magnitude(sx, sy) + 0.5 * (
+            cv2.magnitude(cv2.Scharr(blur, cv2.CV_32F, 1, 0), cv2.Scharr(blur, cv2.CV_32F, 0, 1)) / 3.0
+        )
+        g_max = max(1.0, float(np.percentile(grad_mag, 99.5)))
+        grad_u8 = np.clip((grad_mag / g_max) * 255.0, 0, 255).astype(np.uint8)
+        med = float(np.median(blur))
+        edges = cv2.Canny(blur, int(max(12, 0.55 * med)), int(min(240, max(37, 1.35 * med))))
+
+        feats = dry_seal_svc.extract_dry_seal_features(
+            crop_bgr=crop_bgr,
+            mask_u8=mask_bin,
+            clahe_gray=clahe_gray,
+            grad_mag=grad_mag,
+            edges=edges,
+            gx=sx,
+            gy=sy,
+            seal_type=active_type,
+            capture_condition=capture_condition,
+        )
+        warnings: List[str] = []
+        if active_type == "PHOTOCOPIED_SEAL":
+            warnings.append("Photocopied seal: missing dry-seal relief details are expected and NOT automatic manipulation.")
+        status = "INCONCLUSIVE" if (cov < 0.005 or cov > 0.88) else "MANUALLY_EDITED"
+        overlay = crop_bgr.copy()
+        overlay[mask_bin > 0] = (0.4 * overlay[mask_bin > 0] + 0.6 * np.array([180, 60, 220])).astype(np.uint8)
+        isolated = np.full_like(crop_bgr, 255)
+        isolated[mask_bin > 0] = crop_bgr[mask_bin > 0]
+        return {
+            "element_type": "seal",
+            "seal_type": active_type,
+            "estimated_seal_type": est_type,
+            "seal_type_diagnostics": est_diag,
+            "is_embossed_detected": active_type == "DRY_EMBOSSED_SEAL",
+            "is_dry_pipeline": is_dry_pipeline,
+            "segmentation_method": f"manual_mask_recompute_{active_type.lower()}_v3.4",
+            "quality_status": status,
+            "segmentation_quality_score": 0.45 if status == "INCONCLUSIVE" else 0.90,
+            "quality_warnings": warnings,
+            "needs_manual_correction": status == "INCONCLUSIVE",
+            "printed_text_contamination_ratio": 0.0,
+            "ambiguous_overlap_ratio": 0.0,
+            "ink_ratio": round(cov, 4),
+            "connected_components_kept": int(feats.get("connected_components", 0)),
+            "previews": {
+                "original_crop_b64": _encode_png(crop_bgr),
+                "contrast_enhanced_b64": _encode_png(clahe_gray),
+                "gradient_magnitude_b64": _encode_png(grad_u8),
+                "edge_map_b64": _encode_png(edges),
+                "mask_b64": _encode_png(mask_bin),
+                "overlay_b64": _encode_png(overlay),
+                "isolated_signature_b64": _encode_png(isolated),
+                "skeleton_b64": _encode_png(grad_u8),
+            },
+            "stroke_features": feats,
+        }
+
+    if et == "logo":
+        gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
+        overlay = crop_bgr.copy()
+        overlay[mask_bin > 0] = (0.45 * overlay[mask_bin > 0] + 0.55 * np.array([40, 210, 140])).astype(np.uint8)
+        isolated = np.full_like(crop_bgr, 255)
+        isolated[mask_bin > 0] = crop_bgr[mask_bin > 0]
+        edges = cv2.Canny(gray, 50, 150)
+        contour_preview = cv2.cvtColor(edges, cv2.COLOR_GRAY2BGR)
+        contours, _ = cv2.findContours(mask_bin, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        cv2.drawContours(contour_preview, contours, -1, (0, 220, 120), 1)
+        feats = logo_svc.extract_logo_features(crop_bgr, mask_bin, capture_condition=capture_condition)
+        border_touch = float(
+            np.count_nonzero(mask_bin[0, :])
+            + np.count_nonzero(mask_bin[-1, :])
+            + np.count_nonzero(mask_bin[:, 0])
+            + np.count_nonzero(mask_bin[:, -1])
+        ) / float(max(1, 2 * (h + w)))
+        status = "INCONCLUSIVE" if (h < 20 or w < 20 or cov < 0.005 or cov > 0.92) else "MANUALLY_EDITED"
+        return {
+            "element_type": "logo",
+            "segmentation_method": "manual_mask_recompute_logo_v3.4",
+            "quality_status": status,
+            "segmentation_quality_score": 0.42 if status == "INCONCLUSIVE" else 0.90,
+            "quality_warnings": ["Low resolution or empty mask."] if status == "INCONCLUSIVE" else [],
+            "needs_manual_correction": status == "INCONCLUSIVE",
+            "printed_text_contamination_ratio": 0.0,
+            "ambiguous_overlap_ratio": round(border_touch, 4),
+            "ink_ratio": round(cov, 4),
+            "connected_components_kept": int(feats.get("connected_components", 0)),
+            "previews": {
+                "original_crop_b64": _encode_png(crop_bgr),
+                "overlay_b64": _encode_png(overlay),
+                "mask_b64": _encode_png(mask_bin),
+                "isolated_signature_b64": _encode_png(isolated),
+                "skeleton_b64": _encode_png(contour_preview),
+                "contour_edge_b64": _encode_png(contour_preview),
+            },
+            "stroke_features": feats,
+        }
+
+    raise ValueError(f"Unsupported element_type: {element_type}")
+
+
+def normalize_segmentation_quality(raw_status: str) -> str:
+    """Map internal segmentation status to canonical 3-value Segmentation Quality."""
+    s = (raw_status or "").upper().strip()
+    if s in ("CLEAN", "UNVERIFIED_CLEAN", "MANUALLY_EDITED", "RELIABLE"):
+        return "CLEAN"
+    if s == "NEEDS_REVIEW":
+        return "NEEDS_REVIEW"
+    return "INCONCLUSIVE"
+
+
+def _evaluate_mask_quality(element_type: str, crop_bgr: np.ndarray, mask_bin: np.ndarray, seal_type: Optional[str] = None) -> str:
+    """Recompute Segmentation Quality (CLEAN | NEEDS_REVIEW | INCONCLUSIVE) from the actual mask."""
+    h, w = mask_bin.shape[:2]
+    cov = float(np.count_nonzero(mask_bin)) / float(max(1, h * w))
+    et = element_type.lower().strip()
+    if h < 20 or w < 20 or cov < 0.008 or cov > 0.88:
+        return "INCONCLUSIVE"
+    if et in ("seal", "dry_seal"):
+        gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
+        raw_rms = float(np.std(gray))
+        if raw_rms < 10.0:
+            return "INCONCLUSIVE"
+        if (seal_type or "").upper() in ("DRY_EMBOSSED_SEAL", "PHOTOCOPIED_SEAL") and raw_rms < 18.0:
+            return "NEEDS_REVIEW"
+    if et == "logo":
+        border_touch = float(
+            np.count_nonzero(mask_bin[0, :])
+            + np.count_nonzero(mask_bin[-1, :])
+            + np.count_nonzero(mask_bin[:, 0])
+            + np.count_nonzero(mask_bin[:, -1])
+        ) / float(max(1, 2 * (h + w)))
+        if border_touch > 0.50:
+            return "NEEDS_REVIEW"
+    if cov > 0.72:
+        return "NEEDS_REVIEW"
+    return "CLEAN"
+
+
+def delete_element_mask(element_type: str, file_name: str, box_index: int) -> Dict[str, Any]:
+    """Delete a saved segmentation mask & feature record without touching original documents or boxes."""
+    et = element_type.lower().strip()
+    targets = ["seal", "dry_seal"] if et == "seal" else [et]
+    deleted_any = False
+    for t in targets:
+        out_dir = ELEMENT_DIRS.get(t)
+        if out_dir is None:
+            continue
+        f_json = sig_svc.FEATURES_JSON if t == "signature" else (out_dir / f"{t}_features.json")
+        f_csv = sig_svc.FEATURES_CSV if t == "signature" else (out_dir / f"{t}_features.csv")
+        if f_json.exists():
+            try:
+                existing = json.loads(f_json.read_text(encoding="utf-8"))
+            except Exception:
+                existing = []
+            kept = []
+            for r in existing:
+                if str(r.get("source_document", "")).lower() == file_name.lower() and int(r.get("box_index", -1)) == int(box_index):
+                    deleted_any = True
+                    for path_key in ("mask_path", "original_crop_path"):
+                        if r.get(path_key):
+                            p = ROOT / str(r[path_key])
+                            if p.exists() and p.is_file():
+                                p.unlink(missing_ok=True)
+                else:
+                    kept.append(r)
+            if deleted_any:
+                f_json.write_text(json.dumps(kept, indent=2), encoding="utf-8")
+                if kept:
+                    all_keys = list(dict.fromkeys(k for r in kept for k in r.keys()))
+                    with f_csv.open("w", newline="", encoding="utf-8") as f:
+                        w = csv.DictWriter(f, fieldnames=all_keys)
+                        w.writeheader()
+                        w.writerows(kept)
+                elif f_csv.exists():
+                    f_csv.unlink(missing_ok=True)
+    return {"deleted": deleted_any, "element_type": et, "source_document": file_name, "box_index": box_index}
 
 
 def save_element_mask(
@@ -255,10 +519,82 @@ def save_element_mask(
     mask_png_b64: str,
     crop_bgr: np.ndarray,
     verification_status: str = "VERIFIED",
+    seal_type: Optional[str] = None,
+    capture_condition: Optional[Dict[str, Any]] = None,
+    geometry: Optional[Dict[str, Any]] = None,
+    document_category: str = "",
+    patient_group_id: str = "",
+    manipulation_label: str = "",
 ) -> Dict[str, Any]:
     et = element_type.lower().strip()
+    raw_b64 = mask_png_b64.split(",")[-1]
+    mask_u8_chk = cv2.imdecode(np.frombuffer(base64.b64decode(raw_b64), dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
+    if mask_u8_chk is None:
+        raise ValueError("Invalid mask PNG.")
+    if mask_u8_chk.shape[:2] != crop_bgr.shape[:2]:
+        mask_u8_chk = cv2.resize(mask_u8_chk, (crop_bgr.shape[1], crop_bgr.shape[0]), interpolation=cv2.INTER_NEAREST)
+    mask_bin_chk = (mask_u8_chk > 127).astype(np.uint8) * 255
+
+    # Recompute independent Segmentation Quality from the corrected mask
+    seg_quality = _evaluate_mask_quality(et, crop_bgr, mask_bin_chk, seal_type=seal_type)
+    mask_ver = "VERIFIED" if str(verification_status).upper().strip() == "VERIFIED" else "UNVERIFIED"
+    auth_lbl = (manipulation_label or "UNVERIFIED").upper().strip()
+    if auth_lbl not in ("AUTHENTIC", "MANIPULATED", "UNVERIFIED"):
+        auth_lbl = "UNVERIFIED"
+    clean_eligible = bool(mask_ver == "VERIFIED" and seg_quality == "CLEAN")
+
+    def _enrich_and_persist(rec: Dict[str, Any], target_et: str) -> Dict[str, Any]:
+        rec["segmentation_quality"] = seg_quality
+        rec["mask_verification_status"] = mask_ver
+        rec["authenticity_label"] = auth_lbl
+        rec["verified_manipulation_label"] = auth_lbl
+        rec["verification_status"] = mask_ver
+        rec["clean_training_eligible"] = clean_eligible
+        f_json = sig_svc.FEATURES_JSON if target_et == "signature" else (ELEMENT_DIRS[target_et] / f"{target_et}_features.json")
+        f_csv = sig_svc.FEATURES_CSV if target_et == "signature" else (ELEMENT_DIRS[target_et] / f"{target_et}_features.csv")
+        if f_json.exists():
+            try:
+                rows = json.loads(f_json.read_text(encoding="utf-8"))
+            except Exception:
+                rows = []
+            rows = [r for r in rows if not (str(r.get("source_document", "")).lower() == file_name.lower() and int(r.get("box_index", -1)) == int(box_index))]
+            rows.append(rec)
+            f_json.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+            all_keys = list(dict.fromkeys(k for r in rows for k in r.keys()))
+            with f_csv.open("w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=all_keys)
+                w.writeheader()
+                w.writerows(rows)
+        return rec
+
     if et == "signature":
-        return sig_svc.save_verified_signature_mask(file_name, box_index, mask_png_b64, crop_bgr, verification_status)
+        rec = sig_svc.save_verified_signature_mask(file_name, box_index, mask_png_b64, crop_bgr, mask_ver)
+        return _enrich_and_persist(rec, "signature")
+    if et == "logo":
+        rec = logo_svc.save_logo_mask(
+            file_name=file_name,
+            box_index=box_index,
+            mask_png_b64=mask_png_b64,
+            crop_bgr=crop_bgr,
+            verification_status=mask_ver,
+            geometry=geometry,
+            document_category=document_category,
+            capture_condition=capture_condition,
+            patient_group_id=patient_group_id,
+            manipulation_label=auth_lbl,
+        )
+        return _enrich_and_persist(rec, "logo")
+    if et == "dry_seal" or (et == "seal" and (seal_type or "").upper().strip() in ("DRY_EMBOSSED_SEAL", "PHOTOCOPIED_SEAL", "UNKNOWN")):
+        rec = dry_seal_svc.save_dry_seal_mask(
+            file_name=file_name,
+            box_index=box_index,
+            mask_png_b64=mask_png_b64,
+            crop_bgr=crop_bgr,
+            seal_type=(seal_type or "DRY_EMBOSSED_SEAL").upper().strip(),
+            verification_status=mask_ver,
+            capture_condition=capture_condition,
+        )
+        return _enrich_and_persist(rec, "dry_seal")
 
     out_dir = ELEMENT_DIRS.get(et)
     if out_dir is None:
@@ -282,7 +618,12 @@ def save_element_mask(
         "source_document": file_name,
         "box_index": box_index,
         "mask_path": str(mask_path.relative_to(ROOT)),
-        "verification_status": verification_status,
+        "segmentation_quality": seg_quality,
+        "mask_verification_status": mask_ver,
+        "authenticity_label": auth_lbl,
+        "verification_status": mask_ver,
+        "verified_manipulation_label": auth_lbl,
+        "clean_training_eligible": clean_eligible,
         **feats,
     }
     f_json = out_dir / f"{et}_features.json"
