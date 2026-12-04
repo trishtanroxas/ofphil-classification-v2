@@ -16,6 +16,8 @@ No image was deleted. No other document type or class was touched.
 | 43c7843 | Split `patient_name` into first_name / middle_name or middle_initial / surname |
 | 56f3f6f | Add missing boxes in 001–053 (see `ADDED_ANNOTATIONS_MEDCERT.md`) |
 | abafa26 | Fully annotate 054–100, which had no annotations (see `ADDED_ANNOTATIONS_MEDCERT.md`) |
+| bf6a0e8 | Relabel medication lists wrongly labelled `dosage_instructions` as `medication_name` |
+| 9eb2215 | Refit boxes as tight 4-point polygons |
 
 ## Before and after
 
@@ -37,14 +39,14 @@ No image was deleted. No other document type or class was touched.
 
 | Class | Before | After | Change | In class list |
 |---|---:|---:|---:|---|
+| medication_name | 6 | 181 | +175 | yes |
 | remarks | 77 | 171 | +94 | yes |
-| dosage_instructions | 37 | 169 | +132 | yes |
-| medication_name | 6 | 154 | +148 | yes |
+| dosage_instructions | 37 | 142 | +105 | yes |
 | surname | 0 | 126 | +126 | yes |
 | date_issue | 79 | 125 | +46 | yes |
 | first_name | 0 | 124 | +124 | yes |
-| doctor_signature | 62 | 123 | +61 | yes |
 | address | 72 | 123 | +51 | yes |
+| doctor_signature | 62 | 123 | +61 | yes |
 | hospital_name | 85 | 119 | +34 | yes |
 | findings_or_diagnosis | 66 | 116 | +50 | yes |
 | logo | 4 | 109 | +105 | yes |
@@ -64,34 +66,34 @@ No image was deleted. No other document type or class was touched.
 | middle_name | 0 | 18 | +18 | yes |
 | document_number | 12 | 16 | +4 | yes |
 | issuing_authority | 9 | 15 | +6 | yes |
-| patient_signature | 0 | 11 | +11 | yes |
 | signatory_name | 15 | 11 | -4 | yes |
+| patient_signature | 0 | 11 | +11 | yes |
 | recipient | 4 | 8 | +4 | yes |
 | hospital_stamp | 40 | 7 | -33 | yes |
-| date_of_birth | 4 | 6 | +2 | yes |
 | clinic_no | 0 | 6 | +6 | yes |
-| amount_granted | 4 | 4 | +0 | yes |
-| relationship | 4 | 4 | +0 | yes |
+| date_of_birth | 4 | 6 | +2 | yes |
 | account_number | 4 | 4 | +0 | yes |
+| relationship | 4 | 4 | +0 | yes |
+| amount_granted | 4 | 4 | +0 | yes |
 | signatory_sign | 4 | 3 | -1 | yes |
-| family_member_name | 2 | 2 | +0 | yes |
+| nationality | 0 | 2 | +2 | yes |
 | occupation | 0 | 2 | +2 | yes |
 | laterality | 2 | 2 | +0 | yes |
-| nationality | 0 | 2 | +2 | yes |
+| family_member_name | 2 | 2 | +0 | yes |
 | discharge_date | 2 | 2 | +0 | yes |
-| picture | 0 | 1 | +1 | yes |
 | date_of_issuance | 0 | 1 | +1 | yes |
+| picture | 0 | 1 | +1 | yes |
 | philhealth_membership | 0 | 1 | +1 | yes |
-| signatory_title | 1 | 0 | -1 | no |
-| age_sex | 2 | 0 | -2 | no |
-| med_cert_signature | 5 | 0 | -5 | no |
-| email | 4 | 0 | -4 | no |
-| charity_classification | 4 | 0 | -4 | yes |
 | checkbox | 5 | 0 | -5 | no |
-| department | 2 | 0 | -2 | no |
+| age_sex | 2 | 0 | -2 | no |
 | hospital_address | 4 | 0 | -4 | no |
-| medical_expenses | 4 | 0 | -4 | no |
+| signatory_title | 1 | 0 | -1 | no |
 | patient_name | 82 | 0 | -82 | yes |
+| med_cert_signature | 5 | 0 | -5 | no |
+| charity_classification | 4 | 0 | -4 | yes |
+| medical_expenses | 4 | 0 | -4 | no |
+| email | 4 | 0 | -4 | no |
+| department | 2 | 0 | -2 | no |
 
 ## Box counts per box type
 
@@ -103,8 +105,8 @@ No image was deleted. No other document type or class was touched.
 | LOGO | 0 | 109 |
 | STAMP_OR_SEAL | 0 | 68 |
 | CHECKMARK_OR_CHECKBOX | 14 | 14 |
-| STAMP | 61 | 0 |
 | TABLE_CELL | 2 | 0 |
+| STAMP | 61 | 0 |
 
 ## Class remap table
 
@@ -303,17 +305,102 @@ Fields with no class of their own were mapped to existing classes:
 | City Health Office receiving stamp | remarks (STAMP_OR_SEAL) | 090 |
 | QR code | not labelled (no class) | 089 |
 
+## Findings vs dosage review
+
+Every `findings_or_diagnosis`, `dosage_instructions`, `diagnosis` and `medication_name` box was read against its text and, where unclear, the image.
+
+- Drug lists had been labelled `dosage_instructions`. Each line names a drug (with strength, frequency and quantity where given), so it is `medication_name`, as in 054–100.
+- No `findings_or_diagnosis` box holds a prescription. Boxes that mention drugs inside a history or diagnosis (med_a_006/033 b12/b15, 017 b13, 044 b13, 064 b13, 068 b11, 086 b9) describe the patient's condition and stay findings. The one mixed line is listed under NEEDS_REVIEW.
+- The remaining `dosage_instructions` boxes are all directions (Sig. lines, 1-0-1 schedules, “continue medications”).
+
+| File | Boxes | Old label | New label |
+|---|---|---|---|
+| med_a_008.jpg | 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0 | dosage_instructions | medication_name |
+| med_a_009.jpg | 10.0, 11.0, 24.0 | dosage_instructions | medication_name |
+| med_a_035.jpg | 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 21.0 | dosage_instructions | medication_name |
+| med_a_036.jpeg | 10.0, 23.0 | dosage_instructions | medication_name |
+
+## Box geometry
+
+All 2382 med_a boxes were refitted. 2345 are now tight 4-point polygons (`geometry_type` = `polygon`). The other 37 keep their axis-aligned rectangle (see NEEDS_REVIEW).
+
+How the polygons were made:
+
+1. Ink mask from an adaptive threshold, with long ruling lines removed for text boxes. Signatures, stamps and logos keep their lines.
+2. Page skew from the projection profile of the text boxes in each image; each box's own angle searched within ±6° of the page skew.
+3. Ink kept only from connected components lying mostly inside the original box. Single-line boxes are trimmed to their own text line, and multi-line boxes to as many lines as their transcription has.
+4. The tightest rectangle at that angle, padded by a few pixels and pulled inside the original box where neighbouring ink had stretched it.
+5. Every image was rendered with old and new geometry and checked by eye. 58 polygons were set by hand and 7 fitted polygons were rejected in that check.
+
+Exception: in the second copy of the form on med_a_095.jpg, the original rectangles of boxes 17.0 (address), 18.0 and 19.0 (contact_no), 23.0 (age) and 24.0 (sex) were offset from the printed or handwritten text they transcribe. Their hand-set polygons follow that text, so they extend beyond the old rectangles. Labels and transcriptions are unchanged.
+
+Columns written: `polygon_points` (TL, TR, BR, BL), `rotation_angle` (tilt of the top edge, degrees), `geometry_type` = `polygon`. `bbox_*` is the polygon's axis-aligned bounds, so tools that read only the bbox still get a box around the text.
+
+Rotation angles range from -16.86° to 10.51°; 1353 polygons are tilted by 1° or more.
 ## NEEDS_REVIEW
 
-3 deletions awaiting approval, 27 box-level items in 001–053, 44 image notes for 054–100 and 40 pending transcriptions. None of these were changed beyond what is stated.
+3 deletion candidates kept by decision, 27 box-level items in 001–053, 44 image notes for 054–100 and 40 pending transcriptions. None of these were changed beyond what is stated.
 
-### Deletions awaiting approval (not applied)
+### Deletion candidates kept (user decision)
 
-| File | Box ID | Reason |
+These boxes were proposed for deletion. The user decided to keep them, so they remain in all three CSVs and were refitted like every other box.
+
+| File | Box ID | Why it was proposed |
 |---|---|---|
 | med_a_002.jpg | 23.0 | 'signatory_sign' box duplicates the stamped name region of box 20 and holds unreadable OCR text |
 | med_a_015.jpg | 13.0 | 'procedure' box covers the doctor-stamp / received-stamp area and repeats the tail of b12's text; no separate procedure text exists there |
 | med_a_042.jpg | 15.0 | 'procedure' box covers the doctor-stamp / received-stamp area and repeats the tail of b13's text (same as med_a_015 b13) |
+
+### Label review
+
+| File | Box ID | Note |
+|---|---|---|
+| med_a_068.jpg | 12.0 | “Patient CAP-LR – May 9, Ciprofloxacin BID for 7 days” is past clinical course (a treated pneumonia), so it stays `findings_or_diagnosis`. It also states a drug regimen; relabel only if regimens in a history should count as `dosage_instructions`. |
+| med_a_002.jpg / med_a_029.jpg | 18.0 / 19.0 | “CONTINUE MEDICATIONS.” is `dosage_instructions`, while similar lines in 020/021/026/047/048/053/097/098 (“Take medications as prescribed”, “continue other meds”) are `remarks`. Pick one class for these general instructions. |
+
+### Boxes kept as rectangles
+
+The fitted polygon failed a check: no ink, a sparse stamp or seal, or a fit that would leave the original box. Kept as the original rectangle.
+
+| File | Box ID | Label | Reason |
+|---|---|---|---|
+| med_a_001.jpg | 10.0 | remarks | rejected in visual check |
+| med_a_001.jpg | 15.0 | doctor_signature | rejected in visual check |
+| med_a_001.jpg | 16.0 | license_no | rejected in visual check |
+| med_a_009.jpg | 7.0 | address | overflow |
+| med_a_009.jpg | 8.0 | admission_date | overflow |
+| med_a_011.jpeg | 2.0 | hospital_name | overflow |
+| med_a_011.jpeg | 13.0 | findings_or_diagnosis | rejected in visual check |
+| med_a_011.jpeg | 22.0 | doctor_name | overflow |
+| med_a_015.jpg | 12.0 | procedure | rejected in visual check |
+| med_a_028.jpg | 9.0 | remarks | overflow |
+| med_a_028.jpg | 10.0 | findings_or_diagnosis | overflow |
+| med_a_028.jpg | 15.0 | doctor_name | overflow |
+| med_a_030.jpg | 8.0 | findings_or_diagnosis | overflow |
+| med_a_036.jpeg | 6.0 | address | overflow |
+| med_a_036.jpeg | 8.0 | admission_date | overflow |
+| med_a_038.jpeg | 14.0 | findings_or_diagnosis | overflow |
+| med_a_041.jpg | 14.0 | doctor_name | overflow |
+| med_a_043.jpg | 17.0 | remarks | overflow |
+| med_a_046.jpg | 16.0 | remarks | overflow |
+| med_a_056.jpg | 10.0 | remarks | overflow |
+| med_a_056.jpg | 12.0 | document_number | overflow |
+| med_a_056.jpg | 13.0 | patient_signature | overflow |
+| med_a_056.jpg | 16.0 | address | overflow |
+| med_a_064.jpeg | 12.0 | purpose | overflow |
+| med_a_064.jpeg | 13.0 | findings_or_diagnosis | overflow |
+| med_a_064.jpeg | 19.0 | license_no | overflow |
+| med_a_064.jpeg | 20.0 | doctor_signature | overflow |
+| med_a_071.jpeg | 12.0 | medication_name | overflow |
+| med_a_074.jpg | 2.0 | hospital_name | overflow |
+| med_a_084.jpg | 23.0 | remarks | overflow |
+| med_a_095.jpg | 1.0 | hospital_name | rejected in visual check |
+| med_a_095.jpg | 16.0 | hospital_name | rejected in visual check |
+| med_a_095.jpg | 28.0 | doctor_signature | overflow |
+| med_a_097.jpg | 3.0 | remarks | overflow |
+| med_a_097.jpg | 9.0 | purpose | overflow |
+| med_a_098.jpg | 21.0 | ptr_no | overflow |
+| med_a_100.jpg | 3.0 | remarks | overflow |
 
 ### Box level (001–053)
 
@@ -453,11 +540,13 @@ Evidence from the newly annotated images that bears on open items above. No stor
 
 ## Every change by file
 
-Path and image-name repairs are given as counts per file. Boxes added in 054–100 are counted here and listed individually in `ADDED_ANNOTATIONS_MEDCERT.md`. Every other change is listed individually. Box IDs refer to `box_id` in both CSVs.
+Path and image-name repairs are given as counts per file. Boxes added in 054–100 and geometry refits are counted here and listed individually in `ADDED_ANNOTATIONS_MEDCERT.md`. Every other change is listed individually. Box IDs refer to `box_id` in both CSVs.
 
 ### med_a_001.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 15 boxes refitted as 4-point polygons (rotation -15.03° to -10.06°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -474,6 +563,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_002.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 32 boxes refitted as 4-point polygons (rotation -1.00° to 2.00°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -516,6 +607,8 @@ Repairs: relative_path ×1, image_name ×1
 
 Repairs: relative_path ×1, image_name ×1
 
+Geometry: 15 boxes refitted as 4-point polygons (rotation 0.00° to 1.50°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 11.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -531,6 +624,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_004.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 55 boxes refitted as 4-point polygons (rotation -4.75° to -0.75°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -583,6 +678,8 @@ Repairs: relative_path ×1, image_name ×1
 
 Repairs: relative_path ×1, image_name ×1
 
+Geometry: 23 boxes refitted as 4-point polygons (rotation -1.25° to 0.50°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 8.0 | label_name | date_issue | remarks | box covers the circled option 'examined/treated' in the printed sentence, not a date |
@@ -597,6 +694,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_006.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 20 boxes refitted as 4-point polygons (rotation -5.00° to 0.75°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -617,6 +716,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_007.jpeg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 27 boxes refitted as 4-point polygons (rotation -3.25° to 2.50°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -640,6 +741,8 @@ Repairs: relative_path ×1, image_name ×1
 
 Repairs: relative_path ×1, image_name ×1
 
+Geometry: 30 boxes refitted as 4-point polygons (rotation 0.00° to 1.25°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 27.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -655,10 +758,23 @@ Repairs: relative_path ×1, image_name ×1
 | Name split | 22.0 | bbox [x,y,w,h] | 252.0, 2760.0, 392.0, 73.0 | 252.0, 2760.0, 172.0, 73.0 | patient_name split into name components (requested) |
 | Name split | 22.0 | transcription | EDGAR SUMALJAG | EDGAR | patient_name split into name components (requested) |
 | Name split | 30.0 | added box | — | middle_name / FORM_SECTION @ 421, 2760, 223, 73 “SUMALJAG” | patient_name split into name components (requested) |
+| Label swap | 9.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 10.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 11.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 12.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 13.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 14.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 15.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 16.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 17.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 18.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 19.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
 
 ### med_a_009.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 29 boxes refitted as 4-point polygons (rotation 0.50° to 7.50°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -686,10 +802,15 @@ Repairs: relative_path ×1, image_name ×1
 | Name split | 19.0 | transcription | FROILAN J. PAGA | FROILAN | patient_name split into name components (requested) |
 | Name split | 30.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 1265, 2233, 85, 79 “J.” | patient_name split into name components (requested) |
 | Name split | 31.0 | added box | — | surname / HANDWRITTEN_ENTRY @ 1360, 2233, 120, 79 “PAGA” | patient_name split into name components (requested) |
+| Label swap | 10.0 | label_name | dosage_instructions | medication_name | bare drug name(s) with no dose or directions; medication_name, not dosage_instructions |
+| Label swap | 11.0 | label_name | dosage_instructions | medication_name | bare drug name(s) with no dose or directions; medication_name, not dosage_instructions |
+| Label swap | 24.0 | label_name | dosage_instructions | medication_name | bare drug name(s) with no dose or directions; medication_name, not dosage_instructions |
 
 ### med_a_010.jpeg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 21 boxes refitted as 4-point polygons (rotation -2.50° to 2.00°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -704,6 +825,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_011.jpeg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 25 boxes refitted as 4-point polygons (rotation -9.75° to -4.75°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -730,6 +853,8 @@ Repairs: relative_path ×1, image_name ×1
 
 Repairs: relative_path ×1, image_name ×1
 
+Geometry: 19 boxes refitted as 4-point polygons (rotation -2.00° to 0.00°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 15.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -744,6 +869,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_013.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 18 boxes refitted as 4-point polygons (rotation 1.25° to 1.75°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -761,6 +888,8 @@ Repairs: relative_path ×1, image_name ×1
 
 Repairs: relative_path ×1, image_name ×1
 
+Geometry: 17 boxes refitted as 4-point polygons (rotation 7.08° to 10.51°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 12.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -773,6 +902,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_015.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 20 boxes refitted as 4-point polygons (rotation -3.00° to 1.75°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -788,6 +919,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_016.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 25 boxes refitted as 4-point polygons (rotation 1.50° to 3.50°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -848,6 +981,8 @@ Repairs: relative_path ×1, image_name ×1
 
 Repairs: relative_path ×1, image_name ×1
 
+Geometry: 25 boxes refitted as 4-point polygons (rotation -2.25° to 0.50°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 3.0 | label_name | hospital_name | patient_name | label/text were shifted onto the neighbouring box; reassigned to the content this box actually covers |
@@ -896,6 +1031,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_018.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 32 boxes refitted as 4-point polygons (rotation -0.50° to 0.50°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -959,6 +1096,8 @@ Repairs: relative_path ×1, image_name ×1
 
 Repairs: relative_path ×1, image_name ×1
 
+Geometry: 23 boxes refitted as 4-point polygons (rotation -4.50° to 7.50°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 12.0 | label_name | date_issue | procedure | label/text were shifted onto the neighbouring box; reassigned to the content this box actually covers |
@@ -980,6 +1119,8 @@ Repairs: relative_path ×1, image_name ×1
 
 Repairs: relative_path ×1, image_name ×1
 
+Geometry: 18 boxes refitted as 4-point polygons (rotation -3.00° to 0.25°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 1.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -994,6 +1135,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_021.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 18 boxes refitted as 4-point polygons (rotation -1.50° to 0.50°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1010,6 +1153,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_022.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 36 boxes refitted as 4-point polygons (rotation -0.75° to 1.25°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1033,6 +1178,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_023.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 37 boxes refitted as 4-point polygons (rotation -4.75° to 2.00°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1078,6 +1225,8 @@ Repairs: relative_path ×1, image_name ×1
 
 Repairs: relative_path ×1, image_name ×1
 
+Geometry: 23 boxes refitted as 4-point polygons (rotation -2.25° to -1.00°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 3.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1115,6 +1264,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_025.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 23 boxes refitted as 4-point polygons (rotation -2.00° to 0.50°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1177,6 +1328,8 @@ Repairs: relative_path ×1, image_name ×1
 
 Repairs: relative_path ×1, image_name ×1
 
+Geometry: 27 boxes refitted as 4-point polygons (rotation -1.50° to -0.50°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 2.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1214,6 +1367,8 @@ Repairs: relative_path ×1, image_name ×1
 ### med_a_027.jpg
 
 Repairs: relative_path ×1, image_name ×1
+
+Geometry: 24 boxes refitted as 4-point polygons (rotation -1.00° to 2.50°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1276,6 +1431,8 @@ Repairs: relative_path ×1, image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 15 boxes refitted as 4-point polygons (rotation -12.00° to -9.25°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 1.0 | label_name | hospital_name | doctor_name | header holds the physician's name and specialty ('BELY UY MENEZ, MD / INTERNAL MEDICINE'), not a hospital name (same as med_a_001 b2) |
@@ -1292,6 +1449,8 @@ Repairs: image_name ×1
 ### med_a_029.jpeg
 
 Repairs: image_name ×1
+
+Geometry: 30 boxes refitted as 4-point polygons (rotation -0.50° to 2.50°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1323,6 +1482,8 @@ Repairs: image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 15 boxes refitted as 4-point polygons (rotation 1.75° to 8.75°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Name split | 1.0 | label_name | patient_name | surname | patient_name split into name components (requested) |
@@ -1335,6 +1496,8 @@ Repairs: image_name ×1
 ### med_a_031.jpeg
 
 Repairs: image_name ×1
+
+Geometry: 56 boxes refitted as 4-point polygons (rotation -2.50° to 1.25°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1399,6 +1562,8 @@ Repairs: image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 23 boxes refitted as 4-point polygons (rotation -0.50° to 1.75°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 8.0 | label_name | date_issue | remarks | box covers the circled option 'examined/treated' in the printed sentence, not a date (same as med_a_005) |
@@ -1413,6 +1578,8 @@ Repairs: image_name ×1
 ### med_a_033.jpeg
 
 Repairs: image_name ×1
+
+Geometry: 19 boxes refitted as 4-point polygons (rotation -5.25° to 0.75°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1429,6 +1596,8 @@ Repairs: image_name ×1
 ### med_a_034.jpg
 
 Repairs: image_name ×1
+
+Geometry: 24 boxes refitted as 4-point polygons (rotation -5.75° to 0.00°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1448,6 +1617,8 @@ Repairs: image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 32 boxes refitted as 4-point polygons (rotation -1.25° to 0.25°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 27.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1464,10 +1635,23 @@ Repairs: image_name ×1
 | Name split | 24.0 | bbox [x,y,w,h] | 104.0, 1429.0, 220.0, 27.0 | 104.0, 1429.0, 90.0, 27.0 | patient_name split into name components (requested) |
 | Name split | 24.0 | transcription | EDGAR SUMALJAG | EDGAR | patient_name split into name components (requested) |
 | Name split | 32.0 | added box | — | middle_name / FORM_SECTION @ 194, 1429, 130, 27 “SUMALJAG” | patient_name split into name components (requested) |
+| Label swap | 11.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 12.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 13.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 14.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 15.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 16.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 17.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 18.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 19.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 20.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
+| Label swap | 21.0 | label_name | dosage_instructions | medication_name | drug line (name, strength, frequency, quantity) in the 'currently maintained with the following medications' list; medication_name per the 054-100 convention, not dosage_instructions |
 
 ### med_a_036.jpeg
 
 Repairs: image_name ×1
+
+Geometry: 28 boxes refitted as 4-point polygons (rotation -1.25° to 6.75°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1495,10 +1679,14 @@ Repairs: image_name ×1
 | Name split | 18.0 | transcription | FROILAN J. PAGA | FROILAN | patient_name split into name components (requested) |
 | Name split | 29.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 3300, 5043, 220, 198 “J.” | patient_name split into name components (requested) |
 | Name split | 30.0 | added box | — | surname / HANDWRITTEN_ENTRY @ 3560, 5043, 330, 198 “PAGA” | patient_name split into name components (requested) |
+| Label swap | 10.0 | label_name | dosage_instructions | medication_name | bare drug name(s) with no dose or directions; medication_name, not dosage_instructions |
+| Label swap | 23.0 | label_name | dosage_instructions | medication_name | bare drug name(s) with no dose or directions; medication_name, not dosage_instructions |
 
 ### med_a_037.jpg
 
 Repairs: image_name ×1
+
+Geometry: 20 boxes refitted as 4-point polygons (rotation -1.50° to 0.00°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1513,6 +1701,8 @@ Repairs: image_name ×1
 ### med_a_038.jpeg
 
 Repairs: image_name ×1
+
+Geometry: 27 boxes refitted as 4-point polygons (rotation -8.75° to -3.25°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1537,6 +1727,8 @@ Repairs: image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 19 boxes refitted as 4-point polygons (rotation -3.51° to -2.50°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 2.0 | label_name | doctor_name | designation | 'Internal Medicine - Endocrinology' is the doctor's specialty, not a name (same as med_a_012) |
@@ -1550,6 +1742,8 @@ Repairs: image_name ×1
 ### med_a_040.jpg
 
 Repairs: image_name ×1
+
+Geometry: 18 boxes refitted as 4-point polygons (rotation -5.50° to 0.25°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1566,6 +1760,8 @@ Repairs: image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 16 boxes refitted as 4-point polygons (rotation 7.25° to 8.25°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 2.0 | label_name | doctor_name | designation | 'ADULT CARDIOLOGY AND ELECTROPHYSIOLOGY' is the doctor's specialty, not a name (same as med_a_014) |
@@ -1577,6 +1773,8 @@ Repairs: image_name ×1
 ### med_a_042.jpg
 
 Repairs: image_name ×1
+
+Geometry: 22 boxes refitted as 4-point polygons (rotation -3.25° to 3.50°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1593,6 +1791,8 @@ Repairs: image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 26 boxes refitted as 4-point polygons (rotation 1.75° to 4.00°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 2.0 | label_name | doctor_name | designation | 'IM - PULMONOLOGY' is the doctor's specialty line, not a doctor name |
@@ -1608,6 +1808,8 @@ Repairs: image_name ×1
 ### med_a_044.jpg
 
 Repairs: image_name ×1
+
+Geometry: 23 boxes refitted as 4-point polygons (rotation -1.50° to 1.25°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1626,6 +1828,8 @@ Repairs: image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 32 boxes refitted as 4-point polygons (rotation -1.00° to 0.00°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 26.0 | label_name | procedure | doctor_signature | box covers the physician's signature drawn over the Management line, not a procedure (same as med_a_018 b27) |
@@ -1642,6 +1846,8 @@ Repairs: image_name ×1
 ### med_a_046.jpg
 
 Repairs: image_name ×1
+
+Geometry: 22 boxes refitted as 4-point polygons (rotation -0.25° to 5.50°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1660,6 +1866,8 @@ Repairs: image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 18 boxes refitted as 4-point polygons (rotation -2.00° to 3.25°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 1.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1674,6 +1882,8 @@ Repairs: image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 18 boxes refitted as 4-point polygons (rotation 0.00° to 3.75°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 1.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1687,6 +1897,8 @@ Repairs: image_name ×1
 ### med_a_049.jpg
 
 Repairs: image_name ×1
+
+Geometry: 37 boxes refitted as 4-point polygons (rotation -5.25° to 2.00°).
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1785,6 +1997,8 @@ Repairs: image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 35 boxes refitted as 4-point polygons (rotation -1.75° to 0.75°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Remap classes | 3.0 | label_name | hospital_address | address | alias: 'address' is the official class (approved) |
@@ -1847,6 +2061,8 @@ Repairs: image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 23 boxes refitted as 4-point polygons (rotation -0.75° to 5.25°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 3.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1872,6 +2088,8 @@ Repairs: image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 25 boxes refitted as 4-point polygons (rotation -1.00° to 0.75°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 17.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1893,6 +2111,8 @@ Repairs: image_name ×1
 
 Repairs: image_name ×1
 
+Geometry: 27 boxes refitted as 4-point polygons (rotation -0.25° to 1.00°).
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 2.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1913,233 +2133,327 @@ Repairs: image_name ×1
 
 Full annotation: 13 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 13 boxes refitted as 4-point polygons (rotation -2.25° to 0.75°).
+
 
 ### med_a_055.jpg
 
 Full annotation: 12 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 12 boxes refitted as 4-point polygons (rotation -3.00° to -0.25°).
 
 
 ### med_a_056.jpg
 
 Full annotation: 31 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 27 boxes refitted as 4-point polygons (rotation -7.00° to -4.25°).
+
 
 ### med_a_057.jpg
 
 Full annotation: 12 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 12 boxes refitted as 4-point polygons (rotation -1.50° to 2.75°).
 
 
 ### med_a_058.jpg
 
 Full annotation: 21 boxes added; image-level row added (LOW_RESOLUTION, AUTHENTIC, VERIFIED).
 
+Geometry: 21 boxes refitted as 4-point polygons (rotation -6.00° to 1.25°).
+
 
 ### med_a_059.jpg
 
 Full annotation: 37 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 37 boxes refitted as 4-point polygons (rotation -6.00° to -1.25°).
 
 
 ### med_a_060.jpg
 
 Full annotation: 20 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 20 boxes refitted as 4-point polygons (rotation -1.00° to 3.00°).
+
 
 ### med_a_061.jpg
 
 Full annotation: 17 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 17 boxes refitted as 4-point polygons (rotation -3.50° to 0.25°).
 
 
 ### med_a_062.jpg
 
 Full annotation: 19 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 19 boxes refitted as 4-point polygons (rotation -1.25° to 3.50°).
+
 
 ### med_a_063.jpg
 
 Full annotation: 19 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 19 boxes refitted as 4-point polygons (rotation -4.25° to 1.00°).
 
 
 ### med_a_064.jpeg
 
 Full annotation: 20 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 16 boxes refitted as 4-point polygons (rotation -16.86° to -14.03°).
+
 
 ### med_a_065.jpeg
 
 Full annotation: 28 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 28 boxes refitted as 4-point polygons (rotation -1.00° to 7.00°).
 
 
 ### med_a_066.jpeg
 
 Full annotation: 13 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 13 boxes refitted as 4-point polygons (rotation -2.25° to 5.00°).
+
 
 ### med_a_067.jpg
 
 Full annotation: 29 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 29 boxes refitted as 4-point polygons (rotation -2.00° to 2.00°).
 
 
 ### med_a_068.jpg
 
 Full annotation: 15 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 15 boxes refitted as 4-point polygons (rotation -3.00° to -0.50°).
+
 
 ### med_a_069.jpg
 
 Full annotation: 27 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 27 boxes refitted as 4-point polygons (rotation -0.50° to 0.25°).
 
 
 ### med_a_070.jpeg
 
 Full annotation: 35 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 35 boxes refitted as 4-point polygons (rotation -2.25° to 1.25°).
+
 
 ### med_a_071.jpeg
 
 Full annotation: 26 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 25 boxes refitted as 4-point polygons (rotation -7.50° to 1.00°).
 
 
 ### med_a_072.jpg
 
 Full annotation: 14 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 14 boxes refitted as 4-point polygons (rotation -3.50° to 0.00°).
+
 
 ### med_a_073.jpg
 
 Full annotation: 14 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 14 boxes refitted as 4-point polygons (rotation -2.75° to 4.75°).
 
 
 ### med_a_074.jpg
 
 Full annotation: 18 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 17 boxes refitted as 4-point polygons (rotation -9.00° to -0.25°).
+
 
 ### med_a_075.jpg
 
 Full annotation: 21 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 21 boxes refitted as 4-point polygons (rotation -0.25° to 7.00°).
 
 
 ### med_a_076.jpg
 
 Full annotation: 19 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 19 boxes refitted as 4-point polygons (rotation -1.25° to 3.50°).
+
 
 ### med_a_077.jpg
 
 Full annotation: 19 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 19 boxes refitted as 4-point polygons (rotation -1.75° to 2.00°).
 
 
 ### med_a_078.jpg
 
 Full annotation: 12 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 12 boxes refitted as 4-point polygons (rotation -3.25° to 0.00°).
+
 
 ### med_a_079.jpg
 
 Full annotation: 17 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 17 boxes refitted as 4-point polygons (rotation -4.25° to -0.25°).
 
 
 ### med_a_080.jpg
 
 Full annotation: 21 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 21 boxes refitted as 4-point polygons (rotation -9.50° to -1.50°).
+
 
 ### med_a_081.jpg
 
 Full annotation: 25 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 25 boxes refitted as 4-point polygons (rotation -6.25° to 0.50°).
 
 
 ### med_a_082.jpg
 
 Full annotation: 19 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 19 boxes refitted as 4-point polygons (rotation 1.00° to 6.25°).
+
 
 ### med_a_083.jpg
 
 Full annotation: 20 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 20 boxes refitted as 4-point polygons (rotation -8.50° to -1.00°).
 
 
 ### med_a_084.jpg
 
 Full annotation: 31 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 30 boxes refitted as 4-point polygons (rotation -9.00° to 3.00°).
+
 
 ### med_a_085.jpg
 
 Full annotation: 15 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 15 boxes refitted as 4-point polygons (rotation 0.50° to 1.00°).
 
 
 ### med_a_086.jpg
 
 Full annotation: 14 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 14 boxes refitted as 4-point polygons (rotation 0.00° to 7.00°).
+
 
 ### med_a_087.jpg
 
 Full annotation: 20 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 20 boxes refitted as 4-point polygons (rotation -0.75° to 0.50°).
 
 
 ### med_a_088.jpg
 
 Full annotation: 31 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 31 boxes refitted as 4-point polygons (rotation -5.50° to -0.25°).
+
 
 ### med_a_089.jpg
 
 Full annotation: 16 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 16 boxes refitted as 4-point polygons (rotation -2.50° to -0.25°).
 
 
 ### med_a_090.jpg
 
 Full annotation: 41 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 41 boxes refitted as 4-point polygons (rotation -4.50° to 1.50°).
+
 
 ### med_a_091.jpg
 
 Full annotation: 16 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 16 boxes refitted as 4-point polygons (rotation -3.25° to 1.25°).
 
 
 ### med_a_092.jpg
 
 Full annotation: 26 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 26 boxes refitted as 4-point polygons (rotation -4.00° to 0.75°).
+
 
 ### med_a_093.jpg
 
 Full annotation: 16 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 16 boxes refitted as 4-point polygons (rotation -1.00° to 0.00°).
 
 
 ### med_a_094.jpg
 
 Full annotation: 15 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 15 boxes refitted as 4-point polygons (rotation 0.00° to 2.00°).
+
 
 ### med_a_095.jpg
 
 Full annotation: 28 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 25 boxes refitted as 4-point polygons (rotation -8.30° to -2.61°).
 
 
 ### med_a_096.jpg
 
 Full annotation: 30 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 30 boxes refitted as 4-point polygons (rotation -2.25° to -0.75°).
+
 
 ### med_a_097.jpg
 
 Full annotation: 21 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 19 boxes refitted as 4-point polygons (rotation -3.75° to -1.25°).
 
 
 ### med_a_098.jpg
 
 Full annotation: 21 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 20 boxes refitted as 4-point polygons (rotation -2.00° to 1.50°).
+
 
 ### med_a_099.jpg
 
 Full annotation: 38 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
+Geometry: 38 boxes refitted as 4-point polygons (rotation -9.00° to 0.00°).
+
 
 ### med_a_100.jpg
 
 Full annotation: 44 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
+
+Geometry: 43 boxes refitted as 4-point polygons (rotation -4.00° to 4.50°).
 
