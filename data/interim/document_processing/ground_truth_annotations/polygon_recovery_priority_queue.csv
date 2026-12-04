@@ -502,11 +502,6 @@ LIC # 127596"
 Medical Records Staff"
 1,medical_certificate,med_a_053.jpg,13,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,53.0,789.0,1276.0,106.0,"[[53.0, 789.0], [1329.0, 789.0], [1329.0, 895.0], [53.0, 895.0]]",This is to certify that the patient came for medical consult and was diagnosed to have: Dx9708 - DIABETES MELLITUS TYPE 2 WITH UNSPECIFIED COMPLICATIONS
 1,medical_certificate,med_a_053.jpg,15,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,46.0,832.0,1175.0,46.0,"[[46.0, 832.0], [1221.0, 832.0], [1221.0, 878.0], [46.0, 878.0]]","2 WITH UNSPECIFIED COMPLICATIONS - Type 2 DM, non-insulin requiring, uncontrolled (but improved) - Dyslipidemia"
-1,medical_certificate,med_s_027.jpg,1,printed,FORM_SECTION,TALL_OR_TILTED_MULTILINE,112.0,106.0,168.0,162.0,"[[112.0, 106.0], [280.0, 106.0], [280.0, 268.0], [112.0, 268.0]]",Republic of the Philippines
-1,medical_certificate,med_s_027.jpg,20,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,907.0,1628.0,278.0,94.0,"[[907.0, 1628.0], [1185.0, 1628.0], [1185.0, 1722.0], [907.0, 1722.0]]","RENEE MARI C. GULA, MD
-NEPHROLOGIST
-LIC # 127596"
-1,medical_certificate,med_s_027.jpg,21,handwritten,SIGNATURE,OVERLAPPING_ADJACENT_BOX,937.0,1608.0,189.0,173.0,"[[937.0, 1608.0], [1126.0, 1608.0], [1126.0, 1781.0], [937.0, 1781.0]]",
 2,electricity_bill,elec_f_014.png,1,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,301.0,310.0,225.0,55.0,"[[301.0, 310.0], [526.0, 310.0], [526.0, 365.0], [301.0, 365.0]]","MENDOZA, KATRINA S."
 2,electricity_bill,elec_f_014.png,3,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,297.0,342.0,214.0,59.0,"[[297.0, 342.0], [511.0, 342.0], [511.0, 401.0], [297.0, 401.0]]","PUROK 2, BRGY. BATANGAS, LIPA CITY, BATANGAS"
 2,electricity_bill,elec_f_015.png,1,printed,FORM_SECTION,OVERLAPPING_ADJACENT_BOX,301.0,310.0,225.0,55.0,"[[301.0, 310.0], [526.0, 310.0], [526.0, 365.0], [301.0, 365.0]]","MENDOZA, KATRINA S."
