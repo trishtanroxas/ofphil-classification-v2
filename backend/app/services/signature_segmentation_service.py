@@ -247,12 +247,27 @@ def segment_signature_opencv(
     raw_fg = cv2.bitwise_or(colored_ink, adapt)
 
     k2 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2, 2))
-    raw_fg = cv2.morphologyEx(raw_fg, cv2.MORPH_OPEN, k2)
-    raw_fg = cv2.morphologyEx(raw_fg, cv2.MORPH_CLOSE, k2)
+    # Adaptive background noise reduction: gate adaptive threshold by local background margin
+    # so faint paper texture never becomes white noise while thin/faint strokes are preserved
+    gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
+    bg_med = float(np.median(gray))
+    smooth = cv2.bilateralFilter(gray, d=5, sigmaColor=25, sigmaSpace=25)
+    adapt = cv2.adaptiveThreshold(smooth, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 25, 11)
+    margin_gate = (gray < max(60.0, bg_med - 16.0)).astype(np.uint8) * 255
+    adapt_clean = cv2.bitwise_and(adapt, margin_gate)
+    raw_fg = cv2.bitwise_or(colored_ink, adapt_clean)
+
+    # Remove isolated background speckles (< 12px) while preserving thin signature strokes
+    num_sp, sp_lbl, sp_stats, _ = cv2.connectedComponentsWithStats(raw_fg, connectivity=8)
+    denoised_fg = np.zeros_like(raw_fg)
+    for sp_i in range(1, num_sp):
+        if int(sp_stats[sp_i, cv2.CC_STAT_AREA]) >= 12:
+            denoised_fg[sp_lbl == sp_i] = 255
+    raw_fg = denoised_fg
 
     sig_mask, printed_mask, ambiguous_mask = _detect_printed_and_overlap(raw_fg, colored_ink, printed_boxes_rel)
     final_mask = sig_mask if auto_clean else raw_fg
-    method = "opencv_autoclean_printed_sep_v3.2" if auto_clean else "opencv_raw_segment_v3.2"
+    method = "opencv_autoclean_printed_sep_v3.3" if auto_clean else "opencv_denoised_segment_v3.3"
     return build_mask_report(crop_bgr, final_mask, printed_mask, ambiguous_mask, method=method, is_manually_edited=False)
 
 
@@ -268,7 +283,21 @@ def recompute_from_edited_mask(
     if mask_u8 is None:
         raise ValueError("Invalid mask PNG base64.")
     if mask_u8.shape[:2] != crop_bgr.shape[:2]:
-        mask_u8 = cv2.resize(mask_u8, (crop_bgr.shape[1], crop_bgr.shape[0]), interpolation=cv2.INTER_NEAREST)
+        mh, mw = mask_u8.shape[:2]
+        ch, cw = crop_bgr.shape[:2]
+        if abs(mh - ch) > 4 or abs(mw - cw) > 4:
+            # Stale mask from outdated box geometry: NEVER stretch/displace it onto the new crop.
+            # Regenerate an aligned mask from the canonical current crop instead.
+            regen = segment_signature_opencv(crop_bgr, auto_clean=True, printed_boxes_rel=printed_boxes_rel)
+            regen["stale_mask_geometry"] = True
+            regen["saved_mask_dimensions"] = [int(mh), int(mw)]
+            regen["crop_dimensions"] = [int(ch), int(cw)]
+            regen["quality_status"] = "NEEDS_REVIEW"
+            regen["quality_warnings"] = list(regen.get("quality_warnings") or []) + [
+                f"Saved mask ({mw}x{mh}) did not match current box geometry ({cw}x{ch}); regenerated aligned mask from current crop."
+            ]
+            return regen
+        mask_u8 = cv2.resize(mask_u8, (cw, ch), interpolation=cv2.INTER_NEAREST)
     edited_bin = (mask_u8 > 127).astype(np.uint8) * 255
 
     # Re-run printed/overlap detector on original crop to measure remaining contamination in edited_bin

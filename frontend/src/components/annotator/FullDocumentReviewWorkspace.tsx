@@ -29,6 +29,27 @@ interface CropPreviewEntry {
   geometry_type: string;
 }
 
+interface ValidationIssue {
+  annotation_id: string;
+  box_index: number;
+  issue_type: string;
+  short_label: string;
+  severity: 'error' | 'warning';
+  current_value: string;
+  suggested_correction: string;
+  evidence: string;
+  requires_verification: boolean;
+  auto_fixable: boolean;
+}
+
+interface ValidationSummary {
+  total: number;
+  passed: number;
+  review: number;
+  errors: number;
+  auto_fixable: number;
+}
+
 type FilterKey =
   | 'all'
   | 'printed'
@@ -50,6 +71,7 @@ interface Props {
   boxTypes: { id: string; label: string }[];
   selectedIndex: number | null;
   saveState: 'saved' | 'saving' | 'unsaved' | 'conflict' | 'failed';
+  maskRefreshKey?: number;
   onSelectIndex: (idx: number) => void;
   onUpdateBoxAt: (idx: number, patch: Partial<ReviewBoxItem>) => void;
   onDeleteBoxAt: (idx: number) => void;
@@ -93,6 +115,7 @@ export function FullDocumentReviewWorkspace({
   boxTypes,
   selectedIndex,
   saveState,
+  maskRefreshKey = 0,
   onSelectIndex,
   onUpdateBoxAt,
   onDeleteBoxAt,
@@ -117,6 +140,12 @@ export function FullDocumentReviewWorkspace({
   const [ocrAllBusy, setOcrAllBusy] = useState(false);
   const [openPaletteIdx, setOpenPaletteIdx] = useState<number | null>(null);
   const [paletteSearch, setPaletteSearch] = useState('');
+  const [validating, setValidating] = useState(false);
+  const [valSummary, setValSummary] = useState<ValidationSummary | null>(null);
+  const [valIssues, setValIssues] = useState<ValidationIssue[]>([]);
+  const [issuesOnly, setIssuesOnly] = useState(false);
+  const [openDetailsIdx, setOpenDetailsIdx] = useState<number | null>(null);
+  const [savedMasks, setSavedMasks] = useState<Record<number, boolean>>({});
 
   const cardRefs = useRef<Record<number, HTMLDivElement | null>>({});
 
@@ -147,12 +176,114 @@ export function FullDocumentReviewWorkspace({
     return () => controller.abort();
   }, [apiBase, relativePath, boxes.length]);
 
+  // Check saved segmentation mask status for all visual-element cards in parallel
+  useEffect(() => {
+    if (!fileName || boxes.length === 0) {
+      setSavedMasks({});
+      return;
+    }
+    let cancelled = false;
+    const visualItems = boxes
+      .map((b, idx) => {
+        const combined = `${b.label || ''} ${b.box_type || ''}`.toLowerCase();
+        const elemType = /signature|sign\b/.test(combined)
+          ? 'signature'
+          : /stamp/.test(combined)
+            ? 'stamp'
+            : /seal/.test(combined)
+              ? 'seal'
+              : /logo/.test(combined)
+                ? 'logo'
+                : null;
+        return elemType ? { idx, elemType } : null;
+      })
+      .filter((x): x is { idx: number; elemType: string } => x !== null);
+
+    if (visualItems.length === 0) {
+      setSavedMasks({});
+      return;
+    }
+
+    Promise.all(
+      visualItems.map(async ({ idx, elemType }) => {
+        try {
+          const r = await fetch(
+            `${apiBase}/annotations/element/saved-mask?element_type=${encodeURIComponent(elemType)}&file_name=${encodeURIComponent(fileName)}&box_index=${idx}`
+          );
+          if (!r.ok) return [idx, false] as const;
+          const d = await r.json();
+          return [idx, Boolean(d?.exists)] as const;
+        } catch {
+          return [idx, false] as const;
+        }
+      })
+    ).then((pairs) => {
+      if (cancelled) return;
+      const map: Record<number, boolean> = {};
+      for (const [idx, exists] of pairs) map[idx] = exists;
+      setSavedMasks(map);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [apiBase, fileName, boxes.length, maskRefreshKey]);
+
   // Reset per-doc transient state on document switch
   useEffect(() => {
     setChecked(new Set());
     setOcrSuggestions({});
     setEnlargedSrc(null);
+    setValSummary(null);
+    setValIssues([]);
+    setIssuesOnly(false);
+    setOpenDetailsIdx(null);
   }, [fileName]);
+
+  const handleCheckAll = async () => {
+    if (!fileName || boxes.length === 0) return;
+    setValidating(true);
+    try {
+      const res = await fetch(`${apiBase}/annotations/validate-document`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          file_name: fileName,
+          relative_path: relativePath,
+          boxes,
+          run_ocr: true,
+        }),
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      setValSummary(data.summary || null);
+      setValIssues(Array.isArray(data.issues) ? data.issues : []);
+    } finally {
+      setValidating(false);
+    }
+  };
+
+  const handleFixSafe = () => {
+    const safeIssues = valIssues.filter((i) => i.auto_fixable && i.box_index >= 0 && i.suggested_correction);
+    if (safeIssues.length === 0) return;
+    const patchMap = new Map<number, string>();
+    for (const iss of safeIssues) patchMap.set(iss.box_index, iss.suggested_correction);
+    onBulkUpdateBoxes(Array.from(patchMap.keys()), (b) => b);
+    for (const [idx, corr] of patchMap.entries()) {
+      onUpdateBoxAt(idx, { text: corr });
+    }
+    setValIssues((prev) => prev.filter((i) => !i.auto_fixable));
+  };
+
+  const issuesByBox = useMemo(() => {
+    const map: Record<number, ValidationIssue[]> = {};
+    for (const iss of valIssues) {
+      if (iss.box_index < 0) continue;
+      if (!map[iss.box_index]) map[iss.box_index] = [];
+      map[iss.box_index].push(iss);
+    }
+    return map;
+  }, [valIssues]);
 
   // Scroll review panel to selected card when canvas box is clicked
   useEffect(() => {
@@ -165,7 +296,8 @@ export function FullDocumentReviewWorkspace({
     const q = search.trim().toLowerCase();
     return boxes
       .map((b, i) => ({ b, i }))
-      .filter(({ b }) => {
+      .filter(({ b, i }) => {
+        if (issuesOnly && !(issuesByBox[i] && issuesByBox[i].length > 0)) return false;
         const bt = (b.box_type || 'FORM_SECTION').toUpperCase();
         if (filter === 'printed' && bt !== 'FORM_SECTION' && bt !== 'TABLE_CELL') return false;
         if (filter === 'handwritten' && bt !== 'HANDWRITTEN_ENTRY') return false;
@@ -182,7 +314,7 @@ export function FullDocumentReviewWorkspace({
         return true;
       })
       .map(({ i }) => i);
-  }, [boxes, filter, search]);
+  }, [boxes, filter, search, issuesOnly, issuesByBox]);
 
   // Review Mode keyboard shortcuts
   useEffect(() => {
@@ -194,8 +326,11 @@ export function FullDocumentReviewWorkspace({
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
         e.preventDefault();
-        onSaveAll();
-        return;
+        return; // Handled globally by page.tsx (Save & Next)
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'q') {
+        e.preventDefault();
+        return; // Handled globally by page.tsx (Save & Prev)
       }
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
         e.preventDefault();
@@ -279,43 +414,63 @@ export function FullDocumentReviewWorkspace({
         ))}
       </datalist>
 
-      {/* Top Header */}
-      <div className="px-3 py-2 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between gap-2">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
+      {/* Compact Top Header */}
+      <div className="px-3 py-2 border-b border-slate-800 bg-slate-900/90 space-y-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
             <span className="text-xs font-bold text-sky-300 truncate">{fileName}</span>
-            <span className={`px-1.5 py-0.5 text-[10px] rounded border ${saveBadge.cls}`}>{saveBadge.text}</span>
+            <span className={`px-1.5 py-0.5 text-[10px] rounded border shrink-0 ${saveBadge.cls}`}>{saveBadge.text}</span>
+            {valSummary && (
+              <span className="text-[10px] text-slate-300 shrink-0">
+                <span className="text-emerald-400">✓{valSummary.passed}</span>{' '}
+                <span className="text-amber-300">⚠{valSummary.review}</span>{' '}
+                <span className="text-rose-400">✕{valSummary.errors}</span>
+              </span>
+            )}
           </div>
-          <div className="text-[10px] text-slate-400 truncate">
-            {category} · {boxes.length} annotations
-            {loadingPreviews ? ' · loading crops…' : ''}
-          </div>
-        </div>
-        <div className="flex items-center gap-1.5 shrink-0">
-          {saveState === 'conflict' && (
+          <div className="flex items-center gap-1 shrink-0">
             <button
               type="button"
-              onClick={onReloadDoc}
-              className="px-2 py-1 text-[10px] rounded bg-rose-600 hover:bg-rose-500 text-white font-semibold"
+              onClick={handleCheckAll}
+              disabled={validating}
+              className="px-2 py-1 text-[10px] rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold"
             >
-              Reload
+              {validating ? 'Checking…' : 'Check All'}
             </button>
-          )}
-          <button
-            type="button"
-            onClick={requestOcrForAllVisible}
-            disabled={ocrAllBusy}
-            className="px-2 py-1 text-[10px] rounded bg-sky-700 hover:bg-sky-600 disabled:opacity-50 text-white font-semibold"
-          >
-            {ocrAllBusy ? 'Running OCR…' : 'OCR Suggest All'}
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-2 py-1 text-[10px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200"
-          >
-            Exit Review
-          </button>
+            <button
+              type="button"
+              onClick={handleFixSafe}
+              disabled={!valIssues.some((i) => i.auto_fixable)}
+              className="px-2 py-1 text-[10px] rounded bg-teal-700 hover:bg-teal-600 disabled:opacity-40 text-white font-semibold"
+            >
+              Fix Safe
+            </button>
+            <button
+              type="button"
+              onClick={() => setIssuesOnly((v) => !v)}
+              className={`px-2 py-1 text-[10px] rounded font-semibold ${
+                issuesOnly ? 'bg-amber-600 text-white' : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
+              }`}
+            >
+              Issues Only
+            </button>
+            {saveState === 'conflict' && (
+              <button
+                type="button"
+                onClick={onReloadDoc}
+                className="px-2 py-1 text-[10px] rounded bg-rose-600 hover:bg-rose-500 text-white font-semibold"
+              >
+                Reload
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-2 py-1 text-[10px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200"
+            >
+              Exit
+            </button>
+          </div>
         </div>
       </div>
 
@@ -448,9 +603,9 @@ export function FullDocumentReviewWorkspace({
                   : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'
               }`}
             >
-              {/* Card Header */}
-              <div className="flex items-center justify-between gap-2 text-[10px]">
-                <div className="flex items-center gap-1.5 min-w-0">
+              {/* Compact Card Header */}
+              <div className="flex items-center justify-between gap-1.5 text-[10px]">
+                <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
                   <input
                     type="checkbox"
                     checked={checked.has(idx)}
@@ -464,14 +619,34 @@ export function FullDocumentReviewWorkspace({
                     className="accent-indigo-500"
                   />
                   <span className="font-bold text-slate-200">#{idx + 1}</span>
-                  <span className="font-mono text-slate-400 truncate">{b.annotation_id || `box_${idx + 1}`}</span>
-                  <span className="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">
-                    {b.geometry_type || prev?.geometry_type || 'rect'}
-                    {b.rotation_angle ? ` ${b.rotation_angle.toFixed(1)}°` : ''}
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">{ocrRoute}</span>
+                  {(issuesByBox[idx] || []).map((iss, k) => (
+                    <span
+                      key={k}
+                      title={iss.evidence}
+                      className={`px-1.5 py-0.5 rounded font-semibold ${
+                        iss.severity === 'error'
+                          ? 'bg-rose-900/80 text-rose-200'
+                          : 'bg-amber-900/80 text-amber-200'
+                      }`}
+                    >
+                      {iss.short_label}
+                    </span>
+                  ))}
+                  {valSummary && !(issuesByBox[idx]?.length) && (
+                    <span className="text-emerald-400 font-semibold">✓</span>
+                  )}
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setOpenDetailsIdx(openDetailsIdx === idx ? null : idx);
+                    }}
+                    className="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300"
+                  >
+                    {openDetailsIdx === idx ? 'Hide' : 'Details'}
+                  </button>
                   <button
                     type="button"
                     onClick={(e) => {
@@ -486,6 +661,52 @@ export function FullDocumentReviewWorkspace({
                   </button>
                 </div>
               </div>
+
+              {openDetailsIdx === idx && (
+                <div className="rounded bg-slate-950/90 border border-slate-800 px-2 py-1 text-[10px] text-slate-400 space-y-0.5">
+                  <div>ID: <span className="font-mono text-slate-200">{b.annotation_id || `box_${idx + 1}`}</span> · Engine: <span className="text-slate-200">{ocrRoute}</span></div>
+                  <div>Geometry: <span className="text-sky-300">{b.geometry_type || prev?.geometry_type || 'rect'}{b.rotation_angle ? ` (${b.rotation_angle.toFixed(1)}°)` : ''}</span></div>
+                  {(issuesByBox[idx] || []).map((iss, k) => (
+                    <div key={k} className="text-amber-300">• {iss.issue_type}: {iss.evidence}</div>
+                  ))}
+                </div>
+              )}
+
+              {/* Inline Accept/Ignore for Suggested Corrections */}
+              {(issuesByBox[idx] || []).filter((iss) => iss.suggested_correction).map((iss, k) => (
+                <div
+                  key={k}
+                  onClick={(e) => e.stopPropagation()}
+                  className="rounded border border-amber-600/50 bg-amber-950/40 px-2 py-1 text-[10px] flex items-center justify-between gap-2"
+                >
+                  <span className="truncate text-amber-200">
+                    Suggested ({iss.short_label}): <span className="font-mono text-white">{iss.suggested_correction}</span>
+                  </span>
+                  <div className="flex gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (iss.issue_type === 'CLASS_MISMATCH') {
+                          onUpdateBoxAt(idx, { label: iss.suggested_correction });
+                        } else {
+                          onUpdateBoxAt(idx, { text: iss.suggested_correction });
+                        }
+                        setValIssues((prev) => prev.filter((x) => x !== iss));
+                      }}
+                      className="px-1.5 py-0.5 rounded bg-emerald-600 text-white"
+                    >
+                      Accept
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setValIssues((prev) => prev.filter((x) => x !== iss))}
+                      className="px-1.5 py-0.5 rounded bg-slate-700 text-slate-200"
+                    >
+                      Ignore
+                    </button>
+                  </div>
+                </div>
+              ))}
 
               {/* Rectified Crop Preview */}
               {prev?.crop_base64 && (
@@ -578,8 +799,19 @@ export function FullDocumentReviewWorkspace({
 
               {/* Transcription Editor (Text boxes) OR Visual Element Info */}
               {isVisual ? (
-                <div className="rounded bg-slate-950/70 border border-slate-800 px-2 py-1 text-[10px] text-slate-400">
-                  Visual element ({bt}) — managed by V3 Segmentation &amp; Mask Editor (not sent to CTC OCR).
+                <div className="rounded bg-slate-950/70 border border-slate-800 px-2 py-1 text-[10px] flex items-center justify-between gap-2">
+                  <span className="text-slate-400">Visual element ({bt})</span>
+                  {savedMasks[idx] === true ? (
+                    <span className="px-1.5 py-0.5 rounded bg-emerald-900/80 border border-emerald-600/60 text-emerald-200 font-semibold">
+                      ✓ Mask Saved
+                    </span>
+                  ) : savedMasks[idx] === false ? (
+                    <span className="px-1.5 py-0.5 rounded bg-amber-900/70 border border-amber-600/50 text-amber-200 font-semibold">
+                      ○ No Mask Yet
+                    </span>
+                  ) : (
+                    <span className="text-slate-500">Checking mask…</span>
+                  )}
                 </div>
               ) : (
                 <div className="space-y-1.5" onClick={(e) => e.stopPropagation()}>
@@ -661,10 +893,10 @@ export function FullDocumentReviewWorkspace({
       <div className="px-3 py-2 border-t border-slate-800 bg-slate-900/90 flex items-center justify-between gap-2 text-xs">
         <div className="flex gap-1.5">
           <button type="button" onClick={onPrevDoc} className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">
-            ← Prev Doc (Alt+←)
+            ← Prev (Ctrl+Q)
           </button>
           <button type="button" onClick={onNextDoc} className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">
-            Next Doc (Alt+→) →
+            Next →
           </button>
         </div>
         <button
@@ -673,7 +905,7 @@ export function FullDocumentReviewWorkspace({
           disabled={saveState === 'saving'}
           className="px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-semibold"
         >
-          {saveState === 'saving' ? 'Saving…' : 'Save All (Ctrl+S)'}
+          {saveState === 'saving' ? 'Saving…' : 'Save & Next (Ctrl+S)'}
         </button>
       </div>
 

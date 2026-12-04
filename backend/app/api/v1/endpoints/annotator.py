@@ -440,6 +440,28 @@ def validate_transcriptions(payload: ValidateTranscriptionsPayload):
     }
 
 
+class ValidateDocumentPayload(BaseModel):
+    file_name: str
+    relative_path: str = ""
+    boxes: List[Dict[str, Any]] = Field(default_factory=list)
+    expected_revision: Optional[str] = None
+    run_ocr: bool = False
+
+
+@annotations_router.post("/validate-document")
+def validate_document_endpoint(payload: ValidateDocumentPayload):
+    """Unified Smart Annotation Validator for all annotations in the selected document."""
+    from app.services.smart_document_validator import validate_document_annotations
+
+    return validate_document_annotations(
+        file_name=payload.file_name.strip(),
+        relative_path=payload.relative_path.strip(),
+        boxes=payload.boxes,
+        expected_revision=payload.expected_revision,
+        run_ocr=payload.run_ocr,
+    )
+
+
 class SegmentSignaturePayload(BaseModel):
     relative_path: str
     polygon_points: Optional[List[List[float]]] = None
@@ -763,46 +785,53 @@ def api_element_get_saved_mask(
     from app.services import signature_segmentation_service as sig_svc
 
     et = element_type.lower().strip()
-    out_dir = elem_svc.ELEMENT_DIRS.get(et)
-    if out_dir is None:
-        return {"exists": False}
+    search_types = ["seal", "dry_seal"] if et in ("seal", "dry_seal") else [et]
     stem = Path(file_name).stem
-    mask_path = out_dir / (f"{stem}_sig{box_index:02d}_mask.png" if et == "signature" else f"{stem}_{et}{box_index:02d}_mask.png")
-    csv_path = sig_svc.FEATURES_CSV if et == "signature" else (out_dir / f"{et}_features.csv")
-    json_path = sig_svc.FEATURES_JSON if et == "signature" else (out_dir / f"{et}_features.json")
 
-    saved_record: Optional[Dict[str, Any]] = None
-    if json_path.exists():
-        try:
-            records = json.loads(json_path.read_text(encoding="utf-8"))
-            for r in records:
-                if (
-                    str(r.get("source_document", "")).lower() == file_name.lower()
-                    and int(r.get("box_index", -1)) == int(box_index)
-                ):
-                    saved_record = r
-                    break
-        except Exception:
-            saved_record = None
+    for cand_et in search_types:
+        out_dir = elem_svc.ELEMENT_DIRS.get(cand_et)
+        if out_dir is None:
+            continue
+        if cand_et == "signature":
+            mask_path = out_dir / f"{stem}_sig{box_index:02d}_mask.png"
+        elif cand_et == "dry_seal":
+            mask_path = out_dir / f"{stem}_dryseal{box_index:02d}_mask.png"
+        else:
+            mask_path = out_dir / f"{stem}_{cand_et}{box_index:02d}_mask.png"
+        csv_path = sig_svc.FEATURES_CSV if cand_et == "signature" else (out_dir / f"{cand_et}_features.csv")
+        json_path = sig_svc.FEATURES_JSON if cand_et == "signature" else (out_dir / f"{cand_et}_features.json")
 
-    # Fallback: check recorded mask_path if file was saved under a legacy folder
-    resolved_mask = mask_path if mask_path.exists() else None
-    if resolved_mask is None and saved_record and saved_record.get("mask_path"):
-        cand = sig_svc.ROOT / str(saved_record["mask_path"])
-        if cand.exists():
-            resolved_mask = cand
+        saved_record: Optional[Dict[str, Any]] = None
+        if json_path.exists():
+            try:
+                records = json.loads(json_path.read_text(encoding="utf-8"))
+                for r in records:
+                    if (
+                        str(r.get("source_document", "")).lower() == file_name.lower()
+                        and int(r.get("box_index", -1)) == int(box_index)
+                    ):
+                        saved_record = r
+                        break
+            except Exception:
+                saved_record = None
 
-    if resolved_mask is None and saved_record is None:
-        return {"exists": False, "csv_path": str(csv_path.relative_to(sig_svc.ROOT))}
+        resolved_mask = mask_path if mask_path.exists() else None
+        if resolved_mask is None and saved_record and saved_record.get("mask_path"):
+            cand = sig_svc.ROOT / str(saved_record["mask_path"])
+            if cand.exists():
+                resolved_mask = cand
 
-    mask_u8 = cv2.imread(str(resolved_mask), cv2.IMREAD_GRAYSCALE) if resolved_mask else None
-    return {
-        "exists": True,
-        "mask_path": str(resolved_mask.relative_to(sig_svc.ROOT)) if resolved_mask else str((saved_record or {}).get("mask_path", "")),
-        "csv_path": str(csv_path.relative_to(sig_svc.ROOT)),
-        "mask_b64": sig_svc._encode_png_b64(mask_u8) if mask_u8 is not None else "",
-        "record": saved_record,
-    }
+        if resolved_mask is not None or saved_record is not None:
+            mask_u8 = cv2.imread(str(resolved_mask), cv2.IMREAD_GRAYSCALE) if resolved_mask else None
+            return {
+                "exists": True,
+                "mask_path": str(resolved_mask.relative_to(sig_svc.ROOT)) if resolved_mask else str((saved_record or {}).get("mask_path", "")),
+                "csv_path": str(csv_path.relative_to(sig_svc.ROOT)),
+                "mask_b64": sig_svc._encode_png_b64(mask_u8) if mask_u8 is not None else "",
+                "record": saved_record,
+            }
+
+    return {"exists": False}
 
 
 class ElementRecomputeMaskPayload(RecomputeMaskPayload):

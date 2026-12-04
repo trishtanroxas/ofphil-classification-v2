@@ -205,6 +205,7 @@ export default function DocumentAnnotatorPage() {
   const [reviewPanelWidth, setReviewPanelWidth] = useState(520);
   const [docRevision, setDocRevision] = useState<string>('');
   const [saveState, setSaveState] = useState<'saved' | 'saving' | 'unsaved' | 'conflict' | 'failed'>('saved');
+  const [maskRefreshKey, setMaskRefreshKey] = useState(0);
   const [pendingNavAction, setPendingNavAction] = useState<(() => void) | null>(null);
 
   const [zoom, setZoom] = useState(1);
@@ -1544,15 +1545,24 @@ export default function DocumentAnnotatorPage() {
     const goPrev = () => currentImgIdx > 0 && navigateToImage(filteredImages[currentImgIdx - 1]);
     const goNext = () => currentImgIdx >= 0 && currentImgIdx < filteredImages.length - 1 && navigateToImage(filteredImages[currentImgIdx + 1]);
 
-    // Ctrl+S: Auto-save labels (and boxes if dirty), then automatically advance to Next image
+    // Ctrl+S: Auto-save and advance to Next image; Ctrl+Q: Auto-save and go to Previous image
     useEffect(() => {
       const onSaveShortcut = async (e: KeyboardEvent) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        if (!(e.ctrlKey || e.metaKey)) return;
+        const k = e.key.toLowerCase();
+        if (k === 's') {
           e.preventDefault();
           if (!selectedImage) return;
           const ok = isDirty ? await handleSave() : await handleSaveMetadata(false);
           if (ok && currentImgIdx >= 0 && currentImgIdx < filteredImages.length - 1) {
             setSelectedImage(filteredImages[currentImgIdx + 1]);
+          }
+        } else if (k === 'q') {
+          e.preventDefault();
+          if (!selectedImage) return;
+          const ok = isDirty ? await handleSave() : true;
+          if (ok && currentImgIdx > 0) {
+            setSelectedImage(filteredImages[currentImgIdx - 1]);
           }
         }
       };
@@ -2043,6 +2053,7 @@ export default function DocumentAnnotatorPage() {
                       relativePath={selectedImage?.relative_path || ''}
                       boxIndex={primaryIdx}
                       selectedBox={selectedBox}
+                      onMaskSaved={() => setMaskRefreshKey((k) => k + 1)}
                       printedBoxes={boxes
                         .filter((b, i) => i !== primaryIdx && !/signature|stamp|seal|logo/i.test(`${b.label} ${b.box_type}`))
                         .map((b) => ({ x: b.x, y: b.y, w: b.w, h: b.h }))}
@@ -2239,7 +2250,13 @@ export default function DocumentAnnotatorPage() {
                   {isSplittingLines ? 'Splitting...' : 'Auto Split Lines (Alt+S)'}
                 </button>
                 <button
-                  onClick={() => setReviewMode((v) => !v)}
+                  onClick={() =>
+                    setReviewMode((v) => {
+                      const next = !v;
+                      if (next) setSidebarCollapsed(true);
+                      return next;
+                    })
+                  }
                   title="Open Full Document Annotation Review Workspace"
                   className={`px-2.5 py-1 rounded font-semibold ${
                     reviewMode ? 'bg-violet-600 text-white' : 'bg-violet-900/70 hover:bg-violet-700 text-violet-100'
@@ -2362,6 +2379,7 @@ export default function DocumentAnnotatorPage() {
                   boxTypes={boxTypes}
                   selectedIndex={primaryIdx}
                   saveState={isDirty && saveState === 'saved' ? 'unsaved' : saveState}
+                  maskRefreshKey={maskRefreshKey}
                   onSelectIndex={(idx) => setSelectedIndices([idx])}
                   onUpdateBoxAt={(idx, patch) => {
                     setIsDirty(true);

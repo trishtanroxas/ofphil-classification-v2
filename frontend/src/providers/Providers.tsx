@@ -111,6 +111,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
               <Toaster
                 position="top-right"
                 richColors
+                closeButton
+                swipeDirections={['right', 'left', 'top']}
                 duration={3500}
                 toastOptions={{
                   className: 'animate-toast-fade-in',

@@ -1,0 +1,90 @@
+# OFPHIL Pipeline 1 Stage 2 — PaddleOCR Handwritten V2 Optimization Config
+# Hardware target: NVIDIA RTX 3050 4GB VRAM (mixed precision / small batch safe)
+# Status: READY_PENDING_DATASET_LOCK (Do NOT launch training until final readiness & leakage audit passes)
+
+experiment:
+  name: paddleocr_handwritten_v2
+  architecture: PP-OCRv5_en_mobile_rec
+  char_dict_path: tools/PaddleOCR/ppocr/utils/en_dict.txt
+  max_text_length: 48
+  image_shape: [3, 48, 320]  # [C, H, W] aspect-ratio-preserving resize + right-pad
+  channel_order: BGR
+  normalization:
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+
+initialization:
+  compare_candidates:
+    - name: official_pretrained_ppocrv5_en
+      checkpoint: pretrained_official
+    - name: handwritten_v1_best
+      checkpoint: models/phase_04/paddleocr_recognition/best_accuracy
+  selected_init: official_pretrained_ppocrv5_en  # Select after validation-only init benchmark
+
+dataset:
+  manifest_root: data/processed/pipeline_1_paddleocr_handwritten_v1
+  train_manifest: train_manifest_v2.csv
+  val_manifest: val_manifest_v2.csv
+  test_manifest: test_manifest_v2.csv
+  provenance_column: handwriting_provenance  # real | digital | synthetic
+  group_columns: [patient_id, source_document_id]
+  exclude_printed_text: true
+  require_single_line_crops: true
+  require_en_dict_validation: true
+  require_leakage_audit_pass: true
+
+preprocessing_ablation_val_only:
+  candidates:
+    - original_color
+    - grayscale_3ch
+    - conservative_clahe
+    - light_denoise_bilateral
+  aspect_ratio_preserving_resize: true
+  aggressive_thresholding: false  # Strictly disabled to preserve faint handwriting strokes
+
+augmentation_train_only:
+  mild_rotation_deg: [-3.0, 3.0]
+  brightness_delta: 0.12
+  contrast_range: [0.88, 1.12]
+  gaussian_blur_prob: 0.15
+  gaussian_blur_kernel: 3
+  mild_perspective_prob: 0.15
+  mild_perspective_scale: 0.02
+  gaussian_noise_prob: 0.10
+  gaussian_noise_std: 4.0
+
+training:
+  max_epochs: 50
+  batch_size: 4  # Safe for RTX 3050 4GB VRAM (increase to 8 if VRAM permits)
+  optimizer: AdamW
+  head_learning_rate: 1.0e-5
+  backbone_learning_rate: 2.0e-6
+  weight_decay: 1.0e-4
+  grad_clip_norm: 5.0
+  warmup_epochs: 2
+  lr_scheduler: cosine
+  early_stopping_patience: 7
+  best_checkpoint_metric: val_cer
+  backbone_freeze:
+    initial_frozen_epochs: 5
+    partial_unfreeze_stage: last_2_blocks  # Only if validation CER improves
+    freeze_bn_stats_when_frozen: true
+  ctc_loss:
+    blank_index: 0
+    zero_infinity: true
+  output_dir: models/phase_04/paddleocr_handwritten_v2
+
+evaluation:
+  metrics:
+    - character_accuracy
+    - cer
+    - wer
+    - exact_match_accuracy
+    - normalized_character_accuracy
+  stratified_by_provenance: [real, digital, synthetic]
+  measure_inference_latency_ms: true
+  measure_peak_gpu_memory_mb: true
+  compare_models:
+    - official_pretrained_ppocrv5_en
+    - models/phase_04/paddleocr_recognition/best_accuracy
+    - models/phase_04/paddleocr_handwritten_v2/best_accuracy

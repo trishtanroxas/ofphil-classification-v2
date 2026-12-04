@@ -324,8 +324,24 @@ def segment_dry_or_typed_seal(
     # Conservative morphological cleanup (preserve faint embossed details)
     k_open = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2, 2))
     final_mask = cv2.morphologyEx(raw_mask, cv2.MORPH_OPEN, k_open)
+
+    # Dark printed-ink suppression for dry/embossed seals (e.g. "NOT VALID WITHOUT A SEAL")
+    printed_ink_removed_ratio = 0.0
+    if is_dry_pipeline and auto_clean:
+        bg_med = float(np.median(gray))
+        dark_thr = max(65.0, min(145.0, bg_med - 42.0))
+        dark_ink = (gray < dark_thr).astype(np.uint8) * 255
+        # Dilate by 3px to suppress the strong Sobel/Canny halo around dark printed letters
+        k_ink = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+        dark_ink_halo = cv2.dilate(dark_ink, k_ink, iterations=1)
+        before_fg = int((final_mask > 127).sum())
+        if before_fg > 0:
+            overlap_ink = int(((final_mask > 127) & (dark_ink_halo > 0)).sum())
+            printed_ink_removed_ratio = round(overlap_ink / float(before_fg), 4)
+            final_mask = cv2.bitwise_and(final_mask, cv2.bitwise_not(dark_ink_halo))
+
     if auto_clean:
-        min_area = 6 if is_dry_pipeline else 12
+        min_area = 18 if is_dry_pipeline else 12
         num_l, labels, stats, _ = cv2.connectedComponentsWithStats(final_mask, connectivity=8)
         cleaned = np.zeros_like(final_mask)
         for i in range(1, num_l):

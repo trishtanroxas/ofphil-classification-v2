@@ -55,7 +55,22 @@ export function AnnotatorV3SignaturePanel({
   const [syncing, setSyncing] = useState(false);
   const [showMask, setShowMask] = useState(true);
   const [editMode, setEditMode] = useState(false);
-  const [tool, setTool] = useState<'brush' | 'eraser'>('brush');
+  const [tool, setTool] = useState<'brush' | 'eraser' | 'rect_eraser' | 'click_erase'>('brush');
+  const [viewMode, setViewMode] = useState<
+    'bw_mask' | 'colored_overlay' | 'original' | 'enhanced_gray' | 'inverted_mask' | 'clahe' | 'gradient' | 'edge_map' | 'isolated'
+  >('colored_overlay');
+  const [showEnhance, setShowEnhance] = useState(false);
+  const [enhBrightness, setEnhBrightness] = useState(100);
+  const [enhContrast, setEnhContrast] = useState(100);
+  const [enhInvert, setEnhInvert] = useState(false);
+  const [showMaskOverlay, setShowMaskOverlay] = useState(true);
+  const [noiseLevel, setNoiseLevel] = useState<'OFF' | 'LOW' | 'MEDIUM' | 'HIGH' | 'CUSTOM'>('OFF');
+  const [noiseStrength, setNoiseStrength] = useState(25);
+  const [deleteDisplayMode, setDeleteDisplayMode] = useState<'mask_only' | 'red_highlight' | 'transparent' | 'black' | 'white'>('red_highlight');
+  const [showDeletedPixels, setShowDeletedPixels] = useState(true);
+  const [clickEraseTol, setClickEraseTol] = useState(6);
+  const [rectEraseStart, setRectEraseStart] = useState<{ x: number; y: number } | null>(null);
+  const [rectEraseCur, setRectEraseCur] = useState<{ x: number; y: number } | null>(null);
   const [brushRadius, setBrushRadius] = useState(10);
   const [maskOpacity, setMaskOpacity] = useState(0.75);
   const [showSkeleton, setShowSkeleton] = useState(true);
@@ -83,12 +98,14 @@ export function AnnotatorV3SignaturePanel({
   });
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const deletedOverlayRef = useRef<HTMLCanvasElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const drawingRef = useRef(false);
   const panStartRef = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
   const lastPtRef = useRef<{ x: number; y: number } | null>(null);
   const undoStackRef = useRef<ImageData[]>([]);
   const redoStackRef = useRef<ImageData[]>([]);
+  const preNoiseMaskRef = useRef<ImageData | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -109,15 +126,62 @@ export function AnnotatorV3SignaturePanel({
     undoStackRef.current = [];
     redoStackRef.current = [];
     if (!fileName || boxIndex === null) return;
+    let cancelled = false;
     fetch(
       `${apiBase}/annotations/element/saved-mask?element_type=${encodeURIComponent(elementType)}&file_name=${encodeURIComponent(fileName)}&box_index=${boxIndex}`
     )
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
+      .then(async (d) => {
+        if (cancelled) return;
         if (d) setSavedInfo(d);
+        // Automatically load saved mask (editable) or run auto-segment so panel & Full Screen are never blank
+        if (d?.exists && d?.mask_b64 && selectedBox && relativePath) {
+          try {
+            const res = await fetch(`${apiBase}/annotations/element/recompute-from-mask`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                element_type: elementType,
+                relative_path: relativePath,
+                mask_png_b64: d.mask_b64,
+                polygon_points:
+                  selectedBox.polygon_points && selectedBox.polygon_points.length === 4
+                    ? selectedBox.polygon_points
+                    : undefined,
+                x: selectedBox.x,
+                y: selectedBox.y,
+                w: selectedBox.w,
+                h: selectedBox.h,
+                rotation_angle: selectedBox.rotation_angle ?? 0,
+                printed_boxes: printedBoxes,
+              }),
+            });
+            if (res.ok && !cancelled) {
+              setSeg(await res.json());
+              return;
+            }
+          } catch {
+            // fallback to auto-segment below
+          }
+        }
+        if (!cancelled && selectedBox && relativePath) {
+          callSegmentApi(false);
+        }
       })
-      .catch(() => {});
-  }, [apiBase, elementType, fileName, boxIndex]);
+      .catch(() => {
+        if (!cancelled && selectedBox && relativePath) callSegmentApi(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    apiBase,
+    elementType,
+    fileName,
+    boxIndex,
+    selectedBox?.rotation_angle,
+    JSON.stringify(selectedBox?.polygon_points ?? []),
+  ]);
 
   // Keyboard shortcuts: B=Brush, E=Eraser, [/]=Radius, +/-/0=Zoom, Space=Pan, Ctrl+Z/Y=Undo/Redo, F=FullScreen, Esc=Exit
   useEffect(() => {
@@ -143,8 +207,10 @@ export function AnnotatorV3SignaturePanel({
       }
       if (editMode && k === 'b') setTool('brush');
       else if (editMode && k === 'e') setTool('eraser');
-      else if (editMode && e.key === '[') setBrushRadius((r) => Math.max(1, r - 2));
-      else if (editMode && e.key === ']') setBrushRadius((r) => Math.min(100, r + 2));
+      else if (editMode && k === 'x') setTool('rect_eraser');
+      else if (editMode && k === 'w') setTool('click_erase');
+      else if (editMode && (e.key === '[' || e.key === '<' || e.key === ',')) setBrushRadius((r) => Math.max(1, r - 2));
+      else if (editMode && (e.key === ']' || e.key === '>' || e.key === '.')) setBrushRadius((r) => Math.min(200, r + 2));
       else if (e.key === '+' || e.key === '=') {
         e.preventDefault();
         setMaskZoom((z) => Math.min(8, Number((z * 1.25).toFixed(2))));
@@ -277,10 +343,17 @@ export function AnnotatorV3SignaturePanel({
 
   useEffect(() => {
     if (!editMode || !seg?.previews.mask_b64 || !canvasRef.current) return;
-    if (undoStackRef.current.length > 0) return; // Don't overwrite active canvas during live edits
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    // If we already have an active edited mask in undoStack (e.g. after toggling Full Screen), restore it directly
+    if (undoStackRef.current.length > 0) {
+      const latest = undoStackRef.current[undoStackRef.current.length - 1];
+      canvas.width = latest.width;
+      canvas.height = latest.height;
+      ctx.putImageData(latest, 0, 0);
+      return;
+    }
     const img = new Image();
     img.onload = () => {
       canvas.width = img.width;
@@ -291,7 +364,210 @@ export function AnnotatorV3SignaturePanel({
       redoStackRef.current = [];
     };
     img.src = seg.previews.mask_b64;
-  }, [editMode, seg?.previews.mask_b64]);
+  }, [editMode, fullScreen, seg?.previews.mask_b64]);
+
+  // Native Ctrl+Scroll zooms ONLY the signature canvas (prevents whole-page browser zoom)
+  useEffect(() => {
+    const vp = viewportRef.current;
+    if (!vp || !editMode) return;
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        e.stopPropagation();
+        setMaskZoom((z) => {
+          const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+          return Math.min(10, Math.max(0.5, Number((z * factor).toFixed(2))));
+        });
+      }
+    };
+    vp.addEventListener('wheel', onWheel, { passive: false });
+    return () => vp.removeEventListener('wheel', onWheel);
+  }, [editMode, fullScreen]);
+
+  // Connected-component flood-fill erase on single click
+  const eraseConnectedComponentAt = (pt: { x: number; y: number }) => {
+    const c = canvasRef.current;
+    const ctx = c?.getContext('2d');
+    if (!c || !ctx) return;
+    const w = c.width;
+    const h = c.height;
+    const sx = Math.max(0, Math.min(w - 1, Math.round(pt.x)));
+    const sy = Math.max(0, Math.min(h - 1, Math.round(pt.y)));
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const data = imgData.data;
+
+    // Search a tiny 5px radius around click in case user clicked right next to a thin stroke/dot
+    let seedX = -1;
+    let seedY = -1;
+    for (let rad = 0; rad <= 5 && seedX < 0; rad++) {
+      for (let dy = -rad; dy <= rad && seedX < 0; dy++) {
+        for (let dx = -rad; dx <= rad && seedX < 0; dx++) {
+          const nx = sx + dx;
+          const ny = sy + dy;
+          if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
+            if (data[(ny * w + nx) * 4] > 127) {
+              seedX = nx;
+              seedY = ny;
+            }
+          }
+        }
+      }
+    }
+    if (seedX < 0) return;
+
+    const visited = new Uint8Array(w * h);
+    const stack: number[] = [seedY * w + seedX];
+    visited[seedY * w + seedX] = 1;
+    const compPixels: number[] = [];
+    let totalFg = 0;
+    for (let i = 0; i < w * h; i++) {
+      if (data[i * 4] > 127) totalFg++;
+    }
+    const maxSafeErase = Math.max(400, Math.floor(totalFg * 0.65));
+
+    while (stack.length > 0) {
+      const idx = stack.pop()!;
+      compPixels.push(idx);
+      if (compPixels.length > maxSafeErase) break;
+      const cx = idx % w;
+      const cy = (idx - cx) / w;
+      for (let ny = cy - 1; ny <= cy + 1; ny++) {
+        if (ny < 0 || ny >= h) continue;
+        for (let nx = cx - 1; nx <= cx + 1; nx++) {
+          if (nx < 0 || nx >= w) continue;
+          const nIdx = ny * w + nx;
+          if (!visited[nIdx] && data[nIdx * 4] > 127) {
+            visited[nIdx] = 1;
+            stack.push(nIdx);
+          }
+        }
+      }
+    }
+
+    if (compPixels.length > maxSafeErase) {
+      // Safety guard: component is connected to main seal/signature; perform safe local erase instead
+      ctx.fillStyle = '#000000';
+      ctx.beginPath();
+      ctx.arc(seedX, seedY, Math.max(8, brushRadius * 1.5), 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      for (const idx of compPixels) {
+        const p4 = idx * 4;
+        data[p4] = 0;
+        data[p4 + 1] = 0;
+        data[p4 + 2] = 0;
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+    undoStackRef.current.push(ctx.getImageData(0, 0, w, h));
+    redoStackRef.current = [];
+    scheduleRecomputeFromCanvas();
+  };
+
+  // Non-destructive connected-component noise removal (always filters from preNoiseMaskRef; OFF restores it)
+  const applyNoiseClean = (level: 'OFF' | 'LOW' | 'MEDIUM' | 'HIGH' | 'CUSTOM', customStrength: number) => {
+    const c = canvasRef.current;
+    const ctx = c?.getContext('2d');
+    if (!c || !ctx) return;
+
+    if (level === 'OFF') {
+      if (preNoiseMaskRef.current) {
+        ctx.putImageData(preNoiseMaskRef.current, 0, 0);
+        undoStackRef.current.push(ctx.getImageData(0, 0, c.width, c.height));
+        redoStackRef.current = [];
+        preNoiseMaskRef.current = null;
+        scheduleRecomputeFromCanvas();
+      }
+      return;
+    }
+
+    if (!preNoiseMaskRef.current) {
+      preNoiseMaskRef.current = ctx.getImageData(0, 0, c.width, c.height);
+    }
+    const base = preNoiseMaskRef.current;
+    const minArea =
+      level === 'LOW' ? 20 : level === 'MEDIUM' ? 60 : level === 'HIGH' ? 160 : Math.max(1, Math.round(customStrength * 3.0));
+    const w = base.width;
+    const h = base.height;
+    const imgData = new ImageData(new Uint8ClampedArray(base.data), w, h);
+    const data = imgData.data;
+    const visited = new Uint8Array(w * h);
+
+    for (let i = 0; i < w * h; i++) {
+      if (visited[i] || data[i * 4] <= 127) continue;
+      const stack: number[] = [i];
+      const comp: number[] = [];
+      visited[i] = 1;
+      while (stack.length > 0) {
+        const idx = stack.pop()!;
+        comp.push(idx);
+        const cx = idx % w;
+        const cy = (idx - cx) / w;
+        for (let ny = cy - 1; ny <= cy + 1; ny++) {
+          if (ny < 0 || ny >= h) continue;
+          for (let nx = cx - 1; nx <= cx + 1; nx++) {
+            if (nx < 0 || nx >= w) continue;
+            const nIdx = ny * w + nx;
+            if (!visited[nIdx] && data[nIdx * 4] > 127) {
+              visited[nIdx] = 1;
+              stack.push(nIdx);
+            }
+          }
+        }
+      }
+      if (comp.length < minArea) {
+        for (const p of comp) {
+          const p4 = p * 4;
+          data[p4] = 0;
+          data[p4 + 1] = 0;
+          data[p4 + 2] = 0;
+        }
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+    undoStackRef.current.push(ctx.getImageData(0, 0, w, h));
+    redoStackRef.current = [];
+    scheduleRecomputeFromCanvas();
+  };
+
+  // Render deleted-pixel diff overlay (initialMask - currentMask) so erased regions are visible on Original Image
+  const refreshDeletedOverlay = () => {
+    const c = canvasRef.current;
+    const ov = deletedOverlayRef.current;
+    if (!c || !ov) return;
+    if (ov.width !== c.width || ov.height !== c.height) {
+      ov.width = c.width;
+      ov.height = c.height;
+    }
+    const octx = ov.getContext('2d');
+    const cctx = c.getContext('2d');
+    if (!octx || !cctx) return;
+    octx.clearRect(0, 0, ov.width, ov.height);
+    if (!showDeletedPixels || deleteDisplayMode === 'mask_only' || undoStackRef.current.length < 2) return;
+
+    const initData = undoStackRef.current[0].data;
+    const curData = cctx.getImageData(0, 0, c.width, c.height).data;
+    const out = octx.createImageData(c.width, c.height);
+    const od = out.data;
+    const r = deleteDisplayMode === 'red_highlight' ? 244 : deleteDisplayMode === 'white' ? 255 : 0;
+    const g = deleteDisplayMode === 'red_highlight' ? 63 : deleteDisplayMode === 'white' ? 255 : 0;
+    const b = deleteDisplayMode === 'red_highlight' ? 94 : deleteDisplayMode === 'white' ? 255 : 0;
+    const a = deleteDisplayMode === 'red_highlight' ? 150 : 220;
+
+    for (let i = 0; i < curData.length; i += 4) {
+      if (initData[i] > 127 && curData[i] <= 127) {
+        od[i] = r;
+        od[i + 1] = g;
+        od[i + 2] = b;
+        od[i + 3] = a;
+      }
+    }
+    octx.putImageData(out, 0, 0);
+  };
+
+  useEffect(() => {
+    refreshDeletedOverlay();
+  }, [showDeletedPixels, deleteDisplayMode, seg?.previews.mask_b64, editMode, fullScreen]);
 
   const toCanvasCoords = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current!;
@@ -323,6 +599,45 @@ export function AnnotatorV3SignaturePanel({
       ctx.arc(pt.x, pt.y, brushRadius, 0, Math.PI * 2);
       ctx.fill();
     }
+    // Instant 0ms visual feedback on deletedOverlayRef while dragging (no waiting for backend!)
+    const ov = deletedOverlayRef.current;
+    const octx = ov?.getContext('2d');
+    if (ov && octx && showDeletedPixels && deleteDisplayMode !== 'mask_only') {
+      if (ov.width !== canvas.width || ov.height !== canvas.height) {
+        ov.width = canvas.width;
+        ov.height = canvas.height;
+      }
+      octx.save();
+      if (tool === 'eraser') {
+        octx.globalCompositeOperation = 'source-over';
+        const col =
+          deleteDisplayMode === 'red_highlight'
+            ? 'rgba(244, 63, 94, 0.55)'
+            : deleteDisplayMode === 'white'
+              ? 'rgba(255, 255, 255, 0.85)'
+              : 'rgba(0, 0, 0, 0.85)';
+        octx.strokeStyle = col;
+        octx.fillStyle = col;
+      } else {
+        octx.globalCompositeOperation = 'destination-out';
+        octx.strokeStyle = '#000000';
+        octx.fillStyle = '#000000';
+      }
+      octx.lineWidth = brushRadius * 2;
+      octx.lineCap = 'round';
+      octx.lineJoin = 'round';
+      if (lastPtRef.current) {
+        octx.beginPath();
+        octx.moveTo(lastPtRef.current.x, lastPtRef.current.y);
+        octx.lineTo(pt.x, pt.y);
+        octx.stroke();
+      } else {
+        octx.beginPath();
+        octx.arc(pt.x, pt.y, brushRadius, 0, Math.PI * 2);
+        octx.fill();
+      }
+      octx.restore();
+    }
     lastPtRef.current = pt;
   };
 
@@ -334,6 +649,7 @@ export function AnnotatorV3SignaturePanel({
     const popped = undoStackRef.current.pop();
     if (popped) redoStackRef.current.push(popped);
     ctx.putImageData(undoStackRef.current[undoStackRef.current.length - 1], 0, 0);
+    refreshDeletedOverlay();
     scheduleRecomputeFromCanvas();
   };
 
@@ -346,6 +662,7 @@ export function AnnotatorV3SignaturePanel({
     if (next) {
       undoStackRef.current.push(next);
       ctx.putImageData(next, 0, 0);
+      refreshDeletedOverlay();
       scheduleRecomputeFromCanvas();
     }
   };
@@ -547,25 +864,135 @@ export function AnnotatorV3SignaturePanel({
                 >
                   Eraser (E)
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setTool('rect_eraser')}
+                  title="Drag a rectangle over printed text to erase it completely (X)"
+                  className={`rounded px-2 py-0.5 text-[11px] ${tool === 'rect_eraser' ? 'bg-amber-600 text-white' : 'bg-slate-800'}`}
+                >
+                  Select Eraser (X)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTool('click_erase')}
+                  title="Click any dot, speck, or letter to auto-remove its entire connected component (W)"
+                  className={`rounded px-2 py-0.5 text-[11px] ${tool === 'click_erase' ? 'bg-fuchsia-600 text-white' : 'bg-slate-800'}`}
+                >
+                  Click Erase (W)
+                </button>
                 <span className="text-[10px] text-slate-400">R:{brushRadius}px</span>
                 <input
                   type="range"
                   min={1}
-                  max={100}
+                  max={200}
                   value={brushRadius}
                   onChange={(e) => setBrushRadius(Number(e.target.value))}
                   className="w-16 accent-sky-500"
                 />
                 <input
                   type="range"
-                  min={0.2}
+                  min={0}
                   max={1}
-                  step={0.1}
+                  step={0.05}
                   value={maskOpacity}
                   onChange={(e) => setMaskOpacity(Number(e.target.value))}
-                  className="w-12 accent-sky-500"
-                  title="Mask Opacity"
+                  className="w-14 accent-sky-500"
+                  title={`Overlay Opacity: ${Math.round(maskOpacity * 100)}%`}
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowMaskOverlay((v) => !v)}
+                  title="Show or hide the mask overlay (editing tools remain active even when hidden)"
+                  className={`rounded px-1.5 py-0.5 text-[10px] ${showMaskOverlay ? 'bg-emerald-700 text-white' : 'bg-slate-800 text-slate-300'}`}
+                >
+                  {showMaskOverlay ? 'Hide Mask' : 'Show Mask'}
+                </button>
+                <select
+                  value={viewMode}
+                  onChange={(e) => {
+                    const next = e.target.value as typeof viewMode;
+                    setViewMode(next);
+                    if (next === 'original') {
+                      setShowMaskOverlay(false);
+                    } else {
+                      setShowMaskOverlay(true);
+                    }
+                  }}
+                  title="Switch background view mode without losing mask edits"
+                  className="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] text-sky-200"
+                >
+                  <option value="colored_overlay">Colored Overlay</option>
+                  <option value="bw_mask">B&amp;W Mask</option>
+                  <option value="inverted_mask">Inverted Mask</option>
+                  <option value="original">Original Image</option>
+                  <option value="enhanced_gray">Enhanced Grayscale</option>
+                  <option value="clahe">CLAHE Enhanced</option>
+                  <option value="gradient">Gradient Magnitude</option>
+                  <option value="edge_map">Edge Map</option>
+                  <option value="isolated">Isolated Element</option>
+                </select>
+                <select
+                  value={noiseLevel}
+                  onChange={(e) => {
+                    const lv = e.target.value as typeof noiseLevel;
+                    setNoiseLevel(lv);
+                    if (lv !== 'CUSTOM') applyNoiseClean(lv, noiseStrength);
+                  }}
+                  title="Auto Clean Noise level (connected-component area filter with Undo/Redo)"
+                  className="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] text-amber-200"
+                >
+                  <option value="OFF">Noise: OFF</option>
+                  <option value="LOW">Noise: LOW</option>
+                  <option value="MEDIUM">Noise: MED</option>
+                  <option value="HIGH">Noise: HIGH</option>
+                  <option value="CUSTOM">Noise: CUSTOM</option>
+                </select>
+                {noiseLevel === 'CUSTOM' && (
+                  <span className="flex items-center gap-1 text-[10px] text-amber-200">
+                    <input
+                      type="range"
+                      min={0}
+                      max={100}
+                      value={noiseStrength}
+                      onChange={(e) => setNoiseStrength(Number(e.target.value))}
+                      className="w-14 accent-amber-400"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => applyNoiseClean('CUSTOM', noiseStrength)}
+                      className="rounded bg-amber-700 hover:bg-amber-600 px-1.5 py-0.5 text-white"
+                    >
+                      Apply ({noiseStrength})
+                    </button>
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setShowDeletedPixels((v) => !v)}
+                  title="Highlight pixels erased from the initial mask"
+                  className={`rounded px-1.5 py-0.5 text-[10px] ${showDeletedPixels ? 'bg-rose-700 text-white' : 'bg-slate-800 text-slate-300'}`}
+                >
+                  {showDeletedPixels ? 'Deleted: ON' : 'Deleted: OFF'}
+                </button>
+                <select
+                  value={deleteDisplayMode}
+                  onChange={(e) => setDeleteDisplayMode(e.target.value as typeof deleteDisplayMode)}
+                  title="Delete Display Mode (visualization only; original image is never modified)"
+                  className="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] text-slate-200"
+                >
+                  <option value="red_highlight">Del: Red Highlight</option>
+                  <option value="transparent">Del: Transparent</option>
+                  <option value="black">Del: Black</option>
+                  <option value="white">Del: White</option>
+                  <option value="mask_only">Del: Hidden</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => setShowEnhance((v) => !v)}
+                  className={`rounded px-1.5 py-0.5 text-[10px] ${showEnhance ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-200'}`}
+                >
+                  Enhance
+                </button>
                 <button type="button" onClick={handleUndoMask} className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]">
                   Undo
                 </button>
@@ -634,6 +1061,45 @@ export function AnnotatorV3SignaturePanel({
                   {fullScreen ? '✕ Exit Full Screen' : '⛶ Full Screen'}
                 </button>
               </div>
+              {showEnhance && (
+                <div className="flex flex-wrap items-center gap-2 rounded bg-slate-900/90 border border-slate-800 px-2 py-1 text-[10px] text-slate-300">
+                  <label className="flex items-center gap-1">
+                    Bright:{enhBrightness}%
+                    <input type="range" min={50} max={200} value={enhBrightness} onChange={(e) => setEnhBrightness(Number(e.target.value))} className="w-16 accent-indigo-400" />
+                  </label>
+                  <label className="flex items-center gap-1">
+                    Contrast:{enhContrast}%
+                    <input type="range" min={50} max={300} value={enhContrast} onChange={(e) => setEnhContrast(Number(e.target.value))} className="w-16 accent-indigo-400" />
+                  </label>
+                  <label className="flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" checked={enhInvert} onChange={(e) => setEnhInvert(e.target.checked)} className="accent-indigo-400" />
+                    Invert
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEnhBrightness(105);
+                      setEnhContrast(195);
+                      setEnhInvert(false);
+                      setViewMode('clahe');
+                    }}
+                    className="rounded bg-indigo-700 hover:bg-indigo-600 px-1.5 py-0.5 text-white"
+                  >
+                    Auto Enhance
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEnhBrightness(100);
+                      setEnhContrast(100);
+                      setEnhInvert(false);
+                    }}
+                    className="rounded bg-slate-800 hover:bg-slate-700 px-1.5 py-0.5"
+                  >
+                    Reset
+                  </button>
+                </div>
+              )}
               <div
                 ref={viewportRef}
                 className="relative flex items-center justify-center overflow-hidden rounded border border-slate-700 bg-black select-none"
@@ -698,9 +1164,79 @@ export function AnnotatorV3SignaturePanel({
                       className={`${fullScreen ? 'max-h-[70vh]' : 'max-h-36'} max-w-full w-auto h-auto object-contain bg-white pointer-events-none`}
                     />
                   ) : (
+                    <div
+                      className="relative inline-block leading-none"
+                      style={
+                        deleteDisplayMode === 'transparent'
+                          ? {
+                              backgroundImage:
+                                'linear-gradient(45deg, #334155 25%, transparent 25%), linear-gradient(-45deg, #334155 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #334155 75%), linear-gradient(-45deg, transparent 75%, #334155 75%)',
+                              backgroundSize: '12px 12px',
+                              backgroundPosition: '0 0, 0 6px, 6px -6px, -6px 0px',
+                              backgroundColor: '#1e293b',
+                            }
+                          : deleteDisplayMode === 'white'
+                            ? { backgroundColor: '#ffffff' }
+                            : deleteDisplayMode === 'black'
+                              ? { backgroundColor: '#000000' }
+                              : undefined
+                      }
+                    >
+                    {viewMode !== 'bw_mask' && viewMode !== 'inverted_mask' && (() => {
+                      const bgSrc =
+                        viewMode === 'clahe'
+                          ? seg.previews.contrast_enhanced_b64 || seg.previews.original_crop_b64
+                          : viewMode === 'gradient'
+                            ? seg.previews.gradient_magnitude_b64 || seg.previews.original_crop_b64
+                            : viewMode === 'edge_map'
+                              ? seg.previews.edge_map_b64 || seg.previews.skeleton_b64 || seg.previews.original_crop_b64
+                              : viewMode === 'isolated'
+                                ? seg.previews.isolated_signature_b64 || seg.previews.original_crop_b64
+                                : seg.previews.original_crop_b64;
+                      const cssFilter =
+                        viewMode === 'original'
+                          ? undefined
+                          : [
+                              `brightness(${enhBrightness}%)`,
+                              `contrast(${enhContrast}%)`,
+                              viewMode === 'enhanced_gray' ? 'grayscale(100%)' : '',
+                              enhInvert ? 'invert(100%)' : '',
+                            ]
+                              .filter(Boolean)
+                              .join(' ');
+                      return (
+                        <img
+                          src={bgSrc}
+                          alt="Background reference"
+                          style={cssFilter ? { filter: cssFilter } : undefined}
+                          className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none"
+                        />
+                      );
+                    })()}
                     <canvas
                       ref={canvasRef}
-                      style={{ opacity: maskOpacity, cursor: spaceDown ? (isPanning ? 'grabbing' : 'grab') : 'none' }}
+                      style={{
+                        opacity:
+                          viewMode === 'bw_mask' || viewMode === 'inverted_mask'
+                            ? 1
+                            : showMaskOverlay
+                              ? maskOpacity
+                              : 0,
+                        mixBlendMode: viewMode === 'bw_mask' || viewMode === 'inverted_mask' ? 'normal' : 'screen',
+                        filter:
+                          viewMode === 'inverted_mask'
+                            ? 'invert(100%)'
+                            : viewMode === 'colored_overlay'
+                              ? 'sepia(100%) saturate(400%) hue-rotate(80deg)'
+                              : undefined,
+                        cursor: spaceDown
+                          ? isPanning
+                            ? 'grabbing'
+                            : 'grab'
+                          : tool === 'rect_eraser' || tool === 'click_erase'
+                            ? 'crosshair'
+                            : 'none',
+                      }}
                       onMouseLeave={() => {
                         if (drawingRef.current) {
                           drawingRef.current = false;
@@ -710,15 +1246,49 @@ export function AnnotatorV3SignaturePanel({
                       }}
                       onMouseDown={(e) => {
                         if (spaceDown || e.button !== 0) return;
+                        const pt = toCanvasCoords(e);
+                        if (tool === 'click_erase') {
+                          eraseConnectedComponentAt(pt);
+                          return;
+                        }
+                        if (tool === 'rect_eraser') {
+                          setRectEraseStart(pt);
+                          setRectEraseCur(pt);
+                          return;
+                        }
                         drawingRef.current = true;
                         lastPtRef.current = null;
-                        paintInterpolated(toCanvasCoords(e));
+                        paintInterpolated(pt);
                       }}
                       onMouseMove={(e) => {
                         if (spaceDown || panStartRef.current) return;
+                        if (tool === 'rect_eraser' && rectEraseStart) {
+                          setRectEraseCur(toCanvasCoords(e));
+                          return;
+                        }
                         if (drawingRef.current) paintInterpolated(toCanvasCoords(e));
                       }}
                       onMouseUp={() => {
+                        if (tool === 'rect_eraser' && rectEraseStart && rectEraseCur) {
+                          const c = canvasRef.current;
+                          const ctx = c?.getContext('2d');
+                          if (c && ctx) {
+                            const rx = Math.min(rectEraseStart.x, rectEraseCur.x);
+                            const ry = Math.min(rectEraseStart.y, rectEraseCur.y);
+                            const rw = Math.abs(rectEraseCur.x - rectEraseStart.x);
+                            const rh = Math.abs(rectEraseCur.y - rectEraseStart.y);
+                            if (rw >= 2 && rh >= 2) {
+                              ctx.fillStyle = '#000000';
+                              ctx.fillRect(rx, ry, rw, rh);
+                              undoStackRef.current.push(ctx.getImageData(0, 0, c.width, c.height));
+                              redoStackRef.current = [];
+                              scheduleRecomputeFromCanvas();
+                            }
+                          }
+                          setRectEraseStart(null);
+                          setRectEraseCur(null);
+                          return;
+                        }
                         if (!drawingRef.current) return;
                         drawingRef.current = false;
                         lastPtRef.current = null;
@@ -730,15 +1300,43 @@ export function AnnotatorV3SignaturePanel({
                         }
                         scheduleRecomputeFromCanvas();
                       }}
-                      className={`${fullScreen ? 'max-h-[70vh]' : 'max-h-36'} max-w-full w-auto h-auto block`}
+                      className={`${fullScreen ? 'max-h-[66vh]' : 'max-h-48'} max-w-full w-auto h-auto block`}
                     />
+                    <canvas
+                      ref={deletedOverlayRef}
+                      className="absolute inset-0 w-full h-full pointer-events-none select-none"
+                    />
+                    {tool === 'rect_eraser' && rectEraseStart && rectEraseCur && canvasRef.current && (() => {
+                      const c = canvasRef.current!;
+                      const leftPct = (Math.min(rectEraseStart.x, rectEraseCur.x) / Math.max(1, c.width)) * 100;
+                      const topPct = (Math.min(rectEraseStart.y, rectEraseCur.y) / Math.max(1, c.height)) * 100;
+                      const wPct = (Math.abs(rectEraseCur.x - rectEraseStart.x) / Math.max(1, c.width)) * 100;
+                      const hPct = (Math.abs(rectEraseCur.y - rectEraseStart.y) / Math.max(1, c.height)) * 100;
+                      return (
+                        <div
+                          style={{
+                            position: 'absolute',
+                            left: `${leftPct}%`,
+                            top: `${topPct}%`,
+                            width: `${wPct}%`,
+                            height: `${hPct}%`,
+                            border: '2px dashed #f43f5e',
+                            backgroundColor: 'rgba(244, 63, 94, 0.25)',
+                            pointerEvents: 'none',
+                          }}
+                        />
+                      );
+                    })()}
+                    </div>
                   )}
                 </div>
-                {cursorPos.visible && !beforeAfter && !spaceDown && (() => {
+                {cursorPos.visible && !beforeAfter && !spaceDown && tool !== 'rect_eraser' && (() => {
                   const c = canvasRef.current;
                   const rect = c?.getBoundingClientRect();
                   const scale = c && rect && c.width > 0 ? rect.width / c.width : 1;
-                  const visualR = Math.max(2, brushRadius * scale);
+                  const visualR = tool === 'click_erase' ? 10 : Math.max(3, brushRadius * scale);
+                  const innerColor =
+                    tool === 'brush' ? '#38bdf8' : tool === 'click_erase' ? '#e879f9' : '#fb7185';
                   return (
                     <div
                       style={{
@@ -748,8 +1346,10 @@ export function AnnotatorV3SignaturePanel({
                         width: visualR * 2,
                         height: visualR * 2,
                         borderRadius: '9999px',
-                        border: `2px solid ${tool === 'brush' ? '#38bdf8' : '#fb7185'}`,
+                        border: `2px solid ${innerColor}`,
+                        boxShadow: '0 0 0 1.5px rgba(255,255,255,0.9), inset 0 0 0 1px rgba(0,0,0,0.8)',
                         pointerEvents: 'none',
+                        zIndex: 30,
                       }}
                     />
                   );
@@ -791,27 +1391,27 @@ export function AnnotatorV3SignaturePanel({
                 </div>
               )}
               <div className={`grid ${fullScreen ? 'grid-cols-3 gap-3' : 'grid-cols-2 gap-1.5'}`}>
-                <div className="rounded bg-black/40 p-1">
+                <div onClick={() => { setViewMode('original'); setShowMaskOverlay(false); setEditMode(true); }} className="rounded bg-black/40 p-1 cursor-pointer hover:ring-1 hover:ring-sky-500" title="Click to edit over Original Seal Crop">
                   <div className="text-[10px] text-slate-400 mb-0.5">1. Original Seal Crop</div>
                   <img src={seg.previews.original_crop_b64} alt="Original seal" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-white rounded`} />
                 </div>
-                <div className="rounded bg-black/40 p-1">
+                <div onClick={() => { setViewMode('clahe'); setShowMaskOverlay(false); setEditMode(true); }} className="rounded bg-black/40 p-1 cursor-pointer hover:ring-1 hover:ring-sky-500" title="Click to edit over CLAHE Enhanced">
                   <div className="text-[10px] text-slate-400 mb-0.5">2. Contrast-Enhanced (CLAHE)</div>
                   <img src={seg.previews.contrast_enhanced_b64 || seg.previews.original_crop_b64} alt="CLAHE" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-black rounded`} />
                 </div>
-                <div className="rounded bg-black/40 p-1">
+                <div onClick={() => { setViewMode('gradient'); setShowMaskOverlay(false); setEditMode(true); }} className="rounded bg-black/40 p-1 cursor-pointer hover:ring-1 hover:ring-sky-500" title="Click to edit over Gradient Magnitude">
                   <div className="text-[10px] text-slate-400 mb-0.5">3. Gradient Magnitude</div>
                   <img src={seg.previews.gradient_magnitude_b64 || seg.previews.skeleton_b64} alt="Gradient" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-black rounded`} />
                 </div>
-                <div className="rounded bg-black/40 p-1">
+                <div onClick={() => { setViewMode('edge_map'); setShowMaskOverlay(false); setEditMode(true); }} className="rounded bg-black/40 p-1 cursor-pointer hover:ring-1 hover:ring-sky-500" title="Click to edit over Edge Map">
                   <div className="text-[10px] text-slate-400 mb-0.5">4. Edge Map (Canny)</div>
                   <img src={seg.previews.edge_map_b64 || seg.previews.skeleton_b64} alt="Edge map" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-black rounded`} />
                 </div>
-                <div className="rounded bg-black/40 p-1">
+                <div onClick={() => { setViewMode('bw_mask'); setShowMaskOverlay(true); setEditMode(true); }} className="rounded bg-black/40 p-1 cursor-pointer hover:ring-1 hover:ring-sky-500" title="Click to edit B&W Segmentation Mask">
                   <div className="text-[10px] text-slate-400 mb-0.5">5. Segmentation Mask</div>
                   <img src={seg.previews.mask_b64} alt="Mask" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-black rounded`} />
                 </div>
-                <div className="rounded bg-black/40 p-1">
+                <div onClick={() => { setViewMode('isolated'); setShowMaskOverlay(false); setEditMode(true); }} className="rounded bg-black/40 p-1 cursor-pointer hover:ring-1 hover:ring-sky-500" title="Click to edit over Isolated Seal">
                   <div className="text-[10px] text-slate-400 mb-0.5">6. Isolated Visible Seal</div>
                   <img src={seg.previews.isolated_signature_b64} alt="Isolated seal" className={`${fullScreen ? 'max-h-44' : 'max-h-20'} w-full object-contain bg-white rounded`} />
                 </div>
