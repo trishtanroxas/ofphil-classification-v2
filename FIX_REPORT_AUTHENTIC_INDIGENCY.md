@@ -2448,3 +2448,16 @@ Mechanical: document_category corrected on 32 rows
 | Addition | 24.0 | added box | — | barangay_seal / STAMP_OR_SEAL @ 990, 8, 158, 180 | Barangay Quirino 2C emblem was not annotated |
 | Repair | 7.0 | bbox [x,y,w,h] | 985, 496, 229, 52 | 985, 496, 228, 52 | box extended 1 px past the right image edge; clamped to the image width |
 
+
+## Resolutions after review
+
+Decisions made by the user after reviewing the NEEDS_REVIEW list:
+
+| Item | Decision | Result |
+|---|---|---|
+| 11 image-level items (005, 006, 011, 012, 017, 054, 058, 059, 064, 068, 096) | Images belong in this category | No change |
+| 16 STAMP_OR_SEAL boxes with no visible seal (002 b17, 009 b2, 010 b1, 012 b10, 030 b11, 040 b15, 057 b17, 059 b10, 069 b15, 077 b11, 087 b11, 088 b12, 089 b12, 091 b16, 095 b13, 099 b11) | Remove | Removed in commit d2dcf23 (detection and transcription rows) |
+| 6 `patient_signature` boxes (009, 021, 030, 036, 045, 048) | Add the class to the class list | `patient_signature` added to `annotation_label_classes.json` in commit ed6dd14; 0 boxes now have a label outside the class list |
+| Name suffixes ("JR.") and the "G." honorific (007 b9, 008 b6, 049 b1, 055 b8, 084 b7, 091 b1, 096 b2), 054 b8, 099 b1 | Keep as is | No change |
+
+After these decisions: 2,572 boxes, 0 invalid labels, 0 invalid box types.
