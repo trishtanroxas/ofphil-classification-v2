@@ -1,0 +1,34 @@
+[
+  {
+    "id": "CHECKMARK_OR_CHECKBOX",
+    "label": "Checkmark / Checkbox"
+  },
+  {
+    "id": "HANDWRITTEN_ENTRY",
+    "label": "Handwritten Entry"
+  },
+  {
+    "id": "FORM_SECTION",
+    "label": "Printed Form Section"
+  },
+  {
+    "id": "SIGNATURE",
+    "label": "Signature"
+  },
+  {
+    "id": "STAMP_OR_SEAL",
+    "label": "Official Stamp / Seal"
+  },
+  {
+    "id": "TABLE_CELL",
+    "label": "Table Cell"
+  },
+  {
+    "id": "LOGO",
+    "label": "Logo / Emblem"
+  },
+  {
+    "id": "THUMBMARK",
+    "label": "Thumbmark"
+  }
+]
