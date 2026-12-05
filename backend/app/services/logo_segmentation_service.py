@@ -303,6 +303,121 @@ def extract_logo_features(
     return feats
 
 
+def _estimate_corner_bg_lab(crop_bgr: np.ndarray) -> Tuple[np.ndarray, float, float]:
+    """
+    Estimate background LAB color, robust spread (MAD), and background HSV saturation
+    from the 4 corners + outer border ring (resistant to logos touching part of the edge).
+    """
+    lab = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2LAB).astype(np.float32)
+    hsv = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2HSV).astype(np.float32)
+    h, w = lab.shape[:2]
+    b = max(2, min(6, h // 8, w // 8))
+    corners_lab = np.concatenate([
+        lab[:b, :b].reshape(-1, 3),
+        lab[:b, -b:].reshape(-1, 3),
+        lab[-b:, :b].reshape(-1, 3),
+        lab[-b:, -b:].reshape(-1, 3),
+    ], axis=0)
+    corners_sat = np.concatenate([
+        hsv[:b, :b, 1].ravel(),
+        hsv[:b, -b:, 1].ravel(),
+        hsv[-b:, :b, 1].ravel(),
+        hsv[-b:, -b:, 1].ravel(),
+    ])
+    bg_med = np.median(corners_lab, axis=0)
+    dists = np.linalg.norm(corners_lab - bg_med.reshape(1, 3), axis=1)
+    bg_mad = float(np.median(dists))
+    bg_sat = float(np.median(corners_sat))
+    return bg_med, bg_mad, bg_sat
+
+
+def _fill_internal_holes_preserving_corners(mask_u8: np.ndarray, bg_seed_mask: np.ndarray) -> np.ndarray:
+    """
+    Flood-fill background starting from confirmed corner/border background pixels so
+    legitimate white/light regions INSIDE a closed logo emblem are preserved as foreground.
+    """
+    h, w = mask_u8.shape[:2]
+    inv = (mask_u8 == 0).astype(np.uint8)
+    ff = np.zeros((h + 2, w + 2), dtype=np.uint8)
+    work = inv.copy()
+    # Seed flood-fill from border pixels that are background
+    seeds: List[Tuple[int, int]] = []
+    for x in range(w):
+        if work[0, x] == 1 and bg_seed_mask[0, x]:
+            seeds.append((x, 0))
+        if work[h - 1, x] == 1 and bg_seed_mask[h - 1, x]:
+            seeds.append((x, h - 1))
+    for y in range(h):
+        if work[y, 0] == 1 and bg_seed_mask[y, 0]:
+            seeds.append((0, y))
+        if work[y, w - 1] == 1 and bg_seed_mask[y, w - 1]:
+            seeds.append((w - 1, y))
+    if not seeds:
+        return mask_u8
+    for sx, sy in seeds:
+        if work[sy, sx] == 1:
+            cv2.floodFill(work, ff, (sx, sy), 2)
+    # Pixels that were NOT reached by exterior background flood-fill are foreground (or internal holes)
+    filled = np.where(work == 2, 0, 255).astype(np.uint8)
+    return filled
+
+
+def _score_logo_candidate(
+    cand_mask: np.ndarray,
+    lab: np.ndarray,
+    edges: np.ndarray,
+    bg_lab: np.ndarray,
+) -> float:
+    """Score a logo candidate mask on coverage, corner/border contamination, edge alignment, and LAB separation."""
+    h, w = cand_mask.shape[:2]
+    fg = cand_mask > 127
+    cov = float(np.count_nonzero(fg)) / float(max(1, h * w))
+    if cov < 0.015 or cov > 0.92:
+        return -10.0
+
+    # Corner contamination (a good logo mask should leave most corners as background)
+    c_sz = max(2, min(5, h // 10, w // 10))
+    corner_fg = (
+        np.count_nonzero(fg[:c_sz, :c_sz])
+        + np.count_nonzero(fg[:c_sz, -c_sz:])
+        + np.count_nonzero(fg[-c_sz:, :c_sz])
+        + np.count_nonzero(fg[-c_sz:, -c_sz:])
+    ) / float(max(1, 4 * c_sz * c_sz))
+
+    border_touch = float(
+        np.count_nonzero(fg[0, :])
+        + np.count_nonzero(fg[-1, :])
+        + np.count_nonzero(fg[:, 0])
+        + np.count_nonzero(fg[:, -1])
+    ) / float(max(1, 2 * (h + w)))
+
+    # Edge alignment along mask boundary
+    dil = cv2.dilate(cand_mask, np.ones((3, 3), np.uint8), iterations=1)
+    ero = cv2.erode(cand_mask, np.ones((3, 3), np.uint8), iterations=1)
+    boundary = (dil ^ ero) > 0
+    edge_align = float(np.count_nonzero(boundary & (edges > 0))) / float(max(1, np.count_nonzero(boundary)))
+
+    # LAB foreground-background separation
+    bg = ~fg
+    if np.any(fg) and np.any(bg):
+        fg_mean = np.mean(lab[fg], axis=0)
+        bg_mean = np.mean(lab[bg], axis=0)
+        sep = min(60.0, float(np.linalg.norm(fg_mean - bg_mean))) / 60.0
+    else:
+        sep = 0.0
+
+    # Ideal coverage sweet spot: 0.08 .. 0.78
+    cov_score = 1.0 - max(0.0, (0.08 - cov) * 4.0) - max(0.0, (cov - 0.78) * 3.5)
+    score = (
+        0.35 * cov_score
+        + 0.30 * sep
+        + 0.25 * edge_align
+        - 0.45 * corner_fg
+        - 0.25 * max(0.0, border_touch - 0.35)
+    )
+    return float(score)
+
+
 def segment_logo_opencv(
     crop_bgr: np.ndarray,
     auto_clean: bool = True,
@@ -311,14 +426,18 @@ def segment_logo_opencv(
     use_grabcut: bool = True,
 ) -> Dict[str, Any]:
     """
-    Automatic logo isolation using HSV/LAB color-space analysis, adaptive thresholding
-    for monochrome/faded logos, optional fast GrabCut refinement, connected components,
-    and conservative morphological cleanup.
+    Adaptive multi-candidate logo isolation:
+      - Estimates background LAB & saturation from corners (handles dark/colored/white backgrounds).
+      - Evaluates 3 candidates: (A) Background-Relative LAB + Hole Fill, (B) GrabCut, (C) Otsu/Adaptive Mono.
+      - Never blindly marks saturated backgrounds as foreground.
+      - Outputs true 4-channel BGRA transparent isolated preview (alpha = binary mask).
     """
+    import time
+    t0 = time.perf_counter()
     h, w = crop_bgr.shape[:2]
     cache_key = hashlib.sha1(
         crop_bgr.tobytes()[:4096]
-        + f"|{h}x{w}|{auto_clean}|{use_grabcut}|{printed_boxes_rel or []}".encode()
+        + f"|v4|{h}x{w}|{auto_clean}|{use_grabcut}|{printed_boxes_rel or []}".encode()
     ).hexdigest()
     if cache_key in _SEG_CACHE:
         _SEG_CACHE.move_to_end(cache_key)
@@ -327,53 +446,76 @@ def segment_logo_opencv(
     gray = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2GRAY)
     hsv = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2HSV)
     lab = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2LAB).astype(np.float32)
+    edges = cv2.Canny(gray, 50, 150)
 
-    bg_lab = _estimate_paper_bg_lab(crop_bgr)
+    bg_lab, bg_mad, bg_sat = _estimate_corner_bg_lab(crop_bgr)
     lab_dist = np.linalg.norm(lab - bg_lab.reshape(1, 1, 3), axis=2)
 
-    # Color-based mask (HSV saturation + LAB distance from paper)
-    color_mask = (((hsv[:, :, 1] >= 34) & (hsv[:, :, 2] <= 238)) | (lab_dist >= 22.0)).astype(np.uint8) * 255
-    color_frac = float(np.count_nonzero(color_mask)) / float(max(1, h * w))
+    # Adaptive LAB threshold relative to estimated background spread
+    lab_thresh = max(18.0, min(42.0, 2.5 * bg_mad + 14.0))
+    bg_like = lab_dist < (lab_thresh * 0.85)
 
-    # Adaptive monochrome mask for grayscale/photocopied/faded logos
-    blur = cv2.GaussianBlur(gray, (3, 3), 0)
-    adapt_mask = cv2.adaptiveThreshold(
-        blur, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 25, 9
-    )
-
-    if color_frac >= 0.03:
-        raw_mask = cv2.bitwise_or(color_mask, cv2.bitwise_and(adapt_mask, (lab_dist >= 14.0).astype(np.uint8) * 255))
-        method = "opencv_logo_hsv_lab_color_v3.4"
+    # Candidate A: Background-Relative LAB distance (+ HSV saturation ONLY when background is achromatic)
+    if bg_sat < 28.0:
+        cand_a = ((lab_dist >= lab_thresh) | ((hsv[:, :, 1] >= 42) & (lab_dist >= 12.0))).astype(np.uint8) * 255
     else:
-        raw_mask = adapt_mask
-        method = "opencv_logo_adaptive_mono_v3.4"
+        # Colored/dark background (e.g., blue seal background): strictly use LAB distance from background!
+        cand_a = (lab_dist >= lab_thresh).astype(np.uint8) * 255
+    cand_a = _fill_internal_holes_preserving_corners(cand_a, bg_like)
 
-    # Optional fast GrabCut refinement on medium/large crops with clear seed regions
-    if use_grabcut and h >= 40 and w >= 40 and 0.03 <= (float(np.count_nonzero(raw_mask)) / float(h * w)) <= 0.85:
+    candidates: List[Tuple[str, np.ndarray]] = [("opencv_logo_lab_bg_relative_v4", cand_a)]
+
+    # Candidate B: Fast GrabCut refinement initialized from corner-background & interior LAB seeds
+    if use_grabcut and h >= 32 and w >= 32:
         try:
             scale = min(1.0, 220.0 / float(max(h, w)))
             sh, sw = max(24, int(round(h * scale))), max(24, int(round(w * scale)))
             small_bgr = cv2.resize(crop_bgr, (sw, sh), interpolation=cv2.INTER_AREA)
-            small_seed = cv2.resize(raw_mask, (sw, sh), interpolation=cv2.INTER_NEAREST)
+            small_seed = cv2.resize(cand_a, (sw, sh), interpolation=cv2.INTER_NEAREST)
+            small_bg = cv2.resize(bg_like.astype(np.uint8), (sw, sh), interpolation=cv2.INTER_NEAREST) > 0
+
             gc_mask = np.full((sh, sw), cv2.GC_PR_BGD, dtype=np.uint8)
             gc_mask[small_seed > 127] = cv2.GC_PR_FGD
-            # Outer 2px border is probable background
-            gc_mask[:2, :] = cv2.GC_BGD
-            gc_mask[-2:, :] = cv2.GC_BGD
-            gc_mask[:, :2] = cv2.GC_BGD
-            gc_mask[:, -2:] = cv2.GC_BGD
+            # Definite background only on border pixels that actually match background color
+            border_mask = np.zeros((sh, sw), dtype=bool)
+            border_mask[:3, :] = True
+            border_mask[-3:, :] = True
+            border_mask[:, :3] = True
+            border_mask[:, -3:] = True
+            gc_mask[border_mask & small_bg] = cv2.GC_BGD
+
             if np.any(gc_mask == cv2.GC_PR_FGD) and np.any(gc_mask == cv2.GC_BGD):
                 bgd_model = np.zeros((1, 65), np.float64)
                 fgd_model = np.zeros((1, 65), np.float64)
-                cv2.grabCut(small_bgr, gc_mask, None, bgd_model, fgd_model, 2, cv2.GC_INIT_WITH_MASK)
+                cv2.grabCut(small_bgr, gc_mask, None, bgd_model, fgd_model, 3, cv2.GC_INIT_WITH_MASK)
                 gc_fg = np.where((gc_mask == cv2.GC_FGD) | (gc_mask == cv2.GC_PR_FGD), 255, 0).astype(np.uint8)
                 gc_fg_full = cv2.resize(gc_fg, (w, h), interpolation=cv2.INTER_NEAREST)
-                # Blend conservatively: union of strong color/edge seed with GrabCut foreground
-                if float(np.count_nonzero(gc_fg_full)) / float(h * w) >= 0.02:
-                    raw_mask = cv2.bitwise_or(cv2.bitwise_and(raw_mask, gc_fg_full), color_mask)
-                    method += "+grabcut"
+                gc_fg_full = _fill_internal_holes_preserving_corners(gc_fg_full, bg_like)
+                candidates.append(("opencv_logo_grabcut_v4", gc_fg_full))
         except Exception:
             pass
+
+    # Candidate C: Polarity-verified Otsu (for monochrome/grayscale/photocopied logos)
+    blur = cv2.GaussianBlur(gray, (3, 3), 0)
+    _, otsu_inv = cv2.threshold(blur, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    _, otsu_pos = cv2.threshold(blur, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    # Pick polarity where corners are predominantly background (0)
+    c_sz = max(2, min(5, h // 10, w // 10))
+    inv_c = np.mean(otsu_inv[:c_sz, :c_sz]) + np.mean(otsu_inv[-c_sz:, -c_sz:])
+    pos_c = np.mean(otsu_pos[:c_sz, :c_sz]) + np.mean(otsu_pos[-c_sz:, -c_sz:])
+    cand_c = otsu_inv if inv_c <= pos_c else otsu_pos
+    cand_c = _fill_internal_holes_preserving_corners(cand_c, bg_like)
+    candidates.append(("opencv_logo_otsu_polarity_v4", cand_c))
+
+    # Select highest-scoring candidate
+    best_name, best_mask, best_score = candidates[0][0], candidates[0][1], -999.0
+    for cname, cmask in candidates:
+        sc = _score_logo_candidate(cmask, lab, edges, bg_lab)
+        if sc > best_score:
+            best_name, best_mask, best_score = cname, cmask, sc
+
+    method = best_name
+    raw_mask = best_mask
 
     # Conservative morphological cleanup
     k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2, 2))
@@ -416,31 +558,36 @@ def segment_logo_opencv(
         warnings.append("Low resolution logo crop (<24px).")
     if border_touch > 0.45:
         warnings.append("High border contact: possible background or paper shadow contamination.")
+    if cov > 0.90:
+        warnings.append("Nearly full white mask detected — background likely not separated.")
+    elif cov < 0.015:
+        warnings.append("Nearly empty mask detected — low contrast or faint logo.")
 
-    if h < 20 or w < 20 or cov < 0.015 or cov > 0.88:
+    if h < 20 or w < 20 or cov < 0.015 or cov > 0.90:
         status = "INCONCLUSIVE"
         score = 0.40
         warnings.append("Reliable logo isolation not possible; manual mask editing required.")
-    elif border_touch > 0.45 or cov > 0.72:
+    elif border_touch > 0.45 or cov > 0.80:
         status = "NEEDS_REVIEW"
         score = 0.68
     else:
-        status = "UNVERIFIED_CLEAN"
-        score = 0.86
+        status = "CLEAN"
+        score = round(min(0.98, max(0.70, 0.72 + 0.25 * max(0.0, best_score))), 3)
 
-    # 5 Synchronized Previews (preserving original colors in isolated preview)
+    # 5 Synchronized Previews (TRUE 4-channel RGBA transparency for Isolated Logo!)
     overlay = crop_bgr.copy()
     overlay[final_mask > 0] = (0.45 * overlay[final_mask > 0] + 0.55 * np.array([40, 210, 140])).astype(np.uint8)
-    isolated = np.full_like(crop_bgr, 255)
-    isolated[final_mask > 0] = crop_bgr[final_mask > 0]
+    isolated_bgra = np.zeros((h, w, 4), dtype=np.uint8)
+    isolated_bgra[:, :, :3] = crop_bgr
+    isolated_bgra[:, :, 3] = final_mask
 
     # Contour & edge preview
-    edges = cv2.Canny(gray, 50, 150)
     contour_preview = cv2.cvtColor(edges, cv2.COLOR_GRAY2BGR)
     contours, _ = cv2.findContours(final_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     cv2.drawContours(contour_preview, contours, -1, (0, 220, 120), 1)
 
     feats = extract_logo_features(crop_bgr, final_mask, capture_condition=capture_condition)
+    proc_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
     result = {
         "element_type": "logo",
@@ -448,16 +595,17 @@ def segment_logo_opencv(
         "quality_status": status,
         "segmentation_quality_score": score,
         "quality_warnings": warnings,
-        "needs_manual_correction": status != "UNVERIFIED_CLEAN",
+        "needs_manual_correction": status != "CLEAN",
         "printed_text_contamination_ratio": round(printed_contam, 4),
         "ambiguous_overlap_ratio": round(border_touch, 4),
         "ink_ratio": round(cov, 4),
         "connected_components_kept": int(feats.get("connected_components", 0)),
+        "processing_time_ms": proc_ms,
         "previews": {
             "original_crop_b64": _encode_png(crop_bgr),
             "overlay_b64": _encode_png(overlay),
             "mask_b64": _encode_png(final_mask),
-            "isolated_signature_b64": _encode_png(isolated),
+            "isolated_signature_b64": _encode_png(isolated_bgra),
             "skeleton_b64": _encode_png(contour_preview),
             "contour_edge_b64": _encode_png(contour_preview),
         },
