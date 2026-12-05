@@ -18,12 +18,14 @@ No image was deleted. No other document type or class was touched.
 | abafa26 | Fully annotate 054–100, which had no annotations (see `ADDED_ANNOTATIONS_MEDCERT.md`) |
 | bf6a0e8 | Relabel medication lists wrongly labelled `dosage_instructions` as `medication_name` |
 | 9eb2215 | Refit boxes as tight 4-point polygons |
+| 05eea26 | Split multi-line boxes into one box per text line |
+| dd6d909 | Relabel 5 signatory job-title lines (`signatory_title`, not in the class list) to `designation` |
 
 ## Before and after
 
 | Check | Before | After |
 |---|---:|---:|
-| Boxes | 1199 | 2382 |
+| Boxes | 1199 | 2766 |
 | Images with boxes | 53 | 100 |
 | Images with an image-level (quality/authenticity) row | 53 | 100 |
 | Boxes with a label not in the class list | 27 | 0 |
@@ -31,6 +33,7 @@ No image was deleted. No other document type or class was touched.
 | Rows with a stale image path | 617 | 0 |
 | Duplicate box rows (no transcription twin) | 12 | 0 |
 | Label mismatch between detection and transcription rows | 4 | 0 |
+| Boxes whose transcription has more than one line | – | 9 (278 before the line split) |
 | Zero-area or out-of-bounds boxes | – | 0 |
 | Detection rows without a transcription row (and the reverse) | – | 0 |
 | Transcriptions left pending (field illegible, box kept with empty text) | – | 40 |
@@ -39,33 +42,33 @@ No image was deleted. No other document type or class was touched.
 
 | Class | Before | After | Change | In class list |
 |---|---:|---:|---:|---|
-| medication_name | 6 | 181 | +175 | yes |
-| remarks | 77 | 171 | +94 | yes |
-| dosage_instructions | 37 | 142 | +105 | yes |
+| medication_name | 6 | 238 | +232 | yes |
+| remarks | 77 | 229 | +152 | yes |
+| dosage_instructions | 37 | 168 | +131 | yes |
+| findings_or_diagnosis | 66 | 167 | +101 | yes |
+| address | 72 | 152 | +80 | yes |
+| doctor_name | 76 | 139 | +63 | yes |
+| hospital_name | 85 | 137 | +52 | yes |
 | surname | 0 | 126 | +126 | yes |
 | date_issue | 79 | 125 | +46 | yes |
-| first_name | 0 | 124 | +124 | yes |
-| address | 72 | 123 | +51 | yes |
+| first_name | 0 | 125 | +125 | yes |
 | doctor_signature | 62 | 123 | +61 | yes |
-| hospital_name | 85 | 119 | +34 | yes |
-| findings_or_diagnosis | 66 | 116 | +50 | yes |
+| license_no | 50 | 122 | +72 | yes |
+| contact_no | 54 | 110 | +56 | yes |
 | logo | 4 | 109 | +105 | yes |
-| doctor_name | 76 | 107 | +31 | yes |
-| license_no | 50 | 106 | +56 | yes |
-| contact_no | 54 | 104 | +50 | yes |
 | age | 50 | 101 | +51 | yes |
 | sex | 37 | 88 | +51 | yes |
+| designation | 3 | 80 | +77 | yes |
 | document_title | 61 | 65 | +4 | yes |
-| diagnosis | 38 | 43 | +5 | yes |
-| procedure | 63 | 37 | -26 | yes |
-| designation | 3 | 36 | +33 | yes |
-| purpose | 26 | 35 | +9 | yes |
+| diagnosis | 38 | 55 | +17 | yes |
+| procedure | 63 | 41 | -22 | yes |
+| purpose | 26 | 41 | +15 | yes |
+| issuing_authority | 9 | 39 | +30 | yes |
 | ptr_no | 12 | 29 | +17 | yes |
 | middle_initial | 0 | 24 | +24 | yes |
 | admission_date | 22 | 22 | +0 | yes |
 | middle_name | 0 | 18 | +18 | yes |
 | document_number | 12 | 16 | +4 | yes |
-| issuing_authority | 9 | 15 | +6 | yes |
 | signatory_name | 15 | 11 | -4 | yes |
 | patient_signature | 0 | 11 | +11 | yes |
 | recipient | 4 | 8 | +4 | yes |
@@ -99,11 +102,11 @@ No image was deleted. No other document type or class was touched.
 
 | Box type | Before | After |
 |---|---:|---:|
-| HANDWRITTEN_ENTRY | 439 | 1092 |
-| FORM_SECTION | 613 | 963 |
+| HANDWRITTEN_ENTRY | 439 | 1285 |
+| FORM_SECTION | 613 | 1084 |
 | SIGNATURE | 70 | 136 |
 | LOGO | 0 | 109 |
-| STAMP_OR_SEAL | 0 | 68 |
+| STAMP_OR_SEAL | 0 | 138 |
 | CHECKMARK_OR_CHECKBOX | 14 | 14 |
 | TABLE_CELL | 2 | 0 |
 | STAMP | 61 | 0 |
@@ -337,9 +340,80 @@ Exception: in the second copy of the form on med_a_095.jpg, the original rectang
 Columns written: `polygon_points` (TL, TR, BR, BL), `rotation_angle` (tilt of the top edge, degrees), `geometry_type` = `polygon`. `bbox_*` is the polygon's axis-aligned bounds, so tools that read only the bbox still get a box around the text.
 
 Rotation angles range from -16.86° to 10.51°; 1353 polygons are tilted by 1° or more.
+
+These counts are from the refit commit (9eb2215). After the line split (next section) there are 2766 boxes: 2742 polygons and 24 rectangles.
+
+## One box per text line
+
+Every med_a box whose transcription had more than one line (278 boxes) was split so that each printed or handwritten line has its own box, the same way the water bill boxes are drawn. 269 boxes were split into 653 single-line boxes (384 new rows). 9 were kept whole (see NEEDS_REVIEW → Line split).
+
+Split sizes: 193 boxes into 2 lines, 54 boxes into 3 lines, 11 boxes into 4 lines, 8 boxes into 5 lines, 3 boxes into 7 lines.
+
+How it was done:
+
+1. The parent polygon is warped upright; EasyOCR finds the text rows inside it, and the rows are matched to the transcription lines in reading order by text similarity. Stray neighbour text and signature strokes that match no line are skipped.
+2. Each line gets the tightest 4-point polygon around its own ink at the parent's angle, padded by a few pixels.
+3. Every split was rendered and checked by eye. 105 of the 269 splits were set by hand where the automatic split was wrong (overlapping stamps, slanted handwriting, signatures crossing the text).
+4. In med_a_090.jpg box 41.0 one transcribed line (“Mayor's Help Desk- CHO”) is printed on two rows, so it became two boxes (“Mayor's Help” and “Desk- CHO”).
+
+IDs: line 1 keeps the parent row (same `annotation_id`, `box_id`, `transcription_id`). Lines 2…n are new rows with `annotation_id` / `transcription_id` `<parent>_L<n>` and the next free `box_id` of the image, placed right after the parent in both CSVs. Box type is the parent's.
+
+Labels: each line keeps the parent's label, except in two kinds of printed block where the lines hold different fields:
+
+- Doctor or signatory stamps (`doctor_name`, `license_no`, `signatory_name`): a line with “Lic”, “License”, “PRC” or a bare licence number → `license_no`; the first line → `doctor_name` (or `signatory_name`); any other line (specialty, job title) → `designation`.
+- Hospital headers (`hospital_name`): “Republic of the Philippines”, “City Government of …”, “Province of …”, “Department of Health” → `issuing_authority`; lines naming a hospital, clinic, centre or department → `hospital_name`; street, barangay or city lines → `address`.
+
+| Relabel (parent → line) | Lines |
+|---|---:|
+| license_no → doctor_name | 32 |
+| license_no → designation | 24 |
+| hospital_name → issuing_authority | 14 |
+| signatory_name → license_no | 9 |
+| doctor_name → designation | 7 |
+| hospital_name → address | 6 |
+| doctor_name → license_no | 6 |
+| signatory_name → designation | 5 |
+
+The split first labelled 5 signatory job-title lines (“NEPHROLOGIST” in 024/025/051, “Medical Records Staff” in 027/052) as `signatory_title`, which is not in the class list. Commit dd6d909 relabelled them `designation`. The table above shows the final labels.
+
+13 boxes that had been kept as rectangles were split into polygons: 001 b16, 011 b2, 028 b10, 028 b15, 030 b8, 056 b10, 064 b13, 064 b19, 071 b12, 084 b23, 095 b1, 095 b16, 097 b9. 24 rectangles remain.
+
+Box counts per class change only through the split; the table in “Box counts per class” shows the counts after it.
+
 ## NEEDS_REVIEW
 
-3 deletion candidates kept by decision, 27 box-level items in 001–053, 44 image notes for 054–100 and 40 pending transcriptions. None of these were changed beyond what is stated.
+9 multi-line boxes not split, 3 deletion candidates kept by decision, 27 box-level items in 001–053, 44 image notes for 054–100 and 40 pending transcriptions. None of these were changed beyond what is stated.
+
+### Line split
+
+Boxes kept whole (transcription has several lines but the box was not split):
+
+| File | Box ID | Label | Why |
+|---|---|---|---|
+| med_a_002.jpg | 20.0 | doctor_name | box covers a struck-out name and a second, untranscribed name line ('Ma.Glenda Paras-Guinto M.D.'); the transcribed 'License No.' line lies outside the box |
+| med_a_007.jpeg | 14.0 | license_no | stamp reads 'Kim Karlos G. ... PTRP, MD / Internal Medicine / License No. 0161453' but the transcription is the Banzon stamp; line split would attach wrong text |
+| med_a_034.jpg | 13.0 | license_no | stamp reads 'Kim Karlos G. ... PTRP, MD / Internal Medicine / License No. 0161453' but the transcription is the Banzon stamp; line split would attach wrong text |
+| med_a_009.jpg | 13.0 | license_no | stamp text illegible under the signature; line positions cannot be read |
+| med_a_009.jpg | 26.0 | license_no | stamp text illegible under the signature; line positions cannot be read |
+| med_a_036.jpeg | 12.0 | license_no | stamp text illegible under the signature; line positions cannot be read |
+| med_a_036.jpeg | 25.0 | license_no | stamp text illegible under the signature; line positions cannot be read |
+| med_a_029.jpeg | 21.0 | doctor_name | same pattern as 002 b20: box covers the struck-out 'Ma. Glenda P. Guinto, M.D. / License No. 110914' plus the untranscribed replacement name 'Ma.Glenda Paras-Guinto M.D.'; the unstruck 'License No: 110914' line lies outside the box, so it is not clear which printed rows the two transcribed lines belong to |
+| med_a_086.jpg | 9.0 | findings_or_diagnosis | box holds 8 handwritten rows but the transcription has 6 lines; two rows (between 'cataract max' and '(+) HPN') are not transcribed, so a per-line split would leave them unboxed |
+
+Notes on split boxes:
+
+| File | Box ID | Note |
+|---|---|---|
+| med_a_003.jpeg / med_a_030.jpg | 1.0 / 3.0 | The tagline “A non-stock, non-profit & PCNC Accredited …” stays `hospital_name` with its header. |
+| med_a_090.jpg | 41.0 | One transcribed line was printed on two rows and became two boxes (see above). |
+| med_a_087.jpg | 11.0 | Line 2 “mg #180”: “#180” sits at the end of row 1, so the quad for line 2 is slanted to take it in. |
+| med_a_084.jpg | 30.0 | Line “Lic No.” has no number in the transcription, but the stamp shows one. |
+| med_a_001.jpg / med_a_028.jpg | 16.0 / 15.0 | The bare number “5720188” is labelled `license_no`; it may be a PTR number. |
+| med_a_083.jpg | 19.0 | Line 1 is transcribed only as “RMT, MD”. |
+| med_a_031.jpeg | 16.0 | Transcription “PRC LIC#0877087” vs printed “PRC LIC. NO. 0877087”. |
+| med_a_082.jpg | 3.0 | “EMERGENCY DEPARTMENT” is labelled `hospital_name`. |
+| med_a_087.jpg | 15.0 | Two stamps overlap; the line boxes follow the stamp that matches the transcription. |
+| med_a_088.jpg / med_a_071.jpg | 12.0 / 12.0, 14.0, 16.0 | Stray mark “-1kuc” (088) and the pink quantity notes (071) are left out of the line boxes; they are not in the transcription. |
 
 ### Deletion candidates kept (user decision)
 
@@ -548,6 +622,19 @@ Repairs: relative_path ×1, image_name ×1
 
 Geometry: 15 boxes refitted as 4-point polygons (rotation -15.03° to -10.06°).
 
+Line split: 3 boxes split into 8 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 1.0 | 1.0 | address | 571 C. NUEVE DE FEBRERO ST. |
+| 1.0 | 19.0 | address | MANDALUYONG CITY |
+| 2.0 | 2.0 | doctor_name | BELY UY MENEZ, MD |
+| 2.0 | 20.0 | designation (was doctor_name) | INTERNAL MEDICINE |
+| 16.0 | 16.0 | doctor_name (was license_no) | Dr. Bely Uy Menez |
+| 16.0 | 21.0 | designation (was license_no) | Internal Medicine |
+| 16.0 | 22.0 | license_no | PRC # 5064 |
+| 16.0 | 23.0 | license_no | 5720188 |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 16.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -565,6 +652,14 @@ Geometry: 15 boxes refitted as 4-point polygons (rotation -15.03° to -10.06°).
 Repairs: relative_path ×1, image_name ×1
 
 Geometry: 32 boxes refitted as 4-point polygons (rotation -1.00° to 2.00°).
+
+Line split: 1 box split into 3 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 12.0 | 12.0 | findings_or_diagnosis | (-) NVE |
+| 12.0 | 33.0 | findings_or_diagnosis | CLEAR BREATH SOUND |
+| 12.0 | 34.0 | findings_or_diagnosis | NO MRG EQUAL |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -609,6 +704,18 @@ Repairs: relative_path ×1, image_name ×1
 
 Geometry: 15 boxes refitted as 4-point polygons (rotation 0.00° to 1.50°).
 
+Line split: 3 boxes split into 7 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 1.0 | 1.0 | hospital_name | Ophthalmological Foundation of the Phils. Inc. (OFPHIL) |
+| 1.0 | 16.0 | hospital_name | *A non-stock, non-profit & PCNC Accredited* |
+| 8.0 | 8.0 | findings_or_diagnosis | Advanced Glaucoma, OU ; S/P Trabeculectomy, OU. |
+| 8.0 | 17.0 | findings_or_diagnosis | Failed Trabeculectomy, OD. |
+| 11.0 | 11.0 | doctor_name (was license_no) | John G. Kleiner, MD, DPBO |
+| 11.0 | 18.0 | designation (was license_no) | Ophthalmology |
+| 11.0 | 19.0 | license_no | License # 127573 |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 11.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -626,6 +733,19 @@ Geometry: 15 boxes refitted as 4-point polygons (rotation 0.00° to 1.50°).
 Repairs: relative_path ×1, image_name ×1
 
 Geometry: 55 boxes refitted as 4-point polygons (rotation -4.75° to -0.75°).
+
+Line split: 4 boxes split into 8 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 10.0 | 10.0 | signatory_name | ANGELITO D. BALSADO JR, RMT |
+| 10.0 | 56.0 | license_no (was signatory_name) | PRC LIC#0046404 |
+| 11.0 | 11.0 | remarks | LABORATORY THYROID |
+| 11.0 | 57.0 | remarks | (WIFE) |
+| 13.0 | 13.0 | signatory_name | ANGELICA H. REYES, RMT |
+| 13.0 | 58.0 | license_no (was signatory_name) | PRC LIC#0081082 |
+| 15.0 | 15.0 | signatory_name | FRANCISCO PAULO V. ARCILLA JR,MD,FPSP |
+| 15.0 | 59.0 | license_no (was signatory_name) | PRC LIC#0877087 |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -696,6 +816,18 @@ Geometry: 23 boxes refitted as 4-point polygons (rotation -1.25° to 0.50°).
 Repairs: relative_path ×1, image_name ×1
 
 Geometry: 20 boxes refitted as 4-point polygons (rotation -5.00° to 0.75°).
+
+Line split: 3 boxes split into 7 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 12.0 | 12.0 | findings_or_diagnosis | Asthma - multidrug |
+| 12.0 | 21.0 | findings_or_diagnosis | Highblood - multidrug |
+| 13.0 | 13.0 | remarks | ngayon pa lang |
+| 13.0 | 22.0 | remarks | talaga |
+| 14.0 | 14.0 | address | 19 F. Roman Street |
+| 14.0 | 23.0 | address | Brgy. Balong-Bato |
+| 14.0 | 24.0 | address | San Juan City |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -776,6 +908,25 @@ Repairs: relative_path ×1, image_name ×1
 
 Geometry: 29 boxes refitted as 4-point polygons (rotation 0.50° to 7.50°).
 
+Line split: 3 boxes split into 14 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 14.0 | 14.0 | remarks | 8/1/25 (PATIENT S SON) |
+| 14.0 | 32.0 | remarks | DM II |
+| 14.0 | 33.0 | remarks | -> Diabetes Mellitus Type 2 |
+| 14.0 | 34.0 | remarks | (Type 2 Diabetes) |
+| 14.0 | 35.0 | remarks | 2KA |
+| 24.0 | 24.0 | medication_name | INSULIN, ROSUVASTATIN, ALZOR, JARDIANCE DUO |
+| 24.0 | 36.0 | medication_name | GLUCOVANCE, FORXIGA |
+| 27.0 | 27.0 | remarks | 8/1/25 (PATIENT) |
+| 27.0 | 37.0 | remarks | DM II |
+| 27.0 | 38.0 | remarks | -> Diabetes Mellitus Type 2 |
+| 27.0 | 39.0 | remarks | (type 2 diabetes) |
+| 27.0 | 40.0 | remarks | HN |
+| 27.0 | 41.0 | remarks | -> Hypertension |
+| 27.0 | 42.0 | remarks | 2KA |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 1.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -812,6 +963,18 @@ Repairs: relative_path ×1, image_name ×1
 
 Geometry: 21 boxes refitted as 4-point polygons (rotation -2.50° to 2.00°).
 
+Line split: 2 boxes split into 7 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 4.0 | 4.0 | address | No. 55 A. Mabini Street |
+| 4.0 | 22.0 | address | San Pablo City, Laguna 4000 |
+| 21.0 | 21.0 | findings_or_diagnosis | COLOR DOPPLER STUDY |
+| 21.0 | 23.0 | findings_or_diagnosis | Mitral Regurgitation, Moderate to Severe |
+| 21.0 | 24.0 | findings_or_diagnosis | Tricuspid Regurgitation, Mild |
+| 21.0 | 25.0 | findings_or_diagnosis | Pulmonic Regurgitation, Mild |
+| 21.0 | 26.0 | findings_or_diagnosis | Normal mitral inflow pattern and mitral annular e' velocities |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 11.0 | transcription | 03-12-24 - 2025 | 03-24-2025 | handwritten date reads 03-24-2025 (year overwritten); previous text '03-12-24 - 2025' did not match the image |
@@ -827,6 +990,16 @@ Geometry: 21 boxes refitted as 4-point polygons (rotation -2.50° to 2.00°).
 Repairs: relative_path ×1, image_name ×1
 
 Geometry: 25 boxes refitted as 4-point polygons (rotation -9.75° to -4.75°).
+
+Line split: 2 boxes split into 5 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 2.0 | 2.0 | hospital_name | RESEARCH INSTITUTE FOR TROPICAL MEDICINE |
+| 2.0 | 29.0 | address (was hospital_name) | Filinvest Corporate City Alabang, Muntinlupa City |
+| 20.0 | 20.0 | doctor_name (was license_no) | ELHAM JAYE MD |
+| 20.0 | 30.0 | license_no | License No. 133605 |
+| 20.0 | 31.0 | designation (was license_no) | Attending Physician |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -855,6 +1028,13 @@ Repairs: relative_path ×1, image_name ×1
 
 Geometry: 19 boxes refitted as 4-point polygons (rotation -2.00° to 0.00°).
 
+Line split: 1 box split into 2 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 15.0 | 15.0 | doctor_name (was license_no) | MELISSA CLAIRE UY, M.D. |
+| 15.0 | 20.0 | license_no | License No.: 0118886 |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 15.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -871,6 +1051,13 @@ Geometry: 19 boxes refitted as 4-point polygons (rotation -2.00° to 0.00°).
 Repairs: relative_path ×1, image_name ×1
 
 Geometry: 18 boxes refitted as 4-point polygons (rotation 1.25° to 1.75°).
+
+Line split: 1 box split into 2 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 15.0 | 15.0 | doctor_name (was license_no) | Eliss M. A. dela Jesus, MD |
+| 15.0 | 19.0 | license_no | Lic. No. 133056 |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -889,6 +1076,14 @@ Geometry: 18 boxes refitted as 4-point polygons (rotation 1.25° to 1.75°).
 Repairs: relative_path ×1, image_name ×1
 
 Geometry: 17 boxes refitted as 4-point polygons (rotation 7.08° to 10.51°).
+
+Line split: 1 box split into 3 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 12.0 | 12.0 | doctor_name (was license_no) | Gilbert Florentino M.D. |
+| 12.0 | 18.0 | designation (was license_no) | CARDIOLOGIST |
+| 12.0 | 19.0 | license_no | LIC. # 087374 |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -921,6 +1116,16 @@ Geometry: 20 boxes refitted as 4-point polygons (rotation -3.00° to 1.75°).
 Repairs: relative_path ×1, image_name ×1
 
 Geometry: 25 boxes refitted as 4-point polygons (rotation 1.50° to 3.50°).
+
+Line split: 2 boxes split into 5 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 19.0 | 19.0 | findings_or_diagnosis | NORMAL CBC + RBS |
+| 19.0 | 26.0 | findings_or_diagnosis | CXR: NO PNA / (W/ FIBROSIS R) |
+| 19.0 | 27.0 | findings_or_diagnosis | ECG: UNREMARKABLE |
+| 20.0 | 20.0 | remarks | NO HISTORY OF MI + STROKE |
+| 20.0 | 28.0 | remarks | 120/70 > 76 RR 18 |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -982,6 +1187,15 @@ Geometry: 25 boxes refitted as 4-point polygons (rotation 1.50° to 3.50°).
 Repairs: relative_path ×1, image_name ×1
 
 Geometry: 25 boxes refitted as 4-point polygons (rotation -2.25° to 0.50°).
+
+Line split: 2 boxes split into 4 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 2.0 | 2.0 | designation | INTERNAL MEDICINE-CARDIOLOGY |
+| 2.0 | 26.0 | designation | PERIPHERAL VASCULAR DISEASES |
+| 18.0 | 18.0 | findings_or_diagnosis | BP: 120/70 HR: 75 bpm |
+| 18.0 | 27.0 | findings_or_diagnosis | CR: unremarkable |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1098,6 +1312,13 @@ Repairs: relative_path ×1, image_name ×1
 
 Geometry: 23 boxes refitted as 4-point polygons (rotation -4.50° to 7.50°).
 
+Line split: 1 box split into 2 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 17.0 | 17.0 | findings_or_diagnosis | OD 20/20 |
+| 17.0 | 24.0 | findings_or_diagnosis | OS 20/400 |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 12.0 | label_name | date_issue | procedure | label/text were shifted onto the neighbouring box; reassigned to the content this box actually covers |
@@ -1121,6 +1342,14 @@ Repairs: relative_path ×1, image_name ×1
 
 Geometry: 18 boxes refitted as 4-point polygons (rotation -3.00° to 0.25°).
 
+Line split: 1 box split into 3 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 16.0 | 16.0 | doctor_name | RENEE MARI C. GULA, MD |
+| 16.0 | 19.0 | designation (was doctor_name) | Internal Medicine - Nephrology |
+| 16.0 | 20.0 | license_no (was doctor_name) | Lic. No. 127596 |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 1.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1137,6 +1366,14 @@ Geometry: 18 boxes refitted as 4-point polygons (rotation -3.00° to 0.25°).
 Repairs: relative_path ×1, image_name ×1
 
 Geometry: 18 boxes refitted as 4-point polygons (rotation -1.50° to 0.50°).
+
+Line split: 1 box split into 3 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 16.0 | 16.0 | doctor_name | RENEE MARI C. GULA, MD |
+| 16.0 | 19.0 | designation (was doctor_name) | Internal Medicine - Nephrology |
+| 16.0 | 20.0 | license_no (was doctor_name) | Lic. No. 127596 |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1227,6 +1464,14 @@ Repairs: relative_path ×1, image_name ×1
 
 Geometry: 23 boxes refitted as 4-point polygons (rotation -2.25° to -1.00°).
 
+Line split: 1 box split into 3 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 19.0 | 19.0 | signatory_name | RENE MARI C. GULA, MD |
+| 19.0 | 24.0 | designation (was signatory_name) | NEPHROLOGIST |
+| 19.0 | 25.0 | license_no (was signatory_name) | LIC # 127596 |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 3.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1266,6 +1511,14 @@ Geometry: 23 boxes refitted as 4-point polygons (rotation -2.25° to -1.00°).
 Repairs: relative_path ×1, image_name ×1
 
 Geometry: 23 boxes refitted as 4-point polygons (rotation -2.00° to 0.50°).
+
+Line split: 1 box split into 3 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 19.0 | 19.0 | signatory_name | RENE MARI C. GULA, MD |
+| 19.0 | 24.0 | designation (was signatory_name) | NEPHROLOGIST |
+| 19.0 | 25.0 | license_no (was signatory_name) | LIC # 127596 |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1370,6 +1623,13 @@ Repairs: relative_path ×1, image_name ×1
 
 Geometry: 24 boxes refitted as 4-point polygons (rotation -1.00° to 2.50°).
 
+Line split: 1 box split into 2 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 18.0 | 18.0 | signatory_name | Nena B. Sumagaysay |
+| 18.0 | 25.0 | designation (was signatory_name) | Medical Records Staff |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 3.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1433,6 +1693,22 @@ Repairs: image_name ×1
 
 Geometry: 15 boxes refitted as 4-point polygons (rotation -12.00° to -9.25°).
 
+Line split: 4 boxes split into 11 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 1.0 | 1.0 | doctor_name | BELY UY MENEZ, MD |
+| 1.0 | 19.0 | designation (was doctor_name) | INTERNAL MEDICINE |
+| 2.0 | 2.0 | address | 571 C. NUEVE DE FEBRERO ST. |
+| 2.0 | 20.0 | address | MANDALUYONG CITY |
+| 10.0 | 10.0 | findings_or_diagnosis | BP: 150/80, not in distress, w/ neck mass |
+| 10.0 | 21.0 | findings_or_diagnosis | Lungs: harsh breath sound, no rales |
+| 10.0 | 22.0 | findings_or_diagnosis | Heart: sinus rhythm, systolic murmur w/ irregular rate |
+| 15.0 | 15.0 | doctor_name | Dr. Bely Uy Menez |
+| 15.0 | 23.0 | designation (was doctor_name) | Internal Medicine |
+| 15.0 | 24.0 | license_no (was doctor_name) | PRC # 5064 |
+| 15.0 | 25.0 | license_no (was doctor_name) | 5720188 |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 1.0 | label_name | hospital_name | doctor_name | header holds the physician's name and specialty ('BELY UY MENEZ, MD / INTERNAL MEDICINE'), not a hospital name (same as med_a_001 b2) |
@@ -1451,6 +1727,14 @@ Geometry: 15 boxes refitted as 4-point polygons (rotation -12.00° to -9.25°).
 Repairs: image_name ×1
 
 Geometry: 30 boxes refitted as 4-point polygons (rotation -0.50° to 2.50°).
+
+Line split: 1 box split into 3 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 12.0 | 12.0 | findings_or_diagnosis | (-) NVE |
+| 12.0 | 31.0 | findings_or_diagnosis | CLEAR BREATH SOUND |
+| 12.0 | 32.0 | findings_or_diagnosis | NO MRG EQUAL |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1484,6 +1768,18 @@ Repairs: image_name ×1
 
 Geometry: 15 boxes refitted as 4-point polygons (rotation 1.75° to 8.75°).
 
+Line split: 3 boxes split into 7 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 3.0 | 3.0 | hospital_name | Ophthalmological Foundation of the Phils. Inc. (OFPHIL) |
+| 3.0 | 17.0 | hospital_name | *A non-stock, non-profit & PCNC Accredited* |
+| 8.0 | 8.0 | findings_or_diagnosis | Advanced Glaucoma, OU ; S/P Trabeculectomy, OU. |
+| 8.0 | 18.0 | findings_or_diagnosis | Failed Trabeculectomy, OD. |
+| 12.0 | 12.0 | doctor_name (was license_no) | John G. Kleiner, MD, DPBO |
+| 12.0 | 19.0 | designation (was license_no) | Ophthalmology |
+| 12.0 | 20.0 | license_no | License # 127573 |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Name split | 1.0 | label_name | patient_name | surname | patient_name split into name components (requested) |
@@ -1498,6 +1794,19 @@ Geometry: 15 boxes refitted as 4-point polygons (rotation 1.75° to 8.75°).
 Repairs: image_name ×1
 
 Geometry: 56 boxes refitted as 4-point polygons (rotation -2.50° to 1.25°).
+
+Line split: 4 boxes split into 8 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 11.0 | 11.0 | signatory_name | ANGELITO D. BALSADO JR, RMT |
+| 11.0 | 57.0 | license_no (was signatory_name) | PRC LIC#0046404 |
+| 13.0 | 13.0 | signatory_name | ANGELICA H. REYES, RMT |
+| 13.0 | 58.0 | license_no (was signatory_name) | PRC LIC#0081082 |
+| 16.0 | 16.0 | signatory_name | FRANCISCO PAULO V. ARCILLA JR,MD,FPSP |
+| 16.0 | 59.0 | license_no (was signatory_name) | PRC LIC#0877087 |
+| 19.0 | 19.0 | remarks | LABORATORY THYROID |
+| 19.0 | 60.0 | remarks | (WIFE) |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1581,6 +1890,19 @@ Repairs: image_name ×1
 
 Geometry: 19 boxes refitted as 4-point polygons (rotation -5.25° to 0.75°).
 
+Line split: 3 boxes split into 8 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 1.0 | 1.0 | hospital_name | BALONG-BATO HEALTH CENTER |
+| 1.0 | 20.0 | address (was hospital_name) | 19 F. Roman Street |
+| 1.0 | 21.0 | address (was hospital_name) | Brgy. Balong-Bato |
+| 1.0 | 22.0 | address (was hospital_name) | San Juan City |
+| 15.0 | 15.0 | findings_or_diagnosis | Asthma - multidrug |
+| 15.0 | 23.0 | findings_or_diagnosis | Highblood - multidrug |
+| 16.0 | 16.0 | remarks | ngayon pa lang |
+| 16.0 | 24.0 | remarks | talaga |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 2.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1653,6 +1975,27 @@ Repairs: image_name ×1
 
 Geometry: 28 boxes refitted as 4-point polygons (rotation -1.25° to 6.75°).
 
+Line split: 4 boxes split into 16 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 10.0 | 10.0 | medication_name | INSULIN |
+| 10.0 | 31.0 | medication_name | METFORMIN |
+| 11.0 | 11.0 | remarks | 8/1/25 (PATIENT S SON) |
+| 11.0 | 32.0 | remarks | DM II |
+| 11.0 | 33.0 | remarks | -> Diabetes Mellitus Type 2 |
+| 11.0 | 34.0 | remarks | (Type 2 Diabetes) |
+| 11.0 | 35.0 | remarks | 2KA |
+| 23.0 | 23.0 | medication_name | INSULIN, ROSUVASTATIN, ALZOR, JARDIANCE DUO |
+| 23.0 | 36.0 | medication_name | GLUCOVANCE, FORXIGA |
+| 24.0 | 24.0 | remarks | 8/1/25 (PATIENT) |
+| 24.0 | 37.0 | remarks | DM II |
+| 24.0 | 38.0 | remarks | -> Diabetes Mellitus Type 2 |
+| 24.0 | 39.0 | remarks | (type 2 diabetes) |
+| 24.0 | 40.0 | remarks | HN |
+| 24.0 | 41.0 | remarks | -> Hypertension |
+| 24.0 | 42.0 | remarks | 2KA |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 3.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1688,6 +2031,20 @@ Repairs: image_name ×1
 
 Geometry: 20 boxes refitted as 4-point polygons (rotation -1.50° to 0.00°).
 
+Line split: 3 boxes split into 9 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 2.0 | 2.0 | address | No. 55 A. Mabini Street |
+| 2.0 | 21.0 | address | San Pablo City, Laguna 4000 |
+| 4.0 | 4.0 | hospital_name | PHILIPPINE HEART CENTER |
+| 4.0 | 22.0 | address (was hospital_name) | East Avenue, Quezon City |
+| 20.0 | 20.0 | findings_or_diagnosis | COLOR DOPPLER STUDY |
+| 20.0 | 23.0 | findings_or_diagnosis | Mitral Regurgitation, Moderate to Severe |
+| 20.0 | 24.0 | findings_or_diagnosis | Tricuspid Regurgitation, Mild |
+| 20.0 | 25.0 | findings_or_diagnosis | Pulmonic Regurgitation, Mild |
+| 20.0 | 26.0 | findings_or_diagnosis | Normal mitral inflow pattern and mitral annular e' velocities |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 10.0 | transcription | 03-12-24 - 2025 | 03-24-2025 | handwritten date reads 03-24-2025 (year overwritten); previous text '03-12-24 - 2025' did not match the image (same as med_a_010) |
@@ -1703,6 +2060,16 @@ Geometry: 20 boxes refitted as 4-point polygons (rotation -1.50° to 0.00°).
 Repairs: image_name ×1
 
 Geometry: 27 boxes refitted as 4-point polygons (rotation -8.75° to -3.25°).
+
+Line split: 2 boxes split into 5 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 2.0 | 2.0 | hospital_name | RESEARCH INSTITUTE FOR TROPICAL MEDICINE |
+| 2.0 | 29.0 | address (was hospital_name) | Filinvest Corporate City Alabang, Muntinlupa City |
+| 21.0 | 21.0 | doctor_name (was license_no) | ELHAM JAYE MD |
+| 21.0 | 30.0 | license_no | License No. 133605 |
+| 21.0 | 31.0 | designation (was license_no) | Attending Physician |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1729,6 +2096,13 @@ Repairs: image_name ×1
 
 Geometry: 19 boxes refitted as 4-point polygons (rotation -3.51° to -2.50°).
 
+Line split: 1 box split into 2 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 15.0 | 15.0 | doctor_name (was license_no) | MELISSA CLAIRE UY, M.D. |
+| 15.0 | 20.0 | license_no | License No.: 0118886 |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 2.0 | label_name | doctor_name | designation | 'Internal Medicine - Endocrinology' is the doctor's specialty, not a name (same as med_a_012) |
@@ -1744,6 +2118,13 @@ Geometry: 19 boxes refitted as 4-point polygons (rotation -3.51° to -2.50°).
 Repairs: image_name ×1
 
 Geometry: 18 boxes refitted as 4-point polygons (rotation -5.50° to 0.25°).
+
+Line split: 1 box split into 2 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 16.0 | 16.0 | doctor_name (was license_no) | Eliss M. A. dela Jesus, MD |
+| 16.0 | 19.0 | license_no | Lic. No. 133056 |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1761,6 +2142,14 @@ Geometry: 18 boxes refitted as 4-point polygons (rotation -5.50° to 0.25°).
 Repairs: image_name ×1
 
 Geometry: 16 boxes refitted as 4-point polygons (rotation 7.25° to 8.25°).
+
+Line split: 1 box split into 3 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 12.0 | 12.0 | doctor_name (was license_no) | Gilbert Florentino M.D. |
+| 12.0 | 18.0 | designation (was license_no) | CARDIOLOGIST |
+| 12.0 | 19.0 | license_no | LIC. # 087374 |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1793,6 +2182,16 @@ Repairs: image_name ×1
 
 Geometry: 26 boxes refitted as 4-point polygons (rotation 1.75° to 4.00°).
 
+Line split: 2 boxes split into 5 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 20.0 | 20.0 | findings_or_diagnosis | NORMAL CBC + RBS |
+| 20.0 | 28.0 | findings_or_diagnosis | CXR: NO PNA / (W/ FIBROSIS R) |
+| 20.0 | 29.0 | findings_or_diagnosis | ECG: UNREMARKABLE |
+| 21.0 | 21.0 | remarks | NO HISTORY OF MI + STROKE |
+| 21.0 | 30.0 | remarks | 120/70 > 76 RR 18 |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 2.0 | label_name | doctor_name | designation | 'IM - PULMONOLOGY' is the doctor's specialty line, not a doctor name |
@@ -1810,6 +2209,19 @@ Geometry: 26 boxes refitted as 4-point polygons (rotation 1.75° to 4.00°).
 Repairs: image_name ×1
 
 Geometry: 23 boxes refitted as 4-point polygons (rotation -1.50° to 1.25°).
+
+Line split: 4 boxes split into 8 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 2.0 | 2.0 | designation | INTERNAL MEDICINE-CARDIOLOGY |
+| 2.0 | 24.0 | designation | PERIPHERAL VASCULAR DISEASES |
+| 13.0 | 13.0 | findings_or_diagnosis | diagnosed DM, on insulin |
+| 13.0 | 25.0 | findings_or_diagnosis | HbA1c: 11% FBS 269 |
+| 14.0 | 14.0 | remarks | nonsmoker |
+| 14.0 | 26.0 | remarks | nonalcohol drinker |
+| 16.0 | 16.0 | findings_or_diagnosis | BP: 120/70 HR: 75 bpm |
+| 16.0 | 27.0 | findings_or_diagnosis | CR: unremarkable |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -1849,6 +2261,13 @@ Repairs: image_name ×1
 
 Geometry: 22 boxes refitted as 4-point polygons (rotation -0.25° to 5.50°).
 
+Line split: 1 box split into 2 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 17.0 | 17.0 | findings_or_diagnosis | OD 20/20 |
+| 17.0 | 24.0 | findings_or_diagnosis | OS 20/400 |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Visual corrections | 13.0 | label_name | medication_name | procedure | box covers the handwritten procedure in 'underwent ___ of the Both eyes', not a medication (same as med_a_019 b12) |
@@ -1868,6 +2287,14 @@ Repairs: image_name ×1
 
 Geometry: 18 boxes refitted as 4-point polygons (rotation -2.00° to 3.25°).
 
+Line split: 1 box split into 3 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 16.0 | 16.0 | doctor_name | RENEE MARI C. GULA, MD |
+| 16.0 | 19.0 | designation (was doctor_name) | Internal Medicine - Nephrology |
+| 16.0 | 20.0 | license_no (was doctor_name) | Lic. No. 127596 |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 1.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -1883,6 +2310,14 @@ Geometry: 18 boxes refitted as 4-point polygons (rotation -2.00° to 3.25°).
 Repairs: image_name ×1
 
 Geometry: 18 boxes refitted as 4-point polygons (rotation 0.00° to 3.75°).
+
+Line split: 1 box split into 3 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 16.0 | 16.0 | doctor_name | RENEE MARI C. GULA, MD |
+| 16.0 | 19.0 | designation (was doctor_name) | Internal Medicine - Nephrology |
+| 16.0 | 20.0 | license_no (was doctor_name) | Lic. No. 127596 |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -2063,6 +2498,14 @@ Repairs: image_name ×1
 
 Geometry: 23 boxes refitted as 4-point polygons (rotation -0.75° to 5.25°).
 
+Line split: 1 box split into 3 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 19.0 | 19.0 | signatory_name | RENE MARI C. GULA, MD |
+| 19.0 | 24.0 | designation (was signatory_name) | NEPHROLOGIST |
+| 19.0 | 25.0 | license_no (was signatory_name) | LIC # 127596 |
+
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
 | Box types | 3.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL |
@@ -2089,6 +2532,13 @@ Geometry: 23 boxes refitted as 4-point polygons (rotation -0.75° to 5.25°).
 Repairs: image_name ×1
 
 Geometry: 25 boxes refitted as 4-point polygons (rotation -1.00° to 0.75°).
+
+Line split: 1 box split into 2 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 19.0 | 19.0 | signatory_name | Nena B. Sumagaysay |
+| 19.0 | 26.0 | designation (was signatory_name) | Medical Records Staff |
 
 | Step | Box | Field | Before | After | Reason |
 |---|---|---|---|---|---|
@@ -2135,12 +2585,31 @@ Full annotation: 13 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 13 boxes refitted as 4-point polygons (rotation -2.25° to 0.75°).
 
+Line split: 2 boxes split into 4 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 1.0 | 1.0 | hospital_name | Ophthalmological Foundation of the Phils., Inc. |
+| 1.0 | 14.0 | hospital_name | OFPHIL Eye Clinic Surgicenter |
+| 9.0 | 9.0 | dosage_instructions | Sig. 1 drop 8 x 1/day |
+| 9.0 | 15.0 | dosage_instructions | to the right eye |
+
 
 ### med_a_055.jpg
 
 Full annotation: 12 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 12 boxes refitted as 4-point polygons (rotation -3.00° to -0.25°).
+
+Line split: 2 boxes split into 5 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 10.0 | 10.0 | dosage_instructions | 1 tab. before almusal |
+| 10.0 | 13.0 | dosage_instructions | 6 months |
+| 11.0 | 11.0 | remarks | 5/20 |
+| 11.0 | 14.0 | remarks | For thyroid prescription |
+| 11.0 | 15.0 | remarks | 2KA |
 
 
 ### med_a_056.jpg
@@ -2149,12 +2618,33 @@ Full annotation: 31 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 27 boxes refitted as 4-point polygons (rotation -7.00° to -4.25°).
 
+Line split: 3 boxes split into 7 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 1.0 | 1.0 | issuing_authority | Republic of the Philippines |
+| 1.0 | 32.0 | issuing_authority | OFFICE OF THE SENIOR CITIZENS AFFAIRS |
+| 1.0 | 33.0 | issuing_authority | City of Mandaluyong |
+| 6.0 | 6.0 | address | 426 Busilak St. |
+| 6.0 | 34.0 | address | Brgy. Barangka Drive |
+| 10.0 | 10.0 | remarks | THIS CARD IS NON-TRANSFERABLE AND |
+| 10.0 | 35.0 | remarks | VALID ANYWHERE IN THE COUNTRY |
+
 
 ### med_a_057.jpg
 
 Full annotation: 12 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 12 boxes refitted as 4-point polygons (rotation -1.50° to 2.75°).
+
+Line split: 2 boxes split into 4 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 1.0 | 1.0 | hospital_name | Ophthalmological Foundation of the Phils., Inc. |
+| 1.0 | 13.0 | hospital_name | OFPHIL Eye Clinic Surgicenter |
+| 10.0 | 10.0 | dosage_instructions | Sig. 1 drop 4x1 day to left eye |
+| 10.0 | 14.0 | dosage_instructions | (8am- 12nn- 4pm- 8pm) |
 
 
 ### med_a_058.jpg
@@ -2170,12 +2660,52 @@ Full annotation: 37 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 37 boxes refitted as 4-point polygons (rotation -6.00° to -1.25°).
 
+Line split: 9 boxes split into 21 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 3.0 | 3.0 | hospital_name | SAN JUAN MEDICAL CENTER |
+| 3.0 | 38.0 | hospital_name | (Dr. Lorenzo M. Hocson Memorial Hospital) |
+| 14.0 | 14.0 | remarks | -30 3/19 |
+| 14.0 | 39.0 | remarks | -30 5/20 |
+| 17.0 | 17.0 | remarks | -30 3/19 |
+| 17.0 | 40.0 | remarks | -30 5/20 |
+| 21.0 | 21.0 | doctor_name (was license_no) | Lalaine R. De La Cruz, MD |
+| 21.0 | 41.0 | designation (was license_no) | Internal Medicine |
+| 21.0 | 42.0 | license_no | Lic. No. 0147222 |
+| 28.0 | 28.0 | doctor_name (was license_no) | Lalaine R. De La Cruz, MD |
+| 28.0 | 43.0 | designation (was license_no) | Internal Medicine |
+| 28.0 | 44.0 | license_no | Lic. No. 0147222 |
+| 30.0 | 30.0 | remarks | back |
+| 30.0 | 45.0 | remarks | 7/20/26 |
+| 34.0 | 34.0 | dosage_instructions | 1 tab once a day |
+| 34.0 | 46.0 | dosage_instructions | at evening. |
+| 35.0 | 35.0 | remarks | -30 3/19 |
+| 35.0 | 47.0 | remarks | -30 5/20 |
+| 36.0 | 36.0 | doctor_name (was license_no) | Lalaine R. De La Cruz, MD |
+| 36.0 | 48.0 | designation (was license_no) | Internal Medicine |
+| 36.0 | 49.0 | license_no | Lic. No. 0147222 |
+
 
 ### med_a_060.jpg
 
 Full annotation: 20 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 20 boxes refitted as 4-point polygons (rotation -1.00° to 3.00°).
+
+Line split: 4 boxes split into 9 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 3.0 | 3.0 | hospital_name | SAN JUAN MEDICAL CENTER |
+| 3.0 | 21.0 | hospital_name | (Dr. Lorenzo M. Hocson Memorial Hospital) |
+| 12.0 | 12.0 | medication_name | 1.) Losartan 50mg tab #100 |
+| 12.0 | 22.0 | medication_name | (Lifezar) |
+| 14.0 | 14.0 | medication_name | 2) Atorvastatin 40mg tab #100 |
+| 14.0 | 23.0 | medication_name | (AVAMAX) |
+| 19.0 | 19.0 | doctor_name (was license_no) | Paul Jude Melson B. Aquino, MD |
+| 19.0 | 24.0 | designation (was license_no) | INTERNAL MEDICINE |
+| 19.0 | 25.0 | license_no | 0159265 |
 
 
 ### med_a_061.jpg
@@ -2184,12 +2714,32 @@ Full annotation: 17 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 17 boxes refitted as 4-point polygons (rotation -3.50° to 0.25°).
 
+Line split: 1 box split into 2 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 16.0 | 16.0 | doctor_name (was license_no) | I. Peteros, RMT, MD |
+| 16.0 | 18.0 | license_no | Lic. No. 0178171 |
+
 
 ### med_a_062.jpg
 
 Full annotation: 19 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 19 boxes refitted as 4-point polygons (rotation -1.25° to 3.50°).
+
+Line split: 4 boxes split into 8 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 4.0 | 4.0 | address | 19 F. Roman Street |
+| 4.0 | 20.0 | address | Brgy. Balong-Bato, San Juan City |
+| 12.0 | 12.0 | dosage_instructions | Sig: Take one (1) tablet once a day |
+| 12.0 | 21.0 | dosage_instructions | in the morning |
+| 14.0 | 14.0 | dosage_instructions | Sig: Take one (1) tablet once a day |
+| 14.0 | 22.0 | dosage_instructions | at night |
+| 16.0 | 16.0 | dosage_instructions | Sig: Take one (1) tablet once a day |
+| 16.0 | 23.0 | dosage_instructions | at night |
 
 
 ### med_a_063.jpg
@@ -2198,12 +2748,47 @@ Full annotation: 19 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 19 boxes refitted as 4-point polygons (rotation -4.25° to 1.00°).
 
+Line split: 2 boxes split into 5 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 4.0 | 4.0 | address | 19 F. Roman Street |
+| 4.0 | 20.0 | address | Brgy. Balong-Bato, San Juan City |
+| 14.0 | 14.0 | dosage_instructions | Sig: Take one (1) tablet in the morning |
+| 14.0 | 21.0 | dosage_instructions | and one (1) tablet in the evening |
+| 14.0 | 22.0 | dosage_instructions | aftermeals |
+
 
 ### med_a_064.jpeg
 
 Full annotation: 20 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 16 boxes refitted as 4-point polygons (rotation -16.86° to -14.03°).
+
+Line split: 8 boxes split into 20 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 2.0 | 2.0 | hospital_name | Brother Francisco |
+| 2.0 | 21.0 | hospital_name | Perez Clinic |
+| 4.0 | 4.0 | address | Calabrian Compound, San Lorenzo Ruiz |
+| 4.0 | 22.0 | address | Bgy. San Juan, Taytay, Rizal – 1920 |
+| 5.0 | 5.0 | contact_no | Landline no. (632) 8-4265113 / Mobile no. 09154659330 |
+| 5.0 | 23.0 | contact_no | Email: bfpc.calabrians@gmail.com / clinic.calabrians@gmail.com |
+| 13.0 | 13.0 | findings_or_diagnosis | (-) hx HPN, (-) DM, (-) asthma |
+| 13.0 | 24.0 | findings_or_diagnosis | (-) PTB |
+| 13.0 | 25.0 | findings_or_diagnosis | (+) Breast surgery for Breast CA stage I |
+| 13.0 | 26.0 | findings_or_diagnosis | on ANASTROZOLE, Caltrate |
+| 13.0 | 27.0 | findings_or_diagnosis | (-) cough, (-) fever |
+| 15.0 | 15.0 | findings_or_diagnosis | CBC (N) |
+| 15.0 | 28.0 | findings_or_diagnosis | FBS: 4.96 |
+| 17.0 | 17.0 | findings_or_diagnosis | chest: clear breath sounds |
+| 17.0 | 29.0 | findings_or_diagnosis | CV: regular rate (N) rhythm |
+| 18.0 | 18.0 | diagnosis | A: Low risk for CP complication |
+| 18.0 | 30.0 | diagnosis | May go ahead |
+| 19.0 | 19.0 | doctor_name (was license_no) | Irene S. Sanchez, M.D. |
+| 19.0 | 31.0 | designation (was license_no) | Internal Medicine FPCP |
+| 19.0 | 32.0 | license_no | Lic. No. 72601 |
 
 
 ### med_a_065.jpeg
@@ -2212,12 +2797,32 @@ Full annotation: 28 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 28 boxes refitted as 4-point polygons (rotation -1.00° to 7.00°).
 
+Line split: 3 boxes split into 6 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 1.0 | 1.0 | hospital_name | Ophthalmological Foundation of the Phils., Inc. |
+| 1.0 | 29.0 | hospital_name | OFPHIL Eye Clinic Surgicenter |
+| 15.0 | 15.0 | hospital_name | Ophthalmological Foundation of the Phils., Inc. |
+| 15.0 | 30.0 | hospital_name | OFPHIL Eye Clinic Surgicenter |
+| 25.0 | 25.0 | dosage_instructions | Sig. 1 drop to left eye |
+| 25.0 | 31.0 | dosage_instructions | 3x a day |
+
 
 ### med_a_066.jpeg
 
 Full annotation: 13 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 13 boxes refitted as 4-point polygons (rotation -2.25° to 5.00°).
+
+Line split: 2 boxes split into 4 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 1.0 | 1.0 | hospital_name | Ophthalmological Foundation of the Phils., Inc. |
+| 1.0 | 14.0 | hospital_name | OFPHIL Eye Clinic Surgicenter |
+| 10.0 | 10.0 | medication_name | Potassium Chloride tab #7 |
+| 10.0 | 15.0 | medication_name | K-Lyte |
 
 
 ### med_a_067.jpg
@@ -2233,6 +2838,25 @@ Full annotation: 15 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 15 boxes refitted as 4-point polygons (rotation -3.00° to -0.50°).
 
+Line split: 5 boxes split into 14 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 10.0 | 10.0 | procedure | Contemplated procedure: Retinal detachment |
+| 10.0 | 16.0 | procedure | repair (L) |
+| 11.0 | 11.0 | findings_or_diagnosis | Past medical History: |
+| 11.0 | 17.0 | findings_or_diagnosis | CKD 5 secondary to DM nephropathy - Nov 2023 |
+| 11.0 | 18.0 | findings_or_diagnosis | DM type II - 2017 on Insulin glargine 10units OD |
+| 11.0 | 19.0 | findings_or_diagnosis | HPN - 2024 - on maintenance |
+| 11.0 | 20.0 | findings_or_diagnosis | HD - 3x/wk - TTHS - with perm cath (R) |
+| 12.0 | 12.0 | findings_or_diagnosis | Patient CAP-LR - May 9, Ciprofloxacin BID |
+| 12.0 | 21.0 | findings_or_diagnosis | for 7 days |
+| 13.0 | 13.0 | findings_or_diagnosis | May 14 - repeat xray noted |
+| 13.0 | 22.0 | findings_or_diagnosis | noted dec pleural effusion (L) |
+| 14.0 | 14.0 | doctor_name (was license_no) | JORQUIZA SALVADOR, MD |
+| 14.0 | 23.0 | designation (was license_no) | INTERNAL MEDICINE |
+| 14.0 | 24.0 | license_no | 135955 |
+
 
 ### med_a_069.jpg
 
@@ -2247,12 +2871,40 @@ Full annotation: 35 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 35 boxes refitted as 4-point polygons (rotation -2.25° to 1.25°).
 
+Line split: 3 boxes split into 7 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 2.0 | 2.0 | designation | Internal Medicine - Endocrinology |
+| 2.0 | 36.0 | designation | Fellow, Philippine College of Physicians |
+| 2.0 | 37.0 | designation | Fellow, Philippine College of Endocrinology, Diabetes and Metabolism |
+| 4.0 | 4.0 | hospital_name | CHINESE GENERAL HOSPITAL |
+| 4.0 | 38.0 | hospital_name | AND MEDICAL CENTER |
+| 8.0 | 8.0 | hospital_name | DR. JESUS C. DELGADO |
+| 8.0 | 39.0 | hospital_name | MEMORIAL HOSPITAL |
+
 
 ### med_a_071.jpeg
 
 Full annotation: 26 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 25 boxes refitted as 4-point polygons (rotation -7.50° to 1.00°).
+
+Line split: 5 boxes split into 11 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 12.0 | 12.0 | medication_name | 1) Tenofovir (Tenofo B) 300mg/tab |
+| 12.0 | 27.0 | medication_name | # 200 |
+| 14.0 | 14.0 | medication_name | 2) Propranolol (Inderal) 40mg/tab |
+| 14.0 | 28.0 | medication_name | # 300 |
+| 16.0 | 16.0 | medication_name | 3) Silymarin (Liver Prime) |
+| 16.0 | 29.0 | medication_name | # 300 |
+| 18.0 | 18.0 | medication_name | 4) Lactulose (Movelax) 120ml |
+| 18.0 | 30.0 | medication_name | # 13 |
+| 19.0 | 19.0 | dosage_instructions | 30cc at bed time as |
+| 19.0 | 31.0 | dosage_instructions | needed for |
+| 19.0 | 32.0 | dosage_instructions | constipation |
 
 
 ### med_a_072.jpg
@@ -2261,12 +2913,32 @@ Full annotation: 14 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 14 boxes refitted as 4-point polygons (rotation -3.50° to 0.00°).
 
+Line split: 3 boxes split into 6 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 1.0 | 1.0 | issuing_authority | Republic of the Philippines |
+| 1.0 | 15.0 | issuing_authority | Provincial of Rizal |
+| 6.0 | 6.0 | first_name | Sonny |
+| 6.0 | 16.0 | first_name | Roberto |
+| 13.0 | 13.0 | doctor_name (was license_no) | Elisse M. Laxamana-de Jesus, MD |
+| 13.0 | 17.0 | license_no | Lic No.: 0133056 |
+
 
 ### med_a_073.jpg
 
 Full annotation: 14 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 14 boxes refitted as 4-point polygons (rotation -2.75° to 4.75°).
+
+Line split: 2 boxes split into 4 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 1.0 | 1.0 | issuing_authority | Republic of the Philippines |
+| 1.0 | 15.0 | issuing_authority | Provincial of Rizal |
+| 13.0 | 13.0 | doctor_name (was license_no) | Elisse M. Laxamana-de Jesus, MD |
+| 13.0 | 16.0 | license_no | Lic No.: 0133056 |
 
 
 ### med_a_074.jpg
@@ -2275,12 +2947,33 @@ Full annotation: 18 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 17 boxes refitted as 4-point polygons (rotation -9.00° to -0.25°).
 
+Line split: 3 boxes split into 6 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 4.0 | 4.0 | contact_no | Tel. Nos. 8724-3266 * 8724-5567 * 8724-3461 |
+| 4.0 | 19.0 | contact_no | Fax# 8725 3765 |
+| 10.0 | 10.0 | medication_name | Tamsulosin 400mcg/cap |
+| 10.0 | 20.0 | medication_name | # 90 |
+| 11.0 | 11.0 | dosage_instructions | take 1 cap once a day |
+| 11.0 | 21.0 | dosage_instructions | at bedtime x 90 days |
+
 
 ### med_a_075.jpg
 
 Full annotation: 21 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 21 boxes refitted as 4-point polygons (rotation -0.25° to 7.00°).
+
+Line split: 2 boxes split into 5 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 19.0 | 19.0 | doctor_name (was license_no) | Monechelle V. Sierra, MD |
+| 19.0 | 22.0 | license_no | License No. 123395 |
+| 21.0 | 21.0 | remarks | Brand prescribing and unauthorized use of non-PNDF Drugs are |
+| 21.0 | 23.0 | remarks | Violations of Universally Accessible Cheaper and Quality Medicines |
+| 21.0 | 24.0 | remarks | Act of 2008 (R.A. 9502) and Philhealth Rules & Regulations |
 
 
 ### med_a_076.jpg
@@ -2289,12 +2982,67 @@ Full annotation: 19 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 19 boxes refitted as 4-point polygons (rotation -1.25° to 3.50°).
 
+Line split: 10 boxes split into 26 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 7.0 | 7.0 | procedure | - For EB PPV MP GFX EL |
+| 7.0 | 20.0 | procedure | SO Avastin OD |
+| 8.0 | 8.0 | remarks | - Please Apply w/ Social |
+| 8.0 | 21.0 | remarks | Service |
+| 12.0 | 12.0 | address | ROCKWELL MAKATI |
+| 12.0 | 22.0 | address | 8th, 9th, and 10th Floors, |
+| 12.0 | 23.0 | address | PHINMA Plaza Rockwell Center, |
+| 12.0 | 24.0 | address | Makati City |
+| 13.0 | 13.0 | contact_no | Tel. Nos.: (02) 8898-2011 to 20 |
+| 13.0 | 25.0 | contact_no | Mobile No.: (0918) 898-2020 |
+| 14.0 | 14.0 | address | TRINOMA |
+| 14.0 | 26.0 | address | Level 1, Garden Restaurants |
+| 14.0 | 27.0 | address | EDSA cor. North Ave., Quezon City |
+| 15.0 | 15.0 | contact_no | Tel. Nos.: (02) 7901-3931 to 32 |
+| 15.0 | 28.0 | contact_no | Mobile No.: (0917) 897-2020 |
+| 16.0 | 16.0 | address | MALL OF ASIA |
+| 16.0 | 29.0 | address | 2/F, Wellness Zone, Mall of Asia, |
+| 16.0 | 30.0 | address | Pasay City |
+| 17.0 | 17.0 | contact_no | Tel. Nos.: (02) 8556-4996 to 97 |
+| 17.0 | 31.0 | contact_no | Mobile No.: (0908) 894-6185 |
+| 18.0 | 18.0 | address | COMMERCENTER ALABANG |
+| 18.0 | 32.0 | address | Unit 106 G/F, Commercenter, |
+| 18.0 | 33.0 | address | Commerce Ave., cor. Filinvest Ave., |
+| 18.0 | 34.0 | address | Alabang, Muntinlupa City |
+| 19.0 | 19.0 | contact_no | Tel. Nos.: (02) 8403-9013 |
+| 19.0 | 35.0 | contact_no | Mobile No.: (0917) 628-2807 |
+
 
 ### med_a_077.jpg
 
 Full annotation: 19 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 19 boxes refitted as 4-point polygons (rotation -1.75° to 2.00°).
+
+Line split: 6 boxes split into 19 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 4.0 | 4.0 | address | 2/F Avisha Center Bldg. Gil Fernando Ave. corner |
+| 4.0 | 20.0 | address | Mt. Vernon St., Marikina City |
+| 6.0 | 6.0 | hospital_name | HI-PRECISION DIAGNOSTICS |
+| 6.0 | 21.0 | hospital_name | CAINTA BRANCH |
+| 7.0 | 7.0 | address | Ground Floor, Garden Walk, |
+| 7.0 | 22.0 | address | 105 Felix Ave., Cainta Rizal |
+| 14.0 | 14.0 | procedure | PROPOSED SURGICAL PROCEDURE: |
+| 14.0 | 23.0 | procedure | MAJOR RETINA AND CATARACT |
+| 14.0 | 24.0 | procedure | SURGERY, RIGHT UNDER SEDATION |
+| 15.0 | 15.0 | findings_or_diagnosis | CLINICAL EVALUATION: |
+| 15.0 | 25.0 | findings_or_diagnosis | No history of chest pain, easy fatigability, |
+| 15.0 | 26.0 | findings_or_diagnosis | orthopnea |
+| 15.0 | 27.0 | findings_or_diagnosis | No cough, colds, fever |
+| 15.0 | 28.0 | findings_or_diagnosis | BP: 106-136/63-75 |
+| 15.0 | 29.0 | findings_or_diagnosis | HR: 80's |
+| 15.0 | 30.0 | findings_or_diagnosis | Clear breath sounds |
+| 16.0 | 16.0 | diagnosis | DIAGNOSIS: |
+| 16.0 | 31.0 | diagnosis | DIABETES MELLITUS, TYPE 2; HYPERTENSION; |
+| 16.0 | 32.0 | diagnosis | CHRONIC KIDNEY DISEASE |
 
 
 ### med_a_078.jpg
@@ -2303,12 +3051,35 @@ Full annotation: 12 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 12 boxes refitted as 4-point polygons (rotation -3.25° to 0.00°).
 
+Line split: 2 boxes split into 5 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 7.0 | 7.0 | dosage_instructions | inject 20 units SC |
+| 7.0 | 13.0 | dosage_instructions | 15 mins pre breakfast |
+| 10.0 | 10.0 | doctor_name (was license_no) | Romulo M. Cunanan II MD FPCP FPCEDM |
+| 10.0 | 14.0 | designation (was license_no) | IM-Endocrinology |
+| 10.0 | 15.0 | license_no | Lic No. 0122654 |
+
 
 ### med_a_079.jpg
 
 Full annotation: 17 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 17 boxes refitted as 4-point polygons (rotation -4.25° to -0.25°).
+
+Line split: 3 boxes split into 8 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 3.0 | 3.0 | issuing_authority | Republic of the Philippines |
+| 3.0 | 18.0 | issuing_authority | City Government of Antipolo |
+| 3.0 | 19.0 | issuing_authority | Province of Rizal |
+| 12.0 | 12.0 | dosage_instructions | inject 20 units SC |
+| 12.0 | 20.0 | dosage_instructions | 15 mins pre breakfast |
+| 15.0 | 15.0 | doctor_name (was license_no) | Romulo M. Cunanan II MD FPCP FPCEDM |
+| 15.0 | 21.0 | designation (was license_no) | IM-Endocrinology |
+| 15.0 | 22.0 | license_no | Lic No. 0122654 |
 
 
 ### med_a_080.jpg
@@ -2317,12 +3088,56 @@ Full annotation: 21 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 21 boxes refitted as 4-point polygons (rotation -9.50° to -1.50°).
 
+Line split: 7 boxes split into 16 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 3.0 | 3.0 | issuing_authority | Republic of the Philippines |
+| 3.0 | 22.0 | issuing_authority | City Government of Antipolo |
+| 3.0 | 23.0 | issuing_authority | Province of Rizal |
+| 12.0 | 12.0 | medication_name | 1. NaHCO3 650mg |
+| 12.0 | 24.0 | medication_name | # 300 |
+| 13.0 | 13.0 | remarks | -100 6/27/26 |
+| 13.0 | 25.0 | remarks | (200) |
+| 15.0 | 15.0 | medication_name | 2. Ketoanalogue 600mg |
+| 15.0 | 26.0 | medication_name | # 600 |
+| 16.0 | 16.0 | remarks | -100 6/27/26 |
+| 16.0 | 27.0 | remarks | (500) |
+| 18.0 | 18.0 | medication_name | 3. Amlodipine + perindopril 10/10mg |
+| 18.0 | 28.0 | medication_name | # 150 |
+| 20.0 | 20.0 | doctor_name (was license_no) | Renee Mari C. Gula, MD |
+| 20.0 | 29.0 | designation (was license_no) | Adult Nephrology |
+| 20.0 | 30.0 | license_no | Lic. No. 127536 |
+
 
 ### med_a_081.jpg
 
 Full annotation: 25 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 25 boxes refitted as 4-point polygons (rotation -6.25° to 0.50°).
+
+Line split: 8 boxes split into 18 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 3.0 | 3.0 | issuing_authority | Republic of the Philippines |
+| 3.0 | 26.0 | issuing_authority | City Government of Antipolo |
+| 3.0 | 27.0 | issuing_authority | Province of Rizal |
+| 12.0 | 12.0 | medication_name | 1. NaHCO3 650mg |
+| 12.0 | 28.0 | medication_name | # 300 |
+| 13.0 | 13.0 | remarks | -100 6/27/26 |
+| 13.0 | 29.0 | remarks | (200) |
+| 15.0 | 15.0 | medication_name | 2. Ketoanalogue 600mg |
+| 15.0 | 30.0 | medication_name | # 600 |
+| 16.0 | 16.0 | remarks | -100 6/27/26 |
+| 16.0 | 31.0 | remarks | (500) |
+| 18.0 | 18.0 | medication_name | 3. Amlodipine + perindopril 10/10mg |
+| 18.0 | 32.0 | medication_name | # 150 |
+| 20.0 | 20.0 | doctor_name (was license_no) | Renee Mari C. Gula, MD |
+| 20.0 | 33.0 | designation (was license_no) | Adult Nephrology |
+| 20.0 | 34.0 | license_no | Lic. No. 127536 |
+| 23.0 | 23.0 | remarks | -30 6/27/26 |
+| 23.0 | 35.0 | remarks | (120) |
 
 
 ### med_a_082.jpg
@@ -2331,12 +3146,57 @@ Full annotation: 19 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 19 boxes refitted as 4-point polygons (rotation 1.00° to 6.25°).
 
+Line split: 6 boxes split into 13 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 3.0 | 3.0 | hospital_name | SAN JUAN MEDICAL CENTER |
+| 3.0 | 20.0 | hospital_name | EMERGENCY DEPARTMENT |
+| 10.0 | 10.0 | medication_name | 1.) Telmisartan 80mg tab #90 |
+| 10.0 | 21.0 | medication_name | (Telmisartan) |
+| 12.0 | 12.0 | medication_name | 2.) Levamlodipine 5mg tab #90 |
+| 12.0 | 22.0 | medication_name | (ATOMEX) |
+| 14.0 | 14.0 | medication_name | 3.) Carvedilol 12.5mg tab #180 |
+| 14.0 | 23.0 | medication_name | (DILABLOC) |
+| 16.0 | 16.0 | medication_name | 4) Ketoanalogue 630mg tab #180 |
+| 16.0 | 24.0 | medication_name | (Ketoxan) |
+| 18.0 | 18.0 | doctor_name (was license_no) | DR. Paul Jude Melson B. Aquino RN, MD |
+| 18.0 | 25.0 | designation (was license_no) | INTERNAL MEDICINE |
+| 18.0 | 26.0 | license_no | 0159265 |
+
 
 ### med_a_083.jpg
 
 Full annotation: 20 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 20 boxes refitted as 4-point polygons (rotation -8.50° to -1.00°).
+
+Line split: 10 boxes split into 22 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 2.0 | 2.0 | dosage_instructions | Sig. take 1 tab once a day |
+| 2.0 | 21.0 | dosage_instructions | at night. |
+| 3.0 | 3.0 | remarks | 532.5 |
+| 3.0 | 22.0 | remarks | 17.75 / 3,550 |
+| 6.0 | 6.0 | remarks | 2,100 |
+| 6.0 | 23.0 | remarks | 35 / 14,000 |
+| 8.0 | 8.0 | dosage_instructions | Sig. Take 1 tab once a |
+| 8.0 | 24.0 | dosage_instructions | day at night. |
+| 9.0 | 9.0 | remarks | 1,515 |
+| 9.0 | 25.0 | remarks | 50.50 / 10,100 |
+| 12.0 | 12.0 | remarks | 465 |
+| 12.0 | 26.0 | remarks | 15.50 / 3,100 |
+| 15.0 | 15.0 | remarks | 780 |
+| 15.0 | 27.0 | remarks | 13 / 5,200 |
+| 17.0 | 17.0 | dosage_instructions | Sig. Take 1 cap once |
+| 17.0 | 28.0 | dosage_instructions | a day 30 mins |
+| 17.0 | 29.0 | dosage_instructions | bfr meal. |
+| 18.0 | 18.0 | remarks | 577.5 |
+| 18.0 | 30.0 | remarks | 19.25 / 577.5 |
+| 19.0 | 19.0 | doctor_name (was license_no) | RMT, MD |
+| 19.0 | 31.0 | designation (was license_no) | Internal Medicine |
+| 19.0 | 32.0 | license_no | Lic No. 0157182 |
 
 
 ### med_a_084.jpg
@@ -2345,12 +3205,49 @@ Full annotation: 31 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 30 boxes refitted as 4-point polygons (rotation -9.00° to 3.00°).
 
+Line split: 11 boxes split into 23 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 3.0 | 3.0 | hospital_name | SAN JUAN MEDICAL CENTER |
+| 3.0 | 32.0 | hospital_name | (Dr. Lorenzo M. Hocson Memorial Hospital) |
+| 14.0 | 14.0 | remarks | 1,372.5 |
+| 14.0 | 33.0 | remarks | 45.75 / 9,150 |
+| 16.0 | 16.0 | dosage_instructions | Sig. Take 1 tab once a day |
+| 16.0 | 34.0 | dosage_instructions | (after meal). |
+| 17.0 | 17.0 | remarks | 661.5 |
+| 17.0 | 35.0 | remarks | 22.05 / 4,410 |
+| 20.0 | 20.0 | remarks | 450 |
+| 20.0 | 36.0 | remarks | 15.00 / 3,000 |
+| 23.0 | 23.0 | remarks | 1,005 |
+| 23.0 | 37.0 | remarks | 16.75 / 6,700 |
+| 25.0 | 25.0 | dosage_instructions | Sig. take 1 tab once a day |
+| 25.0 | 38.0 | dosage_instructions | (lunch). |
+| 26.0 | 26.0 | remarks | 1,657.5 |
+| 26.0 | 39.0 | remarks | 55.25 / 11,050 |
+| 28.0 | 28.0 | dosage_instructions | Sig. Take 1 tab once a |
+| 28.0 | 40.0 | dosage_instructions | day |
+| 29.0 | 29.0 | remarks | 652.5 |
+| 29.0 | 41.0 | remarks | 21.75 / 4,350 |
+| 30.0 | 30.0 | doctor_name (was license_no) | Cassandra J. D. Armada, RMT, MD |
+| 30.0 | 42.0 | designation (was license_no) | Internal Medicine |
+| 30.0 | 43.0 | license_no | Lic No. |
+
 
 ### med_a_085.jpg
 
 Full annotation: 15 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 15 boxes refitted as 4-point polygons (rotation 0.50° to 1.00°).
+
+Line split: 2 boxes split into 4 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 9.0 | 9.0 | medication_name | Vildaxil 50mg/500 |
+| 9.0 | 16.0 | medication_name | plus # 200 |
+| 11.0 | 11.0 | medication_name | Atorvastatin 20mg |
+| 11.0 | 17.0 | medication_name | (NORA) # 100 |
 
 
 ### med_a_086.jpg
@@ -2359,12 +3256,46 @@ Full annotation: 14 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 14 boxes refitted as 4-point polygons (rotation 0.00° to 7.00°).
 
+Line split: 4 boxes split into 15 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 2.0 | 2.0 | designation | Internal Medicine-Adult Cardiology |
+| 2.0 | 15.0 | designation | Cardiac Rehabilitation |
+| 6.0 | 6.0 | purpose | CP risk stratification |
+| 6.0 | 16.0 | purpose | prior to cataract |
+| 6.0 | 17.0 | purpose | Surgery OS |
+| 8.0 | 8.0 | findings_or_diagnosis | (-) chest pain   (-) NVE |
+| 8.0 | 18.0 | findings_or_diagnosis | ECE cms |
+| 8.0 | 19.0 | findings_or_diagnosis | (-) DOB |
+| 8.0 | 20.0 | findings_or_diagnosis | (-) palpitation |
+| 8.0 | 21.0 | findings_or_diagnosis | (-) for further |
+| 10.0 | 10.0 | diagnosis | > No absolute contraindication |
+| 10.0 | 22.0 | diagnosis | to the planned procedure |
+| 10.0 | 23.0 | diagnosis | > Patient has low risk of |
+| 10.0 | 24.0 | diagnosis | developing perioperative cardiac events |
+| 10.0 | 25.0 | diagnosis | (0.1%) |
+
 
 ### med_a_087.jpg
 
 Full annotation: 20 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 20 boxes refitted as 4-point polygons (rotation -0.75° to 0.50°).
+
+Line split: 4 boxes split into 9 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 2.0 | 2.0 | designation | Internal Medicine - Diseases of the Adults |
+| 2.0 | 21.0 | designation | Fellow, Philippine College of Physicians |
+| 11.0 | 11.0 | medication_name | Na Ascorbate + Zn (Immunpro) 500/10 |
+| 11.0 | 22.0 | medication_name | mg   #180 |
+| 13.0 | 13.0 | medication_name | Orphenadrin+Paracetamol (Norpriexia |
+| 13.0 | 23.0 | medication_name | Forte) 35/650mg   #30 |
+| 15.0 | 15.0 | doctor_name (was license_no) | Von Andre M. Medina M.D., FPCP |
+| 15.0 | 24.0 | designation (was license_no) | Internal Medicine-Adult Diseases |
+| 15.0 | 25.0 | license_no | Lic # 122052 PTR 6860812 |
 
 
 ### med_a_088.jpg
@@ -2373,12 +3304,38 @@ Full annotation: 31 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 31 boxes refitted as 4-point polygons (rotation -5.50° to -0.25°).
 
+Line split: 4 boxes split into 8 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 2.0 | 2.0 | designation | INTERNAL MEDICINE-CARDIOLOGY |
+| 2.0 | 32.0 | designation | ECHOCARDIOGRAPHY |
+| 12.0 | 12.0 | medication_name | Valugan #200 |
+| 12.0 | 33.0 | medication_name | 40/5 |
+| 17.0 | 17.0 | medication_name | Avator #200 |
+| 17.0 | 34.0 | medication_name | 20mg TJ |
+| 21.0 | 21.0 | medication_name | Acantis plus #200 |
+| 21.0 | 35.0 | medication_name | 50/500 |
+
 
 ### med_a_089.jpg
 
 Full annotation: 16 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 16 boxes refitted as 4-point polygons (rotation -2.50° to -0.25°).
+
+Line split: 4 boxes split into 8 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 3.0 | 3.0 | designation | Internal Medicine - Cardiology |
+| 3.0 | 17.0 | designation | Cardiac Catheterization & Intervention |
+| 8.0 | 8.0 | findings_or_diagnosis | > 55/m, hypertensive, diabetic, known CKD, |
+| 8.0 | 18.0 | findings_or_diagnosis | for Vitrectomy OS |
+| 11.0 | 11.0 | findings_or_diagnosis | > Noted serum creatinine of 2.2 mg/dL, while the |
+| 11.0 | 19.0 | findings_or_diagnosis | rest of the ancillaries were unremarkable. |
+| 12.0 | 12.0 | diagnosis | > patient has low risk (< 1% by RCRI) of |
+| 12.0 | 20.0 | diagnosis | developing CV complications during surgery. |
 
 
 ### med_a_090.jpg
@@ -2387,12 +3344,58 @@ Full annotation: 41 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 41 boxes refitted as 4-point polygons (rotation -4.50° to 1.50°).
 
+Line split: 11 boxes split into 28 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 3.0 | 3.0 | issuing_authority (was hospital_name) | Republic of the Philippines |
+| 3.0 | 42.0 | issuing_authority (was hospital_name) | City Government of Antipolo |
+| 3.0 | 43.0 | issuing_authority (was hospital_name) | Province of Rizal |
+| 3.0 | 44.0 | hospital_name | ANTIPOLO CITY HOSPITAL SYSTEM IV-MAMBUGAN |
+| 10.0 | 10.0 | medication_name | NaHCO3   600 mg |
+| 10.0 | 45.0 | medication_name | # 300 |
+| 12.0 | 12.0 | medication_name | FeSO4 + FA |
+| 12.0 | 46.0 | medication_name | # 200 |
+| 18.0 | 18.0 | issuing_authority (was hospital_name) | Republic of the Philippines |
+| 18.0 | 47.0 | issuing_authority (was hospital_name) | City Government of Antipolo |
+| 18.0 | 48.0 | issuing_authority (was hospital_name) | Province of Rizal |
+| 18.0 | 49.0 | hospital_name | ANTIPOLO CITY HOSPITAL SYSTEM IV-MAMBUGAN |
+| 25.0 | 25.0 | medication_name | Linagliptin   5mg |
+| 25.0 | 50.0 | medication_name | # 200 |
+| 27.0 | 27.0 | medication_name | Atorvastatin   20mg |
+| 27.0 | 51.0 | medication_name | # 200 |
+| 31.0 | 31.0 | medication_name | Febuxostat (Xenta)   40mg |
+| 31.0 | 52.0 | medication_name | # 700 |
+| 33.0 | 33.0 | medication_name | Telmisartan   40mg |
+| 33.0 | 53.0 | medication_name | # 200 |
+| 35.0 | 35.0 | medication_name | Amlodipine   5mg |
+| 35.0 | 54.0 | medication_name | # 200 |
+| 37.0 | 37.0 | medication_name | Ketoanalogue   600mg |
+| 37.0 | 55.0 | medication_name | # 600 |
+| 41.0 | 41.0 | remarks | -20 |
+| 41.0 | 56.0 | remarks | 18 APR 2026 |
+| 41.0 | 57.0 | remarks | Mayor's Help |
+| 41.0 | 58.0 | remarks | Desk- CHO |
+
 
 ### med_a_091.jpg
 
 Full annotation: 16 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 16 boxes refitted as 4-point polygons (rotation -3.25° to 1.25°).
+
+Line split: 3 boxes split into 8 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 3.0 | 3.0 | issuing_authority (was hospital_name) | Republic of the Philippines |
+| 3.0 | 17.0 | issuing_authority (was hospital_name) | City Government of Antipolo |
+| 3.0 | 18.0 | issuing_authority (was hospital_name) | Province of Rizal |
+| 3.0 | 19.0 | hospital_name | ANTIPOLO CITY HOSPITAL SYSTEM IV-MAMBUGAN |
+| 11.0 | 11.0 | medication_name | NaHCO3   600 mg |
+| 11.0 | 20.0 | medication_name | # 300 |
+| 13.0 | 13.0 | medication_name | FeSO4 + FA |
+| 13.0 | 21.0 | medication_name | # 200 |
 
 
 ### med_a_092.jpg
@@ -2401,12 +3404,50 @@ Full annotation: 26 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 26 boxes refitted as 4-point polygons (rotation -4.00° to 0.75°).
 
+Line split: 7 boxes split into 16 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 1.0 | 1.0 | medication_name | Febuxostat   40mg |
+| 1.0 | 27.0 | medication_name | # 700 |
+| 3.0 | 3.0 | medication_name | Telmisartan   40mg |
+| 3.0 | 28.0 | medication_name | # 200 |
+| 5.0 | 5.0 | medication_name | Amlodipine   5mg |
+| 5.0 | 29.0 | medication_name | # 200 |
+| 7.0 | 7.0 | medication_name | Ketoanalogue   600mg |
+| 7.0 | 30.0 | medication_name | # 600 |
+| 13.0 | 13.0 | issuing_authority (was hospital_name) | Republic of the Philippines |
+| 13.0 | 31.0 | issuing_authority (was hospital_name) | City Government of Antipolo |
+| 13.0 | 32.0 | issuing_authority (was hospital_name) | Province of Rizal |
+| 13.0 | 33.0 | hospital_name | ANTIPOLO CITY HOSPITAL SYSTEM IV-MAMBUGAN |
+| 21.0 | 21.0 | medication_name | Linagliptin   5mg |
+| 21.0 | 34.0 | medication_name | # 200 |
+| 23.0 | 23.0 | medication_name | Atorvastatin   20mg |
+| 23.0 | 35.0 | medication_name | # 200 |
+
 
 ### med_a_093.jpg
 
 Full annotation: 16 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 16 boxes refitted as 4-point polygons (rotation -1.00° to 0.00°).
+
+Line split: 4 boxes split into 12 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 2.0 | 2.0 | issuing_authority (was hospital_name) | Republic of the Philippines |
+| 2.0 | 17.0 | issuing_authority (was hospital_name) | DEPARTMENT OF HEALTH |
+| 2.0 | 18.0 | hospital_name | East Avenue Medical Center |
+| 11.0 | 11.0 | diagnosis | patient SALIMBAGAT, LIBERTY |
+| 11.0 | 19.0 | diagnosis | 50/F is cleared for the |
+| 11.0 | 20.0 | diagnosis | the contemplated procedure |
+| 11.0 | 21.0 | diagnosis | endocrine wise |
+| 12.0 | 12.0 | diagnosis | A> Type 2 Diabetes mellitus |
+| 12.0 | 22.0 | diagnosis | controlled |
+| 13.0 | 13.0 | doctor_name (was license_no) | Hector James R. Ceballos |
+| 13.0 | 23.0 | designation (was license_no) | Internal Medicine - Endocrine |
+| 13.0 | 24.0 | license_no | License no.: 0148181 |
 
 
 ### med_a_094.jpg
@@ -2415,12 +3456,40 @@ Full annotation: 15 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 15 boxes refitted as 4-point polygons (rotation 0.00° to 2.00°).
 
+Line split: 2 boxes split into 4 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 2.0 | 2.0 | hospital_name | ASIAN EYE |
+| 2.0 | 16.0 | hospital_name | INSTITUTE |
+| 9.0 | 9.0 | purpose | Respectfully referring patient for |
+| 9.0 | 17.0 | purpose | Vitrectomy left eye under General Anesthesia |
+
 
 ### med_a_095.jpg
 
 Full annotation: 28 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 25 boxes refitted as 4-point polygons (rotation -8.30° to -2.61°).
+
+Line split: 6 boxes split into 14 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 1.0 | 1.0 | hospital_name | Ophthalmological Foundation of the Phils., Inc. |
+| 1.0 | 29.0 | hospital_name | OFPHIL Eye Clinic Surgicenter |
+| 11.0 | 11.0 | purpose | Respectfully referring the patient for evaluation |
+| 11.0 | 30.0 | purpose | of left upper lid mass. She is a known case |
+| 13.0 | 13.0 | remarks | She is advised B-scan OS to |
+| 13.0 | 31.0 | remarks | r/o Retinal detachment. Thank you! |
+| 14.0 | 14.0 | doctor_name (was license_no) | Marie Fernanda . Ajero, MD, DPBO |
+| 14.0 | 32.0 | designation (was license_no) | Ophthalmology |
+| 14.0 | 33.0 | license_no | Lic. No. 0139068 |
+| 16.0 | 16.0 | hospital_name | Ophthalmological Foundation of the Phils., Inc. |
+| 16.0 | 34.0 | hospital_name | OFPHIL Eye Clinic Surgicenter |
+| 27.0 | 27.0 | doctor_name (was license_no) | Marie Fernanda . Ajero, MD, DPBO |
+| 27.0 | 35.0 | designation (was license_no) | Ophthalmology |
+| 27.0 | 36.0 | license_no | Lic. No. 0139068 |
 
 
 ### med_a_096.jpg
@@ -2429,12 +3498,47 @@ Full annotation: 30 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 30 boxes refitted as 4-point polygons (rotation -2.25° to -0.75°).
 
+Line split: 7 boxes split into 14 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 3.0 | 3.0 | address | Ground floor and Second Floor, RDC Plaza, JP Laurel |
+| 3.0 | 31.0 | address | Highway, Lipa City, Batangas, Philippines |
+| 12.0 | 12.0 | medication_name | 1. GLICLAZIDE , 60mg tablet , #100 |
+| 12.0 | 32.0 | medication_name | (Diamicron MR or Zeltine MR) |
+| 14.0 | 14.0 | medication_name | 2. EMPAGLIFLOZIN + METFORMIN HCL , 12.5 mg/ 1000mg tablet , #100 |
+| 14.0 | 33.0 | medication_name | (Jardiance Duo) |
+| 15.0 | 15.0 | dosage_instructions | Sig: one tablet once a day AFTER lunch. |
+| 15.0 | 34.0 | dosage_instructions | Drink 2-3 Liters of water everyday to avoid dehydration. |
+| 16.0 | 16.0 | medication_name | 3. SITAGLIPTIN + METFORMIN HCL , 50mg/1000mg , #100 |
+| 16.0 | 35.0 | medication_name | (ANY BRAND) |
+| 18.0 | 18.0 | medication_name | 4. URIDIN+VITAMIN B12 + FOLIC ACID , #100 |
+| 18.0 | 36.0 | medication_name | (Keltican) |
+| 21.0 | 21.0 | dosage_instructions | Sig: one tablet once a day |
+| 21.0 | 37.0 | dosage_instructions | at BEDTIME |
+
 
 ### med_a_097.jpg
 
 Full annotation: 21 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 19 boxes refitted as 4-point polygons (rotation -3.75° to -1.25°).
+
+Line split: 5 boxes split into 11 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 9.0 | 9.0 | purpose | Adjustment in meds to lessen swelling |
+| 9.0 | 22.0 | purpose | and improve blood sugar |
+| 11.0 | 11.0 | medication_name | ↓ Amlodipine 10mg #30 |
+| 11.0 | 23.0 | medication_name | (Betam) |
+| 13.0 | 13.0 | medication_name | + Furosemide 40mg #30 |
+| 13.0 | 24.0 | medication_name | + K 600mg |
+| 13.0 | 25.0 | medication_name | (Diumide K) |
+| 17.0 | 17.0 | medication_name | + Metformin 500mg #60 |
+| 17.0 | 26.0 | medication_name | (Glucophage) |
+| 18.0 | 18.0 | dosage_instructions | S. 1 tab daily (after |
+| 18.0 | 27.0 | dosage_instructions | breakfast) |
 
 
 ### med_a_098.jpg
@@ -2443,6 +3547,20 @@ Full annotation: 21 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 20 boxes refitted as 4-point polygons (rotation -2.00° to 1.50°).
 
+Line split: 4 boxes split into 9 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 9.0 | 9.0 | purpose | Adjustment in meds to lessen swelling |
+| 9.0 | 22.0 | purpose | and improve blood sugar |
+| 11.0 | 11.0 | medication_name | ↓ Amlodipine 10mg #30 |
+| 11.0 | 23.0 | medication_name | (Betam) |
+| 13.0 | 13.0 | medication_name | + Furosemide 40mg #30 |
+| 13.0 | 24.0 | medication_name | + K 600mg |
+| 13.0 | 25.0 | medication_name | (Diumide K) |
+| 18.0 | 18.0 | dosage_instructions | S. 1 tab daily (after |
+| 18.0 | 26.0 | dosage_instructions | breakfast) |
+
 
 ### med_a_099.jpg
 
@@ -2450,10 +3568,24 @@ Full annotation: 38 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFI
 
 Geometry: 38 boxes refitted as 4-point polygons (rotation -9.00° to 0.00°).
 
+Line split: 1 box split into 2 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 34.0 | 34.0 | medication_name | Linagliptin (Trajenta) #60 |
+| 34.0 | 39.0 | medication_name | 5mg |
+
 
 ### med_a_100.jpg
 
 Full annotation: 44 boxes added; image-level row added (CLEAR, AUTHENTIC, VERIFIED).
 
 Geometry: 43 boxes refitted as 4-point polygons (rotation -4.00° to 4.50°).
+
+Line split: 1 box split into 2 single-line polygons.
+
+| Split box | Line box | Label | Text |
+|---|---|---|---|
+| 10.0 | 10.0 | medication_name | Linagliptin (Trajenta) #60 |
+| 10.0 | 45.0 | medication_name | 5mg |
 
