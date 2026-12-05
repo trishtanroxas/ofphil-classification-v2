@@ -1,0 +1,4 @@
+Model,Cohort,accuracy,accuracy_std,precision,precision_std,recall,recall_std,f1,f1_std,balanced_accuracy,balanced_accuracy_std,roc_auc,roc_auc_std,pr_auc,pr_auc_std,brier_score,brier_score_std,ece,ece_std
+CatBoost,"10-Fold CV Mean (n=733, 104 groups)",0.9439,0.0796,0.9312,0.1038,0.9728,0.0402,0.9492,0.0695,0.9437,0.0801,0.9872,0.0249,0.9888,0.0201,0.0425,0.0571,0.0579,0.0651
+EBM,"10-Fold CV Mean (n=733, 104 groups)",0.9332,0.0879,0.929,0.1068,0.9509,0.075,0.9369,0.0806,0.9328,0.0883,0.9354,0.1164,0.9228,0.1431,0.0631,0.0778,0.0681,0.0794
+Ensemble,"10-Fold CV Mean (n=733, 104 groups)",0.94,0.0698,0.9326,0.0988,0.9644,0.0649,0.944,0.0628,0.9395,0.0704,0.9806,0.0304,0.983,0.0244,0.0464,0.0591,0.0639,0.0691

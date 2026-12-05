@@ -55,7 +55,15 @@ class ResNet50DocumentClassifier:
         elif env_path:
             self.weights_path = Path(env_path)
         else:
-            self.weights_path = PROJECT_ROOT / "models" / "pipeline_1" / "stage_01_document_classification" / "resnet50" / "final_v2" / "best_model.pt"
+            self.weights_path = (
+                PROJECT_ROOT
+                / "models"
+                / "pipeline_1"
+                / "stage_01_document_classification"
+                / "resnet50"
+                / "final_v3"
+                / "best_model.pt"
+            )
 
         self._model = None
         self._transform = None
@@ -97,11 +105,18 @@ class ResNet50DocumentClassifier:
                 transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
             ])
 
-            ckpt = torch.load(str(self.weights_path), map_location=self._device)
-            model = models.resnet50(weights=None)
-            model.fc = torch.nn.Linear(model.fc.in_features, len(DOCUMENT_CATEGORIES))
+            ckpt = torch.load(str(self.weights_path), map_location=self._device, weights_only=False)
             state_dict = ckpt["model_state_dict"] if isinstance(ckpt, dict) and "model_state_dict" in ckpt else ckpt
+            model = models.resnet50(weights=None)
+            if "fc.1.weight" in state_dict:
+                model.fc = torch.nn.Sequential(
+                    torch.nn.Dropout(p=0.3),
+                    torch.nn.Linear(model.fc.in_features, len(DOCUMENT_CATEGORIES)),
+                )
+            else:
+                model.fc = torch.nn.Linear(model.fc.in_features, len(DOCUMENT_CATEGORIES))
             model.load_state_dict(state_dict)
+            self._temperature = float(ckpt.get("temperature", 1.0)) if isinstance(ckpt, dict) else 1.0
             model.to(self._device)
             model.eval()
             self._model = model

@@ -1,0 +1,33 @@
+term,importance
+monthly_family_income,10.102102971514217
+monthly_utility_expenses,7.848434103262371
+diagnosis_severity,6.912371199880391
+cost_of_treatment,5.538644768303915
+monthly_household_obligations_expenses,2.041438233549483
+household_size,1.5708175183563384
+number_of_dependents,1.1310736151535226
+age,1.0966923583881252
+assistance_type,1.0631255148343004
+disability_status,1.0305008215652105
+housing_condition,0.9301585496818474
+marital_status,0.8920678023253854
+government_id,0.8604327401226836
+sex,0.7216575745873268
+residence_status,0.6883003116773984
+employment_status,0.5935943630433301
+referral_letter,0.5312182086811437
+educational_attainment,0.479375219681408
+laterality,0.3747910674557543
+certificate_of_indigency,0.35138499135792195
+sectoral_membership,0.3248059896608063
+referral_letter & medical_record_diagnosis_treatment_plan,0.2772661588477863
+certificate_of_indigency & medical_record_diagnosis_treatment_plan,0.24966015049603837
+proof_of_income_employment,0.2467301965082502
+patient_clinical_type,0.23862326585226992
+utility_bill_document,0.22293141787807336
+medical_record_diagnosis_treatment_plan,0.21785984306335318
+referral_letter & philhealth_document,0.17179060797987644
+philhealth_document,0.15139109026549613
+type_of_treatment_surgery,0.14536195036376925
+certificate_of_indigency & government_id,0.14199969367478965
+utility_bill_document & philhealth_document,0.09515190889348035

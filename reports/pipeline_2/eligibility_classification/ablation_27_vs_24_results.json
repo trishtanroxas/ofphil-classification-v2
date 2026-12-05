@@ -1,0 +1,1527 @@
+{
+  "generated_at": "2026-12-05T13:45:56",
+  "cohort": "Development Only (n=733, 104 independent patient groups; 109 authentic, 624 synthetic)",
+  "excluded_demographics": [
+    "age",
+    "marital_status",
+    "sex"
+  ],
+  "v1_27": {
+    "CatBoost": {
+      "train_acc_mean": 0.9983,
+      "train_f1_mean": 0.9983,
+      "cv_acc_mean_std": "0.9439 +/- 0.0796",
+      "cv_f1_mean_std": "0.9492 +/- 0.0695",
+      "gen_gap_f1": 0.0491,
+      "pooled_oof": {
+        "n": 733,
+        "accuracy": 0.9441,
+        "precision": 0.9203,
+        "recall": 0.9728,
+        "f1_score": 0.9458,
+        "macro_f1": 0.944,
+        "balanced_accuracy": 0.9439,
+        "roc_auc": 0.983,
+        "pr_auc": 0.9801,
+        "log_loss": 0.1719,
+        "brier_score": 0.0423,
+        "ece": 0.0404,
+        "cal_slope": 0.6373,
+        "cal_intercept": -0.2612,
+        "saturation_rate": 0.9277,
+        "confusion_matrix": {
+          "TN": 334,
+          "FP": 31,
+          "FN": 10,
+          "TP": 358
+        }
+      },
+      "authentic_dev_oof": {
+        "n": 109,
+        "accuracy": 0.9541,
+        "precision": 0.9605,
+        "recall": 0.9733,
+        "f1_score": 0.9669,
+        "macro_f1": 0.9461,
+        "balanced_accuracy": 0.9425,
+        "roc_auc": 0.9733,
+        "pr_auc": 0.9808,
+        "log_loss": 0.1424,
+        "brier_score": 0.0362,
+        "ece": 0.026,
+        "cal_slope": 0.6954,
+        "cal_intercept": 0.3893,
+        "saturation_rate": 0.8807,
+        "confusion_matrix": {
+          "TN": 31,
+          "FP": 3,
+          "FN": 2,
+          "TP": 73
+        }
+      }
+    },
+    "EBM": {
+      "train_acc_mean": 1.0,
+      "train_f1_mean": 1.0,
+      "cv_acc_mean_std": "0.9562 +/- 0.0660",
+      "cv_f1_mean_std": "0.9614 +/- 0.0556",
+      "gen_gap_f1": 0.0386,
+      "pooled_oof": {
+        "n": 733,
+        "accuracy": 0.9563,
+        "precision": 0.933,
+        "recall": 0.9837,
+        "f1_score": 0.9577,
+        "macro_f1": 0.9563,
+        "balanced_accuracy": 0.9562,
+        "roc_auc": 0.9766,
+        "pr_auc": 0.9722,
+        "log_loss": 0.4265,
+        "brier_score": 0.0402,
+        "ece": 0.0436,
+        "cal_slope": 0.2702,
+        "cal_intercept": -0.2362,
+        "saturation_rate": 0.9536,
+        "confusion_matrix": {
+          "TN": 339,
+          "FP": 26,
+          "FN": 6,
+          "TP": 362
+        }
+      },
+      "authentic_dev_oof": {
+        "n": 109,
+        "accuracy": 0.9633,
+        "precision": 0.9733,
+        "recall": 0.9733,
+        "f1_score": 0.9733,
+        "macro_f1": 0.9573,
+        "balanced_accuracy": 0.9573,
+        "roc_auc": 0.9792,
+        "pr_auc": 0.9877,
+        "log_loss": 0.2403,
+        "brier_score": 0.0262,
+        "ece": 0.0306,
+        "cal_slope": 0.3152,
+        "cal_intercept": 0.4244,
+        "saturation_rate": 0.9541,
+        "confusion_matrix": {
+          "TN": 32,
+          "FP": 2,
+          "FN": 2,
+          "TP": 73
+        }
+      }
+    },
+    "Ensemble": {
+      "train_acc_mean": 1.0,
+      "train_f1_mean": 1.0,
+      "cv_acc_mean_std": "0.9590 +/- 0.0674",
+      "cv_f1_mean_std": "0.9646 +/- 0.0570",
+      "gen_gap_f1": 0.0354,
+      "pooled_oof": {
+        "n": 733,
+        "accuracy": 0.9591,
+        "precision": 0.9246,
+        "recall": 1.0,
+        "f1_score": 0.9608,
+        "macro_f1": 0.959,
+        "balanced_accuracy": 0.9589,
+        "roc_auc": 0.9832,
+        "pr_auc": 0.9799,
+        "log_loss": 0.1609,
+        "brier_score": 0.0358,
+        "ece": 0.0392,
+        "cal_slope": 0.6337,
+        "cal_intercept": -0.2944,
+        "saturation_rate": 0.9072,
+        "confusion_matrix": {
+          "TN": 335,
+          "FP": 30,
+          "FN": 0,
+          "TP": 368
+        }
+      },
+      "authentic_dev_oof": {
+        "n": 109,
+        "accuracy": 0.9817,
+        "precision": 0.974,
+        "recall": 1.0,
+        "f1_score": 0.9868,
+        "macro_f1": 0.9783,
+        "balanced_accuracy": 0.9706,
+        "roc_auc": 0.9757,
+        "pr_auc": 0.9818,
+        "log_loss": 0.1217,
+        "brier_score": 0.0236,
+        "ece": 0.029,
+        "cal_slope": 0.7151,
+        "cal_intercept": 0.3252,
+        "saturation_rate": 0.8716,
+        "confusion_matrix": {
+          "TN": 32,
+          "FP": 2,
+          "FN": 0,
+          "TP": 75
+        }
+      }
+    }
+  },
+  "v1_24": {
+    "CatBoost": {
+      "train_acc_mean": 0.9985,
+      "train_f1_mean": 0.9985,
+      "cv_acc_mean_std": "0.9467 +/- 0.0813",
+      "cv_f1_mean_std": "0.9520 +/- 0.0711",
+      "gen_gap_f1": 0.0465,
+      "pooled_oof": {
+        "n": 733,
+        "accuracy": 0.9468,
+        "precision": 0.9207,
+        "recall": 0.9783,
+        "f1_score": 0.9486,
+        "macro_f1": 0.9467,
+        "balanced_accuracy": 0.9467,
+        "roc_auc": 0.9868,
+        "pr_auc": 0.9847,
+        "log_loss": 0.1667,
+        "brier_score": 0.0402,
+        "ece": 0.0357,
+        "cal_slope": 0.6548,
+        "cal_intercept": -0.4837,
+        "saturation_rate": 0.9291,
+        "confusion_matrix": {
+          "TN": 334,
+          "FP": 31,
+          "FN": 8,
+          "TP": 360
+        }
+      },
+      "authentic_dev_oof": {
+        "n": 109,
+        "accuracy": 0.9541,
+        "precision": 0.9605,
+        "recall": 0.9733,
+        "f1_score": 0.9669,
+        "macro_f1": 0.9461,
+        "balanced_accuracy": 0.9425,
+        "roc_auc": 0.9745,
+        "pr_auc": 0.9814,
+        "log_loss": 0.1498,
+        "brier_score": 0.0365,
+        "ece": 0.0351,
+        "cal_slope": 0.6694,
+        "cal_intercept": 0.112,
+        "saturation_rate": 0.8807,
+        "confusion_matrix": {
+          "TN": 31,
+          "FP": 3,
+          "FN": 2,
+          "TP": 73
+        }
+      }
+    },
+    "EBM": {
+      "train_acc_mean": 1.0,
+      "train_f1_mean": 1.0,
+      "cv_acc_mean_std": "0.9522 +/- 0.0869",
+      "cv_f1_mean_std": "0.9571 +/- 0.0773",
+      "gen_gap_f1": 0.0429,
+      "pooled_oof": {
+        "n": 733,
+        "accuracy": 0.9523,
+        "precision": 0.9325,
+        "recall": 0.9755,
+        "f1_score": 0.9535,
+        "macro_f1": 0.9522,
+        "balanced_accuracy": 0.9522,
+        "roc_auc": 0.9745,
+        "pr_auc": 0.967,
+        "log_loss": 0.442,
+        "brier_score": 0.0453,
+        "ece": 0.0454,
+        "cal_slope": 0.2628,
+        "cal_intercept": -0.2108,
+        "saturation_rate": 0.9454,
+        "confusion_matrix": {
+          "TN": 339,
+          "FP": 26,
+          "FN": 9,
+          "TP": 359
+        }
+      },
+      "authentic_dev_oof": {
+        "n": 109,
+        "accuracy": 0.9633,
+        "precision": 0.9733,
+        "recall": 0.9733,
+        "f1_score": 0.9733,
+        "macro_f1": 0.9573,
+        "balanced_accuracy": 0.9573,
+        "roc_auc": 0.9759,
+        "pr_auc": 0.983,
+        "log_loss": 0.26,
+        "brier_score": 0.0315,
+        "ece": 0.0339,
+        "cal_slope": 0.3007,
+        "cal_intercept": 0.5709,
+        "saturation_rate": 0.945,
+        "confusion_matrix": {
+          "TN": 32,
+          "FP": 2,
+          "FN": 2,
+          "TP": 73
+        }
+      }
+    },
+    "Ensemble": {
+      "train_acc_mean": 1.0,
+      "train_f1_mean": 1.0,
+      "cv_acc_mean_std": "0.9590 +/- 0.0674",
+      "cv_f1_mean_std": "0.9646 +/- 0.0570",
+      "gen_gap_f1": 0.0354,
+      "pooled_oof": {
+        "n": 733,
+        "accuracy": 0.9591,
+        "precision": 0.9246,
+        "recall": 1.0,
+        "f1_score": 0.9608,
+        "macro_f1": 0.959,
+        "balanced_accuracy": 0.9589,
+        "roc_auc": 0.9868,
+        "pr_auc": 0.9844,
+        "log_loss": 0.1642,
+        "brier_score": 0.0376,
+        "ece": 0.0354,
+        "cal_slope": 0.62,
+        "cal_intercept": -0.3688,
+        "saturation_rate": 0.9059,
+        "confusion_matrix": {
+          "TN": 335,
+          "FP": 30,
+          "FN": 0,
+          "TP": 368
+        }
+      },
+      "authentic_dev_oof": {
+        "n": 109,
+        "accuracy": 0.9817,
+        "precision": 0.974,
+        "recall": 1.0,
+        "f1_score": 0.9868,
+        "macro_f1": 0.9783,
+        "balanced_accuracy": 0.9706,
+        "roc_auc": 0.9769,
+        "pr_auc": 0.9824,
+        "log_loss": 0.1284,
+        "brier_score": 0.0254,
+        "ece": 0.0333,
+        "cal_slope": 0.6864,
+        "cal_intercept": 0.1866,
+        "saturation_rate": 0.8624,
+        "confusion_matrix": {
+          "TN": 32,
+          "FP": 2,
+          "FN": 0,
+          "TP": 75
+        }
+      }
+    }
+  },
+  "v2_27": {
+    "CatBoost": {
+      "train_acc_mean": 0.9971,
+      "train_f1_mean": 0.9971,
+      "cv_acc_mean_std": "0.9439 +/- 0.0766",
+      "cv_f1_mean_std": "0.9492 +/- 0.0666",
+      "gen_gap_f1": 0.048,
+      "pooled_oof": {
+        "n": 733,
+        "accuracy": 0.9441,
+        "precision": 0.9203,
+        "recall": 0.9728,
+        "f1_score": 0.9458,
+        "macro_f1": 0.944,
+        "balanced_accuracy": 0.9439,
+        "roc_auc": 0.9814,
+        "pr_auc": 0.979,
+        "log_loss": 0.1583,
+        "brier_score": 0.0458,
+        "ece": 0.0393,
+        "cal_slope": 0.9971,
+        "cal_intercept": -0.1559,
+        "saturation_rate": 0.7503,
+        "confusion_matrix": {
+          "TN": 334,
+          "FP": 31,
+          "FN": 10,
+          "TP": 358
+        }
+      },
+      "authentic_dev_oof": {
+        "n": 109,
+        "accuracy": 0.9541,
+        "precision": 0.9605,
+        "recall": 0.9733,
+        "f1_score": 0.9669,
+        "macro_f1": 0.9461,
+        "balanced_accuracy": 0.9425,
+        "roc_auc": 0.9804,
+        "pr_auc": 0.9891,
+        "log_loss": 0.1378,
+        "brier_score": 0.0376,
+        "ece": 0.0429,
+        "cal_slope": 1.1444,
+        "cal_intercept": 0.467,
+        "saturation_rate": 0.6697,
+        "confusion_matrix": {
+          "TN": 31,
+          "FP": 3,
+          "FN": 2,
+          "TP": 73
+        }
+      }
+    },
+    "EBM": {
+      "train_acc_mean": 0.9998,
+      "train_f1_mean": 0.9998,
+      "cv_acc_mean_std": "0.9303 +/- 0.1044",
+      "cv_f1_mean_std": "0.9278 +/- 0.1131",
+      "gen_gap_f1": 0.072,
+      "pooled_oof": {
+        "n": 733,
+        "accuracy": 0.9304,
+        "precision": 0.9295,
+        "recall": 0.9321,
+        "f1_score": 0.9308,
+        "macro_f1": 0.9304,
+        "balanced_accuracy": 0.9304,
+        "roc_auc": 0.9816,
+        "pr_auc": 0.979,
+        "log_loss": 0.1811,
+        "brier_score": 0.0529,
+        "ece": 0.062,
+        "cal_slope": 1.2291,
+        "cal_intercept": 0.3851,
+        "saturation_rate": 0.6398,
+        "confusion_matrix": {
+          "TN": 339,
+          "FP": 26,
+          "FN": 25,
+          "TP": 343
+        }
+      },
+      "authentic_dev_oof": {
+        "n": 109,
+        "accuracy": 0.945,
+        "precision": 0.9726,
+        "recall": 0.9467,
+        "f1_score": 0.9595,
+        "macro_f1": 0.9369,
+        "balanced_accuracy": 0.9439,
+        "roc_auc": 0.9902,
+        "pr_auc": 0.9953,
+        "log_loss": 0.1566,
+        "brier_score": 0.0467,
+        "ece": 0.0854,
+        "cal_slope": 1.6974,
+        "cal_intercept": 1.4189,
+        "saturation_rate": 0.6422,
+        "confusion_matrix": {
+          "TN": 32,
+          "FP": 2,
+          "FN": 4,
+          "TP": 71
+        }
+      }
+    },
+    "Ensemble": {
+      "train_acc_mean": 0.998,
+      "train_f1_mean": 0.998,
+      "cv_acc_mean_std": "0.9453 +/- 0.0775",
+      "cv_f1_mean_std": "0.9505 +/- 0.0675",
+      "gen_gap_f1": 0.0475,
+      "pooled_oof": {
+        "n": 733,
+        "accuracy": 0.9454,
+        "precision": 0.9227,
+        "recall": 0.9728,
+        "f1_score": 0.9471,
+        "macro_f1": 0.9454,
+        "balanced_accuracy": 0.9453,
+        "roc_auc": 0.9804,
+        "pr_auc": 0.9771,
+        "log_loss": 0.1583,
+        "brier_score": 0.0435,
+        "ece": 0.0581,
+        "cal_slope": 1.2293,
+        "cal_intercept": 0.0245,
+        "saturation_rate": 0.6508,
+        "confusion_matrix": {
+          "TN": 335,
+          "FP": 30,
+          "FN": 10,
+          "TP": 358
+        }
+      },
+      "authentic_dev_oof": {
+        "n": 109,
+        "accuracy": 0.9633,
+        "precision": 0.9733,
+        "recall": 0.9733,
+        "f1_score": 0.9733,
+        "macro_f1": 0.9573,
+        "balanced_accuracy": 0.9573,
+        "roc_auc": 0.9886,
+        "pr_auc": 0.9942,
+        "log_loss": 0.1328,
+        "brier_score": 0.0344,
+        "ece": 0.073,
+        "cal_slope": 1.7135,
+        "cal_intercept": 0.5982,
+        "saturation_rate": 0.6055,
+        "confusion_matrix": {
+          "TN": 32,
+          "FP": 2,
+          "FN": 2,
+          "TP": 73
+        }
+      }
+    }
+  },
+  "v2_24": {
+    "CatBoost": {
+      "train_acc_mean": 0.9951,
+      "train_f1_mean": 0.9952,
+      "cv_acc_mean_std": "0.9467 +/- 0.0781",
+      "cv_f1_mean_std": "0.9519 +/- 0.0681",
+      "gen_gap_f1": 0.0432,
+      "pooled_oof": {
+        "n": 733,
+        "accuracy": 0.9468,
+        "precision": 0.9207,
+        "recall": 0.9783,
+        "f1_score": 0.9486,
+        "macro_f1": 0.9467,
+        "balanced_accuracy": 0.9467,
+        "roc_auc": 0.9821,
+        "pr_auc": 0.9795,
+        "log_loss": 0.1531,
+        "brier_score": 0.0442,
+        "ece": 0.043,
+        "cal_slope": 1.0402,
+        "cal_intercept": -0.2274,
+        "saturation_rate": 0.7626,
+        "confusion_matrix": {
+          "TN": 334,
+          "FP": 31,
+          "FN": 8,
+          "TP": 360
+        }
+      },
+      "authentic_dev_oof": {
+        "n": 109,
+        "accuracy": 0.9541,
+        "precision": 0.9605,
+        "recall": 0.9733,
+        "f1_score": 0.9669,
+        "macro_f1": 0.9461,
+        "balanced_accuracy": 0.9425,
+        "roc_auc": 0.9796,
+        "pr_auc": 0.9888,
+        "log_loss": 0.1401,
+        "brier_score": 0.0385,
+        "ece": 0.0402,
+        "cal_slope": 1.1466,
+        "cal_intercept": 0.3259,
+        "saturation_rate": 0.6881,
+        "confusion_matrix": {
+          "TN": 31,
+          "FP": 3,
+          "FN": 2,
+          "TP": 73
+        }
+      }
+    },
+    "EBM": {
+      "train_acc_mean": 0.9992,
+      "train_f1_mean": 0.9992,
+      "cv_acc_mean_std": "0.9249 +/- 0.1003",
+      "cv_f1_mean_std": "0.9244 +/- 0.1030",
+      "gen_gap_f1": 0.0748,
+      "pooled_oof": {
+        "n": 733,
+        "accuracy": 0.925,
+        "precision": 0.9196,
+        "recall": 0.9321,
+        "f1_score": 0.9258,
+        "macro_f1": 0.925,
+        "balanced_accuracy": 0.9249,
+        "roc_auc": 0.9796,
+        "pr_auc": 0.9772,
+        "log_loss": 0.1771,
+        "brier_score": 0.052,
+        "ece": 0.069,
+        "cal_slope": 1.239,
+        "cal_intercept": 0.2339,
+        "saturation_rate": 0.6357,
+        "confusion_matrix": {
+          "TN": 335,
+          "FP": 30,
+          "FN": 25,
+          "TP": 343
+        }
+      },
+      "authentic_dev_oof": {
+        "n": 109,
+        "accuracy": 0.945,
+        "precision": 0.9726,
+        "recall": 0.9467,
+        "f1_score": 0.9595,
+        "macro_f1": 0.9369,
+        "balanced_accuracy": 0.9439,
+        "roc_auc": 0.989,
+        "pr_auc": 0.9947,
+        "log_loss": 0.1506,
+        "brier_score": 0.0443,
+        "ece": 0.0848,
+        "cal_slope": 1.7104,
+        "cal_intercept": 1.1805,
+        "saturation_rate": 0.6422,
+        "confusion_matrix": {
+          "TN": 32,
+          "FP": 2,
+          "FN": 4,
+          "TP": 71
+        }
+      }
+    },
+    "Ensemble": {
+      "train_acc_mean": 0.9971,
+      "train_f1_mean": 0.9971,
+      "cv_acc_mean_std": "0.9480 +/- 0.0789",
+      "cv_f1_mean_std": "0.9533 +/- 0.0689",
+      "gen_gap_f1": 0.0439,
+      "pooled_oof": {
+        "n": 733,
+        "accuracy": 0.9482,
+        "precision": 0.9231,
+        "recall": 0.9783,
+        "f1_score": 0.9499,
+        "macro_f1": 0.9481,
+        "balanced_accuracy": 0.948,
+        "roc_auc": 0.9808,
+        "pr_auc": 0.9778,
+        "log_loss": 0.1577,
+        "brier_score": 0.0434,
+        "ece": 0.0415,
+        "cal_slope": 1.2341,
+        "cal_intercept": -0.0735,
+        "saturation_rate": 0.6412,
+        "confusion_matrix": {
+          "TN": 335,
+          "FP": 30,
+          "FN": 8,
+          "TP": 360
+        }
+      },
+      "authentic_dev_oof": {
+        "n": 109,
+        "accuracy": 0.9633,
+        "precision": 0.9733,
+        "recall": 0.9733,
+        "f1_score": 0.9733,
+        "macro_f1": 0.9573,
+        "balanced_accuracy": 0.9573,
+        "roc_auc": 0.989,
+        "pr_auc": 0.9946,
+        "log_loss": 0.1334,
+        "brier_score": 0.0346,
+        "ece": 0.0631,
+        "cal_slope": 1.6577,
+        "cal_intercept": 0.4422,
+        "saturation_rate": 0.6055,
+        "confusion_matrix": {
+          "TN": 32,
+          "FP": 2,
+          "FN": 2,
+          "TP": 73
+        }
+      }
+    }
+  },
+  "fairness": {
+    "V1_27": {
+      "auth_sex": {
+        "subgroups": {
+          "F": {
+            "n": 52,
+            "pos_rate": 0.75,
+            "tpr": 1.0,
+            "fpr": 0.0714,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.9643
+          },
+          "M": {
+            "n": 57,
+            "pos_rate": 0.6667,
+            "tpr": 1.0,
+            "fpr": 0.05,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.975
+          }
+        },
+        "demographic_parity_diff": 0.0833,
+        "equal_opportunity_diff": 0.0
+      },
+      "all_sex": {
+        "subgroups": {
+          "F": {
+            "n": 358,
+            "pos_rate": 0.6369,
+            "tpr": 1.0,
+            "fpr": 0.1824,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.9088
+          },
+          "M": {
+            "n": 375,
+            "pos_rate": 0.4533,
+            "tpr": 1.0,
+            "fpr": 0.0049,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.9976
+          }
+        },
+        "demographic_parity_diff": 0.1835,
+        "equal_opportunity_diff": 0.0
+      },
+      "auth_age_band": {
+        "subgroups": {
+          "40-59": {
+            "n": 58,
+            "pos_rate": 0.6034,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "60+": {
+            "n": 37,
+            "pos_rate": 0.8919,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "<40": {
+            "n": 14,
+            "pos_rate": 0.6429,
+            "tpr": 1.0,
+            "fpr": 0.2857,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8571
+          }
+        },
+        "demographic_parity_diff": 0.2884,
+        "equal_opportunity_diff": 0.0
+      },
+      "all_age_band": {
+        "subgroups": {
+          "40-59": {
+            "n": 454,
+            "pos_rate": 0.4537,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "60+": {
+            "n": 180,
+            "pos_rate": 0.8111,
+            "tpr": 1.0,
+            "fpr": 0.3061,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8469
+          },
+          "<40": {
+            "n": 99,
+            "pos_rate": 0.4646,
+            "tpr": 1.0,
+            "fpr": 0.2206,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8897
+          }
+        },
+        "demographic_parity_diff": 0.3574,
+        "equal_opportunity_diff": 0.0
+      },
+      "auth_marital_status": {
+        "subgroups": {
+          "Common-Law": {
+            "n": 2,
+            "note": "Insufficient sample size (n<5)"
+          },
+          "Common-law partner": {
+            "n": 4,
+            "note": "Insufficient sample size (n<5)"
+          },
+          "Married": {
+            "n": 62,
+            "pos_rate": 0.7097,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Missing": {
+            "n": 6,
+            "pos_rate": 0.5,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Separated": {
+            "n": 4,
+            "note": "Insufficient sample size (n<5)"
+          },
+          "Single": {
+            "n": 18,
+            "pos_rate": 0.7222,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Widowed": {
+            "n": 13,
+            "pos_rate": 0.8462,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          }
+        },
+        "demographic_parity_diff": 0.3462,
+        "equal_opportunity_diff": 0.0
+      },
+      "all_marital_status": {
+        "subgroups": {
+          "Common-Law": {
+            "n": 6,
+            "pos_rate": 0.3333,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Common-law partner": {
+            "n": 30,
+            "pos_rate": 1.0,
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.5
+          },
+          "Married": {
+            "n": 418,
+            "pos_rate": 0.5287,
+            "tpr": 1.0,
+            "fpr": 0.0199,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.99
+          },
+          "Missing": {
+            "n": 22,
+            "pos_rate": 0.2727,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Separated": {
+            "n": 45,
+            "pos_rate": 0.1333,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Single": {
+            "n": 119,
+            "pos_rate": 0.5462,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Widowed": {
+            "n": 93,
+            "pos_rate": 0.7312,
+            "tpr": 1.0,
+            "fpr": 0.3056,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8472
+          }
+        },
+        "demographic_parity_diff": 0.8667,
+        "equal_opportunity_diff": 0.0
+      }
+    },
+    "V1_24": {
+      "auth_sex": {
+        "subgroups": {
+          "F": {
+            "n": 52,
+            "pos_rate": 0.75,
+            "tpr": 1.0,
+            "fpr": 0.0714,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.9643
+          },
+          "M": {
+            "n": 57,
+            "pos_rate": 0.6667,
+            "tpr": 1.0,
+            "fpr": 0.05,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.975
+          }
+        },
+        "demographic_parity_diff": 0.0833,
+        "equal_opportunity_diff": 0.0
+      },
+      "all_sex": {
+        "subgroups": {
+          "F": {
+            "n": 358,
+            "pos_rate": 0.6369,
+            "tpr": 1.0,
+            "fpr": 0.1824,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.9088
+          },
+          "M": {
+            "n": 375,
+            "pos_rate": 0.4533,
+            "tpr": 1.0,
+            "fpr": 0.0049,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.9976
+          }
+        },
+        "demographic_parity_diff": 0.1835,
+        "equal_opportunity_diff": 0.0
+      },
+      "auth_age_band": {
+        "subgroups": {
+          "40-59": {
+            "n": 58,
+            "pos_rate": 0.6034,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "60+": {
+            "n": 37,
+            "pos_rate": 0.8919,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "<40": {
+            "n": 14,
+            "pos_rate": 0.6429,
+            "tpr": 1.0,
+            "fpr": 0.2857,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8571
+          }
+        },
+        "demographic_parity_diff": 0.2884,
+        "equal_opportunity_diff": 0.0
+      },
+      "all_age_band": {
+        "subgroups": {
+          "40-59": {
+            "n": 454,
+            "pos_rate": 0.4537,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "60+": {
+            "n": 180,
+            "pos_rate": 0.8111,
+            "tpr": 1.0,
+            "fpr": 0.3061,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8469
+          },
+          "<40": {
+            "n": 99,
+            "pos_rate": 0.4646,
+            "tpr": 1.0,
+            "fpr": 0.2206,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8897
+          }
+        },
+        "demographic_parity_diff": 0.3574,
+        "equal_opportunity_diff": 0.0
+      },
+      "auth_marital_status": {
+        "subgroups": {
+          "Common-Law": {
+            "n": 2,
+            "note": "Insufficient sample size (n<5)"
+          },
+          "Common-law partner": {
+            "n": 4,
+            "note": "Insufficient sample size (n<5)"
+          },
+          "Married": {
+            "n": 62,
+            "pos_rate": 0.7097,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Missing": {
+            "n": 6,
+            "pos_rate": 0.5,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Separated": {
+            "n": 4,
+            "note": "Insufficient sample size (n<5)"
+          },
+          "Single": {
+            "n": 18,
+            "pos_rate": 0.7222,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Widowed": {
+            "n": 13,
+            "pos_rate": 0.8462,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          }
+        },
+        "demographic_parity_diff": 0.3462,
+        "equal_opportunity_diff": 0.0
+      },
+      "all_marital_status": {
+        "subgroups": {
+          "Common-Law": {
+            "n": 6,
+            "pos_rate": 0.3333,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Common-law partner": {
+            "n": 30,
+            "pos_rate": 1.0,
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.5
+          },
+          "Married": {
+            "n": 418,
+            "pos_rate": 0.5287,
+            "tpr": 1.0,
+            "fpr": 0.0199,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.99
+          },
+          "Missing": {
+            "n": 22,
+            "pos_rate": 0.2727,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Separated": {
+            "n": 45,
+            "pos_rate": 0.1333,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Single": {
+            "n": 119,
+            "pos_rate": 0.5462,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Widowed": {
+            "n": 93,
+            "pos_rate": 0.7312,
+            "tpr": 1.0,
+            "fpr": 0.3056,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8472
+          }
+        },
+        "demographic_parity_diff": 0.8667,
+        "equal_opportunity_diff": 0.0
+      }
+    },
+    "V2_27": {
+      "auth_sex": {
+        "subgroups": {
+          "F": {
+            "n": 52,
+            "pos_rate": 0.7308,
+            "tpr": 0.9737,
+            "fpr": 0.0714,
+            "fnr": 0.0263,
+            "balanced_accuracy": 0.9511
+          },
+          "M": {
+            "n": 57,
+            "pos_rate": 0.6491,
+            "tpr": 0.973,
+            "fpr": 0.05,
+            "fnr": 0.027,
+            "balanced_accuracy": 0.9615
+          }
+        },
+        "demographic_parity_diff": 0.0816,
+        "equal_opportunity_diff": 0.0007
+      },
+      "all_sex": {
+        "subgroups": {
+          "F": {
+            "n": 358,
+            "pos_rate": 0.6257,
+            "tpr": 0.9799,
+            "fpr": 0.1824,
+            "fnr": 0.0201,
+            "balanced_accuracy": 0.8988
+          },
+          "M": {
+            "n": 375,
+            "pos_rate": 0.4373,
+            "tpr": 0.9645,
+            "fpr": 0.0049,
+            "fnr": 0.0355,
+            "balanced_accuracy": 0.9798
+          }
+        },
+        "demographic_parity_diff": 0.1884,
+        "equal_opportunity_diff": 0.0154
+      },
+      "auth_age_band": {
+        "subgroups": {
+          "40-59": {
+            "n": 58,
+            "pos_rate": 0.5862,
+            "tpr": 0.9714,
+            "fpr": 0.0,
+            "fnr": 0.0286,
+            "balanced_accuracy": 0.9857
+          },
+          "60+": {
+            "n": 37,
+            "pos_rate": 0.8649,
+            "tpr": 0.9697,
+            "fpr": 0.0,
+            "fnr": 0.0303,
+            "balanced_accuracy": 0.9848
+          },
+          "<40": {
+            "n": 14,
+            "pos_rate": 0.6429,
+            "tpr": 1.0,
+            "fpr": 0.2857,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8571
+          }
+        },
+        "demographic_parity_diff": 0.2787,
+        "equal_opportunity_diff": 0.0303
+      },
+      "all_age_band": {
+        "subgroups": {
+          "40-59": {
+            "n": 454,
+            "pos_rate": 0.4405,
+            "tpr": 0.9709,
+            "fpr": 0.0,
+            "fnr": 0.0291,
+            "balanced_accuracy": 0.9854
+          },
+          "60+": {
+            "n": 180,
+            "pos_rate": 0.7889,
+            "tpr": 0.9695,
+            "fpr": 0.3061,
+            "fnr": 0.0305,
+            "balanced_accuracy": 0.8317
+          },
+          "<40": {
+            "n": 99,
+            "pos_rate": 0.4646,
+            "tpr": 1.0,
+            "fpr": 0.2206,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8897
+          }
+        },
+        "demographic_parity_diff": 0.3484,
+        "equal_opportunity_diff": 0.0305
+      },
+      "auth_marital_status": {
+        "subgroups": {
+          "Common-Law": {
+            "n": 2,
+            "note": "Insufficient sample size (n<5)"
+          },
+          "Common-law partner": {
+            "n": 4,
+            "note": "Insufficient sample size (n<5)"
+          },
+          "Married": {
+            "n": 62,
+            "pos_rate": 0.6935,
+            "tpr": 0.9773,
+            "fpr": 0.0,
+            "fnr": 0.0227,
+            "balanced_accuracy": 0.9886
+          },
+          "Missing": {
+            "n": 6,
+            "pos_rate": 0.3333,
+            "tpr": 0.6667,
+            "fpr": 0.0,
+            "fnr": 0.3333,
+            "balanced_accuracy": 0.8333
+          },
+          "Separated": {
+            "n": 4,
+            "note": "Insufficient sample size (n<5)"
+          },
+          "Single": {
+            "n": 18,
+            "pos_rate": 0.7222,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Widowed": {
+            "n": 13,
+            "pos_rate": 0.8462,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          }
+        },
+        "demographic_parity_diff": 0.5128,
+        "equal_opportunity_diff": 0.3333
+      },
+      "all_marital_status": {
+        "subgroups": {
+          "Common-Law": {
+            "n": 6,
+            "pos_rate": 0.3333,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Common-law partner": {
+            "n": 30,
+            "pos_rate": 1.0,
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.5
+          },
+          "Married": {
+            "n": 418,
+            "pos_rate": 0.512,
+            "tpr": 0.9677,
+            "fpr": 0.0199,
+            "fnr": 0.0323,
+            "balanced_accuracy": 0.9739
+          },
+          "Missing": {
+            "n": 22,
+            "pos_rate": 0.1364,
+            "tpr": 0.5,
+            "fpr": 0.0,
+            "fnr": 0.5,
+            "balanced_accuracy": 0.75
+          },
+          "Separated": {
+            "n": 45,
+            "pos_rate": 0.1333,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Single": {
+            "n": 119,
+            "pos_rate": 0.5462,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Widowed": {
+            "n": 93,
+            "pos_rate": 0.7312,
+            "tpr": 1.0,
+            "fpr": 0.3056,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8472
+          }
+        },
+        "demographic_parity_diff": 0.8667,
+        "equal_opportunity_diff": 0.5
+      }
+    },
+    "V2_24": {
+      "auth_sex": {
+        "subgroups": {
+          "F": {
+            "n": 52,
+            "pos_rate": 0.7308,
+            "tpr": 0.9737,
+            "fpr": 0.0714,
+            "fnr": 0.0263,
+            "balanced_accuracy": 0.9511
+          },
+          "M": {
+            "n": 57,
+            "pos_rate": 0.6491,
+            "tpr": 0.973,
+            "fpr": 0.05,
+            "fnr": 0.027,
+            "balanced_accuracy": 0.9615
+          }
+        },
+        "demographic_parity_diff": 0.0816,
+        "equal_opportunity_diff": 0.0007
+      },
+      "all_sex": {
+        "subgroups": {
+          "F": {
+            "n": 358,
+            "pos_rate": 0.6313,
+            "tpr": 0.9899,
+            "fpr": 0.1824,
+            "fnr": 0.0101,
+            "balanced_accuracy": 0.9038
+          },
+          "M": {
+            "n": 375,
+            "pos_rate": 0.4373,
+            "tpr": 0.9645,
+            "fpr": 0.0049,
+            "fnr": 0.0355,
+            "balanced_accuracy": 0.9798
+          }
+        },
+        "demographic_parity_diff": 0.194,
+        "equal_opportunity_diff": 0.0255
+      },
+      "auth_age_band": {
+        "subgroups": {
+          "40-59": {
+            "n": 58,
+            "pos_rate": 0.5862,
+            "tpr": 0.9714,
+            "fpr": 0.0,
+            "fnr": 0.0286,
+            "balanced_accuracy": 0.9857
+          },
+          "60+": {
+            "n": 37,
+            "pos_rate": 0.8649,
+            "tpr": 0.9697,
+            "fpr": 0.0,
+            "fnr": 0.0303,
+            "balanced_accuracy": 0.9848
+          },
+          "<40": {
+            "n": 14,
+            "pos_rate": 0.6429,
+            "tpr": 1.0,
+            "fpr": 0.2857,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8571
+          }
+        },
+        "demographic_parity_diff": 0.2787,
+        "equal_opportunity_diff": 0.0303
+      },
+      "all_age_band": {
+        "subgroups": {
+          "40-59": {
+            "n": 454,
+            "pos_rate": 0.4405,
+            "tpr": 0.9709,
+            "fpr": 0.0,
+            "fnr": 0.0291,
+            "balanced_accuracy": 0.9854
+          },
+          "60+": {
+            "n": 180,
+            "pos_rate": 0.8,
+            "tpr": 0.9847,
+            "fpr": 0.3061,
+            "fnr": 0.0153,
+            "balanced_accuracy": 0.8393
+          },
+          "<40": {
+            "n": 99,
+            "pos_rate": 0.4646,
+            "tpr": 1.0,
+            "fpr": 0.2206,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8897
+          }
+        },
+        "demographic_parity_diff": 0.3595,
+        "equal_opportunity_diff": 0.0291
+      },
+      "auth_marital_status": {
+        "subgroups": {
+          "Common-Law": {
+            "n": 2,
+            "note": "Insufficient sample size (n<5)"
+          },
+          "Common-law partner": {
+            "n": 4,
+            "note": "Insufficient sample size (n<5)"
+          },
+          "Married": {
+            "n": 62,
+            "pos_rate": 0.6935,
+            "tpr": 0.9773,
+            "fpr": 0.0,
+            "fnr": 0.0227,
+            "balanced_accuracy": 0.9886
+          },
+          "Missing": {
+            "n": 6,
+            "pos_rate": 0.3333,
+            "tpr": 0.6667,
+            "fpr": 0.0,
+            "fnr": 0.3333,
+            "balanced_accuracy": 0.8333
+          },
+          "Separated": {
+            "n": 4,
+            "note": "Insufficient sample size (n<5)"
+          },
+          "Single": {
+            "n": 18,
+            "pos_rate": 0.7222,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Widowed": {
+            "n": 13,
+            "pos_rate": 0.8462,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          }
+        },
+        "demographic_parity_diff": 0.5128,
+        "equal_opportunity_diff": 0.3333
+      },
+      "all_marital_status": {
+        "subgroups": {
+          "Common-Law": {
+            "n": 6,
+            "pos_rate": 0.3333,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Common-law partner": {
+            "n": 30,
+            "pos_rate": 1.0,
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.5
+          },
+          "Married": {
+            "n": 418,
+            "pos_rate": 0.5167,
+            "tpr": 0.977,
+            "fpr": 0.0199,
+            "fnr": 0.023,
+            "balanced_accuracy": 0.9785
+          },
+          "Missing": {
+            "n": 22,
+            "pos_rate": 0.1364,
+            "tpr": 0.5,
+            "fpr": 0.0,
+            "fnr": 0.5,
+            "balanced_accuracy": 0.75
+          },
+          "Separated": {
+            "n": 45,
+            "pos_rate": 0.1333,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Single": {
+            "n": 119,
+            "pos_rate": 0.5462,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "balanced_accuracy": 1.0
+          },
+          "Widowed": {
+            "n": 93,
+            "pos_rate": 0.7312,
+            "tpr": 1.0,
+            "fpr": 0.3056,
+            "fnr": 0.0,
+            "balanced_accuracy": 0.8472
+          }
+        },
+        "demographic_parity_diff": 0.8667,
+        "equal_opportunity_diff": 0.5
+      }
+    }
+  }
+}
