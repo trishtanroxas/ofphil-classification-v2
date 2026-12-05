@@ -786,7 +786,23 @@ export default function DocumentAnnotatorPage() {
       };
     }, [boxes, selectedIndices, handleUndo, handleRedo, handleCopy, handlePaste, pushHistory, handleAutoSplitLines]);
 
+    const toLocalBoxCoords = (b: BoxItem, cx: number, cy: number): [number, number] => {
+      const rotDeg = b.rotation_angle ?? 0;
+      if (Math.abs(rotDeg) <= 0.05) return [cx, cy];
+      const rad = (-rotDeg * Math.PI) / 180;
+      const midX = b.x + b.w / 2;
+      const midY = b.y + b.h / 2;
+      const dx = cx - midX;
+      const dy = cy - midY;
+      return [
+        midX + dx * Math.cos(rad) - dy * Math.sin(rad),
+        midY + dx * Math.sin(rad) + dy * Math.cos(rad),
+      ];
+    };
+
     const hitTestHandle = (b: BoxItem, cx: number, cy: number): HandleDir | null => {
+      if (Array.isArray(b.polygon_points) && b.polygon_points.length >= 4) return null;
+      const [lx, ly] = toLocalBoxCoords(b, cx, cy);
       const tol = 12 / zoom;
       const pts: [HandleDir, number, number][] = [
         ['nw', b.x, b.y], ['n', b.x + b.w / 2, b.y], ['ne', b.x + b.w, b.y],
@@ -794,7 +810,7 @@ export default function DocumentAnnotatorPage() {
         ['s', b.x + b.w / 2, b.y + b.h], ['sw', b.x, b.y + b.h], ['w', b.x, b.y + b.h / 2],
       ];
       for (const [dir, hx, hy] of pts) {
-        if (Math.abs(cx - hx) <= tol && Math.abs(cy - hy) <= tol) return dir;
+        if (Math.abs(lx - hx) <= tol && Math.abs(ly - hy) <= tol) return dir;
       }
       return null;
     };
@@ -891,11 +907,12 @@ export default function DocumentAnnotatorPage() {
         }
       }
 
-      // 2. Check if clicking inside any box
+      // 2. Check if clicking inside any box (rotation-aware!)
       let hit = -1;
       let bestArea = Infinity;
       boxes.forEach((b, i) => {
-        if (cx >= b.x && cx <= b.x + b.w && cy >= b.y && cy <= b.y + b.h) {
+        const [lx, ly] = toLocalBoxCoords(b, cx, cy);
+        if (lx >= b.x && lx <= b.x + b.w && ly >= b.y && ly <= b.y + b.h) {
           const area = b.w * b.h;
           if (area < bestArea) {
             bestArea = area;
@@ -972,8 +989,11 @@ export default function DocumentAnnotatorPage() {
       }
       if (resizeRef.current) {
         const { idx, dir, orig, startX, startY } = resizeRef.current;
-        const dx = Math.round(cx - startX);
-        const dy = Math.round(cy - startY);
+        const rawDx = cx - startX;
+        const rawDy = cy - startY;
+        const rotRad = (-(orig.rotation_angle ?? 0) * Math.PI) / 180;
+        const dx = Math.round(rawDx * Math.cos(rotRad) - rawDy * Math.sin(rotRad));
+        const dy = Math.round(rawDx * Math.sin(rotRad) + rawDy * Math.cos(rotRad));
         let { x, y, w, h } = orig;
         if (dir.includes('w')) { x += dx; w -= dx; }
         if (dir.includes('e')) { w += dx; }
