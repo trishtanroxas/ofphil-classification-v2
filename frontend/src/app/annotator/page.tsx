@@ -958,7 +958,7 @@ export default function DocumentAnnotatorPage() {
         const { idx, centerX, centerY } = rotDragRef.current;
         let deg = (Math.atan2(cx - centerX, -(cy - centerY)) * 180) / Math.PI;
         if (e.shiftKey) deg = Math.round(deg / 5) * 5;
-        deg = Math.max(-45, Math.min(45, Math.round(deg * 2) / 2));
+        deg = Math.max(-180, Math.min(180, Math.round(deg * 2) / 2));
         setIsDirty(true);
         setBoxes((prev) => prev.map((b, i) => (i === idx ? { ...b, rotation_angle: deg } : b)));
         return;
