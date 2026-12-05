@@ -1222,9 +1222,6 @@ med_f_050.png,data/raw/supporting document/physical/fake/medical_certificate/med
 med_f_051.png,data/raw/supporting document/physical/fake/medical_certificate/med_f_051.png,medical_certificate,CLEAR,SYNTHETIC_MANIPULATED,VERIFIED,,2026-12-04T04:27:08,"AI-generated synthetic medical certificate (marked synthetic / not valid). Quality: 1024x1536px, sharpness (Laplacian var @1000px) 3942; text legible."
 ind_a_014.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_014.jpeg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-04T09:56:32,
 ind_a_015.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_015.jpg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-04T09:57:15,
-ind_a_016.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_016.jpg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-04T09:58:20,
-ind_a_017.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_017.jpeg,physical/authentic/certificate_of_indigency,BLURRED,AUTHENTIC,VERIFIED,,2026-12-04T10:00:49,
-ind_a_018.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_018.jpeg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-04T10:02:17,
 ind_a_019.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_019.jpeg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-04T10:04:23,
 ind_a_028.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_028.jpg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-04T10:28:49,
 ind_a_029.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_029.jpg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-04T10:28:50,
@@ -1528,3 +1525,6 @@ elec_a_098.jpg,data/raw/supporting document/supporting_docu/authentic/electricit
 elec_a_099.jpg,data/raw/supporting document/supporting_docu/authentic/electricity_bill/elec_a_099.jpg,supporting_docu/authentic/electricity_bill,CLEAR,AUTHENTIC,VERIFIED,,2026-12-05T05:03:43,
 elec_a_100.jpg,data/raw/supporting document/supporting_docu/authentic/electricity_bill/elec_a_100.jpg,supporting_docu/authentic/electricity_bill,CLEAR,AUTHENTIC,VERIFIED,,2026-12-05T05:07:04,
 ind_a_001.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_001.jpeg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-05T14:16:00,
+ind_a_016.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_016.jpg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-05T15:03:55,
+ind_a_017.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_017.jpeg,physical/authentic/certificate_of_indigency,BLURRED,AUTHENTIC,VERIFIED,,2026-12-05T15:04:12,
+ind_a_018.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_018.jpeg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-05T15:06:49,
