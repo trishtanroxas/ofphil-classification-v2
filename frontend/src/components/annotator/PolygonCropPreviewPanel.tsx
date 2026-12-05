@@ -71,20 +71,35 @@ export function PolygonCropPreviewPanel({
         onUpdateBox({ polygon_points: undefined, rotation_angle: selectedBox.rotation_angle ?? 0 });
       }
     } else if (m === 'polygon') {
-      // Initialize 4-pt polygon corners if not already set
-      if (!selectedBox.polygon_points || selectedBox.polygon_points.length !== 4) {
-        const { x, y, w, h } = selectedBox;
-        const rad = ((selectedBox.rotation_angle ?? 0) * Math.PI) / 180;
-        const cx = x + w / 2;
-        const cy = y + h / 2;
-        const rot = (dx: number, dy: number): [number, number] => [
-          Math.round(cx + dx * Math.cos(rad) - dy * Math.sin(rad)),
-          Math.round(cy + dx * Math.sin(rad) + dy * Math.cos(rad)),
-        ];
-        onUpdateBox({
-          polygon_points: [rot(-w / 2, -h / 2), rot(w / 2, -h / 2), rot(w / 2, h / 2), rot(-w / 2, h / 2)],
-          rotation_angle: 0,
-        });
+      // Initialize 6-pt polygon vertices [P1(TL), P2(TM), P3(TR), P4(BR), P5(BM), P6(BL)]
+      if (!selectedBox.polygon_points || selectedBox.polygon_points.length !== 6) {
+        if (selectedBox.polygon_points && selectedBox.polygon_points.length === 4) {
+          // Upgrade legacy 4-pt polygon safely by inserting top-mid and bottom-mid
+          const [tl, tr, br, bl] = selectedBox.polygon_points;
+          const tm: [number, number] = [Math.round((tl[0] + tr[0]) / 2), Math.round((tl[1] + tr[1]) / 2)];
+          const bm: [number, number] = [Math.round((br[0] + bl[0]) / 2), Math.round((br[1] + bl[1]) / 2)];
+          onUpdateBox({ polygon_points: [tl, tm, tr, br, bm, bl], rotation_angle: 0 });
+        } else {
+          const { x, y, w, h } = selectedBox;
+          const rad = ((selectedBox.rotation_angle ?? 0) * Math.PI) / 180;
+          const cx = x + w / 2;
+          const cy = y + h / 2;
+          const rot = (dx: number, dy: number): [number, number] => [
+            Math.round(cx + dx * Math.cos(rad) - dy * Math.sin(rad)),
+            Math.round(cy + dx * Math.sin(rad) + dy * Math.cos(rad)),
+          ];
+          onUpdateBox({
+            polygon_points: [
+              rot(-w / 2, -h / 2), // P1 Top-Left
+              rot(0, -h / 2),      // P2 Top-Middle
+              rot(w / 2, -h / 2),  // P3 Top-Right
+              rot(w / 2, h / 2),   // P4 Bottom-Right
+              rot(0, h / 2),       // P5 Bottom-Middle
+              rot(-w / 2, h / 2),  // P6 Bottom-Left
+            ],
+            rotation_angle: 0,
+          });
+        }
       }
     }
   };
@@ -118,7 +133,7 @@ export function PolygonCropPreviewPanel({
           body: JSON.stringify({
             relative_path: relativePath,
             polygon_points:
-              selectedBox.polygon_points && selectedBox.polygon_points.length === 4
+              selectedBox.polygon_points && selectedBox.polygon_points.length >= 4
                 ? selectedBox.polygon_points
                 : undefined,
             x: selectedBox.x,
@@ -238,7 +253,7 @@ export function PolygonCropPreviewPanel({
                 shapeMode === m ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              {m === 'rect' ? 'Rect' : m === 'rotated' ? 'Rotate' : '4-Pt Poly'}
+              {m === 'rect' ? 'Rect' : m === 'rotated' ? 'Rotate' : '6-Pt Poly'}
             </button>
           ))}
         </div>
@@ -268,14 +283,16 @@ export function PolygonCropPreviewPanel({
 
       {shapeMode === 'polygon' && (
         <div className="grid grid-cols-2 gap-1.5 text-[11px]">
-          {(['TL', 'TR', 'BR', 'BL'] as const).map((corner, idx) => {
+          {(['P1', 'P2', 'P3', 'P4', 'P5', 'P6'] as const).map((corner, idx) => {
             const pts: [number, number][] =
-              selectedBox.polygon_points && selectedBox.polygon_points.length === 4
+              selectedBox.polygon_points && selectedBox.polygon_points.length === 6
                 ? selectedBox.polygon_points
                 : [
                     [selectedBox.x, selectedBox.y],
+                    [selectedBox.x + selectedBox.w / 2, selectedBox.y],
                     [selectedBox.x + selectedBox.w, selectedBox.y],
                     [selectedBox.x + selectedBox.w, selectedBox.y + selectedBox.h],
+                    [selectedBox.x + selectedBox.w / 2, selectedBox.y + selectedBox.h],
                     [selectedBox.x, selectedBox.y + selectedBox.h],
                   ];
             return (

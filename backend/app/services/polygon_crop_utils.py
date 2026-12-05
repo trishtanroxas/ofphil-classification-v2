@@ -50,9 +50,59 @@ def polygon_to_bbox(pts: List[List[float]]) -> Tuple[float, float, float, float]
 
 def warp_polygon_crop(img_bgr: np.ndarray, pts: List[List[float]], pad_px: int = 2) -> np.ndarray:
     """
-    Deskew a tilted 4-point polygon text region into a straight rectangular crop
-    using cv2.getPerspectiveTransform() and cv2.warpPerspective(), preserving aspect ratio.
+    Deskew a 4-point OR 6-point polygon text/element region into a straight rectangular crop:
+      - 4-point: standard cv2.getPerspectiveTransform() + cv2.warpPerspective().
+      - 6-point [P1(TL), P2(TM), P3(TR), P4(BR), P5(BM), P6(BL)]: 2-segment piecewise
+        perspective rectification (left quad [P1,P2,P5,P6] + right quad [P2,P3,P4,P5])
+        preserving all 6 vertices without discarding any point.
+      - Other N-point (>4): polygon masking & tight bounding crop preserving original pixels.
     """
+    arr = np.asarray(pts, dtype=np.float32).reshape(-1, 2)
+    n_pts = len(arr)
+
+    if n_pts == 6:
+        p1, p2, p3, p4, p5, p6 = arr
+        w_left = max(4, int(round(max(float(np.linalg.norm(p2 - p1)), float(np.linalg.norm(p5 - p6))))))
+        w_right = max(4, int(round(max(float(np.linalg.norm(p3 - p2)), float(np.linalg.norm(p4 - p5))))))
+        h_all = max(
+            8,
+            int(round(max(
+                float(np.linalg.norm(p6 - p1)),
+                float(np.linalg.norm(p5 - p2)),
+                float(np.linalg.norm(p4 - p3)),
+            ))),
+        )
+        src_l = np.array([p1, p2, p5, p6], dtype=np.float32)
+        dst_l = np.array([[0, 0], [w_left - 1, 0], [w_left - 1, h_all - 1], [0, h_all - 1]], dtype=np.float32)
+        ml = cv2.getPerspectiveTransform(src_l, dst_l)
+        crop_l = cv2.warpPerspective(img_bgr, ml, (w_left, h_all), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+        src_r = np.array([p2, p3, p4, p5], dtype=np.float32)
+        dst_r = np.array([[0, 0], [w_right - 1, 0], [w_right - 1, h_all - 1], [0, h_all - 1]], dtype=np.float32)
+        mr = cv2.getPerspectiveTransform(src_r, dst_r)
+        crop_r = cv2.warpPerspective(img_bgr, mr, (w_right, h_all), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+        stitched = np.concatenate([crop_l, crop_r], axis=1)
+        if pad_px > 0:
+            stitched = cv2.copyMakeBorder(stitched, pad_px, pad_px, pad_px, pad_px, cv2.BORDER_REPLICATE)
+        return stitched
+
+    if n_pts != 4:
+        ih, iw = img_bgr.shape[:2]
+        x1 = max(0, int(math.floor(float(arr[:, 0].min()))) - pad_px)
+        y1 = max(0, int(math.floor(float(arr[:, 1].min()))) - pad_px)
+        x2 = min(iw, int(math.ceil(float(arr[:, 0].max()))) + pad_px)
+        y2 = min(ih, int(math.ceil(float(arr[:, 1].max()))) + pad_px)
+        crop = img_bgr[y1:y2, x1:x2].copy()
+        if crop.size == 0:
+            return img_bgr[:8, :8].copy()
+        mask = np.zeros(crop.shape[:2], dtype=np.uint8)
+        shifted = np.round(arr - np.array([[x1, y1]], dtype=np.float32)).astype(np.int32)
+        cv2.fillPoly(mask, [shifted], 255)
+        out = np.full_like(crop, 255)
+        out[mask > 0] = crop[mask > 0]
+        return out
+
     rect = order_quad_points(pts)
     tl, tr, br, bl = rect
 
@@ -108,7 +158,7 @@ def flag_overlapping_boxes(boxes: List[Dict], iou_threshold: float = 0.20) -> Li
     """Flag overlapping annotations without overwriting verified transcriptions."""
     rects = []
     for b in boxes:
-        if b.get("polygon_points") and len(b["polygon_points"]) == 4:
+        if b.get("polygon_points") and len(b["polygon_points"]) >= 4:
             rects.append(polygon_to_bbox(b["polygon_points"]))
         else:
             rects.append((float(b.get("x", 0)), float(b.get("y", 0)), float(b.get("w", 1)), float(b.get("h", 1))))

@@ -454,7 +454,7 @@ export default function DocumentAnnotatorPage() {
           ctx.strokeStyle = col;
           ctx.lineWidth = isSel ? 3 : 2;
           const rotDeg = b.rotation_angle ?? 0;
-          const hasPoly = Array.isArray(b.polygon_points) && b.polygon_points.length === 4;
+          const hasPoly = Array.isArray(b.polygon_points) && b.polygon_points.length >= 4;
 
           if (hasPoly && b.polygon_points) {
             ctx.beginPath();
@@ -485,6 +485,19 @@ export default function DocumentAnnotatorPage() {
             if (isSel) {
               ctx.fillStyle = 'rgba(239,68,68,0.12)';
               ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+              const hs = 6;
+              ctx.fillStyle = '#ffffff';
+              ctx.strokeStyle = '#ef4444';
+              ctx.lineWidth = 1.5;
+              const rPts = [
+                [-bw / 2, -bh / 2], [0, -bh / 2], [bw / 2, -bh / 2],
+                [bw / 2, 0], [bw / 2, bh / 2],
+                [0, bh / 2], [-bw / 2, bh / 2], [-bw / 2, 0],
+              ];
+              rPts.forEach(([hx, hy]) => {
+                ctx.fillRect(hx - hs / 2, hy - hs / 2, hs, hs);
+                ctx.strokeRect(hx - hs / 2, hy - hs / 2, hs, hs);
+              });
             }
             ctx.restore();
           } else {
@@ -790,7 +803,7 @@ export default function DocumentAnnotatorPage() {
     const polyCornerDragRef = useRef<{ idx: number; cornerIdx: number } | null>(null);
 
     const hitTestRotateHandle = (b: BoxItem, cx: number, cy: number): boolean => {
-      if (Array.isArray(b.polygon_points) && b.polygon_points.length === 4) return false;
+      if (Array.isArray(b.polygon_points) && b.polygon_points.length >= 4) return false;
       const rad = ((b.rotation_angle ?? 0) * Math.PI) / 180;
       const centerX = b.x + b.w / 2;
       const centerY = b.y + b.h / 2;
@@ -801,9 +814,9 @@ export default function DocumentAnnotatorPage() {
     };
 
     const hitTestPolyCorner = (b: BoxItem, cx: number, cy: number): number => {
-      if (!Array.isArray(b.polygon_points) || b.polygon_points.length !== 4) return -1;
+      if (!Array.isArray(b.polygon_points) || b.polygon_points.length < 4) return -1;
       const tol = 12 / zoom;
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < b.polygon_points.length; i++) {
         const [px, py] = b.polygon_points[i];
         if (Math.hypot(cx - px, cy - py) <= tol) return i;
       }
@@ -938,7 +951,7 @@ export default function DocumentAnnotatorPage() {
         setIsDirty(true);
         setBoxes((prev) =>
           prev.map((b, i) => {
-            if (i !== idx || !b.polygon_points || b.polygon_points.length !== 4) return b;
+            if (i !== idx || !b.polygon_points || b.polygon_points.length < 4) return b;
             const nextPoly = b.polygon_points.map((p) => [...p] as [number, number]);
             nextPoly[cornerIdx] = [Math.round(cx), Math.round(cy)];
             const xs = nextPoly.map((p) => p[0]);
