@@ -57,6 +57,18 @@ export function PolygonCropPreviewPanel({
   const [detectedLineCount, setDetectedLineCount] = useState<number>(0);
   const [multilineWarning, setMultilineWarning] = useState<string>('');
 
+  // Keep shapeMode button/controls in sync when selecting an existing polygon or rotated box
+  useEffect(() => {
+    if (!selectedBox) return;
+    if (selectedBox.polygon_points && selectedBox.polygon_points.length >= 4) {
+      setShapeMode('polygon');
+    } else if (Math.abs(selectedBox.rotation_angle ?? 0) > 0.05) {
+      setShapeMode('rotated');
+    } else {
+      setShapeMode('rect');
+    }
+  }, [selectedBox?.x, selectedBox?.y, selectedBox?.w, selectedBox?.h, selectedBox?.label, selectedBox?.polygon_points?.length, selectedBox?.rotation_angle]);
+
   const applyShapeMode = (m: 'rect' | 'rotated' | 'polygon') => {
     setShapeMode(m);
     if (!selectedBox) return;
@@ -264,8 +276,8 @@ export function PolygonCropPreviewPanel({
           <span className="text-slate-400 w-16">Angle: {angle.toFixed(1)}°</span>
           <input
             type="range"
-            min={-15}
-            max={15}
+            min={-180}
+            max={180}
             step={0.5}
             value={angle}
             onChange={(e) => onUpdateBox({ rotation_angle: parseFloat(e.target.value) })}

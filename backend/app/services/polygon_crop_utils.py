@@ -73,7 +73,7 @@ def warp_polygon_crop(img_bgr: np.ndarray, pts: List[List[float]], pad_px: int =
             ))),
         )
         src_l = np.array([p1, p2, p5, p6], dtype=np.float32)
-        dst_l = np.array([[0, 0], [w_left - 1, 0], [w_left - 1, h_all - 1], [0, h_all - 1]], dtype=np.float32)
+        dst_l = np.array([[0, 0], [w_left, 0], [w_left, h_all - 1], [0, h_all - 1]], dtype=np.float32)
         ml = cv2.getPerspectiveTransform(src_l, dst_l)
         crop_l = cv2.warpPerspective(img_bgr, ml, (w_left, h_all), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 

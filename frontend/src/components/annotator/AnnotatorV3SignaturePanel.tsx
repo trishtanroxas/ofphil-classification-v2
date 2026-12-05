@@ -145,7 +145,7 @@ export function AnnotatorV3SignaturePanel({
                 relative_path: relativePath,
                 mask_png_b64: d.mask_b64,
                 polygon_points:
-                  selectedBox.polygon_points && selectedBox.polygon_points.length === 4
+                  selectedBox.polygon_points && selectedBox.polygon_points.length >= 4
                     ? selectedBox.polygon_points
                     : undefined,
                 x: selectedBox.x,
@@ -259,7 +259,7 @@ export function AnnotatorV3SignaturePanel({
           element_type: elementType,
           relative_path: relativePath,
           polygon_points:
-            selectedBox.polygon_points && selectedBox.polygon_points.length === 4
+            selectedBox.polygon_points && selectedBox.polygon_points.length >= 4
               ? selectedBox.polygon_points
               : undefined,
           x: selectedBox.x,
@@ -314,7 +314,7 @@ export function AnnotatorV3SignaturePanel({
             relative_path: relativePath,
             mask_png_b64: maskB64,
             polygon_points:
-              selectedBox.polygon_points && selectedBox.polygon_points.length === 4
+              selectedBox.polygon_points && selectedBox.polygon_points.length >= 4
                 ? selectedBox.polygon_points
                 : undefined,
             x: selectedBox.x,
