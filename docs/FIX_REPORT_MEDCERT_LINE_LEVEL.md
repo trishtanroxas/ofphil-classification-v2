@@ -3,7 +3,7 @@
 **Scope:** `med_f_001`–`med_f_100` (`data/raw/supporting document/physical/fake/medical_certificate/`), plus a geometry-format change to 24 `med_a` boxes (commit 880fa55).  
 **Branch:** `fix/medcert-line-level-annotations` (baseline `0e91ece`).  
 **Files changed:** `text_detection_annotations.csv`, `ocr_transcription_annotations.csv`, `image_quality_authenticity_annotations.csv` (only `med_f_` rows, plus the `med_a` geometry format), and `previews/med_f_*.jpg`. Rows of every other document type are identical to the baseline; this was checked after every batch.  
-No image was deleted. The only rows deleted are 14 empty duplicate boxes, removed after explicit approval (see NEEDS_REVIEW, Deleted empty duplicates). Unsure cases were not guessed; they are listed under NEEDS_REVIEW.
+No image was deleted. The only rows deleted, each after explicit approval, are 14 empty duplicate boxes (see NEEDS_REVIEW, Deleted empty duplicates) and the 21 orphan rows of `med_f_030.png`, an image that is not on disk (10 detection, 10 transcription and 1 image-level row). Unsure cases were not guessed; they are listed under NEEDS_REVIEW.
 
 ## Commits
 
@@ -23,51 +23,52 @@ No image was deleted. The only rows deleted are 14 empty duplicate boxes, remove
 | b519b78 | Split `patient_name` into surname / first_name / middle_initial or middle_name; all previews re-rendered against `0e91ece` |
 | a2bb11e | Retype the two `STAMP` rows of the orphan `med_f_030.png` to `STAMP_OR_SEAL` |
 | 5026ee4 | This report |
-| (this commit) | Delete the 14 empty duplicate boxes (approved); previews and this report updated |
+| e59a1a7 | Delete the 14 empty duplicate boxes (approved); previews and this report updated |
+| (this commit) | Delete the orphan `med_f_030.png` rows (no image on disk; the image is `med_f_030.jpg`) and update this report |
 
 Each batch commit adds before/after previews in `previews/med_f_<n>.jpg` (left: baseline `0e91ece`, right: final boxes with class names).
 
 ## Before and after
 
-Counts over all `med_f_` rows of the three CSVs (100 images on disk plus the orphan `med_f_030.png` rows).
+Counts over all `med_f_` rows of the three CSVs (the 100 images on disk; the before column also includes the orphan `med_f_030.png` rows, since deleted).
 
 | Check | Before (`0e91ece`) | After |
 |---|---:|---:|
-| Boxes (detection rows) | 857 | 2756 |
+| Boxes (detection rows) | 857 | 2746 |
 | Images on disk with boxes | 71 | 100 |
 | Images with an image-level (quality/authenticity) row | 100 | 100 |
 | Boxes stored as 4-point polygons | 0 | 2746 |
-| Boxes stored as rectangles | 857 | 10 |
+| Boxes stored as rectangles | 857 | 0 |
 | Boxes with a label not in the class list | 0 | 0 |
 | Boxes with a box type not in the type list | 92 | 0 |
-| `patient_name` boxes | 66 | 1 |
+| `patient_name` boxes | 66 | 0 |
 | Transcriptions with more than one line | 20 | 0 |
 | Rows with a stale `relative_path` (image on disk) | 1694 | 0 |
 | Zero-area or out-of-bounds boxes (image on disk) | 0 | 0 |
 | Detection rows without a transcription row (and the reverse) | 0 | 0 |
 | Label / box type mismatch between detection and transcription rows | 0 | 0 |
 
-The only remaining rectangles are the 10 orphan `med_f_030.png` rows (no image to fit against). The one remaining `patient_name` box is the orphan `med_f_030.png` box 5.0.
+Every remaining box is a 4-point polygon and no `patient_name` box remains: the last rectangles and the last unsplit `patient_name` box were orphan `med_f_030.png` rows, which have been deleted.
 
 ## Box counts per class
 
 | Class | Before | After | Change | In class list |
 |---|---:|---:|---:|---|
-| findings_or_diagnosis | 62 | 506 | +444 | yes |
+| findings_or_diagnosis | 62 | 505 | +443 | yes |
 | remarks | 64 | 351 | +287 | yes |
-| address | 66 | 249 | +183 | yes |
+| address | 66 | 248 | +182 | yes |
 | contact_no | 0 | 134 | +134 | yes |
-| hospital_name | 61 | 120 | +59 | yes |
-| document_title | 63 | 109 | +46 | yes |
+| hospital_name | 61 | 119 | +58 | yes |
+| document_title | 63 | 108 | +45 | yes |
 | designation | 0 | 105 | +105 | yes |
-| age | 63 | 101 | +38 | yes |
 | first_name | 0 | 101 | +101 | yes |
 | surname | 0 | 101 | +101 | yes |
-| date_issue | 61 | 100 | +39 | yes |
+| age | 63 | 100 | +37 | yes |
+| date_issue | 61 | 99 | +38 | yes |
 | middle_initial | 0 | 98 | +98 | yes |
-| license_no | 70 | 95 | +25 | yes |
 | doctor_signature | 50 | 94 | +44 | yes |
-| hospital_stamp | 91 | 93 | +2 | yes |
+| license_no | 70 | 94 | +24 | yes |
+| hospital_stamp | 91 | 91 | +0 | yes |
 | ptr_no | 62 | 79 | +17 | yes |
 | doctor_name | 34 | 76 | +42 | yes |
 | logo | 2 | 73 | +71 | yes |
@@ -83,17 +84,17 @@ The only remaining rectangles are the 10 orphan `med_f_030.png` rows (no image t
 | occupation | 0 | 3 | +3 | yes |
 | date_of_birth | 0 | 1 | +1 | yes |
 | middle_name | 0 | 1 | +1 | yes |
-| patient_name | 66 | 1 | -65 | yes |
+| patient_name | 66 | 0 | -66 | yes |
 | picture | 1 | 0 | -1 | yes |
-| **Total** | **857** | **2756** | **+1899** | |
+| **Total** | **857** | **2746** | **+1889** | |
 
 ## Box counts per box type
 
 | Box type | Before | After | In type list |
 |---|---:|---:|---|
 | HANDWRITTEN_ENTRY | 99 | 1621 | yes |
-| FORM_SECTION | 613 | 866 | yes |
-| STAMP_OR_SEAL | 0 | 101 | yes |
+| FORM_SECTION | 613 | 858 | yes |
+| STAMP_OR_SEAL | 0 | 99 | yes |
 | SIGNATURE | 49 | 94 | yes |
 | LOGO | 2 | 73 | yes |
 | CHECKMARK_OR_CHECKBOX | 2 | 1 | yes |
@@ -195,7 +196,7 @@ Each `patient_name` line was split into its name components, following the `med_
 
 Order on the form: `Surname, First M.` lines (comma) give surname → first_name → middle_initial; `First M. Surname` lines give first_name → middle_initial → surname. Particles stay with the surname (`Dela Cruz`, `De Leon`, `Del Rosario`, `Dela Vega`).
 
-Not split: `med_f_037.png` box 1.0 (empty duplicate, since deleted) and `med_f_030.png` box 5.0 (orphan row, no image; its text is `32`).
+Not split: `med_f_037.png` box 1.0 (empty duplicate, since deleted) and `med_f_030.png` box 5.0 (orphan row with no image, since deleted; its text was `32`).
 
 Word gaps were found from the ink profile of each line. For 13 lines (005, 006, 012, 030.jpg, 031, 046, 049, 066, 078, 088, 091, 092, 099; cursive joins, underlines or label residue inside the old polygon), the cut points were set by hand from the measured gaps and checked on zoomed crops. Two boxes were trimmed by 1 px to remove a sliver overlap with the line below (014 box 4.0, 031 box 38.0).
 
@@ -275,7 +276,7 @@ These boxes were empty duplicates (no text and nothing under them). Their remova
 
 | Item | Rows | Note |
 |---|---:|---|
-| `med_f_030.png` | 10 | No image on disk (the image is `med_f_030.jpg`, whose own rows are annotated); the rows hold a different certificate ('RIVERDALE EYE GENERAL CLINIC'). Kept unchanged apart from the `STAMP` → `STAMP_OR_SEAL` retype; proposed for deletion, pending approval. |
+| `med_f_030.png` | 10 (+1 image-level) | No image on disk (the image is `med_f_030.jpg`, whose own rows are annotated); the rows hold a different certificate ('RIVERDALE EYE GENERAL CLINIC'). Deleted after approval, together with their transcription rows and the image-level row. |
 | `rx_p_*` | 795 | Detection rows whose images are not on disk. Out of scope (another document type); not touched. |
 | `med_f_030.jpg` | – | Byte-identical to `med_f_005.jpg` (same image under two names). Both are annotated the same way; consider dropping one from training/evaluation splits. |
 
@@ -359,7 +360,7 @@ Batch 1 (001–005) kept no separate notes; its decisions are in the change list
 | med_f_040.png | the doctor's signature stroke runs across the printed 'Attending Physician' line, so those boxes overlap |
 | med_f_030.jpg | med_f_030.jpg is a byte-identical copy of med_f_005.jpg; re-annotated identically at line level so no med_f image on disk retains block-level rectangles |
 | med_f_030.jpg | exam date '12/01/24' after 'was seen and examined on' left unboxed (user decision) |
-| med_f_030.jpg | 10 orphan rows in the CSVs have no image on disk (different text: 'RIVERDALE EYE GENERAL CLINIC'); left untouched pending deletion approval |
+| med_f_030.jpg | 10 orphan rows in the CSVs have no image on disk (different text: 'RIVERDALE EYE GENERAL CLINIC'); deleted after approval |
 | med_f_041.png | printed 'Rx' symbol left unboxed |
 | med_f_042.png | the doctor's signature stroke reaches the printed 'Attending Physician' line |
 | med_f_043.png | exam date '03/14/25' after 'was seen and examined on' left unboxed (no class; user decision) |
@@ -1473,6 +1474,17 @@ Geometry refits and path repairs are counted per file. Every other change (added
 |---|---|---|---|---|---|
 | Orphan 030 retype | 8.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL (orphan row, no image on disk; geometry left unchanged) |
 | Orphan 030 retype | 9.0 | box_type | STAMP | STAMP_OR_SEAL | alias: 'STAMP' is not a listed box type; official type is STAMP_OR_SEAL (orphan row, no image on disk; geometry left unchanged) |
+| Orphan 030 removal | 1.0 | removed box | hospital_name FORM_SECTION [223.0,205.0,448.0,51.0] 'RIVERDALE EYE GENERAL CLINIC' | — | orphan row: med_f_030.png is not on disk (the image is med_f_030.jpg, annotated separately); deletion approved by the user |
+| Orphan 030 removal | 2.0 | removed box | document_title FORM_SECTION [336.0,325.0,389.0,49.0] 'MEDICAL CERTIFICATE' | — | orphan row: med_f_030.png is not on disk (the image is med_f_030.jpg, annotated separately); deletion approved by the user |
+| Orphan 030 removal | 3.0 | removed box | date_issue FORM_SECTION [719.0,377.0,190.0,44.0] '12/01/24' | — | orphan row: med_f_030.png is not on disk (the image is med_f_030.jpg, annotated separately); deletion approved by the user |
+| Orphan 030 removal | 4.0 | removed box | age FORM_SECTION [769.0,521.0,46.0,34.0] 'Alcantara, Nestor J.' | — | orphan row: med_f_030.png is not on disk (the image is med_f_030.jpg, annotated separately); deletion approved by the user |
+| Orphan 030 removal | 5.0 | removed box | patient_name FORM_SECTION [367.0,522.0,320.0,40.0] '32' | — | orphan row: med_f_030.png is not on disk (the image is med_f_030.jpg, annotated separately); deletion approved by the user |
+| Orphan 030 removal | 6.0 | removed box | address FORM_SECTION [247.0,562.0,628.0,44.0] '140 Acacia St., Brgy. Masagana, Bayan Norte' | — | orphan row: med_f_030.png is not on disk (the image is med_f_030.jpg, annotated separately); deletion approved by the user |
+| Orphan 030 removal | 7.0 | removed box | findings_or_diagnosis FORM_SECTION [176.0,690.0,389.0,79.0] 'HPN St. I; Dyslipidemia; s/p PTB (2023)' | — | orphan row: med_f_030.png is not on disk (the image is med_f_030.jpg, annotated separately); deletion approved by the user |
+| Orphan 030 removal | 8.0 | removed box | hospital_stamp STAMP_OR_SEAL [764.0,796.0,245.0,145.0] 'May undergo contemplated pterygium excision, OS. Continue antihypertensive & lipid-lowering meds. Hold aspirin 5 days pre-op.' | — | orphan row: med_f_030.png is not on disk (the image is med_f_030.jpg, annotated separately); deletion approved by the user |
+| Orphan 030 removal | 9.0 | removed box | hospital_stamp STAMP_OR_SEAL [736.0,1139.0,150.0,151.0] '' | — | orphan row: med_f_030.png is not on disk (the image is med_f_030.jpg, annotated separately); deletion approved by the user |
+| Orphan 030 removal | 10.0 | removed box | license_no FORM_SECTION [755.0,1225.0,131.0,39.0] '0123456' | — | orphan row: med_f_030.png is not on disk (the image is med_f_030.jpg, annotated separately); deletion approved by the user |
+| Orphan 030 removal | image | removed image-level row | CLEAR SYNTHETIC_MANIPULATED | — | orphan row: med_f_030.png is not on disk (the image is med_f_030.jpg, annotated separately); deletion approved by the user |
 
 ### med_f_031.png
 
