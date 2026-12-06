@@ -1882,7 +1882,7 @@ export default function DocumentAnnotatorPage() {
               </div>
               <input value={classSearch} onChange={(e) => setClassSearch(e.target.value)} placeholder="Search classes..." className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs" />
               <div className="flex flex-wrap gap-1 max-h-28 overflow-y-auto">
-                {filteredLabels.slice(0, 60).map((lbl) => (
+                {filteredLabels.map((lbl) => (
                   <button
                     key={lbl}
                     onClick={() => {

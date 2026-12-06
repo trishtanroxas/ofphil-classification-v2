@@ -60,3 +60,4 @@ seal,photo_a_068.jpg,12,data\interim\document_processing\element_masks\seal\phot
 seal,photo_a_069.jpg,16,data\interim\document_processing\element_masks\seal\photo_a_069_seal16_mask.png,CLEAN,VERIFIED,AUTHENTIC,VERIFIED,AUTHENTIC,True,0.0355,10928.5,5027.3,1.0404,0.2928,122.65,14.55,0.2762,477.38,38
 seal,photo_a_070.jpg,19,data\interim\document_processing\element_masks\seal\photo_a_070_seal19_mask.png,CLEAN,VERIFIED,AUTHENTIC,VERIFIED,AUTHENTIC,True,0.4785,4349.0,364.6,1.1131,0.1336,9.72,44.87,0.152,226.06,3
 seal,photo_a_072.jpg,16,data\interim\document_processing\element_masks\seal\photo_a_072_seal16_mask.png,CLEAN,VERIFIED,AUTHENTIC,VERIFIED,AUTHENTIC,True,0.1493,335.0,391.0,1.0168,0.0354,7.37,42.9,0.1761,477.58,11
+seal,umid_a_006.jpg,9,data\interim\document_processing\element_masks\seal\umid_a_006_seal09_mask.png,CLEAN,VERIFIED,AUTHENTIC,VERIFIED,AUTHENTIC,True,0.3392,21523.0,3537.4,0.96,0.1693,93.01,152.31,0.0868,706.91,170
