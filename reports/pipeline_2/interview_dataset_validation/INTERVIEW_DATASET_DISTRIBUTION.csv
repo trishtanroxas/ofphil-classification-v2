@@ -1,0 +1,4 @@
+split,records,pct,unique_patient_groups,pre_n,post_n,relevant_1,irrelevant_or_missing_0,missing_response_n,non_blank_usable_sbert,english_n,filipino_n,taglish_n
+train,1050,70.0,105,525,525,512,538,79,971,362,348,340
+validation,240,16.0,24,120,120,117,123,15,225,78,85,77
+test,210,14.0,21,105,105,121,89,18,192,60,67,83

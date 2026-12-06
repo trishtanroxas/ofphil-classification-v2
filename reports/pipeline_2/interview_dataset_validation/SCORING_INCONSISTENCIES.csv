@@ -1,0 +1,2 @@
+case_id,issue,severity
+AGGREGATE (112 rows),Blank encoded_response assigned response_relevance_score=0 (handle via missing-response gate before SBERT),MODERATE

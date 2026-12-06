@@ -1,0 +1,9 @@
+check,count,notes
+Exact duplicate questions (standardized interview prompts),1034,Legitimate standardized question reuse across 150 scenarios
+Exact duplicate non-blank responses,210,Includes short factual/template responses
+"Exact duplicate non-blank (Q, R) pairs",0,Repeated identical Q&A pairs across scenarios
+"Contradictory relevance labels on identical (Q, R)",0,0 = consistent labeling
+"Cross-split exact non-blank (Q, R) overlap (train vs val)",0,Template/short-answer overlap across splits
+"Cross-split exact non-blank (Q, R) overlap (train vs test)",0,Template/short-answer overlap across splits
+Cross-split patient_group_id overlap,0,MUST be 0 for group-safe partitioning
+Unique template_family values,148,Synthetic template diversity indicator

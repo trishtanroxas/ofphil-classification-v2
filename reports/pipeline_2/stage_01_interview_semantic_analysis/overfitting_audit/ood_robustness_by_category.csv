@@ -1,0 +1,10 @@
+category,n,sbert_acc,rf_acc
+Indirect_Relevant,2.0,0.5,0.5
+Irrelevant_Keyword_HardNeg,4.0,0.5,0.25
+Natural_Filipino_Taglish,2.0,0.5,0.5
+Relevant_Extra_Details,2.0,0.0,0.0
+Relevant_Incomplete,2.0,0.5,0.5
+Semantic_HardNeg,4.0,0.75,0.75
+Short_Ambiguous,4.0,1.0,1.0
+Typos_Grammar,2.0,0.5,1.0
+Unfamiliar_Phrasing,2.0,1.0,1.0

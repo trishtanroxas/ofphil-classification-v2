@@ -1,0 +1,12 @@
+feature,type,description,availability
+cosine_similarity,Continuous,Cosine similarity between out-of-fold SBERT question & response embeddings,Inference-available (OOF during train)
+l1_embedding_diff_mean,Continuous,Mean absolute difference |e_q - e_r|,Inference-available (OOF during train)
+l2_embedding_dist,Continuous,Euclidean distance ||e_q - e_r||_2,Inference-available (OOF during train)
+hadamard_product_mean,Continuous,Mean element-wise product (e_q * e_r),Inference-available (OOF during train)
+pca_emb_diff_1_to_8,Continuous (8 dims),Fold-fitted PCA of (e_q - e_r) fitted on training split only,Inference-available (fold-fitted)
+word_overlap_ratio,Continuous,Jaccard/overlap ratio between normalized question and response tokens,Inference-available (linguistic)
+response_char_len,Numeric,Character length of patient response,Inference-available (linguistic)
+response_word_count,Numeric,Word count of patient response,Inference-available (linguistic)
+question_keyword_coverage,Continuous,Fraction of content keywords from question present in response,Inference-available (linguistic)
+has_numeric_value,Binary,Whether response contains numeric tokens (income/expense/size),Inference-available (linguistic)
+interview_phase_is_post,Binary,Whether turn is PRE (0) or POST (1) interview,Inference-available (metadata)

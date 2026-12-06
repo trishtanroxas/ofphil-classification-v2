@@ -1,0 +1,5 @@
+metric,reported,recomputed,match,source_file
+Original Element Masks (Full Reconciled Manifest),2794,2794,True,data/processed/stage4c_element_level/stage4c_full_reconciled_manifest.csv
+Removed Duplicate Masks,910,910,True,computed (full - dedup)
+Unique Elements (Deduplicated Manifest),1884,1884,True,data/processed/stage4c_element_level/stage4c_deduplicated_unique_manifest.csv
+Manual Verification Queue Rows,1797,1797,True,data/processed/stage4c_element_level/stage4c_manual_verification_queue.csv

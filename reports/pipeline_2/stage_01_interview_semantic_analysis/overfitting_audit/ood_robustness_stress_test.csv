@@ -1,0 +1,25 @@
+category,question,encoded_response,y_true,sbert_cosine,sbert_pred,rf_prob,rf_pred
+Relevant_Incomplete,What is your total monthly family income and who earns it?,"Around 12,000 pesos a month.",1,0.9142,1,0.9944,1
+Relevant_Incomplete,Magkano ang kabuuang gastos sa bahay at kuryente buwan-buwan?,Mga tatlong libo sa kuryente.,1,0.0903,0,0.0094,0
+Relevant_Extra_Details,How many people live in your household?,"We are five at home, and yesterday my neighbor borrowed our electric fan because it was so hot.",1,0.3612,0,0.2755,0
+Relevant_Extra_Details,Ano ang iyong kasalukuyang trabaho?,"Naglalabada po ako tatlong beses sa isang linggo, tapos nag-aalaga rin ng pusa namin sa likod bahay.",1,0.0265,0,0.0,0
+Irrelevant_Keyword_HardNeg,What is your monthly family income?,My family loves watching movies together every monthly weekend at home.,0,0.3626,0,0.3436,0
+Irrelevant_Keyword_HardNeg,Magkano ang buwanang gastos ninyo sa kuryente at tubig?,Malakas ang ulan kaya may tubig sa kalsada at nawalan ng kuryente kagabi.,0,0.7514,1,0.82,1
+Irrelevant_Keyword_HardNeg,What is your current employment status?,The employment office near the plaza was painted blue last week.,0,0.6527,1,0.6825,1
+Irrelevant_Keyword_HardNeg,How many dependents do you support?,Support from friends on social media really depends on the time you post.,0,0.4962,0,0.431,1
+Indirect_Relevant,Are you currently employed?,I stopped working at the factory when my vision got blurry last year.,1,0.4704,0,0.2893,0
+Indirect_Relevant,Sino ang nagbabayad ng upa sa bahay ninyo?,Wala po kaming binabayarang upa dahil nakikitira lang kami sa kapatid ko.,1,0.7403,1,0.8327,1
+Natural_Filipino_Taglish,Magkano po ang estimated cost ng operasyon sa mata?,Sabi ni doc nasa mga 25k daw po yung cataract surgery pero wala pa kaming pambayad.,1,0.7073,1,0.7882,1
+Natural_Filipino_Taglish,Ilan ang umaasa sa kita ninyo sa bahay?,Dalawang anak ko po na nag-aaral pa tapos yung nanay kong senior.,1,0.3097,0,0.0252,0
+Typos_Grammar,What is your monthly household income?,my famly incm is arond 8000 peso per mnth only,1,0.9169,1,1.0,1
+Typos_Grammar,How many people live in your house?,ther r 4 peple livng in r haus,1,0.5045,0,0.5842,1
+Short_Ambiguous,What is your housing status?,Rented.,1,0.8651,1,0.9963,1
+Short_Ambiguous,What is your monthly family income?,Okay lang.,0,0.0088,0,0.0,0
+Short_Ambiguous,Which eye needs surgery?,Both eyes.,1,0.9437,1,1.0,1
+Short_Ambiguous,Magkano ang gastos sa tubig?,Salamat po.,0,0.046,0,0.0,0
+Unfamiliar_Phrasing,Could you share the approximate peso figure your family brings in each month?,Roughly nine thousand pesos from my husband's tricycle driving.,1,0.847,1,0.9934,1
+Unfamiliar_Phrasing,"Is the patient undergoing surgery on the left, right, or both eyes?",Only the right eye has a cataract according to the doctor.,1,0.9677,1,1.0,1
+Semantic_HardNeg,How much do you pay for electricity each month?,We have four children studying in elementary school.,0,0.1525,0,0.0764,0
+Semantic_HardNeg,What medical procedure was recommended by your doctor?,"Our house is rented for 4,500 pesos every month.",0,-0.0089,0,0.0035,0
+Semantic_HardNeg,Ilan ang nakatira sa inyong bahay?,"Nasa 15,000 pesos ang gastos namin sa gamot at pagkain.",0,0.5813,1,0.7245,1
+Semantic_HardNeg,Ano ang kalagayan ng inyong tirahan?,Kailangan daw pong operahan ang kanang mata ko sa susunod na buwan.,0,0.0687,0,0.0,0

@@ -1,0 +1,4 @@
+language,total,pre_n,post_n,relevant_1,irrelevant_0,missing_response,train_n,val_n,test_n
+English,500,250,250,250,214,36,362,78,60
+Filipino,500,250,250,250,210,40,348,85,67
+Taglish,500,250,250,250,214,36,340,77,83

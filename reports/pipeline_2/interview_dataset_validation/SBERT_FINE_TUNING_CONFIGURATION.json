@@ -1,0 +1,18 @@
+{
+  "base_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "dataset_master": "data/raw/tabular/samples/interview-qna-dataset.csv",
+  "usable_non_blank_pairs": 1388,
+  "missing_response_rows_handled_separately": 112,
+  "target": "response_relevance_score (0/1)",
+  "loss_function": "CosineSimilarityLoss",
+  "learning_rate": 2e-05,
+  "weight_decay": 0.05,
+  "batch_size": 16,
+  "max_seq_length": 128,
+  "max_epochs": 6,
+  "early_stopping_patience": 2,
+  "fp16_amp": true,
+  "hardware_target": "NVIDIA RTX 3050 4 GB VRAM",
+  "checkpoint_selection": "best_val_macro_f1 (threshold tuned on val only)",
+  "locked_test_sha256": "a682ff590d7ded69e901cb0e693577ee936147f4a84788c70157a56b4e54a911"
+}

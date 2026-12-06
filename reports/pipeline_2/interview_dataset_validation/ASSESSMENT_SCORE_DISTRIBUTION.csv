@@ -1,0 +1,15 @@
+indicator,score_value,count,percentage
+response_relevance_score,0,750,50.0
+response_relevance_score,1,750,50.0
+information_completeness_score,0.0,750,50.0
+information_completeness_score,1.0,375,25.0
+information_completeness_score,0.5,375,25.0
+information_consistency_score,NaN (Not Applicable / Not Assessable),1157,77.13
+information_consistency_score,1.0,174,11.6
+information_consistency_score,0.0,169,11.27
+cross_field_consistency_score,NaN (Not Applicable / Not Assessable),1467,97.8
+cross_field_consistency_score,1.0,27,1.8
+cross_field_consistency_score,0.0,6,0.4
+clarification_resolution_score,NaN (Not Applicable / Not Assessable),885,59.0
+clarification_resolution_score,0.0,545,36.33
+clarification_resolution_score,1.0,70,4.67
