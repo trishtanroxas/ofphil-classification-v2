@@ -405,8 +405,9 @@ def save_verified_signature_mask(
     existing.append(record)
     FEATURES_JSON.write_text(json.dumps(existing, indent=2), encoding="utf-8")
 
+    all_keys = list(dict.fromkeys(k for r in existing for k in r.keys()))
     with FEATURES_CSV.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(record.keys()))
+        w = csv.DictWriter(f, fieldnames=all_keys, restval="")
         w.writeheader()
         w.writerows(existing)
 

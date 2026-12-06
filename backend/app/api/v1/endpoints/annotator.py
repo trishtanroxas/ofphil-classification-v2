@@ -1,7 +1,7 @@
 """FastAPI router for the OFPHIL Document Annotator V2."""
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
@@ -262,6 +262,18 @@ class OverlapAuditPayload(BaseModel):
     iou_threshold: float = 0.20
 
 
+def _resolve_polygon_pts(pcu: Any, payload: Any) -> Tuple[List[List[float]], float, float]:
+    """Resolve 4/6-point polygon coordinates and bounding-box origin from payload."""
+    if payload.polygon_points and len(payload.polygon_points) >= 4:
+        pts = payload.polygon_points
+        bx, by, _, _ = pcu.polygon_to_bbox(pts)
+        return pts, bx, by
+    if None not in (payload.x, payload.y, payload.w, payload.h):
+        pts = pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
+        return pts, float(payload.x), float(payload.y)
+    raise HTTPException(status_code=400, detail="Provide either polygon_points (>=4) or x,y,w,h.")
+
+
 @router.post("/crop_preview")
 def get_polygon_crop_preview(payload: CropPreviewPayload):
     """Extract a deskewed rectangular crop preview using OpenCV warpPerspective."""
@@ -275,20 +287,15 @@ def get_polygon_crop_preview(payload: CropPreviewPayload):
     if img_bgr is None:
         raise HTTPException(status_code=400, detail="Unable to read image.")
 
-    if payload.polygon_points and len(payload.polygon_points) == 4:
-        pts = payload.polygon_points
-    elif None not in (payload.x, payload.y, payload.w, payload.h):
-        pts = pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
-    else:
-        raise HTTPException(status_code=400, detail="Provide either 4 polygon_points or x,y,w,h.")
-
+    pts, _, _ = _resolve_polygon_pts(pcu, payload)
     warped = pcu.warp_polygon_crop(img_bgr, pts, pad_px=2)
+    ordered_poly = pcu.order_quad_points(pts).tolist() if len(pts) == 4 else pts
     return {
         "status": "ok",
         "crop_base64": pcu.encode_crop_png_base64(warped),
         "crop_width": int(warped.shape[1]),
         "crop_height": int(warped.shape[0]),
-        "ordered_polygon": pcu.order_quad_points(pts).tolist(),
+        "ordered_polygon": ordered_poly,
         "backward_compat_bbox": pcu.polygon_to_bbox(pts),
     }
 
@@ -315,7 +322,7 @@ def get_batch_crop_previews(payload: BatchCropPreviewsPayload):
     for idx, b in enumerate(payload.boxes):
         poly = b.get("polygon_points")
         rot = float(b.get("rotation_angle", 0.0) or 0.0)
-        if isinstance(poly, list) and len(poly) == 4:
+        if isinstance(poly, list) and len(poly) >= 4:
             pts = poly
             gtype = "polygon"
         else:
@@ -514,14 +521,7 @@ def v3_segment_signature(payload: SegmentSignaturePayload):
     if img_bgr is None:
         raise HTTPException(status_code=400, detail="Unable to read image.")
 
-    if payload.polygon_points and len(payload.polygon_points) == 4:
-        pts = payload.polygon_points
-        bx, by, _, _ = pcu.polygon_to_bbox(pts)
-    elif None not in (payload.x, payload.y, payload.w, payload.h):
-        pts = pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
-        bx, by = payload.x, payload.y
-    else:
-        raise HTTPException(status_code=400, detail="Provide either 4 polygon_points or x,y,w,h.")
+    pts, bx, by = _resolve_polygon_pts(pcu, payload)
 
     printed_rel = []
     for pb in (payload.printed_boxes or []):
@@ -579,14 +579,7 @@ def api_element_auto_segment(payload: ElementSegmentPayload):
     if img_bgr is None:
         raise HTTPException(status_code=400, detail="Unable to read image.")
 
-    if payload.polygon_points and len(payload.polygon_points) == 4:
-        pts = payload.polygon_points
-        bx, by, _, _ = pcu.polygon_to_bbox(pts)
-    elif None not in (payload.x, payload.y, payload.w, payload.h):
-        pts = pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
-        bx, by = payload.x, payload.y
-    else:
-        raise HTTPException(status_code=400, detail="Provide either 4 polygon_points or x,y,w,h.")
+    pts, bx, by = _resolve_polygon_pts(pcu, payload)
 
     printed_rel = [
         (
@@ -625,7 +618,7 @@ def api_element_save_mask(payload: ElementSaveMaskPayload):
 
     pts = (
         payload.polygon_points
-        if payload.polygon_points and len(payload.polygon_points) == 4
+        if payload.polygon_points and len(payload.polygon_points) >= 4
         else pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
     )
     crop_bgr = pcu.warp_polygon_crop(img_bgr, pts, pad_px=4)
@@ -854,14 +847,7 @@ def api_element_recompute_from_mask(payload: ElementRecomputeMaskPayload):
     if img_bgr is None:
         raise HTTPException(status_code=400, detail="Unable to read image.")
 
-    if payload.polygon_points and len(payload.polygon_points) == 4:
-        pts = payload.polygon_points
-        bx, by, _, _ = pcu.polygon_to_bbox(pts)
-    elif None not in (payload.x, payload.y, payload.w, payload.h):
-        pts = pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
-        bx, by = payload.x, payload.y
-    else:
-        raise HTTPException(status_code=400, detail="Provide either 4 polygon_points or x,y,w,h.")
+    pts, bx, by = _resolve_polygon_pts(pcu, payload)
 
     printed_rel = [
         (
@@ -897,14 +883,7 @@ def api_signature_recompute_from_mask(payload: RecomputeMaskPayload):
     if img_bgr is None:
         raise HTTPException(status_code=400, detail="Unable to read image.")
 
-    if payload.polygon_points and len(payload.polygon_points) == 4:
-        pts = payload.polygon_points
-        bx, by, _, _ = pcu.polygon_to_bbox(pts)
-    elif None not in (payload.x, payload.y, payload.w, payload.h):
-        pts = pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
-        bx, by = payload.x, payload.y
-    else:
-        raise HTTPException(status_code=400, detail="Provide either 4 polygon_points or x,y,w,h.")
+    pts, bx, by = _resolve_polygon_pts(pcu, payload)
 
     printed_rel = [
         (
@@ -937,7 +916,7 @@ def v3_save_signature_mask(payload: SaveSignatureMaskPayload):
 
     pts = (
         payload.polygon_points
-        if payload.polygon_points and len(payload.polygon_points) == 4
+        if payload.polygon_points and len(payload.polygon_points) >= 4
         else pcu.rect_to_polygon(payload.x, payload.y, payload.w, payload.h, payload.rotation_angle)
     )
     crop_bgr = pcu.warp_polygon_crop(img_bgr, pts, pad_px=4)

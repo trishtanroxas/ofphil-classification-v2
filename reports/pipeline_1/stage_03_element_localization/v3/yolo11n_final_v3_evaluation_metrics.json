@@ -1,0 +1,52 @@
+{
+  "model": "yolo11n_final_v3",
+  "imgsz": 960,
+  "checkpoint": "models/pipeline_1/stage_03_element_localization/yolo/yolo11n_final_v3/weights/best.pt",
+  "checkpoint_size_mb": 5.27,
+  "best_epoch": 70,
+  "epochs_completed": 90,
+  "val_overall": {
+    "precision": 0.879,
+    "recall": 0.745,
+    "f1": 0.8065,
+    "mAP50": 0.817,
+    "mAP50_95": 0.42
+  },
+  "test_overall": {
+    "precision": 0.6944,
+    "recall": 0.6445,
+    "f1": 0.6685,
+    "mAP50": 0.6618,
+    "mAP75": 0.3691,
+    "mAP50_95": 0.361
+  },
+  "test_per_class": {
+    "SIGNATURE": {
+      "precision": 0.7552,
+      "recall": 0.7648,
+      "f1": 0.76,
+      "mAP50": 0.7549,
+      "mAP50_95": 0.4044
+    },
+    "SEAL_OR_STAMP": {
+      "precision": 0.5643,
+      "recall": 0.4677,
+      "f1": 0.5115,
+      "mAP50": 0.4661,
+      "mAP50_95": 0.2719
+    },
+    "LOGO": {
+      "precision": 0.7637,
+      "recall": 0.701,
+      "f1": 0.731,
+      "mAP50": 0.7645,
+      "mAP50_95": 0.4067
+    }
+  },
+  "speed_ms_per_img": {
+    "preprocess": 0.86,
+    "inference": 20.07,
+    "loss": 0.0,
+    "postprocess": 1.6
+  }
+}

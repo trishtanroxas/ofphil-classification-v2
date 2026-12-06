@@ -632,8 +632,9 @@ def save_element_mask(
     existing = [r for r in existing if not (r.get("source_document") == file_name and r.get("box_index") == box_index)]
     existing.append(record)
     f_json.write_text(json.dumps(existing, indent=2), encoding="utf-8")
+    all_keys = list(dict.fromkeys(k for r in existing for k in r.keys()))
     with f_csv.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(record.keys()))
+        w = csv.DictWriter(f, fieldnames=all_keys, restval="")
         w.writeheader()
         w.writerows(existing)
     return record

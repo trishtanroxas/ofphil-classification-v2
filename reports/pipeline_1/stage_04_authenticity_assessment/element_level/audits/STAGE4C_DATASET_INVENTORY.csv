@@ -1,0 +1,6 @@
+element,folder,feature_csv_rows,mask_png_files_on_disk,crop_png_files_on_disk,unique_source_documents,authentic_verified,manipulated_verified,unverified_authenticity,verified_masks,unverified_masks,rejected_masks,empty_masks,sparse_masks_lt_0.5pct,excessive_bg_masks_gt_90pct,crop_mask_pairs,crop_mask_dim_mismatches,provenance_breakdown
+Signature,signature,1024,1530,0,546,1,0,1529,1,1529,0,3,3,10,0,0,"{""authentic_doc"": 225, ""physical_or_photocopy_doc"": 277, ""synthetic_or_fake_doc"": 394, ""scanned_doc"": 128}"
+Logo,logo,79,565,423,45,50,29,486,79,486,0,0,0,52,423,0,"{""authentic_doc"": 50, ""synthetic_or_fake_doc"": 29}"
+Ink Seal,seal,181,320,0,130,2,0,318,3,317,0,0,0,14,0,0,"{""authentic_doc"": 102, ""physical_or_photocopy_doc"": 45, ""synthetic_or_fake_doc"": 32, ""scanned_doc"": 2}"
+Dry/Embossed Seal,dry_seal,100,187,100,84,2,0,185,3,184,0,0,0,0,100,0,"{""authentic_doc"": 62, ""physical_or_photocopy_doc"": 33, ""synthetic_or_fake_doc"": 3, ""scanned_doc"": 1, ""unknown"": 1}"
+Stamp,stamp,144,192,0,96,2,1,189,4,188,0,0,1,1,0,0,"{""authentic_doc"": 52, ""synthetic_or_fake_doc"": 90, ""scanned_doc"": 2}"

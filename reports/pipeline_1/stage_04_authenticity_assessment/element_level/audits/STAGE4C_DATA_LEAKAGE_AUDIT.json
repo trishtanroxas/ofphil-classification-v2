@@ -1,0 +1,56 @@
+{
+  "audit_scope": "Pipeline 1 Stage 4C Element-Level Dataset (element_masks + YOLO11n Stage 3 annotations)",
+  "elements": {
+    "Signature": {
+      "mask_files_checked": 1530,
+      "exact_sha256_duplicate_groups": 488,
+      "exact_sha256_redundant_files": 488,
+      "perceptual_dhash64_near_dup_pairs_hd_le_4": 567,
+      "unique_source_documents_in_csv": 546,
+      "multi_element_docs_avg_per_doc": 1.88,
+      "base_stems_spanning_multiple_provenances": 100
+    },
+    "Logo": {
+      "mask_files_checked": 565,
+      "exact_sha256_duplicate_groups": 147,
+      "exact_sha256_redundant_files": 147,
+      "perceptual_dhash64_near_dup_pairs_hd_le_4": 565,
+      "unique_source_documents_in_csv": 45,
+      "multi_element_docs_avg_per_doc": 1.76,
+      "base_stems_spanning_multiple_provenances": 17
+    },
+    "Ink Seal": {
+      "mask_files_checked": 320,
+      "exact_sha256_duplicate_groups": 139,
+      "exact_sha256_redundant_files": 139,
+      "perceptual_dhash64_near_dup_pairs_hd_le_4": 216,
+      "unique_source_documents_in_csv": 130,
+      "multi_element_docs_avg_per_doc": 1.39,
+      "base_stems_spanning_multiple_provenances": 19
+    },
+    "Dry/Embossed Seal": {
+      "mask_files_checked": 187,
+      "exact_sha256_duplicate_groups": 87,
+      "exact_sha256_redundant_files": 87,
+      "perceptual_dhash64_near_dup_pairs_hd_le_4": 103,
+      "unique_source_documents_in_csv": 84,
+      "multi_element_docs_avg_per_doc": 1.19,
+      "base_stems_spanning_multiple_provenances": 4
+    },
+    "Stamp": {
+      "mask_files_checked": 192,
+      "exact_sha256_duplicate_groups": 49,
+      "exact_sha256_redundant_files": 49,
+      "perceptual_dhash64_near_dup_pairs_hd_le_4": 53,
+      "unique_source_documents_in_csv": 96,
+      "multi_element_docs_avg_per_doc": 1.5,
+      "base_stems_spanning_multiple_provenances": 25
+    }
+  },
+  "recommended_grouping_identifiers": [
+    "source_document_id (from source_document_registry.csv)",
+    "patient_group_id / normalized document stem (e.g., ind_002 grouping ind_a_002, ind_p_002, ind_f_002)",
+    "perceptual_dhash_cluster_id (for repeated logos, institutional seals, and doctor signatures across documents)"
+  ],
+  "cross_split_leakage_risk": "HIGH if split at element/crop level; MUST partition by (source_document_id, normalized_base_stem, element_identity_cluster)"
+}

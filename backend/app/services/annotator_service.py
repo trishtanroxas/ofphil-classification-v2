@@ -474,12 +474,12 @@ def get_boxes(file_name: str, csv_path: Optional[Path] = None, ocr_csv_path: Opt
         notes = str(b.get("transcription_quality_notes", "") or "")
         raw_poly = b.get("polygon_points", "")
         poly_pts: Optional[List[List[float]]] = None
-        if isinstance(raw_poly, list) and len(raw_poly) == 4:
+        if isinstance(raw_poly, list) and len(raw_poly) >= 4:
             poly_pts = raw_poly
         elif isinstance(raw_poly, str) and raw_poly.strip().startswith("["):
             try:
                 parsed = json.loads(raw_poly)
-                if isinstance(parsed, list) and len(parsed) == 4:
+                if isinstance(parsed, list) and len(parsed) >= 4:
                     poly_pts = parsed
             except Exception:
                 poly_pts = None
@@ -656,7 +656,7 @@ def save_boxes(
                     bh_val = int(b.get("image_height") or img_h or 0)
                     raw_poly = b.get("polygon_points")
                     poly_json = ""
-                    if isinstance(raw_poly, list) and len(raw_poly) == 4:
+                    if isinstance(raw_poly, list) and len(raw_poly) >= 4:
                         poly_json = json.dumps(raw_poly)
                     elif isinstance(raw_poly, str) and raw_poly.strip().startswith("["):
                         poly_json = raw_poly.strip()
