@@ -21,6 +21,7 @@ import time
 from PIL import Image
 
 from app.core.paths import PROJECT_ROOT
+from app.services.document_screening.checkpoints import resolve_resnet50_checkpoint
 from app.shared.logging.logger import get_logger
 
 logger = get_logger("ResNet50DocumentClassifier")
@@ -49,26 +50,15 @@ class ResNet50DocumentClassifier:
     """
 
     def __init__(self, weights_path: Optional[Path] = None):
-        env_path = os.environ.get("RESNET50_WEIGHTS_PATH", "").strip()
-        if weights_path:
-            self.weights_path = Path(weights_path)
-        elif env_path:
-            self.weights_path = Path(env_path)
-        else:
-            self.weights_path = (
-                PROJECT_ROOT
-                / "models"
-                / "pipeline_1"
-                / "stage_01_document_classification"
-                / "resnet50"
-                / "final_v3"
-                / "best_model.pt"
-            )
+        self._explicit_weights_path = Path(weights_path) if weights_path else None
+        resolved, candidates = resolve_resnet50_checkpoint(self._explicit_weights_path)
+        self.weights_path = resolved or candidates[0]
 
         self._model = None
         self._transform = None
         self._device = "cpu"
-        self._initialized = False
+        self._initialized = resolved is not None
+        self._warned_missing = False
         self._loading_status: str = "MODEL_NOT_CONFIGURED"
         self._load_error: Optional[str] = None
 
@@ -78,20 +68,26 @@ class ResNet50DocumentClassifier:
         return self._loading_status
 
     def _init_model(self) -> None:
-        if self._initialized:
+        if self._model is not None:
             return
-        self._initialized = True
 
-        if not self.weights_path.exists():
+        resolved, candidates = resolve_resnet50_checkpoint(self._explicit_weights_path)
+        if resolved is None:
+            self.weights_path = candidates[0]
             self._model = None
+            self._initialized = False
             self._loading_status = "MODEL_NOT_CONFIGURED"
             self._load_error = (
-                f"Trained 5-class ResNet-50 checkpoint not found at '{self.weights_path}'. "
-                "Place the trained 5-class checkpoint at models/phase_04/resnet50/best_model.pt "
-                "or set RESNET50_WEIGHTS_PATH."
+                f"Trained 5-class ResNet-50 checkpoint not found (checked {len(candidates)} paths; "
+                f"primary: '{candidates[0]}'). Place trained checkpoint at a configured path or set RESNET50_WEIGHTS_PATH."
             )
-            logger.warning(self._load_error)
+            if not self._warned_missing:
+                logger.warning(self._load_error)
+                self._warned_missing = True
             return
+
+        self.weights_path = resolved
+        self._initialized = True
 
         try:
             import torch

@@ -345,20 +345,37 @@ export function DocumentAuthenticityModal({
             </div>
           )}
 
-          {/* TAB 5: ID Forgery Detection (EdgeDoc) */}
+          {/* TAB 5: Stage 4A / 4B Forgery & Manipulation Detection */}
           {activeTab === 'id_forgery' && (
             <div className="space-y-4">
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-                <div className="font-bold text-slate-800 uppercase text-[11px]">EdgeDoc ID Forgery Detection &amp; Localization</div>
+                <div className="font-bold text-slate-800 uppercase text-[11px]">
+                  {edgedoc?.model_name || 'Stage 4A / 4B Forgery & Manipulation Detection (EfficientNetV2-S)'}
+                </div>
                 <div>Status: <span className="font-mono font-bold">{edgedoc?.status || 'MODEL_NOT_CONFIGURED'}</span></div>
                 <div>Model Loading Status: <span className="font-mono">{edgedoc?.model_loading_status || 'NOT_LOADED'}</span></div>
-                <div>Supported IDs: PhilID / ePhilID, Philippine Driver&apos;s License, Philippine Passport, UMID</div>
+                {edgedoc?.predicted_label && (
+                  <div>Predicted Label: <span className="font-mono font-semibold">{edgedoc.predicted_label}</span></div>
+                )}
+                {typeof edgedoc?.manipulation_probability === 'number' && (
+                  <div>
+                    Manipulation Probability:{' '}
+                    <span className="font-mono font-semibold">
+                      {(edgedoc.manipulation_probability * 100).toFixed(2)}%
+                    </span>
+                    {typeof edgedoc?.threshold === 'number' && (
+                      <span className="text-slate-500"> (threshold: {(edgedoc.threshold * 100).toFixed(0)}%)</span>
+                    )}
+                  </div>
+                )}
+                <div>Stage 4A Scope: Government IDs (PhilID/ePhilID, Driver&apos;s License, Passport, UMID)</div>
+                <div>Stage 4B Scope: Supporting Documents (Indigency Certificate, Utility Bills, Medical Certificate)</div>
                 <div className="text-[11px] text-amber-700 font-medium">Excluded Category: PhilHealth ID</div>
-                <div className="text-slate-600">{edgedoc?.details || 'EdgeDoc checkpoint not configured. No predictions or localization masks fabricated.'}</div>
+                <div className="text-slate-600">{edgedoc?.details || 'Trained Stage 4A/4B checkpoint not configured. No predictions fabricated.'}</div>
               </div>
               {edgedoc?.localization_artifact && (
                 <div className="max-w-md">
-                  {renderArtifactCard(edgedoc.localization_artifact, 'EdgeDoc Forgery Localization Overlay')}
+                  {renderArtifactCard(edgedoc.localization_artifact, 'Forgery Localization Overlay')}
                 </div>
               )}
             </div>

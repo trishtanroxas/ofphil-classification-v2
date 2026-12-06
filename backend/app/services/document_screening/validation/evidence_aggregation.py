@@ -111,15 +111,26 @@ class EvidenceAggregationEngine:
             if any(k in doc_type_upper for k in ("INDIGENCY", "CERTIFICATE", "SIGNED")):
                 supporting_evidence.append("[SIGNATURE] Missing expected handwritten signature in target credential.")
 
-        # Audit Classification (ResNet-50) & ID Forgery (EdgeDoc) availability
+        # Audit Classification (ResNet-50) & Forgery Detection (Stage 4A/4B / EdgeDoc)
         if classification_result:
             cls_load = str(classification_result.get("model_loading_status", "")).upper()
             if cls_load in ("MODEL_NOT_CONFIGURED", "MODEL_NOT_AVAILABLE", "NOT_LOADED"):
                 not_evaluated_modules.append("resnet50_classification")
         if edgedoc_result:
             ed_stat = str(edgedoc_result.get("status", "")).upper()
-            if ed_stat in ("MODEL_NOT_CONFIGURED", "MODEL_NOT_AVAILABLE", "NOT_EVALUATED"):
-                not_evaluated_modules.append("edgedoc_id_forgery")
+            stage_key = str(edgedoc_result.get("model_stage") or "stage4_forgery_detection").lower()
+            if ed_stat == "SUSPICIOUS":
+                suspicious_modules.append("stage4_forgery_detection")
+                supporting_evidence.append(
+                    f"[STAGE4_FORGERY] Suspicious manipulation indicator: {edgedoc_result.get('details', '')}"
+                )
+            elif ed_stat in ("PASSED", "AUTHENTIC"):
+                passed_modules.append("stage4_forgery_detection")
+                supporting_evidence.append(
+                    f"[STAGE4_FORGERY] Visual screening passed: {edgedoc_result.get('details', '')}"
+                )
+            elif ed_stat in ("MODEL_NOT_CONFIGURED", "MODEL_NOT_AVAILABLE", "MODEL_LOADING_FAILED", "NOT_EVALUATED"):
+                not_evaluated_modules.append(stage_key)
 
         # Audit Stamp / Seal
         stamp_status = stamp_result.get("status", "NOT_EVALUATED")
@@ -253,9 +264,9 @@ class EvidenceAggregationEngine:
                 "artifact": None,
             },
             {
-                "check": "ID Forgery Detection (EdgeDoc)",
+                "check": ed.get("model_name") or "Forgery & Manipulation Detection (Stage 4A/4B)",
                 "result": ed.get("status", "NOT_EVALUATED"),
-                "finding": ed.get("predicted_classification") or ed.get("details") or "Not evaluated",
+                "finding": ed.get("predicted_label") or ed.get("predicted_classification") or ed.get("details") or "Not evaluated",
                 "artifact": ed.get("localization_artifact"),
             },
             {

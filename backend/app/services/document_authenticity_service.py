@@ -60,9 +60,13 @@ FORENSICS_DIR = UPLOAD_STORAGE_DIR / "forensics"
 FORENSICS_DIR.mkdir(parents=True, exist_ok=True)
 REGISTRY_FILE = STORAGE_DIR / "documents_registry.json"
 
-YOLO_WEIGHTS_PATH = Path("backend/models/trained/yolo/ofphil_yolo_detector-2/weights/best.pt")
-if not YOLO_WEIGHTS_PATH.exists():
-    YOLO_WEIGHTS_PATH = Path("backend/models/trained/yolo/ofphil_yolo_detector/weights/best.pt")
+from app.services.document_screening.checkpoints import resolve_yolo11n_checkpoint
+from app.services.document_screening.detection.yolo_detector import YOLODocumentDetector
+from app.services.document_screening.forgery_detection.stage4_forgery_service import stage4_forgery_service
+
+_yolo_resolved, _yolo_candidates = resolve_yolo11n_checkpoint()
+YOLO_WEIGHTS_PATH = _yolo_resolved or _yolo_candidates[0]
+_yolo_document_detector = YOLODocumentDetector()
 
 
 def _utc_now_iso() -> str:
@@ -663,33 +667,35 @@ class DocumentAuthenticityService:
             duration_ms=ocr_ms,
         )
 
-        # Stage 3: ID Forgery Detection & Localization (EdgeDoc)
+        # Stage 3: Stage 4A (ID Forgery) & Stage 4B (Document Manipulation) EfficientNetV2-S
         s_t0 = time.perf_counter()
-        self._update_stage(doc, "edgedoc", "PROCESSING", details="Checking EdgeDoc ID forgery detection & localization.")
-        edgedoc_result = self.edgedoc_service.analyze_id_document(
+        self._update_stage(doc, "edgedoc", "PROCESSING", details="Running Stage 4A/4B EfficientNetV2-S authenticity & forgery screening.")
+        stage4_result = stage4_forgery_service.analyze_document(
             raw_bytes=raw_bytes,
             claimed_document_type=doc.get("document_type", ""),
             predicted_category=doc_category,
             is_pdf=is_pdf,
+            fallback_bgr=img_bgr,
         )
-        doc["edgedoc_result"] = edgedoc_result
-        ed_status = edgedoc_result.get("status", "MODEL_NOT_CONFIGURED")
+        doc["edgedoc_result"] = stage4_result
+        doc["forgery_result"] = stage4_result
+        ed_status = stage4_result.get("status", "MODEL_NOT_CONFIGURED")
         ed_stage_status = (
             "SKIPPED" if ed_status == "SKIPPED"
-            else "NOT_CONFIGURED" if ed_status in {"MODEL_NOT_CONFIGURED", "MODEL_NOT_AVAILABLE", "NOT_EVALUATED"}
+            else "NOT_CONFIGURED" if ed_status in {"MODEL_NOT_CONFIGURED", "MODEL_NOT_AVAILABLE", "MODEL_LOADING_FAILED", "NOT_EVALUATED"}
             else "COMPLETED"
         )
         self._update_stage(
             doc,
             "edgedoc",
             ed_stage_status,
-            details=edgedoc_result.get("details"),
+            details=stage4_result.get("details"),
             duration_ms=(time.perf_counter() - s_t0) * 1000.0,
         )
 
-        # Stage 4: Signature & Stamp/Seal Screening (Dedicated CV & Morphological Screening)
+        # Stage 4: Signature & Stamp/Seal Screening (YOLO11n + Morphological Screening)
         s_t0 = time.perf_counter()
-        self._update_stage(doc, "signature_stamp", "PROCESSING", details="Running signature morphological screening and stamp/seal contour analysis.")
+        self._update_stage(doc, "signature_stamp", "PROCESSING", details="Running YOLO11n element localization and signature/stamp morphological analysis.")
         if is_pdf or img_bgr is None:
             sig_result = {
                 "status": "NOT_EVALUATED",
@@ -715,6 +721,19 @@ class DocumentAuthenticityService:
             sig_stamp_dir = FORENSICS_DIR / doc["id"]
             sig_result = self.signature_screener.screen(img_bgr, output_dir=sig_stamp_dir)
             stamp_result = self.stamp_screener.screen(img_bgr, output_dir=sig_stamp_dir)
+
+            yolo_ready, yolo_boxes = _yolo_document_detector.detect_if_loaded(img_bgr)
+            doc["yolo_detections"] = [b.model_dump() for b in yolo_boxes]
+            sig_result["yolo11n_status"] = "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED"
+            stamp_result["yolo11n_status"] = "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED"
+            if yolo_ready and yolo_boxes:
+                self._enrich_screening_with_yolo(
+                    img_bgr=img_bgr,
+                    yolo_boxes=yolo_boxes,
+                    sig_result=sig_result,
+                    stamp_result=stamp_result,
+                    output_dir=sig_stamp_dir,
+                )
 
         doc["signature_result"] = sig_result
         doc["signature_status"] = sig_result["signature_status"]
@@ -996,6 +1015,93 @@ class DocumentAuthenticityService:
 
     def _extract_structured_fields(self, text: str, document_type: str = "") -> Dict[str, Any]:
         return extract_essential_fields(text, document_type=document_type)
+
+    def _merge_yolo_category(
+        self,
+        img_bgr: np.ndarray,
+        boxes: List[Any],
+        target_result: Dict[str, Any],
+        output_dir: Path,
+        kind: str,
+    ) -> None:
+        """Attach YOLO11n boxes and promote localization when morphological screening found none."""
+        if not boxes:
+            return
+
+        target_result["yolo_detections"] = [b.model_dump() for b in boxes]
+        if target_result.get("presence"):
+            return
+
+        h, w = img_bgr.shape[:2]
+        output_dir.mkdir(parents=True, exist_ok=True)
+        annotated = img_bgr.copy()
+        color = (11, 107, 58) if kind == "signature" else (180, 40, 40)
+        label_prefix = "Signature" if kind == "signature" else "Stamp"
+        regions: List[Dict[str, Any]] = []
+        crop_artifacts: List[str] = []
+
+        for idx, box in enumerate(boxes, start=1):
+            x1, y1, x2, y2 = [int(round(v)) for v in box.bbox]
+            x1, y1 = max(0, x1), max(0, y1)
+            x2, y2 = min(w, x2), min(h, y2)
+            if (x2 - x1) < 10 or (y2 - y1) < 10:
+                continue
+            crop_key = f"{kind}_crop_{idx}"
+            crop_img = img_bgr[y1:y2, x1:x2]
+            if crop_img.size > 0:
+                cv2.imwrite(str(output_dir / f"{crop_key}.png"), crop_img)
+                crop_artifacts.append(crop_key)
+            cv2.rectangle(annotated, (x1, y1), (x2, y2), color, 3)
+            cv2.putText(
+                annotated,
+                f"YOLO {label_prefix} #{idx} ({box.confidence:.2f})",
+                (x1, max(18, y1 - 6)),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.55,
+                color,
+                2,
+            )
+            regions.append({
+                "bounding_box": [x1, y1, x2, y2],
+                "confidence": round(float(box.confidence), 4),
+                "source": "yolo11n",
+                "crop_artifact": crop_key if crop_img.size > 0 else None,
+            })
+
+        if not regions:
+            return
+
+        annotated_name = f"{kind}_annotated"
+        cv2.imwrite(str(output_dir / f"{annotated_name}.png"), annotated)
+
+        target_result["status"] = "PASSED"
+        target_result["presence"] = True
+        target_result["regions"] = regions
+        target_result["primary_bounding_box"] = regions[0]["bounding_box"]
+        target_result["crop_artifacts"] = crop_artifacts
+        target_result["annotated_artifact"] = annotated_name
+        target_result["engine_version"] = "YOLO11n + OFPHIL-Screening-v2.1"
+        if kind == "signature":
+            target_result["signature_status"] = "SIGNATURE_DETECTED"
+            target_result["signatures_detected_count"] = len(regions)
+            target_result["details"] = f"YOLO11n localized {len(regions)} signature region(s)."
+        else:
+            target_result["stamp_status"] = "STAMP_DETECTED"
+            target_result["stamps_detected_count"] = len(regions)
+            target_result["details"] = f"YOLO11n localized {len(regions)} stamp/seal region(s)."
+
+    def _enrich_screening_with_yolo(
+        self,
+        img_bgr: np.ndarray,
+        yolo_boxes: List[Any],
+        sig_result: Dict[str, Any],
+        stamp_result: Dict[str, Any],
+        output_dir: Path,
+    ) -> None:
+        sig_boxes = [b for b in yolo_boxes if "signature" in b.class_name.lower()]
+        stamp_boxes = [b for b in yolo_boxes if "stamp" in b.class_name.lower() or "seal" in b.class_name.lower()]
+        self._merge_yolo_category(img_bgr, sig_boxes, sig_result, output_dir, kind="signature")
+        self._merge_yolo_category(img_bgr, stamp_boxes, stamp_result, output_dir, kind="stamp")
 
     def record_manual_review(
         self,

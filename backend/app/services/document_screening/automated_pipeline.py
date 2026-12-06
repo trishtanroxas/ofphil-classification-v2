@@ -59,41 +59,18 @@ from experiments.models.pipeline_1_document_processing.forgery_detection.efficie
 )
 
 # Default trained checkpoint paths (preserved, read-only)
-DEFAULT_RESNET50_CKPT = (
-    _PROJECT_ROOT
-    / "experiments"
-    / "checkpoints"
-    / "pipeline_1"
-    / "stage1_resnet50_candidate7"
-    / "best_model.pth"
+from app.services.document_screening.checkpoints import (
+    resolve_resnet50_checkpoint,
+    resolve_stage4a_checkpoint,
+    resolve_stage4b_checkpoint,
+    resolve_yolo11n_checkpoint,
 )
-DEFAULT_YOLO11N_CKPT = (
-    _PROJECT_ROOT
-    / "experiments"
-    / "stage3_yolo11n"
-    / "runs"
-    / "yolo11n_stage3_30ep"
-    / "weights"
-    / "best.pt"
-)
-DEFAULT_STAGE4A_CKPT = (
-    _PROJECT_ROOT
-    / "experiments"
-    / "reports"
-    / "pipeline_1_document_processing"
-    / "stage4_v3_final"
-    / "stage4a"
-    / "best_model.pth"
-)
-DEFAULT_STAGE4B_CKPT = (
-    _PROJECT_ROOT
-    / "experiments"
-    / "reports"
-    / "pipeline_1_document_processing"
-    / "stage4_v3_final"
-    / "stage4b"
-    / "best_model.pth"
-)
+from app.services.document_screening.classification.resnet_classifier import DOCUMENT_CATEGORIES
+
+DEFAULT_RESNET50_CKPT = resolve_resnet50_checkpoint()[0] or resolve_resnet50_checkpoint()[1][0]
+DEFAULT_YOLO11N_CKPT = resolve_yolo11n_checkpoint()[0] or resolve_yolo11n_checkpoint()[1][0]
+DEFAULT_STAGE4A_CKPT = resolve_stage4a_checkpoint()[0] or resolve_stage4a_checkpoint()[1][0]
+DEFAULT_STAGE4B_CKPT = resolve_stage4b_checkpoint()[0] or resolve_stage4b_checkpoint()[1][0]
 
 # Validated decision thresholds & evidence weights (Stage 4 V3 Defense-Lock)
 DEFAULT_THRESHOLDS: Dict[str, float] = {
@@ -812,28 +789,48 @@ class AutomatedDocumentAuthenticityPipeline:
         if self._resnet_model is not None:
             return
         if not self.resnet50_ckpt.exists():
-            return
+            resolved, _ = resolve_resnet50_checkpoint()
+            if resolved is None:
+                return
+            self.resnet50_ckpt = resolved
         ckpt = torch.load(self.resnet50_ckpt, map_location=self.device, weights_only=False)
-        classes = ckpt.get("classes", [])
+        sd = ckpt.get("model_state_dict", ckpt) if isinstance(ckpt, dict) else ckpt
+        classes = list(ckpt.get("classes") or DOCUMENT_CATEGORIES) if isinstance(ckpt, dict) else list(DOCUMENT_CATEGORIES)
         model = models.resnet50(weights=None)
-        model.fc = nn.Linear(model.fc.in_features, len(classes))
-        model.load_state_dict(ckpt["model_state_dict"])
+        if isinstance(sd, dict) and "fc.1.weight" in sd:
+            dropout_p = float(ckpt.get("dropout", 0.3)) if isinstance(ckpt, dict) else 0.3
+            model.fc = nn.Sequential(
+                nn.Dropout(p=dropout_p),
+                nn.Linear(model.fc.in_features, len(classes)),
+            )
+        else:
+            model.fc = nn.Linear(model.fc.in_features, len(classes))
+        model.load_state_dict(sd, strict=True)
         model.to(self.device).eval()
         self._resnet_model = model
-        self._resnet_classes = list(classes)
+        self._resnet_classes = classes
 
     def _load_yolo11n(self) -> None:
         if self._yolo_model is not None:
             return
         if not self.yolo11n_ckpt.exists():
-            return
-        from ultralytics import YOLO
-
-        self._yolo_model = YOLO(str(self.yolo11n_ckpt))
+            resolved, _ = resolve_yolo11n_checkpoint()
+            if resolved is None:
+                return
+            self.yolo11n_ckpt = resolved
+        try:
+            from ultralytics import YOLO
+            self._yolo_model = YOLO(str(self.yolo11n_ckpt))
+        except Exception:
+            self._yolo_model = None
 
     def _load_stage4_model(self, ckpt_path: Path, stage: str) -> Optional[nn.Module]:
         if not ckpt_path.exists():
-            return None
+            resolver = resolve_stage4a_checkpoint if stage.upper() == "4A" else resolve_stage4b_checkpoint
+            resolved, _ = resolver()
+            if resolved is None:
+                return None
+            ckpt_path = resolved
         ckpt = torch.load(ckpt_path, map_location=self.device, weights_only=False)
         sd = ckpt["model_state_dict"] if isinstance(ckpt, dict) and "model_state_dict" in ckpt else ckpt
         if any(k.startswith("features.") for k in sd.keys()):
