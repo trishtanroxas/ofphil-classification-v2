@@ -439,7 +439,6 @@ med_a_007.jpeg,data/raw/supporting document/physical/authentic/medical_certifica
 med_a_008.jpg,data/raw/supporting document/physical/authentic/medical_certificate/med_a_008.jpg,authentic/medical_certificate,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T00:17:51,
 med_a_009.jpg,data/raw/supporting document/physical/authentic/medical_certificate/med_a_009.jpg,authentic/medical_certificate,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T00:17:59,
 med_a_010.jpeg,data/raw/supporting document/physical/authentic/medical_certificate/med_a_010.jpeg,authentic/medical_certificate,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T00:18:11,
-med_a_011.jpeg,data/raw/supporting document/physical/authentic/medical_certificate/med_a_011.jpeg,authentic/medical_certificate,LOW_RESOLUTION,AUTHENTIC,VERIFIED,,2026-11-30T00:18:34,
 med_a_012.jpeg,data/raw/supporting document/physical/authentic/medical_certificate/med_a_012.jpeg,authentic/medical_certificate,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T00:18:39,
 med_a_014.jpg,data/raw/supporting document/physical/authentic/medical_certificate/med_a_014.jpg,authentic/medical_certificate,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T00:18:51,
 med_a_015.jpg,data/raw/supporting document/physical/authentic/medical_certificate/med_a_015.jpg,authentic/medical_certificate,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T00:19:09,
@@ -840,7 +839,6 @@ ind_a_057.jpeg,data/raw/supporting document/physical/authentic/certificate_of_in
 ind_a_058.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_058.jpeg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T18:50:27,Verified authentic physical scan version
 ind_a_059.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_059.jpeg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T18:50:30,Verified authentic physical scan version
 ind_a_060.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_060.jpeg,physical/authentic/certificate_of_indigency,LOW_RESOLUTION,AUTHENTIC,VERIFIED,,2026-11-30T18:50:34,Verified authentic physical scan version
-ind_a_061.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_061.jpg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T18:50:35,Verified authentic physical scan version
 ind_a_062.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_062.jpg,physical/authentic/certificate_of_indigency,BLURRED,AUTHENTIC,VERIFIED,,2026-11-30T18:50:37,Verified authentic physical scan version
 ind_a_063.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_063.jpeg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-11-30T18:50:39,Verified authentic physical scan version
 ind_a_064.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_064.jpg,physical/authentic/certificate_of_indigency,BLURRED,AUTHENTIC,VERIFIED,,2026-11-30T18:50:40,Verified authentic physical scan version
@@ -1138,7 +1136,6 @@ ind_a_048.jpg,data/raw/supporting document/physical/authentic/certificate_of_ind
 ind_a_049.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_049.jpg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-04T10:35:07,
 ind_a_050.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_050.jpg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-04T10:35:58,
 ind_a_051.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_051.jpg,physical/authentic/certificate_of_indigency,BLURRED,AUTHENTIC,VERIFIED,,2026-12-04T10:38:11,Verified authentic physical scan version
-ind_a_004.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_004.jpg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-04T10:41:47,
 ind_a_005.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_005.jpeg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-04T10:41:50,
 ind_a_006.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_006.jpeg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-04T10:41:52,
 ind_a_007.jpeg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_007.jpeg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-04T10:41:56,
@@ -1594,3 +1591,6 @@ umid_a_023.jpg,data/raw/supporting document/supporting_docu/authentic/government
 umid_a_024.jpg,data/raw/supporting document/supporting_docu/authentic/government_id/umid/umid_a_024.jpg,supporting_docu/authentic/government_id/umid,CLEAR,AUTHENTIC,VERIFIED,,2026-12-06T03:45:46,capture=PHOTO; condition=ORIGINAL; subtype=umid
 umid_a_025.jpg,data/raw/supporting document/supporting_docu/authentic/government_id/umid/umid_a_025.jpg,supporting_docu/authentic/government_id/umid,CLEAR,AUTHENTIC,VERIFIED,,2026-12-06T03:46:17,capture=PHOTO; condition=ORIGINAL; subtype=umid
 med_f_001.jpg,data/raw/supporting document/physical/fake/medical_certificate/med_f_001.jpg,medical_certificate,CLEAR,SYNTHETIC_MANIPULATED,VERIFIED,,2026-12-06T08:12:11,
+ind_a_004.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_004.jpg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-07T01:34:30,
+ind_a_061.jpg,data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_061.jpg,physical/authentic/certificate_of_indigency,CLEAR,AUTHENTIC,VERIFIED,,2026-12-07T01:39:20,Verified authentic physical scan version
+med_a_011.jpeg,data/raw/supporting document/physical/authentic/medical_certificate/med_a_011.jpeg,physical/authentic/medical_certificate,LOW_RESOLUTION,AUTHENTIC,VERIFIED,,2026-12-07T02:23:11,
