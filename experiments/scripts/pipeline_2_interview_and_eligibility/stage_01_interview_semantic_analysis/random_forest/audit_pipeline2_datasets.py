@@ -9,7 +9,7 @@ import hashlib
 from pathlib import Path
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[5]
 OUT_DIR = ROOT / "experiments" / "reports" / "pipeline_2" / "sbert_rf"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 

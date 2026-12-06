@@ -45,7 +45,7 @@ from PIL import Image, ImageOps
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
+PROJECT_ROOT = Path(__file__).resolve().parents[5]
 GT_CSV = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations" / "text_detection_annotations.csv"
 EXISTING_MANIFEST = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations" / "group_split_manifest_maskrcnn_corrected.csv"
 

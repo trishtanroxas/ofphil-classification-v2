@@ -22,7 +22,7 @@ from sklearn.calibration import calibration_curve
 from sklearn.metrics import precision_recall_curve, roc_curve
 from torchvision import models, transforms
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[5]
 V2_DIR = ROOT / "experiments/reports/pipeline_1_document_processing/stage4_v2_optimization"
 V3_DIR = ROOT / "experiments/reports/pipeline_1_document_processing/stage4_v3_final"
 FIG_DIR = V3_DIR / "figures"

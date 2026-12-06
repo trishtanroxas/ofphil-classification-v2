@@ -1,0 +1,3 @@
+dataset_name,total_rows,train_rows,val_rows,test_rows,unique_source_docs,used_in_final_training
+Latest Cleaned Manifest (pipeline1_final_v2/stage2a_paddleocr_printed/manifest_printed_v2_clean.csv),9732,6749,1316,1667,755,"NO (contains full-image relative_path, not pre-extracted crops)"
+Pre-Extracted Crop Dataset (data/processed/pipeline_1_paddleocr_printed/),9885,6948,1456,1481,3,"YES (6,948 train / 1,456 val / 1,481 test)"

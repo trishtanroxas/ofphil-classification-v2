@@ -1,0 +1,5 @@
+data_source,frequency,percentage_of_unified,eligible_count,ineligible_count,purpose_in_study
+Authentic Patients (Unique),119,12.99,75,44,Primary basis for descriptive statistics and patient-level validation
+Authentic Patient Encounters (in Unified),133,14.52,91,42,Encounter-level authentic records grouped by patient_group
+Synthetic Augmentation Records (in Unified),783,85.48,368,415,Training-fold augmentation only; never treated as independent real patients
+Unified Cleaned Dataset (Total),916,100.0,459,457,Combined modeling dataset (133 authentic encounters + 783 synthetic records)

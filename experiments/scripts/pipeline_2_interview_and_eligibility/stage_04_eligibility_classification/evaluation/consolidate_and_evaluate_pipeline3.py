@@ -28,7 +28,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+PROJECT_ROOT = Path(__file__).resolve().parents[5]
 AUTH_CSV = PROJECT_ROOT / "data" / "processed" / "tabular" / "ofphil_authentic_patients.csv"
 SYN_CSV = PROJECT_ROOT / "data" / "processed" / "tabular" / "ofphil_synthetic_augmentation.csv"
 SYN_DEDUP_CSV = PROJECT_ROOT / "data" / "processed" / "tabular" / "ofphil_synthetic_train_eligible_dedup.csv"

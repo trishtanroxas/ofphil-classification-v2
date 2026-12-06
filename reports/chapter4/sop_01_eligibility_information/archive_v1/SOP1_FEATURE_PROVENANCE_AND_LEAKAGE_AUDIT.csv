@@ -1,0 +1,24 @@
+feature_name,information_category,source,available_before_decision,potential_leakage_concerns,verified_in_unified_csv
+household_size,Demographic Profile,Patient Intake Record,Yes (pre-decision),None,True
+number_of_dependents,Demographic Profile,Patient Intake Record,Yes (pre-decision),None,True
+monthly_family_income,Socioeconomic and Employment Factors,Social Worker Assessment,Yes (pre-decision),None,True
+monthly_household_obligations_expenses,Socioeconomic and Employment Factors,Social Worker Assessment,Yes (pre-decision),None,True
+monthly_utility_expenses,Socioeconomic and Employment Factors,Social Worker Assessment / Utility Bill,Yes (pre-decision),None,True
+employment_status,Socioeconomic and Employment Factors,Patient Intake Record,Yes (pre-decision),None,True
+residence_status,Socioeconomic and Employment Factors,Social Worker Assessment,Yes (pre-decision),None,True
+housing_condition,Socioeconomic and Employment Factors,Social Worker Assessment,Yes (pre-decision),None,True
+sectoral_membership,Socioeconomic and Employment Factors,Patient Intake Record,Yes (pre-decision),None,True
+disability_status,Medical and Treatment Factors,Clinical / Intake Record,Yes (pre-decision),None,True
+diagnosis_severity,Medical and Treatment Factors,Clinical Record,Yes (pre-decision),None,True
+type_of_treatment_surgery,Medical and Treatment Factors,Clinical Record,Yes (pre-decision),None,True
+laterality,Medical and Treatment Factors,Clinical Record,Yes (pre-decision),None,True
+patient_clinical_type,Medical and Treatment Factors,Clinical Record,Yes (pre-decision; verified at intake),Low — verify no post-decision relabeling,True
+cost_of_treatment,Financial and Assistance Factors,Clinical / Billing Quotation,Yes (pre-decision quotation),None,True
+assistance_type,Financial and Assistance Factors,Social Worker Intake / Billing,Requires verification (intake request vs post-decision award),FLAGGED: Potential target leakage if populated post-decision,True
+certificate_of_indigency,Eligibility Documentation and Certification,Supporting Documents,Yes (pre-decision submission),None,True
+proof_of_income_employment,Eligibility Documentation and Certification,Supporting Documents,Yes (pre-decision submission),None,True
+government_id,Eligibility Documentation and Certification,Supporting Documents,Yes (pre-decision submission),None,True
+utility_bill_document,Eligibility Documentation and Certification,Supporting Documents,Yes (pre-decision submission),None,True
+referral_letter,Eligibility Documentation and Certification,Supporting Documents,Yes (pre-decision submission),None,True
+philhealth_document,Eligibility Documentation and Certification,Supporting Documents,Yes (pre-decision submission),None,True
+medical_record_diagnosis_treatment_plan,Eligibility Documentation and Certification,Supporting Documents,Yes (pre-decision submission),None,True

@@ -1,0 +1,4 @@
+model,architecture,params,calibration,threshold,status
+CatBoost,Gradient Boosted Oblivious Trees,"{""iterations"": 300, ""depth"": 5, ""learning_rate"": 0.03, ""l2_leaf_reg"": 8, ""random_strength"": 1}",PlattLogitCalibrator (fit on dev-only 10-fold OOF logits),0.5,EVALUATED
+Explainable Boosting Machine (EBM),Generalized Additive Model (GA2M),"{""max_rounds"": 300, ""max_bins"": 16, ""interactions"": 0, ""min_samples_leaf"": 15, ""learning_rate"": 0.01}",PlattLogitCalibrator (fit on dev-only 10-fold OOF logits),0.5,EVALUATED
+Soft-Voting Ensemble,Weighted Probability Average (CatBoost + EBM),"{""CatBoost"": 0.5, ""EBM"": 0.5}",Post-calibrated probabilities,0.5,EVALUATED

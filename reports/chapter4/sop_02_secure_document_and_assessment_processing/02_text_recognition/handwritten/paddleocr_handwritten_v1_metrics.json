@@ -1,0 +1,122 @@
+{
+  "best_epoch": 10,
+  "inference_exported": true,
+  "trocr_handwritten_historical_val85": {
+    "char_accuracy": 0.2681,
+    "note": "Historical zero-shot TrOCR handwritten benchmark on 85 val crops"
+  },
+  "paddleocr_pretrained_val85": {
+    "n": 99,
+    "cer": 0.6034,
+    "wer": 0.8201,
+    "char_accuracy": 0.3966,
+    "norm_cer": 0.6005,
+    "norm_wer": 0.8134,
+    "norm_char_accuracy": 0.3995,
+    "exact_match_acc": 0.1717,
+    "norm_exact_match_acc": 0.1818,
+    "loss": 53.9965,
+    "avg_latency_ms": 20.53
+  },
+  "paddleocr_hw_v1_val85": {
+    "n": 99,
+    "cer": 0.6004,
+    "wer": 0.8561,
+    "char_accuracy": 0.3996,
+    "norm_cer": 0.5914,
+    "norm_wer": 0.8321,
+    "norm_char_accuracy": 0.4086,
+    "exact_match_acc": 0.1717,
+    "norm_exact_match_acc": 0.202,
+    "loss": 54.0379,
+    "avg_latency_ms": 152.69
+  },
+  "paddleocr_pretrained_test99": {
+    "n": 83,
+    "cer": 0.4863,
+    "wer": 0.8158,
+    "char_accuracy": 0.5137,
+    "norm_cer": 0.4655,
+    "norm_wer": 0.7831,
+    "norm_char_accuracy": 0.5345,
+    "exact_match_acc": 0.3012,
+    "norm_exact_match_acc": 0.3614,
+    "loss": 64.1306,
+    "avg_latency_ms": 12.98
+  },
+  "paddleocr_hw_v1_test99": {
+    "n": 83,
+    "cer": 0.4661,
+    "wer": 0.8211,
+    "char_accuracy": 0.5339,
+    "norm_cer": 0.4381,
+    "norm_wer": 0.7619,
+    "norm_char_accuracy": 0.5619,
+    "exact_match_acc": 0.2892,
+    "norm_exact_match_acc": 0.3494,
+    "loss": 64.1497,
+    "avg_latency_ms": 126.21
+  },
+  "top_character_errors": [
+    {
+      "char": "a",
+      "count": 33
+    },
+    {
+      "char": " ",
+      "count": 31
+    },
+    {
+      "char": "o",
+      "count": 27
+    },
+    {
+      "char": "e",
+      "count": 26
+    },
+    {
+      "char": "2",
+      "count": 24
+    },
+    {
+      "char": "t",
+      "count": 22
+    },
+    {
+      "char": "i",
+      "count": 19
+    },
+    {
+      "char": "r",
+      "count": 18
+    },
+    {
+      "char": "n",
+      "count": 17
+    },
+    {
+      "char": ",",
+      "count": 15
+    },
+    {
+      "char": "/",
+      "count": 14
+    },
+    {
+      "char": "m",
+      "count": 14
+    },
+    {
+      "char": "l",
+      "count": 14
+    },
+    {
+      "char": "c",
+      "count": 14
+    },
+    {
+      "char": "5",
+      "count": 11
+    }
+  ]
+}

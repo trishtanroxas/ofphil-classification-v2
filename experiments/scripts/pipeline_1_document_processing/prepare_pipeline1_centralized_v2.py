@@ -23,7 +23,7 @@ from typing import Dict
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 ANN_DIR = ROOT / "data/interim/document_processing/ground_truth_annotations"
 V1_REP = ROOT / "reports/pipeline1_final_prep_v1"
 V1_S1_MANIFEST = ROOT / "data/processed/pipeline1_final_v1/stage1_resnet50/manifest_final_v1_locked.csv"

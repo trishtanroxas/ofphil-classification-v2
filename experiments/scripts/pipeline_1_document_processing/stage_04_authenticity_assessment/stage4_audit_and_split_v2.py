@@ -16,7 +16,7 @@ import pandas as pd
 from PIL import Image, ExifTags, ImageOps
 from sklearn.model_selection import StratifiedGroupKFold
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 M4A = ROOT / "data/interim/document_processing/ground_truth_annotations/group_split_manifest_stage4a_id_forgery.csv"
 M4B = ROOT / "data/interim/document_processing/ground_truth_annotations/group_split_manifest_stage4b_corrected.csv"
 

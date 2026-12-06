@@ -45,7 +45,7 @@ from sklearn.preprocessing import OrdinalEncoder
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[5]
 RAW_CSV = ROOT / "data" / "raw" / "tabular" / "samples" / "charity-patient.csv"
 CLEAN_CSV = ROOT / "data" / "processed" / "tabular" / "ofphil_unified_cleaned.csv"
 MODEL_DIR = ROOT / "models" / "pipeline_3_unified"

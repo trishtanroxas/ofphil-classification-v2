@@ -9,7 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[5]
 V3_DIR = ROOT / "experiments/reports/pipeline_1_document_processing/stage4_v3_final"
 NB_DIR = V3_DIR / "notebooks"
 NB_DIR.mkdir(parents=True, exist_ok=True)

@@ -37,7 +37,7 @@ from sklearn.metrics import (
 from torch.utils.data import DataLoader, Dataset
 from torchvision import models, transforms
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[5]
 V2_DIR = ROOT / "experiments/reports/pipeline_1_document_processing/stage4_v2_optimization"
 V3_DIR = ROOT / "experiments/reports/pipeline_1_document_processing/stage4_v3_final"
 V3_DIR.mkdir(parents=True, exist_ok=True)

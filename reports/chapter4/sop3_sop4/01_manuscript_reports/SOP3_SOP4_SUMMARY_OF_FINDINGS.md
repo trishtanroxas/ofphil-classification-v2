@@ -1,0 +1,4 @@
+# SOP 3 & SOP 4 — Executive Summary of Findings
+- **Classification Models (SOP 3):** CatBoost, EBM, and Soft-Voting Ensemble (CatBoost + EBM, `threshold=0.50`) operating on structured patient predictors (23-predictor fairness-audited schema; 27-predictor V2 optimized baseline).
+- **Cross-Validation Performance (SOP 4):** Under 10-fold `StratifiedGroupKFold` (`n=733`, `104` patient groups), CatBoost achieved the strongest balance of discrimination and generalization (`23-predictor pooled OOF`: Acc=`93.45%`, F1=`0.9360`, ROC-AUC=`0.9826`, ECE=`0.0419`; authentic-only dev `n=109`: Acc=`94.50%`, F1=`0.9600`).
+- **Key Disclosures:** 23-predictor holdout evaluation is unavailable; classifiers use structured tabular predictors (not end-to-end multimodal fusion); historical holdout exposure is explicitly documented.

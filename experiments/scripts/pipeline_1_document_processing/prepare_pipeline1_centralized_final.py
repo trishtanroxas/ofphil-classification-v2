@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image, ImageOps
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 RAW_PHYS = ROOT / "data/raw/supporting document/physical"
 ANN_DIR = ROOT / "data/interim/document_processing/ground_truth_annotations"
 OUT_REP = ROOT / "reports/pipeline1_final_prep_v1"

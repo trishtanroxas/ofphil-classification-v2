@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[5]
 V3_MANIFEST = ROOT / "data/processed/authenticity/stage4b_v3/manifest_v3_locked.csv"
 OUT_DIR = ROOT / "data/processed/authenticity/stage4b_v4"
 CROPS_DIR = OUT_DIR / "crops"

@@ -1,0 +1,5 @@
+model,n,cer,wer,char_accuracy,norm_cer,norm_wer,norm_char_accuracy,exact_match_acc,norm_exact_match_acc,val_loss,latency_ms_per_img,model_size_mb
+Pretrained_en_PP-OCRv5,1481,0.3209,0.4743,0.6791,0.3016,0.4205,0.6984,0.5982,0.6658,1.5663,12.787,66.82
+Retained_V3,1481,0.2799,0.443,0.7201,0.2605,0.3855,0.7395,0.6347,0.7036,0.9547,12.857,66.82
+Retained_V4,1481,0.2799,0.443,0.7201,0.2605,0.3855,0.7395,0.6347,0.7036,0.9547,12.849,66.82
+Final_FineTuned,1481,0.2799,0.443,0.7201,0.2605,0.3855,0.7395,0.6347,0.7036,0.9547,12.861,66.82

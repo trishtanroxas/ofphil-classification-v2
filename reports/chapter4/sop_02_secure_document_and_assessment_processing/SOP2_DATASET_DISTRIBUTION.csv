@@ -1,0 +1,10 @@
+component,total_n,train_n,val_n,test_n,provenance,source_manifest
+A.1 ResNet-50 Final V3,1254,878 (719 bal),171,205,595 Authentic / 659 Synthetic,data/processed/pipeline1_final_v2/stage1_resnet50/manifest_final_v2_balanced_locked.csv
+A.2 PaddleOCR Printed V4/V3,9885,6948,1456,1481,"Mixed document OCR crops (V2 clean eligible: 9,732)",data/processed/pipeline_1_paddleocr_printed/
+A.2 PaddleOCR Handwritten V1,680,498,99,83,"Handwritten crops (V2 clean eligible: 1,017 = 784 real / 233 synth)",data/processed/pipeline_1_paddleocr_handwritten_v1/
+A.3 YOLO11n Final V2,"689 imgs / 1,812 boxes",478,107,104,Authentic & synthetic documents (3 classes),data/processed/pipeline1_final_v2/stage3_yolo11n/yolo11n_final_v2_manifest.csv
+A.3 YOLOv8s-seg V1,424 imgs / 671 polygons,281,74,69,Quality-filtered polygon subset (0 cross-split overlap),data/processed/pipeline1_final_v2/stage3_yolov8s_seg/yolov8s_seg_dataset_manifest.csv
+A.4 Stage 4A V3 (ID Forgery),493,297,98,98,210 Authentic / 283 Synthetic Manipulated,data/processed/authenticity/stage4a_v3/manifest_v3_locked.csv
+A.4 Stage 4B V4 (Doc Manip),650,448,101,101,303 Authentic / 347 Synthetic Manipulated (365 groups),data/processed/authenticity/stage4b_v4/manifest_v4_locked.csv
+A.5 Stage 4C Element-Level,"1,884 unique (2,794 masks)",N/A,N/A,N/A,"57 Verified Auth / 30 Verified Manip / 1,797 Unverified",data/processed/stage4c_element_level/stage4c_deduplicated_unique_manifest.csv
+B.3 SBERT V3 & RF Interview,440,284,48,108,100% Professionally Validated Synthetic (EN/FIL/Taglish); Task C=0 authentic pairs,data/processed/pipeline_2_sbert/

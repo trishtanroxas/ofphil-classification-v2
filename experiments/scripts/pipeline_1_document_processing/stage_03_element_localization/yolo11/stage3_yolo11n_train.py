@@ -22,7 +22,7 @@ from typing import Any, Dict, List
 import torch
 from ultralytics import YOLO
 
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
+PROJECT_ROOT = Path(__file__).resolve().parents[5]
 EXP_DIR = PROJECT_ROOT / "experiments" / "runs" / "stage3_yolo11n"
 DATASET_YAML = EXP_DIR / "dataset" / "dataset.yaml"
 LOG_DIR = EXP_DIR / "logs"

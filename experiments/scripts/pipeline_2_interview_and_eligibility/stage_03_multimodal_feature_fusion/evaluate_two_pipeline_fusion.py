@@ -47,7 +47,7 @@ from sklearn.preprocessing import OrdinalEncoder
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 DATA_PATH = ROOT / "data" / "processed" / "tabular" / "ofphil_authentic_patients.csv"
 CFG_PATH = ROOT / "models" / "pipeline_3_unified" / "ensemble_config.json"
 OUT_DIR = ROOT / "experiments" / "reports" / "two_pipeline_fusion"

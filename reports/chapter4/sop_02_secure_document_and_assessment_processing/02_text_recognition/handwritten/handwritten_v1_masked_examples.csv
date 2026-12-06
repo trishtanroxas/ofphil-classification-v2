@@ -1,0 +1,4 @@
+ground_truth_masked,predicted_masked,exact_match
+med_p_019.jpg,medical_certificate,False
+med_p_019.jpg,medical_certificate,False
+med_p_019.jpg,medical_certificate,False

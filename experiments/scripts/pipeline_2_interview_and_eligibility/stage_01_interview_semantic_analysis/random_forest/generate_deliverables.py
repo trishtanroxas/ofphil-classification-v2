@@ -12,7 +12,7 @@ import nbformat as nbf
 from nbconvert.preprocessors import ExecutePreprocessor
 from nbconvert import HTMLExporter
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[5]
 REPORT_DIR = ROOT / "experiments" / "reports" / "pipeline_2" / "sbert_rf"
 NB_PATH = ROOT / "experiments" / "notebooks" / "pipeline_2_interview_llm" / "05D_pipeline2_sbert_rf_evaluation.ipynb"
 HTML_PATH = REPORT_DIR / "05D_pipeline2_sbert_rf_evaluation.html"

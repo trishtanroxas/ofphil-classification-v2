@@ -49,7 +49,7 @@ from sklearn.preprocessing import OrdinalEncoder
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[5]
 CLEAN_CSV = ROOT / "data" / "processed" / "tabular" / "ofphil_unified_cleaned.csv"
 PREV_RESULTS_JSON = ROOT / "reports" / "pipeline_3_unified" / "unified_evaluation_results.json"
 OPT_MODEL_DIR = ROOT / "models" / "pipeline_3_unified_optimized"

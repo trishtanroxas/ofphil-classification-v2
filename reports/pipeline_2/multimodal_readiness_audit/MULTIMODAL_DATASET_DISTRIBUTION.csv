@@ -1,0 +1,7 @@
+modality_cohort,records,unique_groups,authentic_n,synthetic_n,evaluation_ready
+Structured-Only (Eligible/Ineligible),916,128,133,783,YES (Completed)
+Visual-Only (Document Classification),1254,1009,595,659,NO (Unlinked to eligibility labels)
+Textual-Only (Interview Relevance),135,135,0,135,NO (Unlinked to eligibility labels; 100% synthetic)
+Visual + Structured (Linked),0,0,0,0,NO (0 linked patients)
+Textual + Structured (Linked),0,0,0,0,NO (0 linked patients)
+Visual + Textual + Structured (Full Multimodal),0,0,0,0,NO (0 linked patients)

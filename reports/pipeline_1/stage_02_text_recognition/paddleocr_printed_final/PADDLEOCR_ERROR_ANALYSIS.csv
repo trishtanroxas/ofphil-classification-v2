@@ -1,0 +1,1482 @@
+crop_rel_path,ground_truth,prediction_final,exact_match,gt_len,pred_len,img_w,img_h,aspect_ratio,oov_count,error_category
+crops/test/test_00000.png,BAYVIEW EYE CARE,BAYVIEW EYE CARE,True,16,16,294,40,7.35,0,exact_match
+crops/test/test_00001.png,PATIENT MEDICAL RECORD,PATIENT MEDICAL RECORD,True,22,22,470,40,11.75,0,exact_match
+crops/test/test_00002.png,Cataract Extraction with IOL Implantation (OD/OS); Medical Treatment; Further Evaluation / Clearance; Others:,Chtra t tn 010,False,109,14,436,108,4.04,0,long_sequence_gt40
+crops/test/test_00003.png,PSN-1234-5678-9012-3456,PSN-1234-5678-9012-3456,True,23,23,326,28,11.64,0,exact_match
+crops/test/test_00004.png,DELA CRUZ,DELA CRUZ,True,9,9,116,22,5.27,0,exact_match
+crops/test/test_00005.png,JHARENZ,JHARENZ,True,7,7,103,23,4.48,0,exact_match
+crops/test/test_00006.png,SANTOS,SANTOS,True,6,6,91,26,3.5,0,exact_match
+crops/test/test_00007.png,"MAY 09, 2004","MAY 09, 2004",True,12,12,128,22,5.82,0,exact_match
+crops/test/test_00008.png,QUEZON citY,QUEZON CITY,False,11,11,143,29,4.93,0,substitution_or_deletion
+crops/test/test_00009.png,"123 P. TUAZON BLVD , CUBAO_ QUEZON CITY METRO MANILA","123P. TUAZON BLVD., CUBAO, QUEZON CITY,",False,52,39,390,39,10.0,0,long_sequence_gt40
+crops/test/test_00010.png,MALE,MALE,True,4,4,61,22,2.77,0,exact_match
+crops/test/test_00011.png,"NawTg F agkakalad FEB 01, 2020","FEB 01,2020",False,30,11,146,30,4.87,0,substitution_or_deletion
+crops/test/test_00012.png,RS-7843-5629-0196,RS-7843-5629-0196,True,17,17,226,35,6.46,0,exact_match
+crops/test/test_00013.png,DELA CRUZ,DELA CRUZ,True,9,9,138,29,4.76,0,exact_match
+crops/test/test_00014.png,MA. ISABEL,MA. ISABEL,True,10,10,151,27,5.59,0,exact_match
+crops/test/test_00015.png,SANTOS,SANTOS,True,6,6,112,30,3.73,0,exact_match
+crops/test/test_00016.png,"AUGUST 14, 1996","AUGUST 14, 1996",True,15,15,186,30,6.2,0,exact_match
+crops/test/test_00017.png,FEMALE,FEMALE,True,6,6,112,34,3.29,0,exact_match
+crops/test/test_00018.png,"DUMAGUETE CITY, NEGROS ORIENTAL","DUMAGUETE CITY, NEGROS ORIENTAL",True,31,31,377,30,12.57,0,exact_match
+crops/test/test_00019.png,RS-7843-5629-0196,RS-7843-5629-0196,True,17,17,273,50,5.46,0,exact_match
+crops/test/test_00020.png,RSID-4827-1063-5591,RSID-4827-1063-5591,True,19,19,330,47,7.02,0,exact_match
+crops/test/test_00021.png,DELA CRUZ,DELA CRUZ,True,9,9,166,25,6.64,0,exact_match
+crops/test/test_00022.png,MARVIN,MARVIN,True,6,6,117,28,4.18,0,exact_match
+crops/test/test_00023.png,SANTOS,SANTOS,True,6,6,110,30,3.67,0,exact_match
+crops/test/test_00024.png,"Do AUGUST 14, 1982","AUGUST 14, 1982",False,18,15,188,29,6.48,0,substitution_or_deletion
+crops/test/test_00025.png,"LUCENA CITY, QUEZON","LUCENA CITY, QUEZON",True,19,19,265,34,7.79,0,exact_match
+crops/test/test_00026.png,"BLK 5, LOT 12, RIZAL ST , IBABANG ILOG, LUCENA CITY","BLK A NG TL 12, RIZAEL SAT CITY A A CITY",False,51,40,308,50,6.16,0,long_sequence_gt40
+crops/test/test_00027.png,RSID-4827-1063-5591,RSID-4827-1063-5591,True,19,19,316,51,6.2,0,exact_match
+crops/test/test_00028.png,DELA CRUZ,DELA CRUZ,True,9,9,156,34,4.59,0,exact_match
+crops/test/test_00029.png,PHL-4827-3096-7715,PHL-4827-3096-7715,True,18,18,342,39,8.77,0,exact_match
+crops/test/test_00030.png,ANDREA MAE,ANDREA MAE,True,10,10,193,26,7.42,0,exact_match
+crops/test/test_00031.png,FERNANDEZ,FERNANDEZ,True,9,9,182,32,5.69,0,exact_match
+crops/test/test_00032.png,"JULY 14, 1998","JULY 14, 1998",True,13,13,203,39,5.21,0,exact_match
+crops/test/test_00033.png,"BLK 5 LOT 12 SAMPAGUITA BRGY. SAN ISIDRO, ANTIPOLO CITY, RIZAL ST""",BLZG. SAT 1I DAMPANUIPAST IT TA A A ITTY,False,66,40,451,83,5.43,0,long_sequence_gt40
+crops/test/test_00034.png,PHL-4827-3096-7715,PHL-4827-3096-7715,True,18,18,326,36,9.06,0,exact_match
+crops/test/test_00035.png,"MAY 10, 2024","MAY 10, 2024",True,12,12,175,42,4.17,0,exact_match
+crops/test/test_00036.png,"LUCENA CITY, QUEZON","LUCENA CITY, QUEZON",True,19,19,316,49,6.45,0,exact_match
+crops/test/test_00037.png,RS-4827-9615-3098,RS-4827-9615-3098,True,17,17,251,37,6.78,0,exact_match
+crops/test/test_00038.png,DE LA CRUZ,DE LA CRUZ,True,10,10,180,29,6.21,0,exact_match
+crops/test/test_00039.png,MA: ANGELICA,MA. ANGELICA,False,12,12,200,29,6.9,0,substitution_or_deletion
+crops/test/test_00040.png,RAMOS,RAMOS,True,5,5,117,36,3.25,0,exact_match
+crops/test/test_00041.png,"AUGUST 24,1996","AUGUST 24, 1996",False,14,15,220,30,7.33,0,substitution_or_deletion
+crops/test/test_00042.png,"LIPA CITY, BATANGAS","LIPA CITY, BATANGAS",True,19,19,271,32,8.47,0,exact_match
+crops/test/test_00043.png,RS-4827-9615-3098,RS-4827-9615-3098,True,17,17,265,36,7.36,0,exact_match
+crops/test/test_00044.png,PHL-9274-6153-4087,PHL-9274-6153-4087,True,18,18,329,36,9.14,0,exact_match
+crops/test/test_00045.png,DELA CRUZ,DELA CRUZ,True,9,9,173,36,4.81,0,exact_match
+crops/test/test_00046.png,MA. ISABEL,MA. ISABEL,True,10,10,175,27,6.48,0,exact_match
+crops/test/test_00047.png,SANTOS,SANTOS,True,6,6,134,25,5.36,0,exact_match
+crops/test/test_00048.png,"JULY 14, 1996","JULY 14, 1996",True,13,13,182,29,6.28,0,exact_match
+crops/test/test_00049.png,"BRGY SAN ROQUE, PILAR_ BATAAN","RGY. SAN ROQUE, PILARBA IA",False,29,26,324,56,5.79,0,substitution_or_deletion
+crops/test/test_00050.png,"OLONGAPO CITY, ZAMBALES","OLONGAPO CITY, ZAMBALES",True,23,23,348,35,9.94,0,exact_match
+crops/test/test_00051.png,PHL-9274-6153-4087,PHL-9274-6153-4087,True,18,18,334,45,7.42,0,exact_match
+crops/test/test_00052.png,PRI-7843-2209-5631,PRI-7843-2209-5631,True,18,18,322,40,8.05,0,exact_match
+crops/test/test_00053.png,DELA CRUZ,DELA CRUZ,True,9,9,155,26,5.96,0,exact_match
+crops/test/test_00054.png,TERESITA,TERESITA,True,8,8,126,31,4.06,0,exact_match
+crops/test/test_00055.png,RAMOS,RAMOS,True,5,5,109,34,3.21,0,exact_match
+crops/test/test_00056.png,"AUGUST 14, 1958","AUGUST 14, 1958",True,15,15,208,31,6.71,0,exact_match
+crops/test/test_00057.png,"LUCENA CITY, QUEZON","LUCENA CITY, QUEZON",True,19,19,287,27,10.63,0,exact_match
+crops/test/test_00058.png,"BRGY. ISABANG, LUCENA CITY, QUEZON","BRUGY. ISABANG, LUCENA CITYT",False,34,28,357,50,7.14,0,substitution_or_deletion
+crops/test/test_00059.png,FEMALE,FEMALE,True,6,6,114,32,3.56,0,exact_match
+crops/test/test_00060.png,PRI-7843-2209-5631,PRI-7843-2209-5631,True,18,18,315,34,9.26,0,exact_match
+crops/test/test_00061.png,PHL-9876-4321-7654,PHL-9876-4321-7654,True,18,18,262,49,5.35,0,exact_match
+crops/test/test_00062.png,PHL-9876-4321-7654,PHL-9876-4321-7654,True,18,18,247,30,8.23,0,exact_match
+crops/test/test_00063.png,TORRES,TORRES,True,6,6,81,24,3.38,0,exact_match
+crops/test/test_00064.png,JOSHUA MIGUEL,JOSHUA MIGUEL,True,13,13,156,19,8.21,0,exact_match
+crops/test/test_00065.png,DELA PENA,DELA PENA,True,9,9,114,19,6.0,0,exact_match
+crops/test/test_00066.png,2001-10-28,2001-10-28,True,10,10,107,20,5.35,0,exact_match
+crops/test/test_00067.png,ILOILO CITY,ILOILO CITY,True,11,11,112,20,5.6,0,exact_match
+crops/test/test_00068.png,"BLK 7 LOT 12, BRGY, SAN ISIDRO, JARO, ILOILO CITY, ILOILO","BLK7, LOT 12, BRGY SAN ISIDRO, A A SI",False,57,37,274,47,5.83,0,long_sequence_gt40
+crops/test/test_00069.png,06329481,063294817,False,8,9,145,26,5.58,0,substitution_or_deletion
+crops/test/test_00070.png,"DELA CRUZ, MICHAEL R.","DELA CRUZ, MICHAEL R.",True,21,21,275,32,8.59,0,exact_match
+crops/test/test_00071.png,"PUROK 2, BRGY. PANGAO TANAUAN CITY, BATANGAS","PUROK 2, BRGY. PANGASAA",False,44,23,222,48,4.62,0,long_sequence_gt40
+crops/test/test_00072.png,"5,080. 50","5,080.50",False,9,8,123,34,3.62,0,substitution_or_deletion
+crops/test/test_00073.png,"5,080. 50","5,080.50",False,9,8,130,44,2.95,0,substitution_or_deletion
+crops/test/test_00074.png,11/05/2026,11/05/2026,True,10,10,123,29,4.24,0,exact_match
+crops/test/test_00075.png,11/10/2026,11/10/2026,True,10,10,132,34,3.88,0,exact_match
+crops/test/test_00076.png,06329481,063294817,False,8,9,145,26,5.58,0,substitution_or_deletion
+crops/test/test_00077.png,"DELA CRUZ, MICHAEL R.","DELA CRUZ, MICHAEL R.",True,21,21,275,32,8.59,0,exact_match
+crops/test/test_00078.png,"PUROK 2, BRGY. PANGAO TANAUAN CITY, BATANGAS","PUROK 2, BRGY. PANGASAA",False,44,23,222,48,4.62,0,long_sequence_gt40
+crops/test/test_00079.png,"5,080. 50","5,080.50",False,9,8,123,34,3.62,0,substitution_or_deletion
+crops/test/test_00080.png,"5,080. 50","5,080.50",False,9,8,130,44,2.95,0,substitution_or_deletion
+crops/test/test_00081.png,11/05/2026,11/05/2026,True,10,10,123,29,4.24,0,exact_match
+crops/test/test_00082.png,11/10/2026,11/10/2026,True,10,10,132,34,3.88,0,exact_match
+crops/test/test_00083.png,1804567890,1804567890,True,10,10,114,26,4.38,0,exact_match
+crops/test/test_00084.png,"5,876.24","5,876.24",True,8,8,141,35,4.03,0,exact_match
+crops/test/test_00085.png,22 Jun 2025,22 Jun 2025,True,11,11,113,31,3.65,0,exact_match
+crops/test/test_00086.png,1804567890,1804567890,True,10,10,104,25,4.16,0,exact_match
+crops/test/test_00087.png,"5,876.24","5,876.24",True,8,8,71,24,2.96,0,exact_match
+crops/test/test_00088.png,"5,876.24","5,876.24",True,8,8,74,24,3.08,0,exact_match
+crops/test/test_00089.png,07 Jun 2025,07 Jun 2025,True,11,11,108,24,4.5,0,exact_match
+crops/test/test_00090.png,Juan Miguel R. Dela Cruz,Juan Miguel R. Dela Cruz,True,24,24,134,17,7.88,0,exact_match
+crops/test/test_00091.png,1804567890,1804567890,True,10,10,114,26,4.38,0,exact_match
+crops/test/test_00092.png,"5,876.24","5,876.24",True,8,8,132,35,3.77,0,exact_match
+crops/test/test_00093.png,22 Jun 2025,22 Jun 2025,True,11,11,113,31,3.65,0,exact_match
+crops/test/test_00094.png,1804567890,1804567890,True,10,10,104,25,4.16,0,exact_match
+crops/test/test_00095.png,"5,876.24","5,876.24",True,8,8,67,21,3.19,0,exact_match
+crops/test/test_00096.png,"5,876.24","5,876.24",True,8,8,70,22,3.18,0,exact_match
+crops/test/test_00097.png,07 Jun 2025,07 Jun 2025,True,11,11,108,24,4.5,0,exact_match
+crops/test/test_00098.png,1803299942,1803299942,True,10,10,114,26,4.38,0,exact_match
+crops/test/test_00099.png,"5,081.36","5,081.36",True,8,8,130,43,3.02,0,exact_match
+crops/test/test_00100.png,17 Nov 2024,17 Nov 2024,True,11,11,113,31,3.65,0,exact_match
+crops/test/test_00101.png,1803299942,1803299942,True,10,10,104,25,4.16,0,exact_match
+crops/test/test_00102.png,"5,081.36","5,081.36",True,8,8,74,21,3.52,0,exact_match
+crops/test/test_00103.png,"5,081.36","5,081.36",True,8,8,77,22,3.5,0,exact_match
+crops/test/test_00104.png,06 Nov 2024,06 Nov 2024,True,11,11,108,24,4.5,0,exact_match
+crops/test/test_00105.png,1803299942,1803299942,True,10,10,114,26,4.38,0,exact_match
+crops/test/test_00106.png,"5,081.36","5,081.36",True,8,8,130,43,3.02,0,exact_match
+crops/test/test_00107.png,17 Nov 2024,17 Nov 2024,True,11,11,113,31,3.65,0,exact_match
+crops/test/test_00108.png,1803299942,1803299942,True,10,10,104,25,4.16,0,exact_match
+crops/test/test_00109.png,"5,081.36","5,081.36",True,8,8,74,21,3.52,0,exact_match
+crops/test/test_00110.png,"5,081.36","5,081.36",True,8,8,77,22,3.5,0,exact_match
+crops/test/test_00111.png,06 Nov 2024,06 Nov 2024,True,11,11,108,24,4.5,0,exact_match
+crops/test/test_00112.png,1803299942,1803299942,True,10,10,114,30,3.8,0,exact_match
+crops/test/test_00113.png,"5,081.36","5,081.36",True,8,8,130,40,3.25,0,exact_match
+crops/test/test_00114.png,17 Nov 2024,17 Nov 2024,True,11,11,113,31,3.65,0,exact_match
+crops/test/test_00115.png,1803299942,1803299942,True,10,10,104,25,4.16,0,exact_match
+crops/test/test_00116.png,"5,081.36","5,081.36",True,8,8,74,21,3.52,0,exact_match
+crops/test/test_00117.png,"5,081.36","5,081.36",True,8,8,76,28,2.71,0,exact_match
+crops/test/test_00118.png,06 Nov 2024,06 Nov 2024,True,11,11,98,24,4.08,0,exact_match
+crops/test/test_00119.png,1803299942,1803299942,True,10,10,99,24,4.12,0,exact_match
+crops/test/test_00120.png,"5,081.36","5,081.36",True,8,8,130,40,3.25,0,exact_match
+crops/test/test_00121.png,17 Nov 2024,17 Nov 2024,True,11,11,101,25,4.04,0,exact_match
+crops/test/test_00122.png,1803299942,1803299942,True,10,10,104,29,3.59,0,exact_match
+crops/test/test_00123.png,"5,081.36","5,081.36",True,8,8,74,21,3.52,0,exact_match
+crops/test/test_00124.png,"5,081.,36","5,081.36",False,9,8,76,28,2.71,0,substitution_or_deletion
+crops/test/test_00125.png,06 Nov2024,06 Nov 2024,False,10,11,86,19,4.53,0,low_resolution_crop
+crops/test/test_00126.png,1804567890,1804567890,True,10,10,113,25,4.52,0,exact_match
+crops/test/test_00127.png,"5,876.24","5,876.24",True,8,8,130,40,3.25,0,exact_match
+crops/test/test_00128.png,22 Jun 2025,22 Jun 2025,True,11,11,111,29,3.83,0,exact_match
+crops/test/test_00129.png,1804567890,1804567890,True,10,10,104,29,3.59,0,exact_match
+crops/test/test_00130.png,"5,876.24","5,876.24",True,8,8,73,25,2.92,0,exact_match
+crops/test/test_00131.png,"'5,081.36","5,876.24",False,9,8,73,22,3.32,0,substitution_or_deletion
+crops/test/test_00132.png,07 Jun 2025,07 Jun 2025,True,11,11,96,23,4.17,0,exact_match
+crops/test/test_00133.png,Juan Miguel R. Dela Cruz,Juan Miguel R. Dela Cruz,True,24,24,140,20,7.0,0,exact_match
+crops/test/test_00134.png,1804567890,1804567890,True,10,10,113,25,4.52,0,exact_match
+crops/test/test_00135.png,"5,876.24","5,876.24",True,8,8,130,40,3.25,0,exact_match
+crops/test/test_00136.png,22 Jun 2025,22 Jun 2025,True,11,11,111,29,3.83,0,exact_match
+crops/test/test_00137.png,1804567890,1804567890,True,10,10,104,29,3.59,0,exact_match
+crops/test/test_00138.png,"5,876.24","5,876.24",True,8,8,73,25,2.92,0,exact_match
+crops/test/test_00139.png,"5,876.24","5,876.24",True,8,8,73,22,3.32,0,exact_match
+crops/test/test_00140.png,06 Nov 2024,07 Jun 2025,False,11,11,103,23,4.48,0,substitution_or_deletion
+crops/test/test_00141.png,Juan Miguel R. Dela Cruz,Juan Miguel R. Dela Cruz,True,24,24,146,20,7.3,0,exact_match
+crops/test/test_00142.png,1803299942,1803299942,True,10,10,113,25,4.52,0,exact_match
+crops/test/test_00143.png,"5,081.36","5,081.36",True,8,8,130,40,3.25,0,exact_match
+crops/test/test_00144.png,17 Nov 2024,17 Nov 2024,True,11,11,111,29,3.83,0,exact_match
+crops/test/test_00145.png,1803299942,1803299942,True,10,10,104,29,3.59,0,exact_match
+crops/test/test_00146.png,"5,081.36","5,081.36",True,8,8,73,25,2.92,0,exact_match
+crops/test/test_00147.png,"5,081.36","5,081.36",True,8,8,73,22,3.32,0,exact_match
+crops/test/test_00148.png,06 Nov 2024,06 Nov 2024,True,11,11,103,23,4.48,0,exact_match
+crops/test/test_00149.png,1804567890,1804567890,True,10,10,113,25,4.52,0,exact_match
+crops/test/test_00150.png,"5,876.24","5,876.24",True,8,8,130,40,3.25,0,exact_match
+crops/test/test_00151.png,22 Jun 2025,22 Jun 2025,True,11,11,111,29,3.83,0,exact_match
+crops/test/test_00152.png,1804567890,1804567890,True,10,10,109,37,2.95,0,exact_match
+crops/test/test_00153.png,"5,876.24","5,876.24",True,8,8,73,25,2.92,0,exact_match
+crops/test/test_00154.png,"5,876.24","5,876.24",True,8,8,73,22,3.32,0,exact_match
+crops/test/test_00155.png,07 Jun 2025,07 Jun 2025,True,11,11,103,23,4.48,0,exact_match
+crops/test/test_00156.png,Juan Miguel R. Dela Cruz,Juan Miguel R. Dela Cruz,True,24,24,139,21,6.62,0,exact_match
+crops/test/test_00157.png,1804567890,1804567890,True,10,10,113,25,4.52,0,exact_match
+crops/test/test_00158.png,"5,876.24","5,876.24",True,8,8,130,40,3.25,0,exact_match
+crops/test/test_00159.png,22 Jun 2025,22 Jun 2025,True,11,11,111,29,3.83,0,exact_match
+crops/test/test_00160.png,1804567890,1804567890,True,10,10,109,37,2.95,0,exact_match
+crops/test/test_00161.png,"5,876.24","5,876.24",True,8,8,73,25,2.92,0,exact_match
+crops/test/test_00162.png,"5,876.24","5,876.24",True,8,8,73,22,3.32,0,exact_match
+crops/test/test_00163.png,07 Jun 2025,07 Jun 2025,True,11,11,103,23,4.48,0,exact_match
+crops/test/test_00164.png,Juan Miguel R. Dela Cruz,Juan Miguel R. Dela Cruz,True,24,24,139,21,6.62,0,exact_match
+crops/test/test_00165.png,MP-2025-739418,MP-2025-739418,True,14,14,414,48,8.62,0,exact_match
+crops/test/test_00166.png,DE GUZMAN,DE GUZMAN,True,9,9,246,42,5.86,0,exact_match
+crops/test/test_00167.png,ERICA MAE,ERICA MAE,True,9,9,234,42,5.57,0,exact_match
+crops/test/test_00168.png,SANTOS,SANTOS,True,6,6,176,42,4.19,0,exact_match
+crops/test/test_00169.png,F,F,True,1,1,35,41,0.85,0,exact_match
+crops/test/test_00170.png,1999/08/25,1999/08/25,True,10,10,232,44,5.27,0,exact_match
+crops/test/test_00171.png,"BLK 12 LOT 5 MAPLE ST., BAGONG SILANG, CALOOCAN CITY",BLK 1N L ST A MGAPCLEL ST.CAN CITYAIT,False,52,37,642,84,7.64,0,long_sequence_gt40
+crops/test/test_00172.png,RS-2025-78341,RS-2025-78341,True,13,13,412,56,7.36,0,exact_match
+crops/test/test_00173.png,VALENZUELA,VALENZUELA,True,10,10,338,52,6.5,0,exact_match
+crops/test/test_00174.png,KRISTINE MAE,KRISTINE MAE,True,12,12,369,56,6.59,0,exact_match
+crops/test/test_00175.png,SANTOS,SANTOS,True,6,6,218,52,4.19,0,exact_match
+crops/test/test_00176.png,F,F,True,1,1,36,45,0.8,0,exact_match
+crops/test/test_00177.png,1997/09/14,1997/09/14,True,10,10,270,56,4.82,0,exact_match
+crops/test/test_00178.png,"BLK 12 LOT 6, MAPLE RESIDENCES, SAN MATEO, RIZAL","BLK 12 LOT 6, MAPLE RESIDENCES, A AN",False,48,36,741,105,7.06,0,long_sequence_gt40
+crops/test/test_00179.png,SMP-2025-73841,SMP-2025-73841,True,14,14,372,50,7.44,0,exact_match
+crops/test/test_00180.png,VILLAFUERTE,VILLAFUERTE,True,11,11,332,50,6.64,0,exact_match
+crops/test/test_00181.png,ANGELICA MAE,ANGELICA MAE,True,12,12,351,44,7.98,0,exact_match
+crops/test/test_00182.png,DELA CRUZ,DELA CRUZ,True,9,9,265,48,5.52,0,exact_match
+crops/test/test_00183.png,F,F,True,1,1,26,32,0.81,0,exact_match
+crops/test/test_00184.png,12 AUG 1999,12 AUG 1999,True,11,11,274,49,5.59,0,exact_match
+crops/test/test_00185.png,"BRGY. SAN ISIDRO, ANTIPOLO CITY, RIZAL, PH","RZAY. SAN ISIDRO, ANTIPOLO CITY,T",False,42,33,692,93,7.44,0,long_sequence_gt40
+crops/test/test_00186.png,UM-8742-5963-2108,UM-8742-5963-2108,True,17,17,298,32,9.31,0,exact_match
+crops/test/test_00187.png,DELA CRUZ,DELA CRUZ,True,9,9,158,30,5.27,0,exact_match
+crops/test/test_00188.png,MARIO LEANDRO,MARIO LEANDRO,True,13,13,244,32,7.62,0,exact_match
+crops/test/test_00189.png,SANTOS,SANTOS,True,6,6,122,30,4.07,0,exact_match
+crops/test/test_00190.png,M,M,True,1,1,20,22,0.91,0,exact_match
+crops/test/test_00191.png,1983/07/22,1983/07/22,True,10,10,172,30,5.73,0,exact_match
+crops/test/test_00192.png,"123 KAMIAS ST., BRGY. MATANDANG BALARA QUEZON CITY, PHILIPPINES 1119","123 KANIAS ST, BRGY. MATA NDANG BALARA T A AA",False,68,45,528,62,8.52,0,long_sequence_gt40
+crops/test/test_00193.png,UMP-7845-3291-6672,UMP-7845-3291-6672,True,18,18,314,32,9.81,0,exact_match
+crops/test/test_00194.png,DELA CRUZ,DELA CRUZ,True,9,9,170,30,5.67,0,exact_match
+crops/test/test_00195.png,EUSEBIO,EUSEBIO,True,7,7,134,30,4.47,0,exact_match
+crops/test/test_00196.png,MANALO,MANALO,True,6,6,137,36,3.81,0,exact_match
+crops/test/test_00197.png,M,M,True,1,1,28,28,1.0,0,exact_match
+crops/test/test_00198.png,"NOV 14, 1954","NOV 14, 1954",True,12,12,186,32,5.81,0,exact_match
+crops/test/test_00199.png,"PUROK 4, BRGY. SAN ISIDRO LIPA CITY, BATANGAS","LUPR CITY, BBAY. NGN ISIDRO A IO",False,45,32,425,65,6.54,0,long_sequence_gt40
+crops/test/test_00200.png,KYLE ANDREI,KYLE ANDREI,True,11,11,193,40,4.83,0,exact_match
+crops/test/test_00201.png,SANTOS,SANTOS,True,6,6,120,36,3.33,0,exact_match
+crops/test/test_00202.png,M.,M,False,2,1,37,31,1.19,0,substitution_or_deletion
+crops/test/test_00203.png,SYN,SYN,True,3,3,65,40,1.62,0,exact_match
+crops/test/test_00204.png,M,M,True,1,1,46,36,1.28,0,exact_match
+crops/test/test_00205.png,2003/11/27,2003/11/27,True,10,10,126,27,4.67,0,exact_match
+crops/test/test_00206.png,"BLK 7, LOT 20, MAPLE AVE., GREENDALE SUBD, QUEZON CITY","BLKEE LDALES, MBPLEUEZON CITY REA N CITY",False,54,40,355,47,7.55,0,long_sequence_gt40
+crops/test/test_00207.png,SR-224-008351,SR-224-008351,True,13,13,195,36,5.42,0,exact_match
+crops/test/test_00208.png,2029/11/27,2029/11/27,True,10,10,131,36,3.64,0,exact_match
+crops/test/test_00209.png,ATTY. CARLO M. DELA ROSA,ATTY. CARLO M. DELA ROSA,True,24,24,261,27,9.67,0,exact_match
+crops/test/test_00210.png,PHL,PHL,True,3,3,55,37,1.49,0,exact_match
+crops/test/test_00211.png,M,M,True,1,1,35,28,1.25,0,exact_match
+crops/test/test_00212.png,2004/07/22,2004/07/22,True,10,10,160,43,3.72,0,exact_match
+crops/test/test_00213.png,"REYES,",REYES,False,6,5,95,32,2.97,0,substitution_or_deletion
+crops/test/test_00214.png,ADRIAN MARCO,ADRIAN MARCO,True,12,12,236,28,8.43,0,exact_match
+crops/test/test_00215.png,SANTILLAN,SANTILLAN,True,9,9,171,53,3.23,0,exact_match
+crops/test/test_00216.png,"28 MAPLE STREET, SAN ISIDRO, VALENCIA CITY, METRO DISTRICT, 1108","28 MAPLE STRYE M, STAN IDIDRRICT, 118",False,64,37,453,47,9.64,0,long_sequence_gt40
+crops/test/test_00217.png,SRC-26-005781,SRC-26-005781,True,13,13,205,37,5.54,0,exact_match
+crops/test/test_00218.png,2031/07/22,2031/07/22,True,10,10,153,38,4.03,0,exact_match
+crops/test/test_00219.png,DR: FELIX A. SORIANO,DR. FELIX A. SORIANO,False,20,20,258,37,6.97,0,substitution_or_deletion
+crops/test/test_00220.png,DELA CRUZ,DELA CRUZ,True,9,9,133,33,4.03,0,exact_match
+crops/test/test_00221.png,MAE ANN,MAE ANN,True,7,7,108,40,2.7,0,exact_match
+crops/test/test_00222.png,V.,V.,True,2,2,23,27,0.85,0,exact_match
+crops/test/test_00223.png,FIC,FIC,True,3,3,57,33,1.73,0,exact_match
+crops/test/test_00224.png,F,F,True,1,1,40,35,1.14,0,exact_match
+crops/test/test_00225.png,2004/11/28,2004/11/28,True,10,10,113,33,3.42,0,exact_match
+crops/test/test_00226.png,"LOT 12, SUNRISE AVENUE, RIVERMONT, LAKEVIEW","LROVE 1, OUT, LIE AVENELI",False,43,25,280,53,5.28,0,long_sequence_gt40
+crops/test/test_00227.png,2030/11/28,2030/11/28,True,10,10,161,37,4.35,0,exact_match
+crops/test/test_00228.png,SR-25-019436,SR-25-019436,True,12,12,216,48,4.5,0,exact_match
+crops/test/test_00229.png,ENGR RONALD P SANTOS,ENGR RONALD P. SANTOS,False,20,21,364,42,8.67,0,substitution_or_deletion
+crops/test/test_00230.png,SR-25-084317,SR-25-084317,True,12,12,301,58,5.19,0,exact_match
+crops/test/test_00231.png,2030/04/28,2030/04/28,True,10,10,228,55,4.15,0,exact_match
+crops/test/test_00232.png,"DELA CRUZ,",DELA CRUZ,False,10,9,248,53,4.68,0,substitution_or_deletion
+crops/test/test_00233.png,KAYE ANN,KAYE ANN,True,8,8,216,43,5.02,0,exact_match
+crops/test/test_00234.png,M,M.,False,1,2,55,55,1.0,0,substitution_or_deletion
+crops/test/test_00235.png,SYN,SYN,True,3,3,87,37,2.35,0,exact_match
+crops/test/test_00236.png,F,F,True,1,1,38,38,1.0,0,exact_match
+crops/test/test_00237.png,2003/04/28,2003/04/28,True,10,10,186,37,5.03,0,exact_match
+crops/test/test_00238.png,"LOT 12, BLK 8, MANGGA RD RIVERDALE, SyNTHETIC CITY","LROV RD BLK, S MANGTAC D.T OIA A C DITTY",False,50,40,522,80,6.53,0,long_sequence_gt40
+crops/test/test_00239.png,ENGR: LUIS P. MERCADO,ENGR. LUIS P. MERCADO,False,21,21,384,61,6.3,0,substitution_or_deletion
+crops/test/test_00240.png,R-25-084317,SR-25-084317,False,11,12,289,66,4.38,0,substitution_or_deletion
+crops/test/test_00241.png,2030/11/08,2030/11/08,True,10,10,215,48,4.48,0,exact_match
+crops/test/test_00242.png,"LOT 12, BLK 3, ORCHID ST., RIVERDALE, SYNTHETIC CITY","LOV 1R, BLK 3 ORCHID STTY RA TTY",False,52,32,511,90,5.68,0,long_sequence_gt40
+crops/test/test_00243.png,SYN,SYN,True,3,3,82,47,1.74,0,exact_match
+crops/test/test_00244.png,F,F,True,1,1,47,55,0.85,0,exact_match
+crops/test/test_00245.png,2002/11/08,2002/11/08,True,10,10,208,43,4.84,0,exact_match
+crops/test/test_00246.png,DELA CRUZ,DELA CRUZ,True,9,9,231,53,4.36,0,exact_match
+crops/test/test_00247.png,MARIANNE JOY,MARIANNE JOY,True,12,12,316,53,5.96,0,exact_match
+crops/test/test_00248.png,C,C.,False,1,2,55,60,0.92,0,substitution_or_deletion
+crops/test/test_00249.png,ALEXIS M. DELA VEGA,ALEXIS M. DELA VEGA,True,19,19,208,35,5.94,0,exact_match
+crops/test/test_00250.png,SRC-26-005721,SRC-26-005721,True,13,13,215,30,7.17,0,exact_match
+crops/test/test_00251.png,2031/08/21,2031/08/21,True,10,10,128,33,3.88,0,exact_match
+crops/test/test_00252.png,M,M,True,1,1,32,35,0.91,0,exact_match
+crops/test/test_00253.png,PHL,PHL,True,3,3,58,28,2.07,0,exact_match
+crops/test/test_00254.png,"27 MAPLE STREET, SAN ISIDRO VALENCIA CITY, METRO DISTRICT, 1105","27 MAPLA STRY, M, SAN DIDROCT, 15 A T",False,63,37,448,55,8.15,0,long_sequence_gt40
+crops/test/test_00255.png,2004/08/21,2004/08/21,True,10,10,143,23,6.22,0,exact_match
+crops/test/test_00256.png,GARCIA,GARCIA,True,6,6,125,42,2.98,0,exact_match
+crops/test/test_00257.png,JONATHAN RYLE,JONATHAN RYLE,True,13,13,250,40,6.25,0,exact_match
+crops/test/test_00258.png,'ORTEGA,ORTEGA,False,7,6,128,42,3.05,0,substitution_or_deletion
+crops/test/test_00259.png,ATTY. ELMER T. RAMOS,ATTY. ELMER T. RAMOS,True,20,20,228,37,6.16,0,exact_match
+crops/test/test_00260.png,LTO-25-0947621,LTO-25-094763R,False,14,14,181,32,5.66,0,substitution_or_deletion
+crops/test/test_00261.png,2030/04/18,2030/04/18,True,10,10,148,32,4.62,0,exact_match
+crops/test/test_00262.png,"BLK 12, LOT 6, CAMELIA ST , SAN ISIDRO RODRIGUEZ, RIZAL, 1860","RLK RIG LEZ, 6, CAL, LA T, SAN ISOD O A IT",False,61,42,406,48,8.46,0,long_sequence_gt40
+crops/test/test_00263.png,PHL,PHL,True,3,3,65,30,2.17,0,exact_match
+crops/test/test_00264.png,M,M,True,1,1,32,35,0.91,0,exact_match
+crops/test/test_00265.png,2002/04/18,2002/04/18,True,10,10,136,35,3.89,0,exact_match
+crops/test/test_00266.png,"SANTIAGO,",SANTIAGO,False,9,8,165,37,4.46,0,substitution_or_deletion
+crops/test/test_00267.png,KYLE ANDREI,KYLE ANDREI,True,11,11,185,45,4.11,0,exact_match
+crops/test/test_00268.png,I MENDOZA,MENDOZA,False,9,7,171,48,3.56,0,substitution_or_deletion
+crops/test/test_00269.png,2030/11/03,2030/11/03,True,10,10,146,38,3.84,0,exact_match
+crops/test/test_00270.png,SR-25-784920,SR-25-784920,True,12,12,188,43,4.37,0,exact_match
+crops/test/test_00271.png,DR ALFREDO M. SORIANO,DR. ALFREDO M. SORIANO,False,21,22,225,25,9.0,0,substitution_or_deletion
+crops/test/test_00272.png,"BLK 7, LOT 21, RIVERDA SUBD. SAN LORENZO, RIVERMONT","BLK 7, LOT 2, RIVERDALE SUBDRI D",False,51,32,426,63,6.76,0,long_sequence_gt40
+crops/test/test_00273.png,FIC,FIC,True,3,3,50,40,1.25,0,exact_match
+crops/test/test_00274.png,M,M,True,1,1,28,32,0.88,0,exact_match
+crops/test/test_00275.png,1954/11/03,1954/11/03,True,10,10,145,32,4.53,0,exact_match
+crops/test/test_00276.png,"VALENZUELA,",VALENZUELA,False,11,10,156,35,4.46,0,substitution_or_deletion
+crops/test/test_00277.png,ENRIQUE,ENRIQUE,True,7,7,110,38,2.89,0,exact_match
+crops/test/test_00278.png,' SANTOS,SANTOS,False,8,6,108,30,3.6,0,substitution_or_deletion
+crops/test/test_00279.png,ENGR. LORENZO M. CASTILLO,ENGR. LORENZO M. CASTILLO,True,25,25,447,47,9.51,0,exact_match
+crops/test/test_00280.png,N65-27-004561,N65-27-004561,True,13,13,287,55,5.22,0,exact_match
+crops/test/test_00281.png,2030/11/28,2030/11/28,True,10,10,220,50,4.4,0,exact_match
+crops/test/test_00282.png,"12 RIVERSIDE ST , KAMUNING; QUEZON CITY, NCR, 1103","1U RIVER SIDY ST., K AMUNINGE NIN",False,50,33,457,77,5.94,0,long_sequence_gt40
+crops/test/test_00283.png,M,M,True,1,1,37,30,1.23,0,exact_match
+crops/test/test_00284.png,2004/11/28,2004/11/28,True,10,10,200,47,4.26,0,exact_match
+crops/test/test_00285.png,PHL,PHL,True,3,3,95,52,1.83,0,exact_match
+crops/test/test_00286.png,SANTOS,SANTOS,True,6,6,155,65,2.38,0,exact_match
+crops/test/test_00287.png,ADRIAN MARCO,ADRIAN MARCO,True,12,12,310,52,5.96,0,exact_match
+crops/test/test_00288.png,DELA CRUZ,DELA CRUZ,True,9,9,252,62,4.06,0,exact_match
+crops/test/test_00289.png,M.,M.,True,2,2,40,40,1.0,0,exact_match
+crops/test/test_00290.png,SANTIAGO,SANTIAGO,True,8,8,158,53,2.98,0,exact_match
+crops/test/test_00291.png,LARA ISABELLE,LARA ISABELLE,True,13,13,251,37,6.78,0,exact_match
+crops/test/test_00292.png,PHL,PHL,True,3,3,83,33,2.52,0,exact_match
+crops/test/test_00293.png,F,F,True,1,1,43,32,1.34,0,exact_match
+crops/test/test_00294.png,2002/11/26,2002/11/26,True,10,10,140,42,3.33,0,exact_match
+crops/test/test_00295.png,"BLK 4, LOT 12, SUNRISE VILLAGE SAN MATEO, RIZAL NOT","BLK 4, ALOT 12 SUNRISE VILLAGET LAC",False,51,35,391,47,8.32,0,long_sequence_gt40
+crops/test/test_00296.png,LTO-25-083214 E,LTO-25-08321A,False,15,13,193,50,3.86,0,substitution_or_deletion
+crops/test/test_00297.png,2030/11/26,2030/11/26,True,10,10,155,38,4.08,0,exact_match
+crops/test/test_00298.png,ATTY. MARCO P DELA CRUZ,ATTY. MARCO P. DELA CRUZ,False,23,24,260,42,6.19,0,substitution_or_deletion
+crops/test/test_00299.png,ATTY. LUIS P RAMOS,ATTY. LUIS P. RAMOS,False,18,19,220,37,5.95,0,substitution_or_deletion
+crops/test/test_00300.png,"License ,0 N91-26-004983",N91-26-004983,False,24,13,186,38,4.89,0,substitution_or_deletion
+crops/test/test_00301.png,2031/08/14,2031/08/14,True,10,10,161,35,4.6,0,exact_match
+crops/test/test_00302.png,"#45 RIZAL AVE: _ SAN ISIDRO TAYTAY, RIZAL, 1920","#A5Y RAZA AVE, SAN ISIDRO,A A",False,47,29,346,61,5.67,0,long_sequence_gt40
+crops/test/test_00303.png,BAUTISTA_,BAUTISTA,False,9,8,155,38,4.08,0,substitution_or_deletion
+crops/test/test_00304.png,ROLANDO,ROLANDO,True,7,7,156,48,3.25,0,exact_match
+crops/test/test_00305.png,MATEO,MATEO,True,5,5,128,42,3.05,0,exact_match
+crops/test/test_00306.png,PHL,PHL,True,3,3,63,37,1.7,0,exact_match
+crops/test/test_00307.png,M,M,True,1,1,48,38,1.26,0,exact_match
+crops/test/test_00308.png,1968/08/14,1968/08/14,True,10,10,153,37,4.14,0,exact_match
+crops/test/test_00309.png,ENGR: LUIS M. DEL ROSARIO,ENGR. LUIS M. DEL ROSARIO,False,25,25,246,32,7.69,0,substitution_or_deletion
+crops/test/test_00310.png,SRC-26-004921,S C-26-004921,False,13,13,178,35,5.09,0,substitution_or_deletion
+crops/test/test_00311.png,2031/11/28,2031/11/28,True,10,10,150,37,4.05,0,exact_match
+crops/test/test_00312.png,"12 SAMPAGUITA ST, BAGONG SILANG, CALOOCAN CITY, NCR, FOURTH SDISTRiCT, 1400",12 LAMPAGUITA ST. B AGUNT SLIAN T LAO A A 00,False,75,44,449,62,7.24,0,long_sequence_gt40
+crops/test/test_00313.png,PHL,PHL,True,3,3,77,33,2.33,0,exact_match
+crops/test/test_00314.png,M,M,True,1,1,32,30,1.07,0,exact_match
+crops/test/test_00315.png,2004/11/28,2004/11/28,True,10,10,146,28,5.21,0,exact_match
+crops/test/test_00316.png,"MARTINEZ,",MARTINEZ,False,9,8,141,43,3.28,0,substitution_or_deletion
+crops/test/test_00317.png,ADRIAN KYLE,ADRIAN KYLE,True,11,11,168,43,3.91,0,exact_match
+crops/test/test_00318.png,VENTURA,VENTURA,True,7,7,140,53,2.64,0,exact_match
+crops/test/test_00319.png,"123 Sunridge Ave., Maple District, Riverdale City, Fictivia 1001","123 Sunridge Ave., Maple District,",False,64,34,378,50,7.56,0,long_sequence_gt40
+crops/test/test_00320.png,Male,Male,True,4,4,62,42,1.48,0,exact_match
+crops/test/test_00321.png,Fictivia,Fictivia,True,8,8,95,33,2.88,0,exact_match
+crops/test/test_00322.png,SANTIAGO,SANTIAGO,True,8,8,160,37,4.32,0,exact_match
+crops/test/test_00323.png,LORENZO MIGUEL,LORENZO MIGUEL,True,14,14,270,45,6.0,0,exact_match
+crops/test/test_00324.png,R,R,True,1,1,28,45,0.62,0,exact_match
+crops/test/test_00325.png,SYN-783514,SYN-783514,True,10,10,140,26,5.38,0,exact_match
+crops/test/test_00326.png,"SANTIAGO, LORENZO MIGUEL R.","SANTIAGO, LORENZO MIGUEL R",False,27,26,464,40,11.6,0,substitution_or_deletion
+crops/test/test_00327.png,Fictivia,Fictivia,True,8,8,84,26,3.23,0,exact_match
+crops/test/test_00328.png,1988-06-17,1988-06-17,True,10,10,132,28,4.71,0,exact_match
+crops/test/test_00329.png,37,37,True,2,2,34,24,1.42,0,exact_match
+crops/test/test_00330.png,Male,Male,True,4,4,58,30,1.93,0,exact_match
+crops/test/test_00331.png,"123 Sunridge Ave., Maple District, Riverdale City, Fictivia 1001","123 Sunridge Avc,Ma leDIstrict ict,",False,64,35,346,60,5.77,0,long_sequence_gt40
+crops/test/test_00332.png,2030-06-17,2030-06-17,True,10,10,132,28,4.71,0,exact_match
+crops/test/test_00333.png,SR-104587,SR-104587,True,9,9,151,37,4.08,0,exact_match
+crops/test/test_00334.png,DELA CRUZ,DELA CRUZ,True,9,9,144,28,5.14,0,exact_match
+crops/test/test_00335.png,MARC KEVIN,MARC KEVIN,True,10,10,158,28,5.64,0,exact_match
+crops/test/test_00336.png,SANTOS,SANTOS,True,6,6,108,30,3.6,0,exact_match
+crops/test/test_00337.png,PHL,PHL,True,3,3,54,28,1.93,0,exact_match
+crops/test/test_00338.png,14 JUL 1995,14 JUL 1995,True,11,11,160,30,5.33,0,exact_match
+crops/test/test_00339.png,M,M,True,1,1,24,26,0.92,0,exact_match
+crops/test/test_00340.png,QUEZON CITY,QUEZON CITY,True,11,11,180,36,5.0,0,exact_match
+crops/test/test_00341.png,10 JAN 2025,10 JAN 2025,True,11,11,166,30,5.53,0,exact_match
+crops/test/test_00342.png,10 JAN 2028,10 JAN 2028,True,11,11,164,30,5.47,0,exact_match
+crops/test/test_00343.png,SR-2025-0319,SR-2025-0319,True,12,12,182,30,6.07,0,exact_match
+crops/test/test_00344.png,"SANTOS, ISABELLA MAE CRUZ","SANTOS, ISABELLA MAE CRUZ",True,25,25,370,32,11.56,0,exact_match
+crops/test/test_00345.png,FILIPINO,FILIPINO,True,8,8,122,30,4.07,0,exact_match
+crops/test/test_00346.png,28 AUG 1998,28 AUG 1998,True,11,11,162,30,5.4,0,exact_match
+crops/test/test_00347.png,F,F,True,1,1,22,26,0.85,0,exact_match
+crops/test/test_00348.png,CEBU CITY,CEBU CITY,True,9,9,144,30,4.8,0,exact_match
+crops/test/test_00349.png,15 JAN 2025,15 JAN 2025,True,11,11,164,32,5.12,0,exact_match
+crops/test/test_00350.png,15 JAN 2030,15 JAN 2030,True,11,11,168,32,5.25,0,exact_match
+crops/test/test_00351.png,PS-7842901,PS-7842901,True,10,10,152,34,4.47,0,exact_match
+crops/test/test_00352.png,"RAMOS, ALYSSA MAE DELA CRUZ","RAMOS, ALYSSA MAE DELA CRUZ",True,27,27,412,32,12.88,0,exact_match
+crops/test/test_00353.png,FICTITIA,FICTITIA,True,8,8,90,24,3.75,0,exact_match
+crops/test/test_00354.png,14 APR 1991,14 APR 1991,True,11,11,144,26,5.54,0,exact_match
+crops/test/test_00355.png,34,34,True,2,2,32,26,1.23,0,exact_match
+crops/test/test_00356.png,F,F,True,1,1,20,23,0.87,0,exact_match
+crops/test/test_00357.png,Lakeview City,Lakeview City,True,13,13,160,32,5.0,0,exact_match
+crops/test/test_00358.png,10 JAN 2025,10 JAN 2025,True,11,11,148,28,5.29,0,exact_match
+crops/test/test_00359.png,10 JAN 2035,10 JAN 2035,True,11,11,146,28,5.21,0,exact_match
+crops/test/test_00360.png,"DELA TORRE, MARICEL ANN V.","DELA TORRE, MARICEL ANN V.",True,26,26,372,30,12.4,0,exact_match
+crops/test/test_00361.png,SYNTHIAN,SYNTHIAN,True,8,8,126,26,4.85,0,exact_match
+crops/test/test_00362.png,15 APR 1983,15 APR 1983,True,11,11,154,28,5.5,0,exact_match
+crops/test/test_00363.png,42,42,True,2,2,34,26,1.31,0,exact_match
+crops/test/test_00364.png,F,F,True,1,1,21,25,0.84,0,exact_match
+crops/test/test_00365.png,RIVERMONT,RIVERMONT,True,9,9,142,26,5.46,0,exact_match
+crops/test/test_00366.png,01 MAR 2024,01 MAR 2024,True,11,11,148,26,5.69,0,exact_match
+crops/test/test_00367.png,01 MAR 2034,01 MAR 2034,True,11,11,160,28,5.71,0,exact_match
+crops/test/test_00368.png,SPX7405293,SPX7405293,True,10,10,156,26,6.0,0,exact_match
+crops/test/test_00369.png,TAYAG,TAYAG,True,5,5,71,29,2.45,0,exact_match
+crops/test/test_00370.png,ELISEO SANTIAGO,ELISEO SANTIAGO,True,15,15,182,26,7.0,0,exact_match
+crops/test/test_00371.png,MONTEMAYOR,MONTEMAYOR,True,10,10,148,24,6.17,0,exact_match
+crops/test/test_00372.png,FILIPINO,FILIPINO,True,8,8,88,24,3.67,0,exact_match
+crops/test/test_00373.png,18 AUG 1966,18 AUG 1966,True,11,11,142,26,5.46,0,exact_match
+crops/test/test_00374.png,M,M,True,1,1,25,24,1.04,0,exact_match
+crops/test/test_00375.png,LUCENA CITY QUEZON,"LUCENA CITY, QUEZON",False,18,19,222,24,9.25,0,substitution_or_deletion
+crops/test/test_00376.png,27 FEB 2024,27 FEB 2024,True,11,11,138,24,5.75,0,exact_match
+crops/test/test_00377.png,27 FEB 2034,27 FEB 2034,True,11,11,138,24,5.75,0,exact_match
+crops/test/test_00378.png,DEMO PASSPORT OFFICE,DEMO PASSPORT OFFICE,True,20,20,232,24,9.67,0,exact_match
+crops/test/test_00379.png,SRID-2046-873512,SRID-2046-873512,True,16,16,248,30,8.27,0,exact_match
+crops/test/test_00380.png,"SANTOS, ELENA MARIE DELA CRUZ","SANTOS, ELENA MARIE DELA CRUZ",True,29,29,460,30,15.33,0,exact_match
+crops/test/test_00381.png,FILIPINO,FILIPINO,True,8,8,120,30,4.0,0,exact_match
+crops/test/test_00382.png,15 AUG 1978 (46),15 AUG 1978 (46),True,16,16,230,32,7.19,0,exact_match
+crops/test/test_00383.png,FEMALE,FEMALE,True,6,6,110,30,3.67,0,exact_match
+crops/test/test_00384.png,ILOILO CITY,ILOILO CITY,True,11,11,158,32,4.94,0,exact_match
+crops/test/test_00385.png,01 MAR 2024,01 MAR 2024,True,11,11,178,30,5.93,0,exact_match
+crops/test/test_00386.png,01 MAR 2029,01 MAR 2029,True,11,11,180,30,6.0,0,exact_match
+crops/test/test_00387.png,SPX729184,SPX729184,True,9,9,136,24,5.67,0,exact_match
+crops/test/test_00388.png,DELA CRUZ,DELA CRUZ,True,9,9,118,24,4.92,0,exact_match
+crops/test/test_00389.png,MIGUEL ANTONIO,MIGUEL ANTONIO,True,14,14,186,24,7.75,0,exact_match
+crops/test/test_00390.png,SANTOS,SANTOS,True,6,6,88,24,3.67,0,exact_match
+crops/test/test_00391.png,FILIPINO,FILIPINO,True,8,8,80,24,3.33,0,exact_match
+crops/test/test_00392.png,14 AUG 1993,14 AUG 1993,True,11,11,132,24,5.5,0,exact_match
+crops/test/test_00393.png,M,M,True,1,1,22,24,0.92,0,exact_match
+crops/test/test_00394.png,"SAN ISIDRO, PALAWAN","SAN ISIDRO, PALAWAN",True,19,19,220,26,8.46,0,exact_match
+crops/test/test_00395.png,10 JAN 2024,10 JAN 2024,True,11,11,134,26,5.15,0,exact_match
+crops/test/test_00396.png,10 JAN 2034,10 JAN 2034,True,11,11,136,26,5.23,0,exact_match
+crops/test/test_00397.png,DEMO PASSPORT OFFICE,DEMO PASSPORT OFFICE,True,20,20,224,26,8.62,0,exact_match
+crops/test/test_00398.png,SR-2025-0908,SR-2025-0908,True,12,12,202,30,6.73,0,exact_match
+crops/test/test_00399.png,"SANTOS, ALTHEA BIANCA","SANTOS, ALTHEA BIANCA",True,21,21,366,38,9.63,0,exact_match
+crops/test/test_00400.png,FILIPINO,FILIPINO,True,8,8,130,30,4.33,0,exact_match
+crops/test/test_00401.png,25 OCT 2001,25 OCT 2001,True,11,11,164,32,5.12,0,exact_match
+crops/test/test_00402.png,F,F,True,1,1,25,28,0.89,0,exact_match
+crops/test/test_00403.png,DAVAO CITY,DAVAO CITY,True,10,10,164,30,5.47,0,exact_match
+crops/test/test_00404.png,10 JAN 2025,10 JAN 2025,True,11,11,168,32,5.25,0,exact_match
+crops/test/test_00405.png,10 JAN 2030,10 JAN 2030,True,11,11,168,32,5.25,0,exact_match
+crops/test/test_00406.png,"Maynilad Water Services, Inc.","Maynilad Wate Serves, Inc.",False,29,26,197,48,4.1,0,substitution_or_deletion
+crops/test/test_00407.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,True,23,23,367,58,6.33,0,exact_match
+crops/test/test_00408.png,LEA M. FERNANDEZ,LEA M. FERNANDEZ,True,16,16,160,25,6.4,0,exact_match
+crops/test/test_00409.png,"456 Amethyst St., Brgy. Don Bosco, ParaÃ±aque City 1700","56 Amethyit t. y gy D , 00",False,55,26,240,47,5.11,0,long_sequence_gt40
+crops/test/test_00410.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",True,29,29,187,26,7.19,0,exact_match
+crops/test/test_00411.png,0500000000003124579,0500000000003124579,True,19,19,239,31,7.71,0,exact_match
+crops/test/test_00412.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,True,20,20,290,33,8.79,0,exact_match
+crops/test/test_00413.png,58933877,58933877,True,8,8,108,20,5.4,0,exact_match
+crops/test/test_00414.png,LEA M. FERNANDEZ,LEA M. FERNANDEZ,True,16,16,155,20,7.75,0,exact_match
+crops/test/test_00415.png,"456 Amethyst St., Brgy. Don Bosco","456 Amethyst St., Brgy. Don Bosco",True,33,33,246,27,9.11,0,exact_match
+crops/test/test_00416.png,"PHP 1,563.75","PHP 1,563.75",True,12,12,160,27,5.93,0,exact_match
+crops/test/test_00417.png,04/30/2025,04/30/2025,True,10,10,141,27,5.22,0,exact_match
+crops/test/test_00418.png,"Maynilad Water Services, Inc.","Maynila at res, Inc.",False,29,20,204,54,3.78,0,substitution_or_deletion
+crops/test/test_00419.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,True,23,23,381,66,5.77,0,exact_match
+crops/test/test_00420.png,LEA M. FERNANDEZ,LEA M. FERNANDEZ,True,16,16,168,27,6.22,0,exact_match
+crops/test/test_00421.png,"456 Amethyst St., Brgy. Don Bosco, ParaÃ±aque City 1700",456 Amqthti t h y Do o 00,False,55,25,252,52,4.85,0,long_sequence_gt40
+crops/test/test_00422.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",True,29,29,190,28,6.79,0,exact_match
+crops/test/test_00423.png,0500000000003124579,0500000000003124579,True,19,19,246,33,7.45,0,exact_match
+crops/test/test_00424.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,True,20,20,296,36,8.22,0,exact_match
+crops/test/test_00425.png,58933877,58933877,True,8,8,111,21,5.29,0,exact_match
+crops/test/test_00426.png,LEA M. FERNANDEZ,LEA M. FERNANDEZ,True,16,16,157,21,7.48,0,exact_match
+crops/test/test_00427.png,"456 Amethyst St., Brgy. Don Bosco","456 Amethyst St., Brgy. Don Bosco",True,33,33,248,29,8.55,0,exact_match
+crops/test/test_00428.png,"PHP 1,563.75","PHP 1,563.75",True,12,12,155,27,5.74,0,exact_match
+crops/test/test_00429.png,04/30/2025,04/30/2025,True,10,10,137,27,5.07,0,exact_match
+crops/test/test_00430.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",True,29,29,190,28,6.79,0,exact_match
+crops/test/test_00431.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,True,23,23,429,53,8.09,0,exact_match
+crops/test/test_00432.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,177,32,5.53,0,exact_match
+crops/test/test_00433.png,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","a23 Sampa gity St,Brgy. San Sidro",False,58,33,282,44,6.41,0,long_sequence_gt40
+crops/test/test_00434.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",True,29,29,217,19,11.42,0,exact_match
+crops/test/test_00435.png,0500000000003124568,0500000000003124568,True,19,19,265,26,10.19,0,exact_match
+crops/test/test_00436.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,True,20,20,326,23,14.17,0,exact_match
+crops/test/test_00437.png,58922144,58922144,True,8,8,116,19,6.11,0,exact_match
+crops/test/test_00438.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,168,19,8.84,0,exact_match
+crops/test/test_00439.png,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",True,36,36,304,23,13.22,0,exact_match
+crops/test/test_00440.png,"PHP 1,248.21","PHP 1,248.21",True,12,12,172,31,5.55,0,exact_match
+crops/test/test_00441.png,05/15/2025,05/15/2025,True,10,10,151,29,5.21,0,exact_match
+crops/test/test_00442.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc",False,29,28,172,29,5.93,0,substitution_or_deletion
+crops/test/test_00443.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,True,23,23,395,57,6.93,0,exact_match
+crops/test/test_00444.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,166,34,4.88,0,exact_match
+crops/test/test_00445.png,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","123 SampeCuity St, g ga sin an 0",False,58,32,263,48,5.48,0,long_sequence_gt40
+crops/test/test_00446.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",True,29,29,199,24,8.29,0,exact_match
+crops/test/test_00447.png,0500000000003124568,0500000000003124568,True,19,19,250,31,8.06,0,exact_match
+crops/test/test_00448.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,True,20,20,306,29,10.55,0,exact_match
+crops/test/test_00449.png,58922144,58922144,True,8,8,108,22,4.91,0,exact_match
+crops/test/test_00450.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,158,21,7.52,0,exact_match
+crops/test/test_00451.png,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",True,36,36,284,27,10.52,0,exact_match
+crops/test/test_00452.png,"PHP 1,248.21","PHP 1,248.21",True,12,12,162,28,5.79,0,exact_match
+crops/test/test_00453.png,05/15/2025,05/15/2025,True,10,10,142,26,5.46,0,exact_match
+crops/test/test_00454.png,"Maynilad Water Services, Inc.","Naynilad Wate eiees, Iinc,",False,29,26,182,36,5.06,0,substitution_or_deletion
+crops/test/test_00455.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,True,23,23,409,71,5.76,0,exact_match
+crops/test/test_00456.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,166,39,4.26,0,exact_match
+crops/test/test_00457.png,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700",CARLO R. SANT Bry Sn ir,False,58,23,266,55,4.84,0,long_sequence_gt40
+crops/test/test_00458.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",True,29,29,209,27,7.74,0,exact_match
+crops/test/test_00459.png,0500000000003124568,0500000000003124568,True,19,19,251,33,7.61,0,exact_match
+crops/test/test_00460.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,True,20,20,312,33,9.45,0,exact_match
+crops/test/test_00461.png,58922144,58922144,True,8,8,110,23,4.78,0,exact_match
+crops/test/test_00462.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,162,22,7.36,0,exact_match
+crops/test/test_00463.png,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",True,36,36,293,28,10.46,0,exact_match
+crops/test/test_00464.png,"PHP 1,248.21","PHP 1,248.21",True,12,12,169,28,6.04,0,exact_match
+crops/test/test_00465.png,05/15/2025,05/15/2025,True,10,10,147,26,5.65,0,exact_match
+crops/test/test_00466.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc",False,29,28,168,27,6.22,0,substitution_or_deletion
+crops/test/test_00467.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,True,23,23,388,53,7.32,0,exact_match
+crops/test/test_00468.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,164,33,4.97,0,exact_match
+crops/test/test_00469.png,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","Pa23 Saqpauity St, Brgy gan sinn 10",False,58,35,260,45,5.78,0,long_sequence_gt40
+crops/test/test_00470.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",True,29,29,196,22,8.91,0,exact_match
+crops/test/test_00471.png,0500000000003124568,0500000000003124568,True,19,19,246,29,8.48,0,exact_match
+crops/test/test_00472.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,True,20,20,300,28,10.71,0,exact_match
+crops/test/test_00473.png,58922144,58922144,True,8,8,106,21,5.05,0,exact_match
+crops/test/test_00474.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,156,20,7.8,0,exact_match
+crops/test/test_00475.png,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",True,36,36,278,26,10.69,0,exact_match
+crops/test/test_00476.png,"PHP 1,248.21","PHP 1,248.21",True,12,12,158,30,5.27,0,exact_match
+crops/test/test_00477.png,05/15/2025,05/15/2025,True,10,10,138,28,4.93,0,exact_match
+crops/test/test_00478.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc",False,29,28,186,31,6.0,0,substitution_or_deletion
+crops/test/test_00479.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,True,23,23,423,62,6.82,0,exact_match
+crops/test/test_00480.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,175,37,4.73,0,exact_match
+crops/test/test_00481.png,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","Pa2 Sampe Ciy 7t, rgy gan sin a, i0ro",False,58,37,278,50,5.56,0,long_sequence_gt40
+crops/test/test_00482.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",True,29,29,213,24,8.88,0,exact_match
+crops/test/test_00483.png,0500000000003124568,0500000000003124568,True,19,19,261,30,8.7,0,exact_match
+crops/test/test_00484.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,True,20,20,322,28,11.5,0,exact_match
+crops/test/test_00485.png,58922144,58922144,True,8,8,114,21,5.43,0,exact_match
+crops/test/test_00486.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,167,19,8.79,0,exact_match
+crops/test/test_00487.png,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",True,36,36,300,24,12.5,0,exact_match
+crops/test/test_00488.png,"PHP 1,248.21","PHP 1,248.21",True,12,12,170,28,6.07,0,exact_match
+crops/test/test_00489.png,05/15/2025,05/15/2025,True,10,10,149,27,5.52,0,exact_match
+crops/test/test_00490.png,"Maynilad Water Services, Inc.","Maynlad Water Services,Inn.",False,29,27,176,32,5.5,0,substitution_or_deletion
+crops/test/test_00491.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,True,23,23,406,64,6.34,0,exact_match
+crops/test/test_00492.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,174,38,4.58,0,exact_match
+crops/test/test_00493.png,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","123 SapeCit t, r g in an 1r0",False,58,28,274,53,5.17,0,long_sequence_gt40
+crops/test/test_00494.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",True,29,29,200,26,7.69,0,exact_match
+crops/test/test_00495.png,0500000000003124568,0500000000003124568,True,19,19,254,34,7.47,0,exact_match
+crops/test/test_00496.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,True,20,20,308,33,9.33,0,exact_match
+crops/test/test_00497.png,58922144,58922144,True,8,8,109,23,4.74,0,exact_match
+crops/test/test_00498.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,158,23,6.87,0,exact_match
+crops/test/test_00499.png,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",True,36,36,282,29,9.72,0,exact_match
+crops/test/test_00500.png,"PHP 1,248.21","PHP 1,248.21",True,12,12,152,28,5.43,0,exact_match
+crops/test/test_00501.png,05/15/2025,05/15/2025,True,10,10,133,26,5.12,0,exact_match
+crops/test/test_00502.png,"Maynilad Water Services, Inc.","Maynilad Waesrves, Inc.",False,29,23,192,49,3.92,0,substitution_or_deletion
+crops/test/test_00503.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,True,23,23,364,59,6.17,0,exact_match
+crops/test/test_00504.png,LEA M. FERNANDEZ,LEA M. FERNANDEZ,True,16,16,162,24,6.75,0,exact_match
+crops/test/test_00505.png,"456 Amethyst St., Brgy. Don Bosco, ParaÃ±aque City 1700",456 Amuthyst t. r gy a 00,False,55,25,242,47,5.15,0,long_sequence_gt40
+crops/test/test_00506.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",True,29,29,182,24,7.58,0,exact_match
+crops/test/test_00507.png,0500000000003124579,0500000000003124579,True,19,19,238,27,8.81,0,exact_match
+crops/test/test_00508.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,True,20,20,286,30,9.53,0,exact_match
+crops/test/test_00509.png,58933877,58933877,True,8,8,107,19,5.63,0,exact_match
+crops/test/test_00510.png,LEA M. FERNANDEZ,LEA M. FERNANDEZ,True,16,16,153,20,7.65,0,exact_match
+crops/test/test_00511.png,"456 Amethyst St., Brgy. Don Bosco","456 Amethyst St., Brgy. Don Bosco",True,33,33,240,27,8.89,0,exact_match
+crops/test/test_00512.png,"PHP 1,563.75","PHP 1,563.75",True,12,12,151,32,4.72,0,exact_match
+crops/test/test_00513.png,04/30/2025,04/30/2025,True,10,10,133,32,4.16,0,exact_match
+crops/test/test_00514.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc",False,29,28,187,33,5.67,0,substitution_or_deletion
+crops/test/test_00515.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,True,23,23,421,64,6.58,0,exact_match
+crops/test/test_00516.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,175,37,4.73,0,exact_match
+crops/test/test_00517.png,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","123 Sampg ity t, r gn sin a 1r0",False,58,31,276,51,5.41,0,long_sequence_gt40
+crops/test/test_00518.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",True,29,29,211,24,8.79,0,exact_match
+crops/test/test_00519.png,0500000000003124568,0500000000003124568,True,19,19,257,30,8.57,0,exact_match
+crops/test/test_00520.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,True,20,20,317,27,11.74,0,exact_match
+crops/test/test_00521.png,58922144,58922144,True,8,8,112,21,5.33,0,exact_match
+crops/test/test_00522.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,163,18,9.06,0,exact_match
+crops/test/test_00523.png,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",True,36,36,293,23,12.74,0,exact_match
+crops/test/test_00524.png,"PHP 1,248.21","PHP 1,248.21",True,12,12,163,28,5.82,0,exact_match
+crops/test/test_00525.png,05/15/2025,05/15/2025,True,10,10,142,27,5.26,0,exact_match
+crops/test/test_00526.png,"Maynilad Water Services, Inc.","Maynilad Water Sevieses, Inc.",False,29,29,185,38,4.87,0,substitution_or_deletion
+crops/test/test_00527.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,True,23,23,415,75,5.53,0,exact_match
+crops/test/test_00528.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,168,41,4.1,0,exact_match
+crops/test/test_00529.png,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","CARLO R.SANTo Brgy.gns, ir0",False,58,27,268,58,4.62,0,long_sequence_gt40
+crops/test/test_00530.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",True,29,29,211,29,7.28,0,exact_match
+crops/test/test_00531.png,0500000000003124568,0500000000003124568,True,19,19,253,35,7.23,0,exact_match
+crops/test/test_00532.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,True,20,20,315,34,9.26,0,exact_match
+crops/test/test_00533.png,58922144,58922144,True,8,8,111,22,5.05,0,exact_match
+crops/test/test_00534.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,163,22,7.41,0,exact_match
+crops/test/test_00535.png,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",True,36,36,295,28,10.54,0,exact_match
+crops/test/test_00536.png,"PHP 1,248.21","PHP 1,248.21",True,12,12,170,28,6.07,0,exact_match
+crops/test/test_00537.png,05/15/2025,05/15/2025,True,10,10,148,28,5.29,0,exact_match
+crops/test/test_00538.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc",False,29,28,174,26,6.69,0,substitution_or_deletion
+crops/test/test_00539.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,True,23,23,398,49,8.12,0,exact_match
+crops/test/test_00540.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,165,31,5.32,0,exact_match
+crops/test/test_00541.png,"123 Sampaguita St., Brgy. San Isidro, ParaÃ±aque City 1700","123 Sampaguta S., Brgy. San Ssidro",False,58,34,263,42,6.26,0,long_sequence_gt40
+crops/test/test_00542.png,"Maynilad Water Services, Inc.","Maynilad Water Services, Inc.",True,29,29,202,19,10.63,0,exact_match
+crops/test/test_00543.png,0500000000003124568,0500000000003124568,True,19,19,250,25,10.0,0,exact_match
+crops/test/test_00544.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,True,20,20,308,22,14.0,0,exact_match
+crops/test/test_00545.png,58922144,58922144,True,8,8,109,20,5.45,0,exact_match
+crops/test/test_00546.png,CARLO R. SANTOS,CARLO R. SANTOS,True,15,15,160,18,8.89,0,exact_match
+crops/test/test_00547.png,"123 Sampaguita St., Brgy. San Isidro","123 Sampaguita St., Brgy. San Isidro",True,36,36,288,22,13.09,0,exact_match
+crops/test/test_00548.png,"PHP 1,248.21","PHP 1,248.21",True,12,12,166,30,5.53,0,exact_match
+crops/test/test_00549.png,05/15/2025,05/15/2025,True,10,10,145,29,5.0,0,exact_match
+crops/test/test_00550.png,"MANILA WATER COMPANY, INC.","MANILA WATER COMPANY, INC.",True,26,26,210,27,7.78,0,exact_match
+crops/test/test_00551.png,INVOICE,INVOICE,True,7,7,101,24,4.21,0,exact_match
+crops/test/test_00552.png,ELLA M. VILLANUEVA,ELLA M. VILLANUEVA,True,18,18,177,25,7.08,0,exact_match
+crops/test/test_00553.png,"Blk 12 Lot 5, Narra St., Brgy. Santa Lucia, Pasig City",Blk 12 Lt 5. to . a ta Lca,False,54,26,262,50,5.24,0,long_sequence_gt40
+crops/test/test_00554.png,ELLA M. VILLANUEVA,ELLAM. VILLANUEVA,False,18,17,118,22,5.36,0,substitution_or_deletion
+crops/test/test_00555.png,30987654,30987654,True,8,8,76,22,3.45,0,exact_match
+crops/test/test_00556.png,"â‚±5,214.75","±5,214.75",False,11,9,95,26,3.65,0,substitution_or_deletion
+crops/test/test_00557.png,20 Jan 2025,20 Jan 2025,True,11,11,101,24,4.21,0,exact_match
+crops/test/test_00558.png,PAS2501-9876543210,PAS2501-9876543210,True,18,18,115,19,6.05,0,exact_match
+crops/test/test_00559.png,05 Jan 2025,05 Jan 2025,True,11,11,65,17,3.82,0,exact_match
+crops/test/test_00560.png,"MANILA WATER COMPANY, INC.","MANILA WATER COMPANY, INC.",True,26,26,192,28,6.86,0,exact_match
+crops/test/test_00561.png,INVOICE,INVOICE,True,7,7,91,24,3.79,0,exact_match
+crops/test/test_00562.png,ELLA M. VILLANUEVA,ELLA M. VILLANUEVA,True,18,18,179,27,6.63,0,exact_match
+crops/test/test_00563.png,"Blk 12 Lot 5, Narra St., Brgy. Santa Lucia, Pasig City","Blk i2 . T , a. sa , ta Luica",False,54,29,264,51,5.18,0,long_sequence_gt40
+crops/test/test_00564.png,ELLA M. VILLANUEVA,ELLA M. VILLANUEVA,True,18,18,108,21,5.14,0,exact_match
+crops/test/test_00565.png,30987654,30987654,True,8,8,72,22,3.27,0,exact_match
+crops/test/test_00566.png,"â‚±5,214.75","5,214.75",False,11,8,90,24,3.75,0,substitution_or_deletion
+crops/test/test_00567.png,20 Jan 2025,20 Jan 2025,True,11,11,93,23,4.04,0,exact_match
+crops/test/test_00568.png,PAS2501-9876543210,PAS2501-9876543210,True,18,18,114,19,6.0,0,exact_match
+crops/test/test_00569.png,05 Jan 2025,05 Jan 2025,True,11,11,64,17,3.76,0,exact_match
+crops/test/test_00570.png,PASIG CITY HEALTH OFFICE,PASIG CITY HEATHOFFICEE,False,24,23,572,139,4.12,0,substitution_or_deletion
+crops/test/test_00571.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,435,105,4.14,0,exact_match
+crops/test/test_00572.png,"Rosario George S. Lucas, M.D.\nLic. No. 0116812",,False,47,0,214,112,1.91,0,long_sequence_gt40
+crops/test/test_00573.png,PASIG CITY HEALTH OFFICE,PASIG CITY HEALTH OFFICE,True,24,24,630,105,6.0,0,exact_match
+crops/test/test_00574.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,532,99,5.37,0,exact_match
+crops/test/test_00575.png,"GILBERT FLORENTINO, MD., FPCP, FPCC, FPHRS",CREFR M ON N,False,42,12,976,294,3.32,0,long_sequence_gt40
+crops/test/test_00576.png,ADULT CARDIOLOGY AND ELECTROPHYSIOLOGY,DUI RA PNDIOTD P LO POCY,False,38,24,822,208,3.95,0,substitution_or_deletion
+crops/test/test_00577.png,"Suite 210, Asian Hospital and Medical Center, Alabang Muntinlupa City",,False,69,0,890,224,3.97,0,long_sequence_gt40
+crops/test/test_00578.png,"March 3, 2026","March 3, 2026",True,13,13,235,103,2.28,0,exact_match
+crops/test/test_00579.png,Edgardo Balaoro,Edgardo Balaoro,True,15,15,298,105,2.84,0,exact_match
+crops/test/test_00580.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,434,127,3.42,0,exact_match
+crops/test/test_00581.png,55,55,True,2,2,50,49,1.02,0,exact_match
+crops/test/test_00582.png,M,M,True,1,1,55,72,0.76,0,exact_match
+crops/test/test_00583.png,Diabetes Mellitus type 2 and Dyslipidemia,abeta,False,41,5,816,210,3.89,0,long_sequence_gt40
+crops/test/test_00584.png,He is currently asymptomatic with good functional capacity. Recent test showed unremarkable results.,1e mememee n,False,100,12,1129,274,4.12,0,long_sequence_gt40
+crops/test/test_00585.png,He has intermediate cardiovascular risk for perioperative complications for a low risk non-cardiac procedure (Cataract sx),h,False,122,1,1048,320,3.27,0,long_sequence_gt40
+crops/test/test_00586.png,Gilbert Florentino MD,Gilber r,False,21,8,392,123,3.19,0,substitution_or_deletion
+crops/test/test_00587.png,Lic. 087374,Lic 1017574,False,11,11,248,53,4.68,0,substitution_or_deletion
+crops/test/test_00588.png,PTR 28477173,PTR10477173,False,12,11,246,99,2.48,0,substitution_or_deletion
+crops/test/test_00589.png,ASIAN EYE,ASIANE,False,9,6,474,332,1.43,0,substitution_or_deletion
+crops/test/test_00590.png,Issued upon the request of whatever purpose it may serve. *NOTHING FOLLOWS*,iter fu it ye,False,75,13,756,99,7.64,0,long_sequence_gt40
+crops/test/test_00591.png,149465,L4G44S,False,6,6,169,62,2.73,0,substitution_or_deletion
+crops/test/test_00592.png,CITY GOVERNMENT OF ANTIPOLO,CITY GOVERNMENT OF ANTIPOLO,True,27,27,487,84,5.8,0,exact_match
+crops/test/test_00593.png,ANTIPOLO CITY HOSPITAL SYSTEM IV-MAMBUGAN,"ANTIPOLO ITY HOSPITAL, SYSTEM IVMAMBUAN",False,41,39,985,121,8.14,0,long_sequence_gt40
+crops/test/test_00594.png,#224 Sumulong Hi-way Brgy. Mambugan,#224 Sumulong Hi-way Brgy. Mambugan,True,35,35,804,84,9.57,0,exact_match
+crops/test/test_00595.png,(8) 687-1118 / (8) 687-1118,8) 687-1118/(8) 687-1110,False,27,24,412,59,6.98,0,substitution_or_deletion
+crops/test/test_00596.png,achsmambugan@yahoo.com,ahmambugandoyahoo com,False,22,21,421,57,7.39,0,substitution_or_deletion
+crops/test/test_00597.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,958,109,8.79,0,exact_match
+crops/test/test_00598.png,SAN JUAN MEDICAL CENTER (Dr. Lorenzo M. Hocson Memorial Hospital),N JUAN MEDICAL CENTER,False,65,21,823,124,6.64,0,long_sequence_gt40
+crops/test/test_00599.png,SJMC,SM,False,4,2,253,146,1.73,0,substitution_or_deletion
+crops/test/test_00600.png,"71 N. Domingo St., Balong Bato, San Juan City",(r Lorenzo M Hocson Memorial Hosptal,False,45,36,587,86,6.83,0,long_sequence_gt40
+crops/test/test_00601.png,8725-9412/ 8725-3765/ 87254064,"71 N. Domingo St, Balong Bato, San Juan City",False,30,44,778,82,9.49,0,substitution_or_deletion
+crops/test/test_00602.png,Email: sanjuan.medicalcenter@yahoo.com,8725-9412/8725-3765/87254064,False,38,28,456,66,6.91,0,substitution_or_deletion
+crops/test/test_00603.png,MEDICAL CERTIFICATE,sajuan.medicalcenter@yhoo.com,False,19,29,442,66,6.7,0,substitution_or_deletion
+crops/test/test_00604.png,"Cassandra Joy P. Areglado, RMT, MD / Internal Medicine / Lic No: 0157182",MEDICAL CERTIFICATE,False,72,19,634,116,5.47,0,long_sequence_gt40
+crops/test/test_00605.png,"Cassandra Joy P. Areglado, RMT, MD / Internal Medicine / Lic No: 0157182",Cr,False,72,2,294,111,2.65,0,long_sequence_gt40
+crops/test/test_00606.png,"Cassandra Joy P. Areglado, RMT, MD / Internal Medicine / Lic No: 0157182",A,False,72,1,225,148,1.52,0,long_sequence_gt40
+crops/test/test_00607.png,SJMC,SJM,False,4,3,257,141,1.82,0,substitution_or_deletion
+crops/test/test_00608.png,SAN JUAN MEDICAL CENTER (Dr. Lorenzo M. Hocson Memorial Hospital),SAN JUAN MEDICAL CENTER,False,65,23,832,82,10.15,0,long_sequence_gt40
+crops/test/test_00609.png,"71 N. Domingo St., Balong Bato, San Juan City","71 N. Domingo St., Balong Bato, San Juan City",True,45,45,741,45,16.47,0,exact_match
+crops/test/test_00610.png,8725-9412/ 8725-3765/ 87254064,8725-9412/8725-3765/87254064,False,30,28,401,36,11.14,0,substitution_or_deletion
+crops/test/test_00611.png,Email: sanjuan.medicalcenter@yahoo.com,anjuan.medicalcenter@yahoo.com,False,38,30,431,37,11.65,0,substitution_or_deletion
+crops/test/test_00612.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,587,77,7.62,0,exact_match
+crops/test/test_00613.png,"Cassandra Joy P. Areglado, RMT, MD / Internal Medicine / Lic No: 0157182",,False,72,0,290,141,2.06,0,long_sequence_gt40
+crops/test/test_00614.png,AVENIDO,AVENIDO,True,7,7,125,26,4.81,0,exact_match
+crops/test/test_00615.png,ROGELIO,ROGELIO,True,7,7,114,32,3.56,0,exact_match
+crops/test/test_00616.png,M,M,True,1,1,36,24,1.5,0,exact_match
+crops/test/test_00617.png,425954830101,425954830101,True,12,12,209,37,5.65,0,exact_match
+crops/test/test_00618.png,0001 LE CATHERINE STA TERESITA VILL MALANDAY MARIKINA METRO MANIL,0OOL LE CA THERINE STA TERESITA VILL TA,False,65,39,531,62,8.56,0,long_sequence_gt40
+crops/test/test_00619.png,"2,496.25",2496.25,False,8,7,200,47,4.26,0,substitution_or_deletion
+crops/test/test_00620.png,"2,496.56","2,496.56",True,8,8,166,47,3.53,0,exact_match
+crops/test/test_00621.png,25076058044,Bill Reference No.: 25076058044,False,11,31,385,53,7.26,0,substitution_or_deletion
+crops/test/test_00622.png,Republic of the Philippines Social Security System,COE TN A A,False,50,10,566,131,4.32,0,long_sequence_gt40
+crops/test/test_00623.png,Republic of the Philippines Social Security System,Sodal Sedurly Sstem,False,50,19,548,119,4.61,0,long_sequence_gt40
+crops/test/test_00624.png,JONATHAN,MANALO JE,False,8,9,246,61,4.03,0,substitution_or_deletion
+crops/test/test_00625.png,34-7790502-4,03-7290502-4,False,12,12,358,61,5.87,0,substitution_or_deletion
+crops/test/test_00626.png,DELA CRUZ,MANALO,False,9,6,185,53,3.49,0,substitution_or_deletion
+crops/test/test_00627.png,LALIC,NOLASCO JR,False,5,10,233,54,4.31,0,substitution_or_deletion
+crops/test/test_00628.png,"BLK 3 LOT 5, ZONE 1, SIGNAL VILLAGE, TAGUIG CITY",BL5 L0T67IS TN A NE1,False,48,20,477,140,3.41,0,long_sequence_gt40
+crops/test/test_00629.png,"MAY 06, 1980",MAY6. 1964,False,12,10,213,70,3.04,0,substitution_or_deletion
+crops/test/test_00630.png,MALE,AU21.2005,False,4,9,223,60,3.72,0,substitution_or_deletion
+crops/test/test_00631.png,ISSUE DATE: 2021-08-10,,False,22,0,355,209,1.7,0,empty_prediction
+crops/test/test_00632.png,MANILA WATER COMPANY INC,MANILA WATER COMPANY INC,True,24,24,675,104,6.49,0,exact_match
+crops/test/test_00633.png,INVOICE,INVOICE,True,7,7,549,84,6.54,0,exact_match
+crops/test/test_00634.png,17345598,17345598,True,8,8,165,67,2.46,0,exact_match
+crops/test/test_00635.png,COLITA G. EGARGO,COLITA 6. EGARGO,False,16,16,357,73,4.89,0,substitution_or_deletion
+crops/test/test_00636.png,417 Busilak BARANGKA DRIVE Mandaluyong,417 BuSIIak BARANGKA DRIVE,False,38,26,558,101,5.52,0,substitution_or_deletion
+crops/test/test_00637.png,03 May 2025,03 May 2025,True,11,11,252,73,3.45,0,exact_match
+crops/test/test_00638.png,"16,635.83","16,635.83",True,9,9,226,93,2.43,0,exact_match
+crops/test/test_00639.png,"SOUTHERN UTILITY MANAGEMENT & SERVICES, INC.","SOUTHERN PEST ANACTENT HERI ER ENLRIC, INC.",False,44,43,793,117,6.78,0,long_sequence_gt40
+crops/test/test_00640.png,WATER BILLING STATEMENT,WATER BILLING STATEMENT,True,23,23,735,113,6.5,0,exact_match
+crops/test/test_00641.png,Due Date : 07/16/2025,fue Date07/16/2025,False,21,18,529,64,8.27,0,substitution_or_deletion
+crops/test/test_00642.png,ACOSTA LUZ,ACOSTA LUZ,True,10,10,176,51,3.45,0,exact_match
+crops/test/test_00643.png,PHASE 1 BLK 7 LOT 22,PHASE I BLK 7 LOT 22,False,20,20,340,55,6.18,0,substitution_or_deletion
+crops/test/test_00644.png,1551.50,1526.50,False,7,7,145,38,3.82,0,substitution_or_deletion
+crops/test/test_00645.png,1526.50,1551.50,False,7,7,127,57,2.23,0,substitution_or_deletion
+crops/test/test_00646.png,Disconnection Date : 07/22/2025,Disconnection Date :07/22/2025,False,31,30,492,50,9.84,0,substitution_or_deletion
+crops/test/test_00647.png,02-0110007022,02-0110007022,True,13,13,219,52,4.21,0,exact_match
+crops/test/test_00648.png,"Manila Water Company, Inc.","Manila Water Company, Inc.",True,26,26,495,64,7.73,0,exact_match
+crops/test/test_00649.png,12838183,12838183,True,8,8,157,47,3.34,0,exact_match
+crops/test/test_00650.png,ROGELIO AVENIDO,ROGELIO AVENIDO,True,15,15,349,54,6.46,0,exact_match
+crops/test/test_00651.png,0001 Catherine Sta. Teresita Village SANTO NINO 1805 Marikina,001 Cathe ine Sta ereita Si iges ie AntO,False,61,40,682,100,6.82,0,long_sequence_gt40
+crops/test/test_00652.png,11 Jun 2025,11 Jun 2025,True,11,11,188,50,3.76,0,exact_match
+crops/test/test_00653.png,"1,735.94","1,735.94",True,8,8,197,55,3.58,0,exact_match
+crops/test/test_00654.png,17 Jul 2025,17 Jul 2025,True,11,11,229,55,4.16,0,exact_match
+crops/test/test_00655.png,INVOICE,INVOICE,True,7,7,304,55,5.53,0,exact_match
+crops/test/test_00656.png,10 Jul 2025,10 Jul 2025,True,11,11,183,55,3.33,0,exact_match
+crops/test/test_00657.png,63213065,63213065,True,8,8,227,46,4.93,0,exact_match
+crops/test/test_00658.png,JULIUS PUNO,JULIUS PUNO,True,11,11,243,63,3.86,0,exact_match
+crops/test/test_00659.png,63213065,0321303,False,8,7,151,40,3.77,0,substitution_or_deletion
+crops/test/test_00660.png,B5 L109 CHERRY ST EAST ST SUN VALLEY STA ANA PARANAQUE,BS LEY CHERY STEAST ST SJIN EA N,False,54,32,478,75,6.37,0,long_sequence_gt40
+crops/test/test_00661.png,03/13/2025,03132025,False,10,8,166,60,2.77,0,substitution_or_deletion
+crops/test/test_00662.png,03/20/2025,03.202025,False,10,9,168,53,3.17,0,substitution_or_deletion
+crops/test/test_00663.png,PHP 345.31,PHP 345.31,True,10,10,212,79,2.68,0,exact_match
+crops/test/test_00664.png,Maynilad Water Services Inc.,Maynilad Water Services Inc.,True,28,28,491,62,7.92,0,exact_match
+crops/test/test_00665.png,66214405,66214405,True,8,8,181,89,2.03,0,exact_match
+crops/test/test_00666.png,INVOICE,INVOICE,True,7,7,202,73,2.77,0,exact_match
+crops/test/test_00667.png,PATRICIA MAE TIBERIO,PATRICIA MAE TIBERIO,True,20,20,487,53,9.19,0,exact_match
+crops/test/test_00668.png,93 STA MARIA ST HOLY SPIRIT NEW MANILA QUEZON,MA STA MORIA T HOLY SPIRIT NEW,False,45,30,740,92,8.04,0,long_sequence_gt40
+crops/test/test_00669.png,"6,268.56","6,268.56",True,8,8,240,88,2.73,0,exact_match
+crops/test/test_00670.png,07/28/2025,07/28/2025,True,10,10,259,90,2.88,0,exact_match
+crops/test/test_00671.png,704-12-592,Account No.704-12-592,False,10,21,402,69,5.83,0,substitution_or_deletion
+crops/test/test_00672.png,RHEA,RHEA,True,4,4,90,41,2.2,0,exact_match
+crops/test/test_00673.png,BADILLO,BADILLO,True,7,7,139,40,3.48,0,exact_match
+crops/test/test_00674.png,35 PALSARA BALETE BATANGAS,35 PALSARA BALETE BATS,False,26,22,391,60,6.52,0,substitution_or_deletion
+crops/test/test_00675.png,797.35,797.35,True,6,6,168,78,2.15,0,exact_match
+crops/test/test_00676.png,704-12-592,704-12-592,True,10,10,197,41,4.8,0,exact_match
+crops/test/test_00677.png,RHEA,RHEA,True,4,4,91,33,2.76,0,exact_match
+crops/test/test_00678.png,BADILLO,BADILLO,True,7,7,129,37,3.49,0,exact_match
+crops/test/test_00679.png,35 PALSARA BALETE BATANGAS,35 PALSARA BALETE BATS.,False,26,23,413,45,9.18,0,substitution_or_deletion
+crops/test/test_00680.png,797.35,Pp 797.35,False,6,9,193,45,4.29,0,substitution_or_deletion
+crops/test/test_00681.png,01/21/2026 12/17/2025,01/212026,False,21,9,183,113,1.62,0,substitution_or_deletion
+crops/test/test_00682.png,11-175396696-6,11-175396696-6,True,14,14,358,61,5.87,0,exact_match
+crops/test/test_00683.png,JAYOTAS,BAYOTAS,False,7,7,149,40,3.73,0,substitution_or_deletion
+crops/test/test_00684.png,MANA,MARIA,False,4,5,106,45,2.36,0,substitution_or_deletion
+crops/test/test_00685.png,DE JUAN,DE JUAN,True,7,7,148,45,3.29,0,exact_match
+crops/test/test_00686.png,Republic of the Philippines Philippine Health Insurance Corporation,REPUBLIC OF THE PI APINS,False,67,24,348,84,4.14,0,long_sequence_gt40
+crops/test/test_00687.png,FEMALE,FEMALE,True,6,6,93,35,2.66,0,exact_match
+crops/test/test_00688.png,"MARCH 12, 1949","MARCH 12, 1949",True,14,14,166,38,4.37,0,exact_match
+crops/test/test_00689.png,"TABON, BATAN, AKLAN 5615","TABON BATAN, AKLAN 5615",False,24,23,275,46,5.98,0,substitution_or_deletion
+crops/test/test_00690.png,"KM. 14 EAST SERVICE ROAD, WESTERN BICUTAN, TAGUIG CITY 1630",EHOLOGCGA CIGSIT P P CAN ILPIN,False,59,30,565,93,6.08,0,long_sequence_gt40
+crops/test/test_00691.png,NOLI,NOLI JADE,False,4,9,202,51,3.96,0,substitution_or_deletion
+crops/test/test_00692.png,JESSIE,N.,False,6,2,48,50,0.96,0,substitution_or_deletion
+crops/test/test_00693.png,SANTOS,SEREZO,False,6,6,150,51,2.94,0,substitution_or_deletion
+crops/test/test_00694.png,TUPT-23-1046,TUPT-23-1045,False,12,12,243,66,3.68,0,substitution_or_deletion
+crops/test/test_00695.png,"SANTIAGO, BERNARD LINDAYAH","SANTIAGO, BERNARD, LINDAYAG",False,26,27,953,83,11.48,0,substitution_or_deletion
+crops/test/test_00696.png,"644 T. SANTIAGO STREET, LINGUNAN, VALENZUELA CITY","644 T.SANTIAGO STREET UINGUNAN, VALENZUELA CITY",False,49,47,1726,113,15.27,0,long_sequence_gt40
+crops/test/test_00697.png,5/20/1985,520/1985,False,9,8,320,91,3.52,0,substitution_or_deletion
+crops/test/test_00698.png,VALENZUELA,VALENZUELA,True,10,10,416,116,3.59,0,exact_match
+crops/test/test_00699.png,INDEIGENCY FOR MEDICAL ASSISTANCE,INDIGENCY FOR MEDICAL ASSISTANCE,False,33,32,1583,174,9.1,0,substitution_or_deletion
+crops/test/test_00700.png,Valenzuela,Valenzuela,True,10,10,318,93,3.42,0,exact_match
+crops/test/test_00701.png,"Abril 12, 2022","Abril 12, 2022",True,14,14,396,96,4.12,0,exact_match
+crops/test/test_00702.png,02478207,02478207,True,8,8,305,86,3.55,0,exact_match
+crops/test/test_00703.png,HON. DANILO S. DELESMO,HON. DANILO S. DELESMO,True,22,22,1175,140,8.39,0,exact_match
+crops/test/test_00704.png,Punong Barangay,Punong Barangay,True,15,15,707,128,5.52,0,exact_match
+crops/test/test_00705.png,BARANGAY CLEARANCE,BARANGAY CLEARANCE,True,18,18,1104,163,6.77,0,exact_match
+crops/test/test_00706.png,"Pebrero 15, 2023",A1 20,False,16,5,439,126,3.48,0,substitution_or_deletion
+crops/test/test_00707.png,M.,M.,True,2,2,83,86,0.97,0,exact_match
+crops/test/test_00708.png,UNIT-2123 PARK AVENUE,UNIT-2123 PARK AVENUE,True,21,21,783,70,11.19,0,exact_match
+crops/test/test_00709.png,"MANSION, BRGY.81 ZONE 10 PASAY CITY.","MANSION, BRGY.81 ZONE 10 PASAY CITY.",True,36,36,1220,70,17.43,0,exact_match
+crops/test/test_00710.png,MEDICAL ASSISTANCE.,MEDICAL ASSISTANCE,False,19,18,721,111,6.5,0,substitution_or_deletion
+crops/test/test_00711.png,Patulandong,Patulandong,True,11,11,350,76,4.61,0,exact_match
+crops/test/test_00712.png,"PATULANDONG,",PATULANDONG,False,12,11,499,83,6.01,0,substitution_or_deletion
+crops/test/test_00713.png,BERNARDO,BERNARDO,True,8,8,375,86,4.36,0,exact_match
+crops/test/test_00714.png,G.,G.,True,2,2,101,83,1.22,0,exact_match
+crops/test/test_00715.png,kabilang sa isang mahira[ na pamilya,kabilang sa isang mahirap na pamilya,False,36,36,1005,86,11.69,0,substitution_or_deletion
+crops/test/test_00716.png,"ika-25 ng sept, 2025","ika-25 ng Sept, 2025",False,20,20,595,76,7.83,0,substitution_or_deletion
+crops/test/test_00717.png,"Sangguniang Barangay, #211 H. Domingo","Sangguniang Barangay, #211 H. Domingo",True,37,37,1131,91,12.43,0,exact_match
+crops/test/test_00718.png,"St., Pasay City, Metro Manila.","St Pasay City, Metro Manila",False,30,27,784,74,10.59,0,substitution_or_deletion
+crops/test/test_00719.png,2025-0439,2025-0439,True,9,9,287,128,2.24,0,exact_match
+crops/test/test_00720.png,SERTIPIKASYON NG KAHIRAPAN,SERTIPIKASYON NG KAHIRAPAN,True,26,26,1352,168,8.05,0,exact_match
+crops/test/test_00721.png,"Sept. 25, 2025","Sept. 25, 2025",True,14,14,356,111,3.21,0,exact_match
+crops/test/test_00722.png,KGG. CHERRY P. PINEDA,KGG. CHERRY P. PINEDA,True,21,21,838,83,10.1,0,exact_match
+crops/test/test_00723.png,Kgg. CHERRY P. PINEDA,Kgg. CHERRY P. PINEDA,True,21,21,627,94,6.67,0,exact_match
+crops/test/test_00724.png,Kgg. JEFFREY G. VELUZ,Kgg. JEFFREY G. VELUZ,True,21,21,625,83,7.53,0,exact_match
+crops/test/test_00725.png,Kgg. DANILO M. LEBITE,K. DANILO M. LEBITE,False,21,19,599,71,8.44,0,substitution_or_deletion
+crops/test/test_00726.png,"Kgg. JANET A,.ANDO",Kgg. JANET A. ANDO,False,18,18,579,111,5.22,0,substitution_or_deletion
+crops/test/test_00727.png,Kgg. STEVE A. ALOVERA,Kgg. STEVE A. ALOVERA,True,21,21,610,91,6.7,0,exact_match
+crops/test/test_00728.png,Kgg. ALFREDO C. GO,Kgg. ALFREDO C. GO,True,18,18,565,91,6.21,0,exact_match
+crops/test/test_00729.png,Kgg. MA. LUISA L. CARDINAL,Kgg. MA. LUISA L. CARDINAL,True,26,26,727,103,7.06,0,exact_match
+crops/test/test_00730.png,Kgg. JOSEPHINE L. SUMULONG,Kgg JOSEPHINE L. SUMULONG,False,26,25,770,83,9.28,0,substitution_or_deletion
+crops/test/test_00731.png,CATHYRINE GEA ABOGADIE,CATHYRINE GEA ABOGADIE,True,22,22,693,83,8.35,0,exact_match
+crops/test/test_00732.png,PRICELA M. OCLARIT,PRICELA M. OCLARIT,True,18,18,567,80,7.09,0,exact_match
+crops/test/test_00733.png,JOHN MICHAEL B. EBARLE,JOHN MICHAEL B. EBARLE,True,22,22,687,83,8.28,0,exact_match
+crops/test/test_00734.png,Punong Barangay,Punong Barangay,True,15,15,414,111,3.73,0,exact_match
+crops/test/test_00735.png,Barangay Kagawad,Barangay Kagawad,True,16,16,479,80,5.99,0,exact_match
+crops/test/test_00736.png,Kalihim,Kalihim,True,7,7,220,94,2.34,0,exact_match
+crops/test/test_00737.png,Ingat-Yaman,Ingat-Yaman,True,11,11,345,86,4.01,0,exact_match
+crops/test/test_00738.png,Tagapangulo ng SK,Tagapangulo ng SK,True,17,17,431,91,4.74,0,exact_match
+crops/test/test_00739.png,Punong Barangay,Punong Barangay,True,15,15,579,88,6.58,0,exact_match
+crops/test/test_00740.png,# 354 F. Roman,# 354 F. Roman,True,14,14,418,74,5.65,0,exact_match
+crops/test/test_00741.png,"St., Brgy. Balong Bato, San Juan City","St. Brgy. Balong Bato, San Juan City",False,37,36,885,71,12.46,0,substitution_or_deletion
+crops/test/test_00742.png,ERLINDA,ERLINDA,True,7,7,245,59,4.15,0,exact_match
+crops/test/test_00743.png,BALUYOT,BALUYOT,True,7,7,247,51,4.84,0,exact_match
+crops/test/test_00744.png,medical purpose.,medical purpose,False,16,15,405,74,5.47,0,substitution_or_deletion
+crops/test/test_00745.png,19th day of May 2025.,19th day f May 2025,False,21,19,536,71,7.55,0,substitution_or_deletion
+crops/test/test_00746.png,City of San Juan,City of San Juan,True,16,16,398,71,5.61,0,exact_match
+crops/test/test_00747.png,NO property,NO property,True,11,11,309,69,4.48,0,exact_match
+crops/test/test_00748.png,CERTIFICATION,CERIIEICAIION,False,13,13,967,132,7.33,0,substitution_or_deletion
+crops/test/test_00749.png,ROMMEL T. AGUILAR,ROMMEL T. AGUILAR,True,17,17,601,55,10.93,0,exact_match
+crops/test/test_00750.png,MARIAN D. OLAVIDEZ,MARIAN DOLAVIDEZ,False,18,16,664,65,10.22,0,substitution_or_deletion
+crops/test/test_00751.png,MANUEL,MANUEL,True,6,6,304,98,3.1,0,exact_match
+crops/test/test_00752.png,LENTE,LENTE,True,5,5,229,86,2.66,0,exact_match
+crops/test/test_00753.png,LAMBONAO,LAMBONAO,True,8,8,391,86,4.55,0,exact_match
+crops/test/test_00754.png,BLOCK 4 LOT 11 ORCHID,BLOCK 4 LOT 11 ORCHID,True,21,21,759,76,9.99,0,exact_match
+crops/test/test_00755.png,"ST.NATIVIDAD SUBD PHASE 2, BARANGAY 168 DEPARO,","ST.NATIVIDAD SUBD PHASE 2, BARANGAY 168 DEPARO",False,47,46,1784,71,25.13,0,long_sequence_gt40
+crops/test/test_00756.png,"ZONE 15, DISTRICT 1, CALOOCAN CITY.","ZONE 15, DISTRICT 1, CALOOCAN CITY",False,35,34,1164,99,11.76,0,substitution_or_deletion
+crops/test/test_00757.png,no income,no income,True,9,9,257,71,3.62,0,exact_match
+crops/test/test_00758.png,barely enough to meet his/her daily expenses.,barely enough to meet his/er daily expenses.,False,45,44,1063,83,12.81,0,long_sequence_gt40
+crops/test/test_00759.png,MEDICAL/FINANCIAL ASSISTANCE.,MEDICAL/FINANCIAL ASSISTANCE,False,29,28,1291,128,10.09,0,substitution_or_deletion
+crops/test/test_00760.png,14TH Day of FEBRUARY 2025,14tH Day of FEBRUARY 2025,False,25,25,761,90,8.46,0,substitution_or_deletion
+crops/test/test_00761.png,office of the Punong,office of the Punong,True,20,20,529,111,4.77,0,exact_match
+crops/test/test_00762.png,"Barangay,Barangay 168, Zone 15, Distrct, Deparo, Caloocan City.","Barangay, Brangay 168, Zone 15, Disrict 1, Deparo, alocan ity",False,63,61,1416,101,14.02,0,long_sequence_gt40
+crops/test/test_00763.png,JOSEPHINE A. MARTIN,JOSEPHINE A. MARTIN,True,19,19,530,91,5.82,0,exact_match
+crops/test/test_00764.png,FRANCIA D.R. ANDES,FRANCIA D.R. ANDES,True,18,18,459,106,4.33,0,exact_match
+crops/test/test_00765.png,BARANGAY TREASURER,BARANGAY TREASURER,True,18,18,505,34,14.85,0,exact_match
+crops/test/test_00766.png,BARANGAY SECRETARY,BARANGAY SECRETARY,True,18,18,499,86,5.8,0,exact_match
+crops/test/test_00767.png,PRECIOUS XENA L. BOLICHE,PRECIOUS XENA L. BOLICHE,True,24,24,679,86,7.9,0,exact_match
+crops/test/test_00768.png,SK-CHAIRPERSON,SK-CHAIRPERSON,True,14,14,416,86,4.84,0,exact_match
+crops/test/test_00769.png,KGD. CECILIA L. MATIAS,KGD. CECILA L. MATIAS,False,22,21,530,100,5.3,0,substitution_or_deletion
+crops/test/test_00770.png,KGD. FERNANDO A. DAYA JR.,KGD. FERNANDO A. DAYA JR.,True,25,25,607,63,9.63,0,exact_match
+crops/test/test_00771.png,KGD. JULIUS D.R. ROQUE JR.,KGD. JULIUS D.R. ROQUE JR.,True,26,26,567,51,11.12,0,exact_match
+crops/test/test_00772.png,KGD. GLORIA ASARAL ARELLANO,KGD. GLORIA ASARAL ARELLANO,True,27,27,710,54,13.15,0,exact_match
+crops/test/test_00773.png,KGD. CHRISTOPHER M. PACHECO,KGD. CHRISTOPHER M. ACHECO,False,27,26,667,126,5.29,0,substitution_or_deletion
+crops/test/test_00774.png,KGD. PHILIP DG DOMINGO,KGD.PHILIP DG DOMINGO,False,22,21,565,57,9.91,0,substitution_or_deletion
+crops/test/test_00775.png,KGD. TRISTAN JOHN A. CASTILLO,KGD. TRISTAN JOHN A. CSTILSTILLO,False,29,32,647,128,5.05,0,substitution_or_deletion
+crops/test/test_00776.png,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,True,24,24,1300,180,7.22,0,exact_match
+crops/test/test_00777.png,JOSEPHINE A. MARTIN,JOSEPHINE A. MARTIN,True,19,19,528,106,4.98,0,exact_match
+crops/test/test_00778.png,BARANGAY SECRETARY,BARANGAY SECRETARY,True,18,18,548,80,6.85,0,exact_match
+crops/test/test_00779.png,HON. CRISANTA S. DEL ROSARIO,HON. CRISANTA S. DEL ROSARIO,True,28,28,684,88,7.77,0,exact_match
+crops/test/test_00780.png,PUNONG BARANGAY,PUNONG BARANGAY,True,15,15,440,100,4.4,0,exact_match
+crops/test/test_00781.png,"FALMAR APT,F. ASUNCION ST.","Barangay Batis, San Juan City",False,26,29,510,51,10.0,0,substitution_or_deletion
+crops/test/test_00782.png,barangay dela paz main,Barangay Batis,False,22,14,280,57,4.91,0,substitution_or_deletion
+crops/test/test_00783.png,"hall, dela paz, antipolo city",San Juan City,False,29,13,275,55,5.0,0,substitution_or_deletion
+crops/test/test_00784.png,Noli Jade,Noli Jade,True,9,9,195,49,3.98,0,exact_match
+crops/test/test_00785.png,N.,N.,True,2,2,49,51,0.96,0,exact_match
+crops/test/test_00786.png,Serezo,Serezo,True,6,6,144,44,3.27,0,exact_match
+crops/test/test_00787.png,"7th street, north signal village, taguig city","7hStreet, North Signal Village, Taguig City,",False,45,44,914,44,20.77,0,long_sequence_gt40
+crops/test/test_00788.png,"family income is below poverty level, thus one of the indigent families","fmilyncomebelo over eve,us one f hendienfmlie",False,71,45,1293,57,22.68,0,long_sequence_gt40
+crops/test/test_00789.png,medical assistance,Medical Assistance,False,18,18,384,53,7.25,0,substitution_or_deletion
+crops/test/test_00790.png,N.,N.,True,2,2,49,44,1.11,0,exact_match
+crops/test/test_00791.png,Serezo,Serezo,True,6,6,140,49,2.86,0,exact_match
+crops/test/test_00792.png,Noli Jade,Noli Jade,True,9,9,206,58,3.55,0,exact_match
+crops/test/test_00793.png,6th day of October 2025,6th day of October 2025,True,23,23,466,69,6.75,0,exact_match
+crops/test/test_00794.png,LORNA,ARNULFO,False,5,7,193,40,4.83,0,substitution_or_deletion
+crops/test/test_00795.png,L.,C.,False,2,2,38,49,0.78,0,substitution_or_deletion
+crops/test/test_00796.png,DURAN,LONTOK,False,5,6,187,43,4.35,0,substitution_or_deletion
+crops/test/test_00797.png,49 years of age,60 years,False,15,8,175,53,3.3,0,substitution_or_deletion
+crops/test/test_00798.png,200 Pasadena St.,FELMAR APT. F. ASUNCION ST,False,16,26,656,55,11.93,0,substitution_or_deletion
+crops/test/test_00799.png,"Barangay Dela Paz, Antipolo City.","Barangay Dela Paz, Antipolo City.",True,33,33,579,49,11.82,0,exact_match
+crops/test/test_00800.png,"proof of residency, medical assistance",MEDICAL ASSISTANCE,False,38,18,472,69,6.84,0,substitution_or_deletion
+crops/test/test_00801.png,LONTOK,LONTOK,True,6,6,191,58,3.29,0,exact_match
+crops/test/test_00802.png,ARNULFO,ARNULFO,True,7,7,206,44,4.68,0,exact_match
+crops/test/test_00803.png,C,C,True,1,1,29,51,0.57,0,exact_match
+crops/test/test_00804.png,"8th day of july, 2025",2 day ofDECEMBER 2025,False,21,21,745,86,8.66,0,substitution_or_deletion
+crops/test/test_00805.png,"hall of brgy. pasadena, san juan city",Barangay Dela Paz Main,False,37,22,437,62,7.05,0,substitution_or_deletion
+crops/test/test_00806.png,"Hall, Dela Paz, Antipolo City.","Hall, Dela Paz, Antipolo City.",True,30,30,552,60,9.2,0,exact_match
+crops/test/test_00807.png,RODOLFO,VARGAS,False,7,6,154,56,2.75,0,substitution_or_deletion
+crops/test/test_00808.png,RODOLFO,RODOLFO,True,7,7,202,43,4.7,0,exact_match
+crops/test/test_00809.png,MARTINEZ,MARTIREZ,False,8,8,207,43,4.81,0,substitution_or_deletion
+crops/test/test_00810.png,43,43,True,2,2,82,63,1.3,0,exact_match
+crops/test/test_00811.png,B6 L8 P1 P200,B6 L8 S8 P1 P2000,False,13,17,366,52,7.04,0,substitution_or_deletion
+crops/test/test_00812.png,"Brgy Muzon South, City of San Jose Del Monte, Bulacan.","Brgy Muzon South, ity o San Jose del Monte, Bulacan",False,54,51,785,61,12.87,0,long_sequence_gt40
+crops/test/test_00813.png,MEDICAL/FINANCIAL ASSISTANCE PURPOSES,MEDICAL/FINANCIAL ASSISTANCE,False,37,28,678,97,6.99,0,substitution_or_deletion
+crops/test/test_00814.png,27 day of april year 2026,27 day ofAPRIL year 2026,False,25,24,785,91,8.63,0,substitution_or_deletion
+crops/test/test_00815.png,"barangay chairmain, barangay muzon south, city of ssan jose del monte, bulacan","arnga aan, Bngauzon Sth, aty n Jose del onte, n.",False,78,48,1159,59,19.64,0,long_sequence_gt40
+crops/test/test_00816.png,2026-04-07,2026-04-27,False,10,10,211,57,3.7,0,substitution_or_deletion
+crops/test/test_00817.png,brgy. Muzon south,Brgy. Muzon South,False,17,17,337,56,6.02,0,substitution_or_deletion
+crops/test/test_00818.png,00004121,00004121,True,8,8,372,70,5.31,0,exact_match
+crops/test/test_00819.png,GAUDENCIO,PAGUIO,False,9,6,259,78,3.32,0,substitution_or_deletion
+crops/test/test_00820.png,MAGPANTAY,CHRISTOPHER,False,9,11,476,76,6.26,0,substitution_or_deletion
+crops/test/test_00821.png,"BARANGAY PALSARA, BALETE, BATANGAS",Barangay Pd.t .BuS CSt o na,False,34,27,713,115,6.2,0,substitution_or_deletion
+crops/test/test_00822.png,belonging to the indigent sector,a low-income earner,False,32,19,380,63,6.03,0,substitution_or_deletion
+crops/test/test_00823.png,"January 5, 2026",4TH day of FEBRUARY 2026,False,15,24,567,63,9.0,0,substitution_or_deletion
+crops/test/test_00824.png,Office of the Punong Barangay,"Barangay Pedro Cruz, City of San Juan",False,29,37,770,50,15.4,0,substitution_or_deletion
+crops/test/test_00825.png,CELSO,T.,False,5,2,54,76,0.71,0,substitution_or_deletion
+crops/test/test_00826.png,M.,GAUDENCIO,False,2,9,307,80,3.84,0,substitution_or_deletion
+crops/test/test_00827.png,KATIGBAK,MAGPANTAY,False,8,9,333,96,3.47,0,substitution_or_deletion
+crops/test/test_00828.png,56 years old,56 years,False,12,8,207,89,2.33,0,substitution_or_deletion
+crops/test/test_00829.png,Married,single,False,7,6,143,83,1.72,0,substitution_or_deletion
+crops/test/test_00830.png,"Brgy. Palsara,","Brgy Malabanan, Balete",False,14,22,565,115,4.91,0,substitution_or_deletion
+crops/test/test_00831.png,"Balete, Batangas",Batangas,False,16,8,256,78,3.28,0,substitution_or_deletion
+crops/test/test_00832.png,Indigent Family,indgent family of thi municipality,False,15,34,767,100,7.67,0,substitution_or_deletion
+crops/test/test_00833.png,"February 9, 2026","th day of August ,2026",False,16,22,520,87,5.98,0,substitution_or_deletion
+crops/test/test_00834.png,Barangay Council of Palsara,"Balete, Batangas upon the request",False,27,33,754,115,6.56,0,substitution_or_deletion
+crops/test/test_00835.png,DIZON,DIZON,True,5,5,189,96,1.97,0,exact_match
+crops/test/test_00836.png,ALBERTO,ALBERTO,True,7,7,312,101,3.09,0,exact_match
+crops/test/test_00837.png,"1065 Cristobal St., Sampaloc, Manila.","1065 Cristobal St., Sampaloc",False,37,28,872,76,11.47,0,substitution_or_deletion
+crops/test/test_00838.png,Manila.,Manila,False,7,6,255,78,3.27,0,substitution_or_deletion
+crops/test/test_00839.png,has no income,has no income,True,13,13,484,184,2.63,0,exact_match
+crops/test/test_00840.png,"14th day of March, 2025","14th day of March, 2025",True,23,23,702,150,4.68,0,exact_match
+crops/test/test_00841.png,O.,0.,False,2,2,76,68,1.12,0,substitution_or_deletion
+crops/test/test_00842.png,"Barangay 475, Zone 47, District IV","Barangay 475, Zone 47, District IV",True,34,34,1029,111,9.27,0,exact_match
+crops/test/test_00843.png,"Sampaloc, Manila.","Sampaloc, Manila",False,17,16,580,96,6.04,0,substitution_or_deletion
+crops/test/test_00844.png,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,True,24,24,1176,190,6.19,0,exact_match
+crops/test/test_00845.png,HON. ROLANDO T. PEREZ,HON. ROLANDO T. PEREZ,True,21,21,803,118,6.81,0,exact_match
+crops/test/test_00846.png,PUNONG BARANGAY,PUNONG BARANGAY,True,15,15,712,111,6.41,0,exact_match
+crops/test/test_00847.png,ALBERTO M. DIZON,ALDERTO M.,False,16,10,466,184,2.53,0,substitution_or_deletion
+crops/test/test_00848.png,2502-4591-7564-7283,2502-4591-7564-7283,True,19,19,628,80,7.85,0,exact_match
+crops/test/test_00849.png,QUILALA,QUILALA,True,7,7,276,75,3.68,0,exact_match
+crops/test/test_00850.png,JOSHUA ANREI,JOSHUA ANREI,True,12,12,480,75,6.4,0,exact_match
+crops/test/test_00851.png,LORENZO,LORENZO,True,7,7,298,70,4.26,0,exact_match
+crops/test/test_00852.png,"JUNE 11, 2005","IN311,2005",False,13,10,420,58,7.24,0,substitution_or_deletion
+crops/test/test_00853.png,"126 L. NADURATA ST. 5TH AVENUE BARANGAY 50, CITY OF CALOOCAN, NCR, THIRD DISTRICT",CAL NAN. RAT. THID DSTRIC N GITOR E,False,81,35,1295,141,9.18,0,long_sequence_gt40
+crops/test/test_00854.png,"2,496.25","2,496.25",True,8,8,237,68,3.49,0,exact_match
+crops/test/test_00855.png,"2,496.25","2,496.25",True,8,8,405,151,2.68,0,exact_match
+crops/test/test_00856.png,1364722973,1364722973,True,10,10,471,119,3.96,0,exact_match
+crops/test/test_00857.png,24 Jul 2025,24 Jul 2025,True,11,11,279,116,2.41,0,exact_match
+crops/test/test_00858.png,13 Jul 2025,13 Jul 2025,True,11,11,255,110,2.32,0,exact_match
+crops/test/test_00859.png,1364722973,1564729,False,10,7,428,148,2.89,0,substitution_or_deletion
+crops/test/test_00860.png,"2,496.25","2,496.255",False,8,9,264,156,1.69,0,substitution_or_deletion
+crops/test/test_00861.png,1408549927,14085497,False,10,8,550,159,3.46,0,substitution_or_deletion
+crops/test/test_00862.png,28 Jun 2026,28 Jun 2026,True,11,11,353,113,3.12,0,exact_match
+crops/test/test_00863.png,"11,946.89","11,946.89",True,9,9,512,132,3.88,0,exact_match
+crops/test/test_00864.png,17 Jun 2026,17 Jun 2026,True,11,11,324,74,4.38,0,exact_match
+crops/test/test_00865.png,EMERITA,EMERITA,True,7,7,145,39,3.72,0,exact_match
+crops/test/test_00866.png,B.,B,False,2,1,24,49,0.49,0,substitution_or_deletion
+crops/test/test_00867.png,CLARONINO,CLARONINO,True,9,9,160,46,3.48,0,exact_match
+crops/test/test_00868.png,0004 ST. THERESE ST PENAFRANCIA SUBD PUROK CUPANG ANTIPOLO RIZAL,004 ST. TBS R IPGAN T QPN,False,64,25,573,127,4.51,0,long_sequence_gt40
+crops/test/test_00869.png,"11,946.89","11,946.89",True,9,9,299,113,2.65,0,exact_match
+crops/test/test_00870.png,1408549927,140589,False,10,6,471,166,2.84,0,substitution_or_deletion
+crops/test/test_00871.png,"11,946.89","11,946.89",True,9,9,309,98,3.15,0,exact_match
+crops/test/test_00872.png,17 Jun 2026,17 Jun 2026,True,11,11,250,52,4.81,0,exact_match
+crops/test/test_00873.png,"11,946.89","11,946.89",True,9,9,459,118,3.89,0,exact_match
+crops/test/test_00874.png,1408549927,1408549,False,10,7,517,147,3.52,0,substitution_or_deletion
+crops/test/test_00875.png,28 Jun 2026,28 Jun 2026,True,11,11,287,79,3.63,0,exact_match
+crops/test/test_00876.png,CLARONINO,CLARONINO,True,9,9,154,41,3.76,0,exact_match
+crops/test/test_00877.png,B.,B,False,2,1,24,47,0.51,0,substitution_or_deletion
+crops/test/test_00878.png,EMERITA,EMERIT,False,7,6,113,61,1.85,0,substitution_or_deletion
+crops/test/test_00879.png,0004 ST. THERESE ST PENAFRANCIA SUBD PUROK CUPANG ANTIPOLO RIZAL,04 S. ST RIPA TE A CPN,False,64,22,527,128,4.12,0,long_sequence_gt40
+crops/test/test_00880.png,"11,946.89","11,946.89",True,9,9,265,64,4.14,0,exact_match
+crops/test/test_00881.png,1408549927,1408549927,True,10,10,417,123,3.39,0,exact_match
+crops/test/test_00882.png,"11,946.89","11,946.89",True,9,9,265,120,2.21,0,exact_match
+crops/test/test_00883.png,"2,013.16","2,013.16",True,8,8,405,126,3.21,0,exact_match
+crops/test/test_00884.png,0515566784,051566784,False,10,9,498,134,3.72,0,substitution_or_deletion
+crops/test/test_00885.png,25 Sep 2025,25 Sep 2025,True,11,11,276,93,2.97,0,exact_match
+crops/test/test_00886.png,13 Sep 2025,13 Sep 2025,True,11,11,269,69,3.9,0,exact_match
+crops/test/test_00887.png,0164 *(C) ACME RD SAN BARTOLOME Q.C.-SAN BARTOLOME METRO MANILA,0640 M M E M A MANILA,False,63,21,546,140,3.9,0,long_sequence_gt40
+crops/test/test_00888.png,DAISY,DALSY,False,5,5,105,41,2.56,0,substitution_or_deletion
+crops/test/test_00889.png,P.,P,False,2,1,38,48,0.79,0,substitution_or_deletion
+crops/test/test_00890.png,PRONTO,PRONTO,True,6,6,115,36,3.19,0,exact_match
+crops/test/test_00891.png,"2,013.16","2,013.16",True,8,8,250,107,2.34,0,exact_match
+crops/test/test_00892.png,0515566784,051556,False,10,6,398,160,2.49,0,substitution_or_deletion
+crops/test/test_00893.png,"2,013.16","2,013.16",True,8,8,262,90,2.91,0,exact_match
+crops/test/test_00894.png,"1,562.68","1,562.68",True,8,8,265,90,2.94,0,exact_match
+crops/test/test_00895.png,"1,562.68","1,562.68",True,8,8,448,109,4.11,0,exact_match
+crops/test/test_00896.png,1601590715,160me590,False,10,8,531,148,3.59,0,substitution_or_deletion
+crops/test/test_00897.png,22 Nov 2025,22 Nov 2025,True,11,11,327,93,3.52,0,exact_match
+crops/test/test_00898.png,FEMAR RLTY. & DEVT CORP.,FEMAR RLTY. & DEVT COR,False,24,22,372,45,8.27,0,substitution_or_deletion
+crops/test/test_00899.png,0003 24(APT) ASUNCION DELA PAZ ANTIPOLO RIZAL,DEL 24A TASINCIO A ION,False,45,22,403,110,3.66,0,long_sequence_gt40
+crops/test/test_00900.png,2201103651,22010365,False,10,8,419,125,3.35,0,substitution_or_deletion
+crops/test/test_00901.png,"2,916.87","2,916.87",True,8,8,213,78,2.73,0,exact_match
+crops/test/test_00902.png,"2,916.87","2,916.87",True,8,8,223,98,2.28,0,exact_match
+crops/test/test_00903.png,"2,916.87","2,916.87",True,8,8,367,90,4.08,0,exact_match
+crops/test/test_00904.png,2201103651,2010361,False,10,7,448,120,3.73,0,substitution_or_deletion
+crops/test/test_00905.png,04 Apr 2026,04 Apr 2026,True,11,11,328,59,5.56,0,exact_match
+crops/test/test_00906.png,LOT 0008 BLOCK 6 BLK 508 P1 PABAHAY 2000 MUZON SAN JOSE DEL MONTE CITY BULACAN,LO7 P P PIA TEC MA ACA A UNAC,False,78,29,436,91,4.79,0,long_sequence_gt40
+crops/test/test_00907.png,VARGAS RODOLFO JR,VARGAS RODOLFO JR,True,17,17,260,37,7.03,0,exact_match
+crops/test/test_00908.png,MARTINEZ,MARTINEZ,True,8,8,115,54,2.13,0,exact_match
+crops/test/test_00909.png,24 Mar 2026,24 Mar 2026,True,11,11,250,39,6.41,0,exact_match
+crops/test/test_00910.png,REPUBLIKA NG PILIPINAS PAMBANSANG PAGKAKAKILANLAN Philippine Identification Card,PAMBANSANG PAGKKAKILANLAN,False,80,25,592,97,6.1,0,long_sequence_gt40
+crops/test/test_00911.png,2835-2017-3109-1270,2835-2017-3109-2704,False,19,19,449,50,8.98,0,substitution_or_deletion
+crops/test/test_00912.png,DIZON,DIZON,True,5,5,179,57,3.14,0,exact_match
+crops/test/test_00913.png,ALBERTO,ALBERTO,True,7,7,241,50,4.82,0,exact_match
+crops/test/test_00914.png,OQUINDO,OQUINDO,True,7,7,236,43,5.49,0,exact_match
+crops/test/test_00915.png,"SEPTEMBER 29, 1976","SEPTEMBER 29, 1976",True,18,18,454,46,9.87,0,exact_match
+crops/test/test_00916.png,"1065 CRISTOBAL ST., SAMPALOC, BARANGAY 472, CITY OF MANILA","1065 CRISTOBAL ST, SAMPALOC, KRANGAY 472, GITY OF",False,58,49,869,79,11.0,0,long_sequence_gt40
+crops/test/test_00917.png,MALE,MALE,True,4,4,165,41,4.02,0,exact_match
+crops/test/test_00918.png,21 JULY 2023,21 JULY 2023,True,12,12,198,50,3.96,0,exact_match
+crops/test/test_00919.png,SINGLE,SINGLE,True,6,6,165,41,4.02,0,exact_match
+crops/test/test_00920.png,CITY OF MANILA,CITY OF MANILA,True,14,14,258,63,4.1,0,exact_match
+crops/test/test_00921.png,FMZ-2022-007141,FMZ-2022-007141,True,15,15,237,44,5.39,0,exact_match
+crops/test/test_00922.png,REPUBLIC OF THE PHILIPPINES CITY OF SAN JUAN Office of the Senior Citizen Affairs (OSCA),REPULC F HEPHIPNN E TI,False,88,22,631,154,4.1,0,long_sequence_gt40
+crops/test/test_00923.png,FRANCISCA,FRANCISCA,True,9,9,262,68,3.85,0,exact_match
+crops/test/test_00924.png,FALCON,FALCON,True,6,6,190,61,3.11,0,exact_match
+crops/test/test_00925.png,"505 GEN SAN LUIS ST., BRGY. BATIS, SAN JUAN CITY","505 GEN. SAN LUIS ST., BRGY.BATIS, SAN JUAN CITY",False,48,48,710,55,12.91,0,long_sequence_gt40
+crops/test/test_00926.png,FEMALE,FEMALE,True,6,6,111,39,2.85,0,exact_match
+crops/test/test_00927.png,65,65,True,2,2,62,38,1.63,0,exact_match
+crops/test/test_00928.png,"NOV 28, 1956","NOV 28, 1956",True,12,12,161,43,3.74,0,exact_match
+crops/test/test_00929.png,"APR 22, 2022","APR 22, 2022",True,12,12,168,55,3.05,0,exact_match
+crops/test/test_00930.png,09279313131,09279313131,True,11,11,171,55,3.11,0,exact_match
+crops/test/test_00931.png,ROMMEL F. STO. DOMINOG,ROMMEL F. STO. DOMINGO,False,22,22,331,58,5.71,0,substitution_or_deletion
+crops/test/test_00932.png,Republic of the Philippines Social Security System,Roecial Ser thrity Syste,False,50,24,639,110,5.81,0,long_sequence_gt40
+crops/test/test_00933.png,03-6892195-7,03-6892195-7,True,12,12,443,65,6.82,0,exact_match
+crops/test/test_00934.png,"NOVEMBER 01, 1965","NOVEMBER 1, 1965",False,17,16,315,60,5.25,0,substitution_or_deletion
+crops/test/test_00935.png,ROBERTO,R C,False,7,3,263,81,3.25,0,substitution_or_deletion
+crops/test/test_00936.png,ANTONIO,ANTONIO,True,7,7,213,65,3.28,0,exact_match
+crops/test/test_00937.png,P.,P,False,2,1,51,69,0.74,0,substitution_or_deletion
+crops/test/test_00938.png,ROGEL,ROGEL,True,5,5,179,72,2.49,0,exact_match
+crops/test/test_00939.png,REPUBLIKA NG PILIPINAS PAMBANSANG PAGKAKAKILANLAN Philippine Identification Card,REULLIP P PIA EA AA AIN,False,80,23,567,152,3.73,0,long_sequence_gt40
+crops/test/test_00940.png,3607-1346-0168-2569,3607-1346-8157-9669,False,19,19,366,60,6.1,0,substitution_or_deletion
+crops/test/test_00941.png,ALJO,ALJO,True,4,4,112,55,2.04,0,exact_match
+crops/test/test_00942.png,JESUSA,JESUSA,True,6,6,163,50,3.26,0,exact_match
+crops/test/test_00943.png,NICOLAS,NICOLAS,True,7,7,170,51,3.33,0,exact_match
+crops/test/test_00944.png,"DECEMBER 25, 1969","DECEMBER 25, 1969",True,17,17,360,54,6.67,0,exact_match
+crops/test/test_00945.png,QC CITIZENCARD KASAMA KA SA PAG-UNLAD Persons with Disability Affairs Office,QCA,False,76,3,560,170,3.29,0,long_sequence_gt40
+crops/test/test_00946.png,NICOLAS,ALIO,False,7,4,76,54,1.41,0,substitution_or_deletion
+crops/test/test_00947.png,JESUSA,JEBUSA,False,6,6,104,52,2.0,0,substitution_or_deletion
+crops/test/test_00948.png,ALJO,NECOLAS,False,4,7,131,54,2.43,0,substitution_or_deletion
+crops/test/test_00949.png,1979126,19691225,False,7,8,153,41,3.73,0,substitution_or_deletion
+crops/test/test_00950.png,MARRIED,MARRIED,True,7,7,125,45,2.78,0,exact_match
+crops/test/test_00951.png,12/25/1969,2030/12/25,False,10,10,134,47,2.85,0,substitution_or_deletion
+crops/test/test_00952.png,FEMALE,2025/05129,False,6,10,140,41,3.41,0,substitution_or_deletion
+crops/test/test_00953.png,1374-0400-0151-2460,137409 000 02549664,False,19,19,251,37,6.78,0,substitution_or_deletion
+crops/test/test_00954.png,VISUAL DISABILITY,VISUAL DISABUTY,False,17,15,213,37,5.76,0,substitution_or_deletion
+crops/test/test_00955.png,"248 ROAD 1, TANDANG SORA, QUEZON CITY",UEZAN AT ROAD TANDANG SORA AA ORIA,False,37,34,382,68,5.62,0,substitution_or_deletion
+crops/test/test_00956.png,19-050507719-2,19-050507719-2,True,14,14,326,56,5.82,0,exact_match
+crops/test/test_00957.png,BELLEZA,BELLEZA,True,7,7,115,44,2.61,0,exact_match
+crops/test/test_00958.png,EDGAR,EDGAR,True,5,5,105,42,2.5,0,exact_match
+crops/test/test_00959.png,CLARONINO,CLARONINO,True,9,9,177,38,4.66,0,exact_match
+crops/test/test_00960.png,"MARCH 15, 1964",March 15. 1964,False,14,14,172,36,4.78,0,substitution_or_deletion
+crops/test/test_00961.png,MALE,MALE,True,4,4,87,23,3.78,0,exact_match
+crops/test/test_00962.png,"STA. TERESA ST., PENAFRANCIA SUBD., CUPANG, CITY OF ANTIPOLO, RIZAL",CUIA TEG. SA STRE PENARO NCIA SUBS ISON E CI,False,67,44,506,66,7.67,0,long_sequence_gt40
+crops/test/test_00963.png,03-8215563-1,03-8215563-1,True,12,12,352,64,5.5,0,exact_match
+crops/test/test_00964.png,"MARCH 15, 1964","MARCH 15, 1964",True,14,14,210,29,7.24,0,exact_match
+crops/test/test_00965.png,EDGAR,CLARONINO,False,5,9,234,47,4.98,0,substitution_or_deletion
+crops/test/test_00966.png,B.,B,False,2,1,49,60,0.82,0,substitution_or_deletion
+crops/test/test_00967.png,CLARONINO,EDGAR,False,9,5,152,58,2.62,0,substitution_or_deletion
+crops/test/test_00968.png,Republic of the Philippines Social Security System,Social Security Syste,False,50,21,543,104,5.22,0,long_sequence_gt40
+crops/test/test_00969.png,CITY OF ANTIPOLO,CITY OF ANTIOLO,False,16,15,328,110,2.98,0,substitution_or_deletion
+crops/test/test_00970.png,JOSE,JOSE,True,4,4,134,81,1.65,0,exact_match
+crops/test/test_00971.png,MARIFI,MARIFI,True,6,6,170,68,2.5,0,exact_match
+crops/test/test_00972.png,PACAMARA,PACAMARA,True,8,8,280,69,4.06,0,exact_match
+crops/test/test_00973.png,VISUAL DISABILITY,Visual Disability,False,17,17,283,51,5.55,0,substitution_or_deletion
+crops/test/test_00974.png,FEMALE,F,False,6,1,45,57,0.79,0,substitution_or_deletion
+crops/test/test_00975.png,09/10/1973,09/10/1973,True,10,10,196,59,3.32,0,exact_match
+crops/test/test_00976.png,"B-5 L-5 EPHETA-B, BRGY. SAN ISIDRO, ANTIPOLO CITY","B- L-5 PNEIPAL, RGY SAN A ACRAIT",False,49,32,545,96,5.68,0,long_sequence_gt40
+crops/test/test_00977.png,04-5802-000-0006597,04-5802-000-0006697,False,19,19,309,54,5.72,0,substitution_or_deletion
+crops/test/test_00978.png,07/18/2024,07/18/2024,True,10,10,147,44,3.34,0,exact_match
+crops/test/test_00979.png,09065579375,92322999020,False,11,11,254,42,6.05,0,substitution_or_deletion
+crops/test/test_00980.png,JOMARIE P. CANARES,SONANAEPAAARAS,False,18,14,427,58,7.36,0,substitution_or_deletion
+crops/test/test_00981.png,ROXAS,ROXAS,True,5,5,265,67,3.96,0,exact_match
+crops/test/test_00982.png,CRN 0113-1044110-7,CRN-0113-1044110-9,False,18,18,895,83,10.78,0,substitution_or_deletion
+crops/test/test_00983.png,JOHN PATRICK,JOHN PATRICK,True,12,12,562,78,7.21,0,exact_match
+crops/test/test_00984.png,DAYRIT,DAYRIT,True,6,6,263,72,3.65,0,exact_match
+crops/test/test_00985.png,M,M,True,1,1,56,56,1.0,0,exact_match
+crops/test/test_00986.png,1988/04/08,1988/04/08,True,10,10,468,98,4.78,0,exact_match
+crops/test/test_00987.png,11 BICOL BRIGADE TATALON QUEZON CITY NCR PHL 1113,QUEZONOLIBRIGARE PHATALON,False,49,25,1057,137,7.72,0,long_sequence_gt40
+crops/test/test_00988.png,Maynilad Water Services Inc.,Maynilad Water Services Inc.,True,28,28,474,71,6.68,0,exact_match
+crops/test/test_00989.png,INVOICE,INVOICE,True,7,7,174,59,2.95,0,exact_match
+crops/test/test_00990.png,57852492,57852492,True,8,8,169,74,2.28,0,exact_match
+crops/test/test_00991.png,ERLINDA AGUSTIN,ERL INDA AGUETIN,False,15,16,327,79,4.14,0,substitution_or_deletion
+crops/test/test_00992.png,39 KAMAGONG ST BRGY 145 MARICABAN PASAY,AIAAN PST CY RO 15,False,39,18,497,124,4.01,0,substitution_or_deletion
+crops/test/test_00993.png,"2,868.65","2,868.65",True,8,8,169,88,1.92,0,exact_match
+crops/test/test_00994.png,11/25/2025,11/25/2025,True,10,10,193,86,2.24,0,exact_match
+crops/test/test_00995.png,LUSTRAI MULTI-PURPOSE COOPERATIVE,LUSRAI MULTI-PURPOSE COOPERATIVE,False,33,32,618,77,8.03,0,substitution_or_deletion
+crops/test/test_00996.png,"Montemar, Edna C.","Montemar, Edna C.",True,17,17,475,84,5.65,0,exact_match
+crops/test/test_00997.png,E 4,EA,False,3,2,108,57,1.89,0,substitution_or_deletion
+crops/test/test_00998.png,St. Therese Peñafrancia,S.TheresePeiafranciaRes.,False,23,24,935,87,10.75,0,substitution_or_deletion
+crops/test/test_00999.png,"4,416.99","4,416.99",True,8,8,235,56,4.2,0,exact_match
+crops/test/test_01000.png,"13 July, 2026",13July.2026,False,13,11,361,85,4.25,0,substitution_or_deletion
+crops/test/test_01001.png,"4,416.99","4,416.99",True,8,8,268,67,4.0,0,exact_match
+crops/test/test_01002.png,"Montemar, Edna C.","Montemar, Edna C.",True,17,17,503,67,7.51,0,exact_match
+crops/test/test_01003.png,FEMAR REALITY & DEVELOPMENT COPR,FEMAN REALTY & DEVELOPMENT CORP,False,32,31,713,81,8.8,0,substitution_or_deletion
+crops/test/test_01004.png,"MANILA WATER COMPANY, INC.","MAPLA WATER COMPANY, INC.",False,26,25,447,48,9.31,0,substitution_or_deletion
+crops/test/test_01005.png,24 F. ASUNCION FEMAR APT DELA PAZ (POB.) ANTIPOLO,"24, ALUNCIONTEMARAPI DELA PA PO",False,49,31,722,107,6.75,0,long_sequence_gt40
+crops/test/test_01006.png,254.49,"254,23",False,6,6,123,35,3.51,0,substitution_or_deletion
+crops/test/test_01007.png,17027995,17027995,True,8,8,176,48,3.67,0,exact_match
+crops/test/test_01008.png,25 Nov 2025,25 Nov 2025,True,11,11,255,48,5.31,0,exact_match
+crops/test/test_01009.png,17 Nov 2025,17 Nnv 2025,False,11,11,180,30,6.0,0,substitution_or_deletion
+crops/test/test_01010.png,20 Oct 2025 to 17 Nov 2025,20 Qcl 2025 to 17 oy 2025,False,26,25,360,45,8.0,0,substitution_or_deletion
+crops/test/test_01011.png,254.49,251.19,False,6,6,97,44,2.2,0,substitution_or_deletion
+crops/test/test_01012.png,254.49,254.49,True,6,6,97,41,2.37,0,exact_match
+crops/test/test_01013.png,INVOICE,INVOICE,True,7,7,195,51,3.82,0,exact_match
+crops/test/test_01014.png,24 Oct 2025,24 Oc1 2026,False,11,11,206,67,3.07,0,substitution_or_deletion
+crops/test/test_01015.png,ABELARDO LAUNIO,ABELARDO LAUNIO,True,15,15,402,76,5.29,0,exact_match
+crops/test/test_01016.png,INVOICE,INVOICE,True,7,7,256,93,2.75,0,exact_match
+crops/test/test_01017.png,"MANILA WATER COMPANY, INC.","MANILA WATER COMPANY, INC.",True,26,26,599,103,5.82,0,exact_match
+crops/test/test_01018.png,05 Jan 2026,05 Jan 2026,True,11,11,265,66,4.02,0,exact_match
+crops/test/test_01019.png,353.88,353.88,True,6,6,142,51,2.78,0,exact_match
+crops/test/test_01020.png,14448911,14448911,True,8,8,191,64,2.98,0,exact_match
+crops/test/test_01021.png,14448911,14448911,True,8,8,133,51,2.61,0,exact_match
+crops/test/test_01022.png,353.88,353.88,True,6,6,118,52,2.27,0,exact_match
+crops/test/test_01023.png,05 Jan 2026,05 Jan 2026,True,11,11,176,43,4.09,0,exact_match
+crops/test/test_01024.png,14448911,14448911,True,8,8,131,51,2.57,0,exact_match
+crops/test/test_01025.png,353.88,"353,88",False,6,6,91,40,2.27,0,substitution_or_deletion
+crops/test/test_01026.png,05 Jan 2026,05 Jan 2026,True,11,11,151,40,3.77,0,exact_match
+crops/test/test_01027.png,53 DURIAN QUIRINO 2-C QUEZON CITY,53 DURIAN QUIRINO 2-C QUEZON CITY,True,33,33,695,75,9.27,0,exact_match
+crops/test/test_01028.png,ABELARDO LAUNIO,ABELARDO LAUNIO,True,15,15,248,35,7.09,0,exact_match
+crops/test/test_01029.png,53 DURIAN QUIRINO 2-C QUEZON CITY,53 URIAN QUIRINO 2-C QUEZON CITY,False,33,32,451,68,6.63,0,substitution_or_deletion
+crops/test/test_01030.png,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,True,19,19,310,53,5.85,0,exact_match
+crops/test/test_01031.png,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,True,24,24,468,61,7.67,0,exact_match
+crops/test/test_01032.png,Juan Miguel,Juan Miguel,True,11,11,131,36,3.64,0,exact_match
+crops/test/test_01033.png,Santiago,Santiago,True,8,8,103,38,2.71,0,exact_match
+crops/test/test_01034.png,R.,R.,True,2,2,26,24,1.08,0,exact_match
+crops/test/test_01035.png,27 years old,27 years old,True,12,12,124,28,4.43,0,exact_match
+crops/test/test_01036.png,"Blk. 12 Lot 4, Sampaguita St., Brgy. San Isidro, Caloocan City","Blk 12 Lot 4, Samaguitast, gy. an sidro, 27 as oi",False,62,49,585,59,9.92,0,long_sequence_gt40
+crops/test/test_01037.png,"Blk. 12 Lot 4, Sampaguita St., Brgy. San Isidro, Caloocan City",of,False,62,2,26,24,1.08,0,long_sequence_gt40
+crops/test/test_01038.png,known to be an indigent,be an indigent,False,23,14,136,32,4.25,0,substitution_or_deletion
+crops/test/test_01039.png,known to be an indigent,known to,False,23,8,90,26,3.46,0,substitution_or_deletion
+crops/test/test_01040.png,medical assistance purposes,medical assistance purposes,True,27,27,274,34,8.06,0,exact_match
+crops/test/test_01041.png,10th day of June 2026,10th day of June 2026,True,21,21,204,34,6.0,0,exact_match
+crops/test/test_01042.png,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,True,19,19,334,44,7.59,0,exact_match
+crops/test/test_01043.png,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,True,24,24,425,56,7.59,0,exact_match
+crops/test/test_01044.png,"Barangay San Isidro, Quezon City",of Barangay,False,32,11,103,24,4.29,0,substitution_or_deletion
+crops/test/test_01045.png,single,single,True,6,6,60,24,2.5,0,exact_match
+crops/test/test_01046.png,27 years old,27 years old,True,12,12,111,27,4.11,0,exact_match
+crops/test/test_01047.png,D.,D.,True,2,2,21,25,0.84,0,exact_match
+crops/test/test_01048.png,Reyes,Reyes,True,5,5,56,24,2.33,0,exact_match
+crops/test/test_01049.png,Carlos,Carlos,True,6,6,58,20,2.9,0,exact_match
+crops/test/test_01050.png,"Barangay San Isidro, Quezon City","San Isidro, Quezon City",False,32,23,193,31,6.23,0,substitution_or_deletion
+crops/test/test_01051.png,known to be indigent in this barangay,knowntobeindigentinthi,False,37,22,236,35,6.74,0,substitution_or_deletion
+crops/test/test_01052.png,known to be indigent in this barangay,barangay,False,37,8,84,20,4.2,0,substitution_or_deletion
+crops/test/test_01053.png,12th day of May 2026,hs 12th day of May 2026,False,20,23,212,34,6.24,0,substitution_or_deletion
+crops/test/test_01054.png,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,True,19,19,338,46,7.35,0,exact_match
+crops/test/test_01055.png,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,True,24,24,378,52,7.27,0,exact_match
+crops/test/test_01056.png,"Barangay San Isidro, Quezon City",of Barangay,False,32,11,120,26,4.62,0,substitution_or_deletion
+crops/test/test_01057.png,D.,D,False,2,1,26,24,1.08,0,substitution_or_deletion
+crops/test/test_01058.png,Reyes,Reyes,True,5,5,62,24,2.58,0,exact_match
+crops/test/test_01059.png,Marco,Marco,True,5,5,62,20,3.1,0,exact_match
+crops/test/test_01060.png,known to be indigent,and sknown to be indigent,False,20,25,266,34,7.82,0,substitution_or_deletion
+crops/test/test_01061.png,"Barangay San Isidro, Quezon City","San Isidro, Quezon City",False,32,23,221,33,6.7,0,substitution_or_deletion
+crops/test/test_01062.png,medical assistance purposes,for medical assistance purposes,False,27,31,301,39,7.72,0,substitution_or_deletion
+crops/test/test_01063.png,15th day of July 2026,15th day of July 2026,True,21,21,218,33,6.61,0,exact_match
+crops/test/test_01064.png,BARANGAY MABINI,BARANGAY MABINI,True,15,15,265,40,6.62,0,exact_match
+crops/test/test_01065.png,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,True,24,24,459,52,8.83,0,exact_match
+crops/test/test_01066.png,JUAN,JUAN,True,4,4,65,28,2.32,0,exact_match
+crops/test/test_01067.png,P.,P.,True,2,2,20,22,0.91,0,exact_match
+crops/test/test_01068.png,DELA CRUZ,DELA CRUZ,True,9,9,134,28,4.79,0,exact_match
+crops/test/test_01069.png,of legal age,of legal age,True,12,12,120,30,4.0,0,exact_match
+crops/test/test_01070.png,single,single,True,6,6,68,26,2.62,0,exact_match
+crops/test/test_01071.png,"Barangay Mabini, Caloocan City","Barangay Mabini, Caloocan City, is",False,30,34,310,38,8.16,0,substitution_or_deletion
+crops/test/test_01072.png,belongs to a low-income family,belongs to,False,30,10,98,35,2.8,0,substitution_or_deletion
+crops/test/test_01073.png,belongs to a low-income family,low-income family,False,30,17,171,31,5.52,0,substitution_or_deletion
+crops/test/test_01074.png,medical assistance purposes,medical assistance purposes only,False,27,32,301,37,8.14,0,substitution_or_deletion
+crops/test/test_01075.png,10th day of June 2026,10th day of June 2026,True,21,21,204,33,6.18,0,exact_match
+crops/test/test_01076.png,BARANGAY HOLY SPIRIT,BARANGAY HOLY SPIRIT,True,20,20,392,53,7.4,0,exact_match
+crops/test/test_01077.png,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,True,24,24,759,94,8.07,0,exact_match
+crops/test/test_01078.png,Dela Cruz,Dela Cruz,True,9,9,168,36,4.67,0,exact_match
+crops/test/test_01079.png,Juan Carlos,r Juan Carlos,False,11,13,246,41,6.0,0,substitution_or_deletion
+crops/test/test_01080.png,M.,M.,True,2,2,42,30,1.4,0,exact_match
+crops/test/test_01081.png,"123 Sampaguita St., Barangay Holy Spirit, Quezon City",of 123 Sampaguita St.,False,53,21,355,50,7.1,0,long_sequence_gt40
+crops/test/test_01082.png,single,single,True,6,6,98,38,2.58,0,exact_match
+crops/test/test_01083.png,29 years old,29 years old,True,12,12,202,40,5.05,0,exact_match
+crops/test/test_01084.png,known to be indigent,known to be indigent,True,20,20,335,48,6.98,0,exact_match
+crops/test/test_01085.png,"123 Sampaguita St., Barangay Holy Spirit, Quezon City","Barangay Holy Spirit, Quezon City",False,53,33,512,59,8.68,0,long_sequence_gt40
+crops/test/test_01086.png,for whatever legal purpose,for whatever legal purpose,True,26,26,390,47,8.3,0,exact_match
+crops/test/test_01087.png,20th day of May 2025,20th day of May 2025,True,20,20,285,50,5.7,0,exact_match
+crops/test/test_01088.png,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,True,19,19,314,32,9.81,0,exact_match
+crops/test/test_01089.png,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,True,24,24,758,53,14.3,0,exact_match
+crops/test/test_01090.png,27 years old,27 years old,True,12,12,152,32,4.75,0,exact_match
+crops/test/test_01091.png,Santos,Santos,True,6,6,98,28,3.5,0,exact_match
+crops/test/test_01092.png,Juan Miguel,r Juan Miguel,False,11,13,218,32,6.81,0,substitution_or_deletion
+crops/test/test_01093.png,R.,R.,True,2,2,32,26,1.23,0,exact_match
+crops/test/test_01094.png,"#214 Sampaguita St., Barangay San Isidro, Quezon City","214 Sampaguita St., Barangay San Isidro",False,53,39,586,39,15.03,0,long_sequence_gt40
+crops/test/test_01095.png,single,single,True,6,6,86,36,2.39,0,exact_match
+crops/test/test_01096.png,"#214 Sampaguita St., Barangay San Isidro, Quezon City",Quezon City,False,53,11,163,42,3.88,0,long_sequence_gt40
+crops/test/test_01097.png,bonafide indigent of this barangay,bonafide indigent ofthis barangay,False,34,33,478,35,13.66,0,substitution_or_deletion
+crops/test/test_01098.png,medical assistance and other social welfare services,mial sisanceand oer scil welfae services.,False,52,41,635,42,15.12,0,long_sequence_gt40
+crops/test/test_01099.png,20th day of May 2025,20th day of May 2025,True,20,20,278,37,7.51,0,exact_match
+crops/test/test_01100.png,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,True,19,19,336,41,8.2,0,exact_match
+crops/test/test_01101.png,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,True,24,24,378,51,7.41,0,exact_match
+crops/test/test_01102.png,Juan Miguel,of Barangay,False,11,11,120,24,5.0,0,substitution_or_deletion
+crops/test/test_01103.png,R.,D,False,2,1,26,24,1.08,0,substitution_or_deletion
+crops/test/test_01104.png,"Santos,",Reyes,False,7,5,60,24,2.5,0,substitution_or_deletion
+crops/test/test_01105.png,27 years old,Marco,False,12,5,64,24,2.67,0,substitution_or_deletion
+crops/test/test_01106.png,"single,",and sknown tobeindigent.,False,7,24,264,34,7.76,0,substitution_or_deletion
+crops/test/test_01107.png,"Sampaguita St., Barangay #214","San Isidro, Quezon City",False,29,23,219,30,7.3,0,substitution_or_deletion
+crops/test/test_01108.png,"San Isidro,",medical assistance purposes,False,11,27,268,36,7.44,0,substitution_or_deletion
+crops/test/test_01109.png,"Quezon City, 1",15th day of July 2026,False,14,21,218,33,6.61,0,substitution_or_deletion
+crops/test/test_01110.png,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,True,19,19,339,51,6.65,0,exact_match
+crops/test/test_01111.png,Office of the Barangay Captain,CERTIFICATE OF INDIGENCY,False,30,24,380,59,6.44,0,substitution_or_deletion
+crops/test/test_01112.png,OF INDIGENCY CERTIFICATE,of Barangay,False,24,11,120,28,4.29,0,substitution_or_deletion
+crops/test/test_01113.png,Juan Miguel,D,False,11,1,14,28,0.5,0,low_resolution_crop
+crops/test/test_01114.png,R.,Reyes,False,2,5,72,28,2.57,0,substitution_or_deletion
+crops/test/test_01115.png,"Santos,",Marco,False,7,5,64,24,2.67,0,substitution_or_deletion
+crops/test/test_01116.png,27 years old T,known to be indigent,False,14,20,225,33,6.82,0,substitution_or_deletion
+crops/test/test_01117.png,"single,","San Isidro, Quezon City",False,7,23,221,35,6.31,0,substitution_or_deletion
+crops/test/test_01118.png,"Barangay San Isidro, Sampaguita St., #214",medical assistance purposes,False,41,27,269,39,6.9,0,long_sequence_gt40
+crops/test/test_01119.png,"lmgrc Quezon City,",15th day of July 2026,False,18,21,220,35,6.29,0,substitution_or_deletion
+crops/test/test_01120.png,bonafide indigent of this barangay.,in,False,35,2,242,108,2.24,0,substitution_or_deletion
+crops/test/test_01121.png,"Barangay Mabini, Caloocan City",Caloocan City,False,30,13,134,24,5.58,0,substitution_or_deletion
+crops/test/test_01122.png,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENC,False,24,23,537,118,4.55,0,substitution_or_deletion
+crops/test/test_01123.png,Juan Miguel R. Santiago,Juan Miguel R. Santiago,True,23,23,248,50,4.96,0,exact_match
+crops/test/test_01124.png,27,27,True,2,2,42,40,1.05,0,exact_match
+crops/test/test_01125.png,"Blk. 12 Lot 4, Sampaguita St., Brgy. San Isidro, Caloocan City","Blk 12 Lot 4, Sampaguita St., Brgy. an sidro, Caloocan City",False,62,59,575,47,12.23,0,long_sequence_gt40
+crops/test/test_01126.png,10th day of June 2026,10th day of June 2026,True,21,21,228,40,5.7,0,exact_match
+crops/test/test_01127.png,"Barangay San Isidro, Caloocan City.","Barangay San Isidro, Caloocan City",False,35,34,341,37,9.22,0,substitution_or_deletion
+crops/test/test_01128.png,CERTIFICATE OF INDIGENCY,CERTIFICATE OF INDIGENCY,True,24,24,415,57,7.28,0,exact_match
+crops/test/test_01129.png,Marco D. Reyes,Marco D. Reyes,True,14,14,151,35,4.31,0,exact_match
+crops/test/test_01130.png,"San Isidro, Quezon City","San Isidro, Quezon City",True,23,23,219,30,7.3,0,exact_match
+crops/test/test_01131.png,15th day of July 2026,15th day of July 2026,True,21,21,218,32,6.81,0,exact_match
+crops/test/test_01132.png,"Barangay San Isidro Hall,",Barangay San Isidro Hall,False,25,24,271,37,7.32,0,substitution_or_deletion
+crops/test/test_01133.png,Quezon City.,Quezon City,False,12,11,143,30,4.77,0,substitution_or_deletion
+crops/test/test_01134.png,DIZON,DIZON,True,5,5,76,34,2.24,0,exact_match
+crops/test/test_01135.png,ALBERTO,ALBERTO,True,7,7,96,31,3.1,0,exact_match
+crops/test/test_01136.png,"1065 Cristobal St., Sampaloc, Manila.","1065 Cristobal St., Sampaloc",False,37,28,306,28,10.93,0,substitution_or_deletion
+crops/test/test_01137.png,Manila.,Manila,False,7,6,96,34,2.82,0,substitution_or_deletion
+crops/test/test_01138.png,has no income,has no Income,False,13,13,171,54,3.17,0,substitution_or_deletion
+crops/test/test_01139.png,"14th day of March, 2025","14th day of March, 2025",True,23,23,244,44,5.55,0,exact_match
+crops/test/test_01140.png,O.,O.,True,2,2,26,22,1.18,0,exact_match
+crops/test/test_01141.png,"Barangay 475, Zone 47, District IV","Barangay 475, Zone 47, District IV",True,34,34,353,36,9.81,0,exact_match
+crops/test/test_01142.png,"Sampaloc, Manila.","Sampaloc, Manila",False,17,16,194,29,6.69,0,substitution_or_deletion
+crops/test/test_01143.png,LINDAYAG,JINDAYAG,False,8,8,293,80,3.66,0,substitution_or_deletion
+crops/test/test_01144.png,"644 T. SANTIAGO ST., LINGUNAN VALENZUELA CITY","TSANTIAGO STREET UINGUNAN, VALENZUELA CITY",False,45,42,1509,104,14.51,0,long_sequence_gt40
+crops/test/test_01145.png,INDEIGENCY FOR MEDICAL ASSISTANCE,INDIGENCY FOR MEDICAL ASSISTANCE,False,33,32,1366,116,11.78,0,substitution_or_deletion
+crops/test/test_01146.png,SANTIAGO,BANTIAGO,False,8,8,299,66,4.53,0,substitution_or_deletion
+crops/test/test_01147.png,BERNARD,BERNARD,True,7,7,274,85,3.22,0,exact_match
+crops/test/test_01148.png,"Abril 12, 2022","Abril 12, 2022",True,14,14,386,90,4.29,0,exact_match
+crops/test/test_01149.png,Clearance No. 163781,Cearance Ndap,False,20,13,571,75,7.61,0,substitution_or_deletion
+crops/test/test_01150.png,5/20/1985,5/20/1985,True,9,9,290,92,3.15,0,exact_match
+crops/test/test_01151.png,VALENZUELA,VALENZUELA,True,10,10,379,114,3.32,0,exact_match
+crops/test/test_01152.png,02478207,02478207,True,8,8,254,80,3.17,0,exact_match
+crops/test/test_01153.png,Valenzuela,Valenzuela,True,10,10,289,72,4.01,0,exact_match
+crops/test/test_01154.png,M.,M.,True,2,2,68,67,1.01,0,exact_match
+crops/test/test_01155.png,UNIT-2123 PARK AVENUE,UNIT-2123 PARK AVENUE,True,21,21,672,69,9.74,0,exact_match
+crops/test/test_01156.png,"MANSION, BRGY.81 ZONE 10 PASAY CITY.","MANSION, BRGY.81 PASAY CITY,",False,36,28,827,69,11.99,0,substitution_or_deletion
+crops/test/test_01157.png,MEDICAL ASSISTANCE.,FINANCIAL/MEDICAL ASSISTANCE.,False,19,29,902,89,10.13,0,substitution_or_deletion
+crops/test/test_01158.png,Patulandong,Patulandong,True,11,11,287,60,4.78,0,exact_match
+crops/test/test_01159.png,"PATULANDONG,",PATULANDONG,False,12,11,410,65,6.31,0,substitution_or_deletion
+crops/test/test_01160.png,BERNARDO,BERNARDO,True,8,8,308,67,4.6,0,exact_match
+crops/test/test_01161.png,G.,C.,False,2,2,83,65,1.28,0,substitution_or_deletion
+crops/test/test_01162.png,kabilang sa isang mahira[ na pamilya,abilang sa iang mahirap na pamilya,False,36,34,831,81,10.26,0,substitution_or_deletion
+crops/test/test_01163.png,"ika-25 ng sept, 2025","ika- 11 ng Marso, 2025",False,20,22,522,78,6.69,0,substitution_or_deletion
+crops/test/test_01164.png,"Sangguniang Barangay, #211 H. Domingo","Sangguniang Barangay, #211 H. Domingo",True,37,37,928,71,13.07,0,exact_match
+crops/test/test_01165.png,"St., Pasay City, Metro Manila.","St., Pasay City, Metro Manila",False,30,29,643,58,11.09,0,substitution_or_deletion
+crops/test/test_01166.png,bilang: 2025-00105,Bilang: 2025-00105,False,18,18,383,100,3.83,0,substitution_or_deletion
+crops/test/test_01167.png,# 354 F. Roman,# 354 F. Roman,True,14,14,1358,249,5.45,0,exact_match
+crops/test/test_01168.png,"St., Brgy. Balong Bato, San Juan City","St, Brgy. Balong Bato, San Juan City",False,37,36,2656,296,8.97,0,substitution_or_deletion
+crops/test/test_01169.png,ERLINDA,ERLINDA,True,7,7,780,309,2.52,0,exact_match
+crops/test/test_01170.png,BALUYOT,BALUYOT,True,7,7,840,243,3.46,0,exact_match
+crops/test/test_01171.png,medical purpose.,medical purpose,False,16,15,1287,243,5.3,0,substitution_or_deletion
+crops/test/test_01172.png,19th day of May 2025.,19th day of May 2025,False,21,20,1702,220,7.74,0,substitution_or_deletion
+crops/test/test_01173.png,City of San Juan,Cityof San Juan,False,16,15,1283,263,4.88,0,substitution_or_deletion
+crops/test/test_01174.png,NO property,NOproperty,False,11,10,1002,265,3.78,0,substitution_or_deletion
+crops/test/test_01175.png,MANUEL,MANUEL,True,6,6,76,39,1.95,0,exact_match
+crops/test/test_01176.png,LENTE,LENTE,True,5,5,65,22,2.95,0,exact_match
+crops/test/test_01177.png,LAMBONAO,"LAMBONAO,",False,8,9,115,33,3.48,0,substitution_or_deletion
+crops/test/test_01178.png,BLOCK 4 LOT 11 ORCHID,BLOCK 4 LOT 11 ORCHID,True,21,21,203,24,8.46,0,exact_match
+crops/test/test_01179.png,"ST.NATIVIDAD SUBD PHASE 2, BARANGAY 168 DEPARO,","ST.NATIVIDAD SUBD PHASE 2, BARANGAY 168 DEPARO",False,47,46,469,27,17.37,0,long_sequence_gt40
+crops/test/test_01180.png,"ZONE 15, DISTRICT 1, CALOOCAN CITY.","ZONE 15, DISTRICT 1, CALOOCAN CITY",False,35,34,320,31,10.32,0,substitution_or_deletion
+crops/test/test_01181.png,no income,no income,True,9,9,70,16,4.38,0,exact_match
+crops/test/test_01182.png,barely enough to meet his/her daily expenses.,brelyenoh to meet his/her daily expenses,False,45,40,288,21,13.71,0,long_sequence_gt40
+crops/test/test_01183.png,MEDICAL/FINANCIAL ASSISTANCE.,MEDICAL/FINANCIAL ASSISTANCE,False,29,28,326,52,6.27,0,substitution_or_deletion
+crops/test/test_01184.png,14TH Day of FEBRUARY 2025,14th Day of FBRUARY 2025,False,25,24,208,32,6.5,0,substitution_or_deletion
+crops/test/test_01185.png,office of the Punong,office of the Punong,True,20,20,137,27,5.07,0,exact_match
+crops/test/test_01186.png,"Barangay,Barangay 168, Zone 15, Distrct, Deparo, Caloocan City.","Barangay, araga 16g o 5, itic 1, paro, ity.",False,63,43,374,38,9.84,0,long_sequence_gt40
+crops/test/test_01187.png,ARNULFO,ARNULFO,True,7,7,289,67,4.31,0,exact_match
+crops/test/test_01188.png,C.,C.,True,2,2,77,57,1.35,0,exact_match
+crops/test/test_01189.png,LONTOK,LONTOK,True,6,6,249,70,3.56,0,exact_match
+crops/test/test_01190.png,"FALMAR APT,F. ASUNCION ST.",FELMAR APT. F. ASUNCION ST.,False,26,27,824,89,9.26,0,substitution_or_deletion
+crops/test/test_01191.png,barangay dela paz main,Barangay Dela Paz Main,False,22,22,646,128,5.05,0,substitution_or_deletion
+crops/test/test_01192.png,"hall, dela paz, antipolo city","Hall, Dela Paz, Antipolo City",False,29,29,791,99,7.99,0,substitution_or_deletion
+crops/test/test_01193.png,"2nd day of december, 2025","2*tday ofDECEMBER , 2025",False,25,24,1014,111,9.14,0,substitution_or_deletion
+crops/test/test_01194.png,"barangay dela paz, antipolo city","Barangay Dela Paz, Antipolo City",False,32,32,815,91,8.96,0,substitution_or_deletion
+crops/test/test_01195.png,Noli Jade,Noli Jade,True,9,9,210,64,3.28,0,exact_match
+crops/test/test_01196.png,N.,N.,True,2,2,54,69,0.78,0,exact_match
+crops/test/test_01197.png,Serezo,Serezo,True,6,6,177,52,3.4,0,exact_match
+crops/test/test_01198.png,"7th street, north signal village, taguig city","7th Stree, North Signal Village, Taguig City,",False,45,45,1028,107,9.61,0,long_sequence_gt40
+crops/test/test_01199.png,"family income is below poverty level, thus one of the indigent families","famiiom ben poverny en, ne f inmis n",False,71,36,1561,71,21.99,0,long_sequence_gt40
+crops/test/test_01200.png,medical assistance,Medical Assistance,False,18,18,463,67,6.91,0,substitution_or_deletion
+crops/test/test_01201.png,N.,N.,True,2,2,57,39,1.46,0,exact_match
+crops/test/test_01202.png,Serezo,Serezo,True,6,6,196,90,2.18,0,exact_match
+crops/test/test_01203.png,Noli Jade,Noli Jade,True,9,9,262,69,3.8,0,exact_match
+crops/test/test_01204.png,6th day of October 2025,6th day of October 2025.,False,23,24,522,94,5.55,0,substitution_or_deletion
+crops/test/test_01205.png,LORNA,LORNA,True,5,5,91,40,2.27,0,exact_match
+crops/test/test_01206.png,L.,L.,True,2,2,32,31,1.03,0,exact_match
+crops/test/test_01207.png,DURAN,DURAN,True,5,5,102,44,2.32,0,exact_match
+crops/test/test_01208.png,49 years of age,49 years of age,True,15,15,99,24,4.12,0,exact_match
+crops/test/test_01209.png,200 Pasadena St.,"Brgy. Pasadena, San Juan City",False,16,29,219,26,8.42,0,substitution_or_deletion
+crops/test/test_01210.png,"proof of residency, medical assistance",XProofad Resiencnc,False,38,18,160,33,4.85,0,substitution_or_deletion
+crops/test/test_01211.png,"8th day of july, 2025","8h day of NOVEMBER, 2024",False,21,24,195,21,9.29,0,substitution_or_deletion
+crops/test/test_01212.png,"hall of brgy. pasadena, san juan city","Hall of Brgy. Pasadena, San Juan Cily",False,37,37,255,23,11.09,0,substitution_or_deletion
+crops/test/test_01213.png,for medical and laboratories,For Mediction and Laboratorles,False,28,30,216,34,6.35,0,substitution_or_deletion
+crops/test/test_01214.png,"200 Pasadena St.,",200 Pasadena St,False,17,15,152,30,5.07,0,substitution_or_deletion
+crops/test/test_01215.png,VARGAS,VARGAS,True,6,6,111,41,2.71,0,exact_match
+crops/test/test_01216.png,RODOLFO,RODOLFO,True,7,7,136,45,3.02,0,exact_match
+crops/test/test_01217.png,MARTINEZ,MARTIREZ,False,8,8,129,48,2.69,0,substitution_or_deletion
+crops/test/test_01218.png,"43 ___ years old,",43years old,False,17,11,173,30,5.77,0,substitution_or_deletion
+crops/test/test_01219.png,B6 L8 P1 P200,B6 L8 S8 P1 P2000,False,13,17,239,45,5.31,0,substitution_or_deletion
+crops/test/test_01220.png,"BRGY MUZON SOUTH, CITY OF SAN JOSE DEL MONTE, BULACAN.","Bgy. Muzon South, City San Jose del Monte, Buacan",False,54,49,520,38,13.68,0,long_sequence_gt40
+crops/test/test_01221.png,belongs to indigent resident of the barangay.,belongsto indigent resident of the barangay,False,45,43,427,29,14.72,0,long_sequence_gt40
+crops/test/test_01222.png,VARGAS,VARGAS,True,6,6,105,32,3.28,0,exact_match
+crops/test/test_01223.png,MEDICAL/FINANCIAL ASSISTANCE PURPOSES,MEDICAL/FINANCIAL ASSISTANCE,False,37,28,437,51,8.57,0,substitution_or_deletion
+crops/test/test_01224.png,27 day of april year 2026,27 day ofAPRIL year2026,False,25,23,501,55,9.11,0,substitution_or_deletion
+crops/test/test_01225.png,"barangay chairmain, barangay muzon south, city of ssan jose del monte, bulacan","Baanhamn aun Sta a e del n, n",False,78,29,742,39,19.03,0,long_sequence_gt40
+crops/test/test_01226.png,2026-04-07,2026-04-27,False,10,10,120,26,4.62,0,substitution_or_deletion
+crops/test/test_01227.png,brgy. Muzon south,Brgy. Muzon South,False,17,17,207,42,4.93,0,substitution_or_deletion
+crops/test/test_01228.png,00004121,00004121,True,8,8,216,34,6.35,0,exact_match
+crops/test/test_01229.png,MONTEMAR,MONTEMAR,True,8,8,211,44,4.8,0,exact_match
+crops/test/test_01230.png,N.,N.,True,2,2,45,36,1.25,0,exact_match
+crops/test/test_01231.png,ELDWIN,ALDWIN,False,6,6,154,47,3.28,0,substitution_or_deletion
+crops/test/test_01232.png,"4 Saint Therese St. Penafrancia, barangay cupang,","4 Saint Therese St. Penafrancia, Barangay Cupang",False,49,48,706,50,14.12,0,long_sequence_gt40
+crops/test/test_01233.png,married,married,True,7,7,116,28,4.14,0,exact_match
+crops/test/test_01234.png,Antipolo city,Antipolo City,False,13,13,226,37,6.11,0,substitution_or_deletion
+crops/test/test_01235.png,an INDIGENT and,anINDIGENTand,False,15,13,278,32,8.69,0,substitution_or_deletion
+crops/test/test_01236.png,belongs to a low-income family.,belongs to a low-income family,False,31,30,433,38,11.39,0,substitution_or_deletion
+crops/test/test_01237.png,MEDICAL/FINANCIAL ASSISTANCE,MEDICAL/FINANCIAL ASSISTANCE,True,28,28,570,33,17.27,0,exact_match
+crops/test/test_01238.png,19th day of march 2026,19thday of MARCH 2026,False,22,21,360,43,8.37,0,substitution_or_deletion
+crops/test/test_01239.png,"barangay cupang, Antipolo City","Barangay Cupang, Antipolo City",False,30,30,459,60,7.65,0,substitution_or_deletion
+crops/test/test_01240.png,"Rizal, Philippines.","Rizal, Philippines",False,19,18,238,40,5.95,0,substitution_or_deletion
+crops/test/test_01241.png,JERRYME,JERRYME,True,7,7,136,28,4.86,0,exact_match
+crops/test/test_01242.png,A.,A.,True,2,2,33,26,1.27,0,exact_match
+crops/test/test_01243.png,MONTARIN,MONTARIN,True,8,8,136,34,4.0,0,exact_match
+crops/test/test_01244.png,MARIALYN CABANIG MONTARIN,MARIALYN CABANIG MONTARIN,True,25,25,413,46,8.98,0,exact_match
+crops/test/test_01245.png,47/45 YEARS OLD,47 / 45 years ofage,False,15,19,236,33,7.15,0,substitution_or_deletion
+crops/test/test_01246.png,"35 CHICO ST., CENENNIAL 2, NAGPAYONG,","35 Chico St., Centennial 2, Nagpayong",False,37,37,467,45,10.38,0,substitution_or_deletion
+crops/test/test_01247.png,"BARANGAY PINAGBUHATAN, CITY OF PASIG","Barangay Pinagbuhatan, City of Pasig",False,36,36,468,30,15.6,0,substitution_or_deletion
+crops/test/test_01248.png,INDIGENT SECTOR of our community and has no financial,INDIGENT SECTOR of our community nd has no fnancia,False,53,50,755,29,26.03,0,long_sequence_gt40
+crops/test/test_01249.png,capabiliteis to support his/her family,capabilities to support his/her family,False,38,38,449,34,13.21,0,substitution_or_deletion
+crops/test/test_01250.png,medical assistance,Medical Assistance,False,18,18,260,37,7.03,0,substitution_or_deletion
+crops/test/test_01251.png,"5th day of january, 2026","5th day of January, 2026",False,24,24,320,46,6.96,0,substitution_or_deletion
+crops/test/test_01252.png,barangay,Barangay,False,8,8,114,53,2.15,0,substitution_or_deletion
+crops/test/test_01253.png,"captain, barangay pinagbuhatatan, city og pasig","Captain, Barangay Pinaguhatan, Cty of Paig.",False,47,43,561,59,9.51,0,long_sequence_gt40
+crops/test/test_01254.png,"2,496.25","2,496.25",True,8,8,144,30,4.8,0,exact_match
+crops/test/test_01255.png,"2,496.25","2,496.25",True,8,8,245,67,3.66,0,exact_match
+crops/test/test_01256.png,1364722973,136472973,False,10,9,293,69,4.25,0,substitution_or_deletion
+crops/test/test_01257.png,24 Jul 2025,24 Jul 2025,True,11,11,169,52,3.25,0,exact_match
+crops/test/test_01258.png,13 Jul 2025,13 Jut 2025,False,11,11,154,49,3.14,0,substitution_or_deletion
+crops/test/test_01259.png,1364722973,1364722973CA,False,10,12,259,66,3.92,0,substitution_or_deletion
+crops/test/test_01260.png,"2,496.25","2,496.25",True,8,8,160,70,2.29,0,exact_match
+crops/test/test_01261.png,AVENIDO,AVENIDO,True,7,7,80,20,4.0,0,exact_match
+crops/test/test_01262.png,ROGELIO,ROGELIO,True,7,7,77,20,3.85,0,exact_match
+crops/test/test_01263.png,M,M,True,1,1,22,17,1.29,0,exact_match
+crops/test/test_01264.png,425954830101,425954830101,True,12,12,144,25,5.76,0,exact_match
+crops/test/test_01265.png,0001 LE CATHERINE STA TERESITA VILL MALANDAY MARIKINA METRO MANIL,MOLA LE CATHERINE S TA TER ESITA VILL TAI,False,65,41,330,39,8.46,0,long_sequence_gt40
+crops/test/test_01266.png,"2,496.25","2,496.25",True,8,8,112,20,5.6,0,exact_match
+crops/test/test_01267.png,"2,496.56","2,496.56",True,8,8,93,20,4.65,0,exact_match
+crops/test/test_01268.png,25076058044,Bill Ref erence No.: 25076058044,False,11,32,241,24,10.04,0,substitution_or_deletion
+crops/test/test_01269.png,704-12-592,Account No. 704-12-592,False,10,22,273,44,6.2,0,substitution_or_deletion
+crops/test/test_01270.png,RHEA,RHEA,True,4,4,54,30,1.8,0,exact_match
+crops/test/test_01271.png,BADILLO,"BADILLO,",False,7,8,95,35,2.71,0,substitution_or_deletion
+crops/test/test_01272.png,35 PALSARA BALETE BATANGAS,35 PALSARA BALETE BATS,False,26,22,275,57,4.82,0,substitution_or_deletion
+crops/test/test_01273.png,797.35,797.35,True,6,6,109,34,3.21,0,exact_match
+crops/test/test_01274.png,704-12-592,704-12-592,True,10,10,125,27,4.63,0,exact_match
+crops/test/test_01275.png,RHEA,RHEA,True,4,4,71,30,2.37,0,exact_match
+crops/test/test_01276.png,BADILLO,BADILLO,True,7,7,96,24,4.0,0,exact_match
+crops/test/test_01277.png,35 PALSARA BALETE BATANGAS,000000002061052,False,26,15,180,26,6.92,0,substitution_or_deletion
+crops/test/test_01278.png,797.35,Php 797.35,False,6,10,128,23,5.57,0,substitution_or_deletion
+crops/test/test_01279.png,01/21/2026 12/17/2025,1/21/2025,False,21,9,125,69,1.81,0,substitution_or_deletion
+crops/test/test_01280.png,1408549927,1408549927,True,10,10,341,77,4.43,0,exact_match
+crops/test/test_01281.png,28 Jun 2026,28 Jun 2026,True,11,11,219,55,3.98,0,exact_match
+crops/test/test_01282.png,"11,946.89","11,946.89",True,9,9,317,64,4.95,0,exact_match
+crops/test/test_01283.png,17 Jun 2026,17 Jun 2026,True,11,11,201,36,5.58,0,exact_match
+crops/test/test_01284.png,0004 ST. THERESE ST PENAFRANCIA SUBD PUROK CUPANG ANTIPOLO RIZAL,P004 ST TH ES S S RI PN TRE CPN,False,64,31,342,76,4.5,0,long_sequence_gt40
+crops/test/test_01285.png,"11,946.89","11,946.89",True,9,9,185,55,3.36,0,exact_match
+crops/test/test_01286.png,1408549927,140854997,False,10,9,292,81,3.6,0,substitution_or_deletion
+crops/test/test_01287.png,"11,946.89","11,946.89",True,9,9,191,48,3.98,0,exact_match
+crops/test/test_01288.png,17 Jun 2026,17 Jun 2026,True,11,11,162,32,5.06,0,exact_match
+crops/test/test_01289.png,"11,946.89","11,946.89",True,9,9,271,56,4.84,0,exact_match
+crops/test/test_01290.png,1408549927,1408549927,True,10,10,305,70,4.36,0,exact_match
+crops/test/test_01291.png,28 Jun 2026,28 Jun 2026,True,11,11,189,39,4.85,0,exact_match
+crops/test/test_01292.png,CLARONINO,CLARONINO,True,9,9,94,23,4.09,0,exact_match
+crops/test/test_01293.png,B.,B,False,2,1,19,25,0.76,0,low_resolution_crop
+crops/test/test_01294.png,EMERITA,EMERITA,True,7,7,82,34,2.41,0,exact_match
+crops/test/test_01295.png,0004 ST. THERESE ST PENAFRANCIA SUBD PUROK CUPANG ANTIPOLO RIZAL,04 T. SE PRPAN TRA CPN,False,64,22,318,85,3.74,0,long_sequence_gt40
+crops/test/test_01296.png,"11,946.89","11,946.89",True,9,9,161,46,3.5,0,exact_match
+crops/test/test_01297.png,1408549927,1408549927,True,10,10,246,59,4.17,0,exact_match
+crops/test/test_01298.png,"11,946.89","11,946.89",True,9,9,171,57,3.0,0,exact_match
+crops/test/test_01299.png,REPUBLIKA NG PILIPINAS PAMBANSANG PAGKAKAKILANLAN Philippine Identification Card,PAMBARSANG FAGKARAILAPLAN,False,80,25,174,29,6.0,0,long_sequence_gt40
+crops/test/test_01300.png,2835-2017-3109-1270,2835-2017-9109-2704,False,19,19,132,15,8.8,0,low_resolution_crop
+crops/test/test_01301.png,DIZON,DIZON,True,5,5,53,17,3.12,0,exact_match
+crops/test/test_01302.png,ALBERTO,ALBERTO,True,7,7,71,15,4.73,0,exact_match
+crops/test/test_01303.png,OQUINDO,OQUINDO,True,7,7,70,13,5.38,0,exact_match
+crops/test/test_01304.png,"SEPTEMBER 29, 1976","SEPTEMBER 2S, 1976",False,18,18,137,17,8.06,0,low_resolution_crop
+crops/test/test_01305.png,"1065 CRISTOBAL ST., SAMPALOC, BARANGAY 472, CITY OF MANILA","10 CRSTBAL S. SAUPALOC SARANGAY 47, A, T O",False,58,42,259,27,9.59,0,long_sequence_gt40
+crops/test/test_01306.png,MALE,MALE,True,4,4,51,16,3.19,0,exact_match
+crops/test/test_01307.png,21 JULY 2023,24478D,False,12,6,58,15,3.87,0,low_resolution_crop
+crops/test/test_01308.png,SINGLE,SINGLE,True,6,6,61,17,3.59,0,exact_match
+crops/test/test_01309.png,CITY OF MANILA,CITY OF MANEL,False,14,13,81,27,3.0,0,substitution_or_deletion
+crops/test/test_01310.png,FMZ-2022-007141,FMZ-2022-007141,True,15,15,195,35,5.57,0,exact_match
+crops/test/test_01311.png,REPUBLIC OF THE PHILIPPINES CITY OF SAN JUAN Office of the Senior Citizen Affairs (OSCA),CREYIUF AN JUA,False,88,14,518,122,4.25,0,long_sequence_gt40
+crops/test/test_01312.png,FRANCISCA,FRANCISCA,True,9,9,215,54,3.98,0,exact_match
+crops/test/test_01313.png,F,F.,False,1,2,36,51,0.71,0,substitution_or_deletion
+crops/test/test_01314.png,FALCON,FALCON,True,6,6,156,48,3.25,0,exact_match
+crops/test/test_01315.png,"505 GEN SAN LUIS ST., BRGY. BATIS, SAN JUAN CITY","505 GEN. SAN LUIS ST., BRGY. BATIS, SAN JUAN CITY",False,48,49,615,54,11.39,0,long_sequence_gt40
+crops/test/test_01316.png,FEMALE,FEMALE,True,6,6,91,31,2.94,0,exact_match
+crops/test/test_01317.png,65,65,True,2,2,51,30,1.7,0,exact_match
+crops/test/test_01318.png,"NOV 28, 1956","NOV 28, 1956",True,12,12,132,34,3.88,0,exact_match
+crops/test/test_01319.png,"APR 22, 2022",APR 22 2022,False,12,11,138,44,3.14,0,substitution_or_deletion
+crops/test/test_01320.png,PASIG CITY HEALTH OFFICE,PASIG CITY HEALTHOFFIC,False,24,22,1471,376,3.91,0,substitution_or_deletion
+crops/test/test_01321.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICAT,False,19,18,1157,188,6.15,0,substitution_or_deletion
+crops/test/test_01322.png,"Rosario George S. Lucas, M.D.\nLic. No. 0116812",,False,47,0,578,261,2.21,0,long_sequence_gt40
+crops/test/test_01323.png,PASIG CITY HEALTH OFFICE,PASIG CITY HEALTH OFFICE,True,24,24,1716,222,7.73,0,exact_match
+crops/test/test_01324.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,1360,159,8.55,0,exact_match
+crops/test/test_01325.png,"Rosario George S. Lucas, M.D.\nLic. No. 0116812",,False,47,0,607,231,2.63,0,long_sequence_gt40
+crops/test/test_01326.png,"GILBERT FLORENTINO, MD., FPCP, FPCC, FPHRS","GIBET PTM M P PT TO PC,PIRS",False,42,27,606,138,4.39,0,long_sequence_gt40
+crops/test/test_01327.png,ADULT CARDIOLOGY AND ELECTROPHYSIOLOGY,ADUITCAR PIRETARP PO ETN POCY,False,38,29,521,116,4.49,0,substitution_or_deletion
+crops/test/test_01328.png,"Suite 210, Asian Hospital and Medical Center, Alabang Muntinlupa City",S0e 10 N AMA CT P,False,69,17,568,106,5.36,0,long_sequence_gt40
+crops/test/test_01329.png,"March 3, 2026","March 3, 2026",True,13,13,170,61,2.79,0,exact_match
+crops/test/test_01330.png,Edgardo Balaoro,Edgardo Balaoro,True,15,15,200,59,3.39,0,exact_match
+crops/test/test_01331.png,MEDICAL CERTIFICATE,MEDICAL CETIFICATE,False,19,18,271,79,3.43,0,substitution_or_deletion
+crops/test/test_01332.png,55,55,True,2,2,28,32,0.88,0,exact_match
+crops/test/test_01333.png,M,M,True,1,1,21,35,0.6,0,exact_match
+crops/test/test_01334.png,Diabetes Mellitus type 2 and Dyslipidemia,Dabete m s s m le a,False,41,19,490,99,4.95,0,long_sequence_gt40
+crops/test/test_01335.png,He is currently asymptomatic with good functional capacity. Recent test showed unremarkable results.,tit memem reee t.,False,100,17,696,165,4.22,0,long_sequence_gt40
+crops/test/test_01336.png,He has intermediate cardiovascular risk for perioperative complications for a low risk non-cardiac procedure (Cataract sx),ae o n,False,122,6,660,186,3.55,0,long_sequence_gt40
+crops/test/test_01337.png,Gilbert Florentino M.D.\nCARDIOLOGIST\nLIC. # 087374,,False,52,0,200,153,1.31,0,long_sequence_gt40
+crops/test/test_01338.png,Gilbert Florentino MD,Gilbert FrentRDO,False,21,16,242,61,3.97,0,substitution_or_deletion
+crops/test/test_01339.png,Lic. 087374,Lic 1017574,False,11,11,135,38,3.55,0,substitution_or_deletion
+crops/test/test_01340.png,PTR 28477173,PTR10477173,False,12,11,160,52,3.08,0,substitution_or_deletion
+crops/test/test_01341.png,ASIAN EYE,ASIAN EYE,True,9,9,556,330,1.68,0,exact_match
+crops/test/test_01342.png,Issued upon the request of whatever purpose it may serve. *NOTHING FOLLOWS*,Mteur upl y,False,75,11,807,111,7.27,0,long_sequence_gt40
+crops/test/test_01343.png,149465,AU4GYUER,False,6,8,234,84,2.79,0,substitution_or_deletion
+crops/test/test_01344.png,CITY GOVERNMENT OF ANTIPOLO,CITY GOVERNMENT OF ANTIPOLO,True,27,27,324,29,11.17,0,exact_match
+crops/test/test_01345.png,ANTIPOLO CITY HOSPITAL SYSTEM IV-MAMBUGAN,ANTIPOLO CITY HOSPITAL SYSTEM IV-MAMBUGAN,True,41,41,649,46,14.11,0,exact_match
+crops/test/test_01346.png,#224 Sumulong Hi-way Brgy. Mambugan,#224 Sumulong Hi-way Brgy. Mambugan,True,35,35,531,53,10.02,0,exact_match
+crops/test/test_01347.png,(8) 687-1118 / (8) 687-1118,(8) 687-1118 /(8) 687-1110,False,27,26,274,41,6.68,0,substitution_or_deletion
+crops/test/test_01348.png,achsmambugan@yahoo.com,hsmambugan@yah com,False,22,18,276,35,7.89,0,substitution_or_deletion
+crops/test/test_01349.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,645,63,10.24,0,exact_match
+crops/test/test_01350.png,"RENEE MARI C. GULA, MD Internal Medicine - Nephrology Lic. No. 127596",RENE AI N,False,69,9,196,79,2.48,0,long_sequence_gt40
+crops/test/test_01351.png,SAN JUAN MEDICAL CENTER,San Juan Medical Center,False,23,23,215,20,10.75,0,substitution_or_deletion
+crops/test/test_01352.png,(Dr. Lorenzo M. Hocson Memorial Hospital),"N. Domingo SL., San Juan City",False,41,29,160,12,13.33,0,long_sequence_gt40
+crops/test/test_01353.png,"71 N. Domingo St., Balong Bato, San Juan City",8725-9764 * 8724-9247 8725-3765 * 8725-9412,False,45,43,249,19,13.11,0,long_sequence_gt40
+crops/test/test_01354.png,8725-9412/ 8725-3765/ 87254064,8725-3923 * 8725-4064,False,30,21,128,16,8.0,0,low_resolution_crop
+crops/test/test_01355.png,SJMC,SJM,False,4,3,91,59,1.54,0,substitution_or_deletion
+crops/test/test_01356.png,Email: sanjuan.medicalcenter@yahoo.com,juan.medacener@yaho.com,False,38,23,170,13,13.08,0,low_resolution_crop
+crops/test/test_01357.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,236,27,8.74,0,exact_match
+crops/test/test_01358.png,Internal Medicine,2/021,False,17,5,74,23,3.22,0,substitution_or_deletion
+crops/test/test_01359.png,SAN JUAN MEDICAL CENTER,San Juan Medical Center,False,23,23,213,22,9.68,0,substitution_or_deletion
+crops/test/test_01360.png,SJMC,SJM,False,4,3,84,55,1.53,0,substitution_or_deletion
+crops/test/test_01361.png,(Dr. Lorenzo M. Hocson Memorial Hospital),"N. Domingo St., San Juan City",False,41,29,156,19,8.21,0,long_sequence_gt40
+crops/test/test_01362.png,"71 N. Domingo St., Balong Bato, San Juan City",8725-9764 * 8724-9247 * 8725-3765 * 8725-9412,False,45,45,247,17,14.53,0,long_sequence_gt40
+crops/test/test_01363.png,8725-9412/ 8725-3765/ 87254064,8725-3928 * 8725-4064,False,30,21,120,15,8.0,0,low_resolution_crop
+crops/test/test_01364.png,Email: sanjuan.medicalcenter@yahoo.com,anuan.medicalcenter@yahoo.com,False,38,29,183,17,10.76,0,low_resolution_crop
+crops/test/test_01365.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,223,34,6.56,0,exact_match
+crops/test/test_01366.png,Internal Medicine,JGELA E LE LEON D,False,17,17,99,25,3.96,0,substitution_or_deletion
+crops/test/test_01367.png,MANILA WATER COMPANY INC,MANILA WATER COMPANY INC,True,24,24,1929,220,8.77,0,exact_match
+crops/test/test_01368.png,INVOICE,INVOICE,True,7,7,1619,264,6.13,0,exact_match
+crops/test/test_01369.png,17345598,17345598,True,8,8,472,142,3.32,0,exact_match
+crops/test/test_01370.png,COLITA G. EGARGO,COLITA G. EGARGO,True,16,16,1020,155,6.58,0,exact_match
+crops/test/test_01371.png,417 Busilak BARANGKA DRIVE Mandaluyong,417 BU61k BARANGKA RIVE A DRIE,False,38,30,1662,343,4.85,0,substitution_or_deletion
+crops/test/test_01372.png,03 May 2025,03 May 2025,True,11,11,726,198,3.67,0,exact_match
+crops/test/test_01373.png,"16,635.83","16,6358",False,9,7,646,197,3.28,0,substitution_or_deletion
+crops/test/test_01374.png,MANILA WATER,MANILA WATER,True,12,12,1240,607,2.04,0,exact_match
+crops/test/test_01375.png,"SOUTHERN UTILITY MANAGEMENT & SERVICES, INC.","SOUTHERN UTILITY ANGENT SERVICES, IC EAICES INC.",False,44,48,2335,302,7.73,0,long_sequence_gt40
+crops/test/test_01376.png,WATER BILLING STATEMENT,WATER BILLING STATEMENT,True,23,23,2154,251,8.58,0,exact_match
+crops/test/test_01377.png,Due Date : 07/16/2025,Due Date07/16/2025,False,21,18,1539,139,11.07,0,substitution_or_deletion
+crops/test/test_01378.png,ACOSTA LUZ,ACOSTA LUZ,True,10,10,514,143,3.59,0,exact_match
+crops/test/test_01379.png,PHASE 1 BLK 7 LOT 22,PHASE 1 BLK 7 LOT 22,True,20,20,993,129,7.7,0,exact_match
+crops/test/test_01380.png,1551.50,1526.50,False,7,7,430,121,3.55,0,substitution_or_deletion
+crops/test/test_01381.png,1526.50,1551.50,False,7,7,378,130,2.91,0,substitution_or_deletion
+crops/test/test_01382.png,Disconnection Date : 07/22/2025,Disconnect on Date :07/22/2025,False,31,30,1429,153,9.34,0,substitution_or_deletion
+crops/test/test_01383.png,02-0110007022,02-0110007022,True,13,13,642,138,4.65,0,exact_match
+crops/test/test_01384.png,"Manila Water Company, Inc.","Manila Water Company, Inc.",True,26,26,316,37,8.54,0,exact_match
+crops/test/test_01385.png,12838183,12838183,True,8,8,112,40,2.8,0,exact_match
+crops/test/test_01386.png,ROGELIO AVENIDO,ROGELIO AVENIDO,True,15,15,228,46,4.96,0,exact_match
+crops/test/test_01387.png,0001 Catherine Sta. Teresita Village SANTO NINO 1805 Marikina,001 Cthe eahCheiea in ne ANntO,False,61,30,444,80,5.55,0,long_sequence_gt40
+crops/test/test_01388.png,11 Jun 2025,11 Jun 2025,True,11,11,129,31,4.16,0,exact_match
+crops/test/test_01389.png,"1,735.94","1,735.94",True,8,8,144,43,3.35,0,exact_match
+crops/test/test_01390.png,17 Jul 2025,17 Jul 2025,True,11,11,165,33,5.0,0,exact_match
+crops/test/test_01391.png,INVOICE,INVOICE,True,7,7,210,35,6.0,0,exact_match
+crops/test/test_01392.png,10 Jul 2025,10 Jul 2025,True,11,11,126,35,3.6,0,exact_match
+crops/test/test_01393.png,MAYNILAD,MMA,False,8,3,302,174,1.74,0,substitution_or_deletion
+crops/test/test_01394.png,63213065,63213065,True,8,8,195,70,2.79,0,exact_match
+crops/test/test_01395.png,JULIUS PUNO,JULUSPUNO,False,11,9,199,50,3.98,0,substitution_or_deletion
+crops/test/test_01396.png,63213065,60DD,False,8,4,124,32,3.88,0,substitution_or_deletion
+crops/test/test_01397.png,B5 L109 CHERRY ST EAST ST SUN VALLEY STA ANA PARANAQUE,BLE CHANA STEAS S A A,False,54,21,395,74,5.34,0,long_sequence_gt40
+crops/test/test_01398.png,03/13/2025,1922,False,10,4,136,48,2.83,0,substitution_or_deletion
+crops/test/test_01399.png,03/20/2025,0239,False,10,4,138,42,3.29,0,substitution_or_deletion
+crops/test/test_01400.png,345.31,5E31,False,6,4,89,50,1.78,0,substitution_or_deletion
+crops/test/test_01401.png,MAYNILAD,MAYNILA,False,8,7,232,123,1.89,0,substitution_or_deletion
+crops/test/test_01402.png,Maynilad Water Services Inc.,Maynilad Wae Servkes Inc.,False,28,25,329,42,7.83,0,substitution_or_deletion
+crops/test/test_01403.png,66214405,66214405,True,8,8,109,49,2.22,0,exact_match
+crops/test/test_01404.png,INVOICE,INVOICE,True,7,7,122,40,3.05,0,exact_match
+crops/test/test_01405.png,PATRICIA MAE TIBERIO,PATRICIA MAE TIBERIO,True,20,20,295,30,9.83,0,exact_match
+crops/test/test_01406.png,93 STA MARIA ST HOLY SPIRIT NEW MANILA QUEZON,93 STA MARIA T HOLY SPIRIT NEW,False,45,30,454,63,7.21,0,long_sequence_gt40
+crops/test/test_01407.png,"6,268.56","6,268.56",True,8,8,138,53,2.6,0,exact_match
+crops/test/test_01408.png,07/28/2025,07/28/2025,True,10,10,157,49,3.2,0,exact_match
+crops/test/test_01409.png,MAYNILAD,MAYNILAD,True,8,8,304,73,4.16,0,exact_match
+crops/test/test_01410.png,Maynilad Water Services Inc.,Maynilod Water Services Inc.,False,28,28,476,60,7.93,0,substitution_or_deletion
+crops/test/test_01411.png,INVOICE,INVOICE,True,7,7,189,49,3.86,0,exact_match
+crops/test/test_01412.png,57852492,57852492,True,8,8,181,79,2.29,0,exact_match
+crops/test/test_01413.png,ERLINDA AGUSTIN,ERLINDA AGUSTIN,True,15,15,337,60,5.62,0,exact_match
+crops/test/test_01414.png,39 KAMAGONG ST BRGY 145 MARICABAN PASAY,39 RAMBGONG ST BRGY 1 5 A AA AT5,False,39,32,497,99,5.02,0,substitution_or_deletion
+crops/test/test_01415.png,"2,868.65","2,868.65",True,8,8,186,70,2.66,0,exact_match
+crops/test/test_01416.png,11/25/2025,11/25/2025,True,10,10,213,69,3.09,0,exact_match
+crops/test/test_01417.png,LUSTRAI MULTI-PURPOSE COOPERATIVE,LUSRAI MULTI-PURPOSE COOPERATIVE,False,33,32,429,67,6.4,0,substitution_or_deletion
+crops/test/test_01418.png,"Montemar, Edna C.","Montemar, Edna C.",True,17,17,309,59,5.24,0,exact_match
+crops/test/test_01419.png,E 4,E 4,True,3,3,82,28,2.93,0,exact_match
+crops/test/test_01420.png,"4,416.99","4,416.99",True,8,8,157,41,3.83,0,exact_match
+crops/test/test_01421.png,"13 July, 2026","13Juiy,2026",False,13,11,237,43,5.51,0,substitution_or_deletion
+crops/test/test_01422.png,"Montemar, Edna C.","Montemar,Edna C.",False,17,16,321,52,6.17,0,substitution_or_deletion
+crops/test/test_01423.png,130516-23,130516-23,True,9,9,149,39,3.82,0,exact_match
+crops/test/test_01424.png,130516-23,130516-23,True,9,9,133,34,3.91,0,exact_match
+crops/test/test_01425.png,"Montemar, Edna C.","4,416.99",False,17,8,167,35,4.77,0,substitution_or_deletion
+crops/test/test_01426.png,"13 July, 2026",13 July.2026,False,13,12,242,53,4.57,0,substitution_or_deletion
+crops/test/test_01427.png,MANILA WATER,MANILA WATER,True,12,12,377,64,5.89,0,exact_match
+crops/test/test_01428.png,"MANILA WATER COMPANY, INC.","MANILA WATER COMPANY, INC.",True,26,26,572,61,9.38,0,exact_match
+crops/test/test_01429.png,"MANILA WATER COMPANY, INC.",INVOICE,False,26,7,477,64,7.45,0,substitution_or_deletion
+crops/test/test_01430.png,24483140,24483140,True,8,8,161,62,2.6,0,exact_match
+crops/test/test_01431.png,NOLASCO M. MANALO JR,NOLASCO M. MANALO JR,True,20,20,431,80,5.39,0,exact_match
+crops/test/test_01432.png,B3 L6 7TH STREET North Signal Village Taguig,83 L6 7TH StRET NOrT gne S1Ign,False,44,30,523,103,5.08,0,long_sequence_gt40
+crops/test/test_01433.png,17 Aug 2025 to 16 Sep 2025,17 Aug 2025 to 16 Sep 2025,True,26,26,468,53,8.83,0,exact_match
+crops/test/test_01434.png,"2,089.86","2,089.86",True,8,8,191,68,2.81,0,exact_match
+crops/test/test_01435.png,23-Sep-2025,23-Sep-2025,True,11,11,230,77,2.99,0,exact_match
+crops/test/test_01436.png,"9,771.27","9,771.27",True,8,8,74,33,2.24,0,exact_match
+crops/test/test_01437.png,28 March 2026,28 March 2026,True,13,13,112,28,4.0,0,exact_match
+crops/test/test_01438.png,"5,354.49","5,354.45",False,8,8,125,28,4.46,0,substitution_or_deletion
+crops/test/test_01439.png,"Montemar, Edna C.","Montemar, Edna C.",True,17,17,182,41,4.44,0,exact_match
+crops/test/test_01440.png,E 4,E4,False,3,2,48,27,1.78,0,substitution_or_deletion
+crops/test/test_01441.png,St. Therese Peñafrancia Res.,5. R070A 20 25,False,28,14,374,47,7.96,0,substitution_or_deletion
+crops/test/test_01442.png,Meralco Phillippines,Meralco Philippines,False,20,19,201,31,6.48,0,substitution_or_deletion
+crops/test/test_01443.png,986.04,986.04,True,6,6,228,102,2.24,0,exact_match
+crops/test/test_01444.png,1850323702,1850323702,True,10,10,255,60,4.25,0,exact_match
+crops/test/test_01445.png,03 Jul 2025,05 Jul 2025,False,11,11,242,82,2.95,0,substitution_or_deletion
+crops/test/test_01446.png,1850323702,1850323702,True,10,10,273,102,2.68,0,exact_match
+crops/test/test_01447.png,986.04,986.04,True,6,6,179,84,2.13,0,exact_match
+crops/test/test_01448.png,"25,806.57","25,806.57",True,9,9,125,59,2.12,0,exact_match
+crops/test/test_01449.png,2124629494,2124629494,True,10,10,101,32,3.16,0,exact_match
+crops/test/test_01450.png,21 Jul 2025,21 Jul 2025,True,11,11,94,33,2.85,0,exact_match
+crops/test/test_01451.png,10 Jul 2025,10 Jul 2025,True,11,11,87,23,3.78,0,exact_match
+crops/test/test_01452.png,"25,806.57","25,806.57",True,9,9,70,29,2.41,0,exact_match
+crops/test/test_01453.png,"5,354.49",5.354.45,False,8,8,111,33,3.36,0,substitution_or_deletion
+crops/test/test_01454.png,"Montemar, Edna C.","Montemar, Edna C.",True,17,17,182,39,4.67,0,exact_match
+crops/test/test_01455.png,oLc METRO BACOLOD MEDICAL CENTER,METRO BACOLOD MEDICAL CENTER,False,32,28,468,37,12.65,0,substitution_or_deletion
+crops/test/test_01456.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,282,39,7.23,0,exact_match
+crops/test/test_01457.png,"November 15, 2025","November 15, 2025",True,17,17,150,28,5.36,0,exact_match
+crops/test/test_01458.png,38,38,True,2,2,32,26,1.23,0,exact_match
+crops/test/test_01459.png,Eduardo V. Gonzaga,Eduardo V. Gonzaga,True,18,18,181,30,6.03,0,exact_match
+crops/test/test_01460.png,"Purok Malipayon, Brgy. Mandalagan, Bacolod City","Purok Malipayon, Brg. Mandalagan, Bacolod City",False,47,46,428,37,11.57,0,long_sequence_gt40
+crops/test/test_01461.png,Acute Viral Gastroenteritis; Mild Dehydration,Mute Vin Gasrgnei nterts,False,45,24,239,55,4.35,0,long_sequence_gt40
+crops/test/test_01462.png,Bed rest at home for 2 days; Oral rehydration salts & soft diet; Continue medications as prescribed; Avoid strenuous activity,Be r etea t a i,False,125,15,258,92,2.8,0,long_sequence_gt40
+crops/test/test_01463.png,"Dr. Roberto Villaluz, MD.","Dr Roberto L. Vilauz, MD.",False,25,25,211,33,6.39,0,substitution_or_deletion
+crops/test/test_01464.png,0118432,0118432,True,7,7,72,30,2.4,0,exact_match
+crops/test/test_01465.png,9048123,9048123,True,7,7,74,30,2.47,0,exact_match
+crops/test/test_01466.png,Ophthalmological Foundation of the Phils. Inc. (OFPHIL),Ohhaological Foundation of th hils. Inc. OFPHIL,False,55,47,1110,66,16.82,0,long_sequence_gt40
+crops/test/test_01467.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,714,80,8.93,0,exact_match
+crops/test/test_01468.png,NEW HORIZON OUTPATIENT CLINIC,NEW HORIZON OUTPATIENT CLINIC,True,29,29,718,74,9.7,0,exact_match
+crops/test/test_01469.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,597,85,7.02,0,exact_match
+crops/test/test_01470.png,"Dr. Elena M: Villareal, MD","Dr Elena M. Villareal, MD",False,26,25,461,65,7.09,0,substitution_or_deletion
+crops/test/test_01471.png,ClearVision Eye Care Clinic,ClearVision Eye Care Clinic,True,27,27,446,55,8.11,0,exact_match
+crops/test/test_01472.png,PATIENT CLINICAL RECORD,PATIENT CLINICAL RECORD,True,23,23,384,38,10.11,0,exact_match
+crops/test/test_01473.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,597,85,7.02,0,exact_match
+crops/test/test_01474.png,"Dr. Elena M: Villareal, MD","Dr Elena M. Villareal, MD",False,26,25,461,65,7.09,0,substitution_or_deletion
+crops/test/test_01475.png,EASTVIEW FAMILY CLINIC,EASTVIEW FAMILY CLINIC,True,22,22,563,55,10.24,0,exact_match
+crops/test/test_01476.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,True,19,19,693,70,9.9,0,exact_match
+crops/test/test_01477.png,Dr; Clarissa T Mendoza; MD,"Dr Clarissa T. Mendoza, MD",False,26,26,480,59,8.14,0,substitution_or_deletion
+crops/test/test_01478.png,ST; JUDE HEALTH CARDIOVAS Quezon CVNTER,ST. JUDE HEATH CARDIOVASCULAR CENTER AA CENTE,False,39,45,943,127,7.43,0,substitution_or_deletion
+crops/test/test_01479.png,CARDIOPULMONARY CLEARANCE,CARDIOPULMONARY CLEARANCE,True,25,25,794,129,6.16,0,exact_match
+crops/test/test_01480.png,Dr. M: MD,"Dr. Elena M. Vilareal, MD",False,9,25,436,87,5.01,0,substitution_or_deletion

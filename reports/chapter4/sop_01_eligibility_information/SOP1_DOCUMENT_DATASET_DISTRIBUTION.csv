@@ -1,0 +1,6 @@
+class_key,document_category,authentic,synthetic,total,percentage,train_n,val_n,test_n
+government_id,Government-issued ID,221,283,504,40.19,358,71,75
+certificate_of_indigency,Certificate of Indigency,100,97,197,15.71,133,31,33
+electricity_bill,Electricity Bill,100,80,180,14.35,139,21,20
+water_bill,Water Bill,74,100,174,13.88,107,19,48
+medical_certificate,Medical Certificate,100,99,199,15.87,141,29,29

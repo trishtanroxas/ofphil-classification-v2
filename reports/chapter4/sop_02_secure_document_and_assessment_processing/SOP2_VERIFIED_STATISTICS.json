@@ -1,0 +1,189 @@
+{
+  "package": "Chapter 4 SOP 2 Complete Manuscript Package",
+  "exclusions": "CatBoost, EBM, and Soft-Voting Ensemble eligibility classification metrics excluded (belong to SOP 3 & SOP 4).",
+  "evaluation_metrics": [
+    {
+      "stage": "A.1 Document Classification",
+      "model": "ResNet-50 Final V3 (Selected)",
+      "split": "Eval (N=205)",
+      "primary_metric": "Accuracy=95.12%, Macro F1=0.9402, ROC-AUC=0.9973",
+      "secondary_metrics": "Bal Acc=93.70%, ECE=0.02757 (T=0.5094), Auth-only=89.77%, Center-crop=96.10%",
+      "latency_ms": "NOT VERIFIED",
+      "status": "FINALIZED (LOCKED)"
+    },
+    {
+      "stage": "A.1 Document Classification",
+      "model": "ResNet-50 Final V2 (Preserved Benchmark)",
+      "split": "Eval (N=205)",
+      "primary_metric": "Accuracy=97.56%, Macro F1=0.9706, ROC-AUC=0.9992",
+      "secondary_metrics": "Bal Acc=96.83%, ECE=0.01348 (T=0.5978), Auth-only=94.32%",
+      "latency_ms": "NOT VERIFIED",
+      "status": "PRESERVED BENCHMARK"
+    },
+    {
+      "stage": "A.2 Text Recognition (Printed)",
+      "model": "PaddleOCR en_PP-OCRv5_mobile_rec (V4/V3)",
+      "split": "Full Test (N=1,481)",
+      "primary_metric": "CER=0.2799, WER=0.4430, Char Acc=72.01%",
+      "secondary_metrics": "Exact Match=63.47%, Norm Char Acc=73.95%, 200-sample Char Acc=83.05%",
+      "latency_ms": 43.6,
+      "status": "EXPERIMENTAL"
+    },
+    {
+      "stage": "A.2 Text Recognition (Handwritten)",
+      "model": "PaddleOCR en_PP-OCRv5_mobile_rec (V1)",
+      "split": "Test (N=83)",
+      "primary_metric": "CER=0.4661, WER=0.8211, Char Acc=53.39%",
+      "secondary_metrics": "Exact Match=28.92%, Norm Char Acc=56.19% (Pretrained baseline: 51.37%)",
+      "latency_ms": 126.21,
+      "status": "EXPERIMENTAL"
+    },
+    {
+      "stage": "A.3 Element Localization",
+      "model": "YOLO11n Final V2 (Preferred Baseline)",
+      "split": "Locked Test (N=104, 276 boxes)",
+      "primary_metric": "Box P=70.39%, R=68.03%, F1=69.19%, mAP50=67.82%",
+      "secondary_metrics": "mAP75=32.59%, mAP50-95=36.09%; LOGO mAP50=77.56%, SIG=70.05%, SEAL/STAMP=55.85%",
+      "latency_ms": 9.83,
+      "status": "FINALIZED BASELINE"
+    },
+    {
+      "stage": "A.3 Element Localization",
+      "model": "YOLOv8s-seg V1 (Instance Seg Alt)",
+      "split": "Test (N=69, 107 polygons)",
+      "primary_metric": "Box mAP50=11.84%, Mask mAP50=2.57%, Mask F1=4.94%",
+      "secondary_metrics": "Pixel IoU=0.0413, Dice=0.0667 (NOT recommended to replace YOLO11n V2)",
+      "latency_ms": 18.9,
+      "status": "EXPERIMENTAL (REJECTED)"
+    },
+    {
+      "stage": "A.4 Document Authenticity (4A)",
+      "model": "EfficientNetV2-S Stage 4A V3 (Calibrated)",
+      "split": "Test (N=98: 42 Auth / 56 Manip)",
+      "primary_metric": "Acc=97.96%, F1=0.9821, ROC-AUC=0.9796, PR-AUC=0.9903",
+      "secondary_metrics": "Sens=98.21%, Spec=97.62%, Cal ECE=0.03673 (T=0.1461), TN=41 FP=1 FN=1 TP=55",
+      "latency_ms": 15.75,
+      "status": "LOCKED WITH LIMITATIONS"
+    },
+    {
+      "stage": "A.4 Document Authenticity (4B)",
+      "model": "EfficientNetV2-S Stage 4B V4 (Calibrated)",
+      "split": "Test (N=101: 48 Auth / 53 Manip)",
+      "primary_metric": "Acc=100.00%, F1=1.0000, ROC-AUC=1.0000, PR-AUC=1.0000",
+      "secondary_metrics": "Sens=100%, Spec=100%, Cal ECE=0.00004 (T=0.1000); synthetic-rendering shortcut disclosed",
+      "latency_ms": 16.49,
+      "status": "LOCKED WITH LIMITATIONS"
+    },
+    {
+      "stage": "A.5 Element-Level Manipulation (4C)",
+      "model": "Random Forest (Element-Level)",
+      "split": "Not Trained",
+      "primary_metric": "PENDING (Dataset Prepared: 1,884 unique elements, 87 verified labels)",
+      "secondary_metrics": "Logo READY WITH LIMITATIONS (50 Auth / 29 Manip); Signature/Seal/Stamp NEEDS VERIFICATION",
+      "latency_ms": "N/A",
+      "status": "PROPOSED / PENDING"
+    },
+    {
+      "stage": "B.3 Interview Semantic Analysis",
+      "model": "SBERT V3 (paraphrase-multilingual-MiniLM-L12-v2)",
+      "split": "Locked Synthetic Test (N=108)",
+      "primary_metric": "Acc=89.81%, Macro F1=0.8979, ROC-AUC=0.9691, PR-AUC=0.9736",
+      "secondary_metrics": "Precision=86.44%, Recall=94.44%, Spec=85.19%, TN=46 FP=8 FN=3 TP=51",
+      "latency_ms": 11.02,
+      "status": "FINALIZED (SYNTHETIC EVAL)"
+    },
+    {
+      "stage": "B.3 Interview Semantic Analysis",
+      "model": "Structured Random Forest (Interview Relevance)",
+      "split": "Locked Synthetic Test (N=108)",
+      "primary_metric": "Acc=71.30%, Macro F1=0.6993, ROC-AUC=0.8625",
+      "secondary_metrics": "Precision=64.94%, Recall=92.59%",
+      "latency_ms": 1.34,
+      "status": "EVALUATED BASELINE"
+    }
+  ],
+  "dataset_distributions": [
+    {
+      "component": "A.1 ResNet-50 Final V3",
+      "total_n": 1254,
+      "train_n": "878 (719 bal)",
+      "val_n": 171,
+      "test_n": 205,
+      "provenance": "595 Authentic / 659 Synthetic",
+      "source_manifest": "data/processed/pipeline1_final_v2/stage1_resnet50/manifest_final_v2_balanced_locked.csv"
+    },
+    {
+      "component": "A.2 PaddleOCR Printed V4/V3",
+      "total_n": 9885,
+      "train_n": 6948,
+      "val_n": 1456,
+      "test_n": 1481,
+      "provenance": "Mixed document OCR crops (V2 clean eligible: 9,732)",
+      "source_manifest": "data/processed/pipeline_1_paddleocr_printed/"
+    },
+    {
+      "component": "A.2 PaddleOCR Handwritten V1",
+      "total_n": 680,
+      "train_n": 498,
+      "val_n": 99,
+      "test_n": 83,
+      "provenance": "Handwritten crops (V2 clean eligible: 1,017 = 784 real / 233 synth)",
+      "source_manifest": "data/processed/pipeline_1_paddleocr_handwritten_v1/"
+    },
+    {
+      "component": "A.3 YOLO11n Final V2",
+      "total_n": "689 imgs / 1,812 boxes",
+      "train_n": 478,
+      "val_n": 107,
+      "test_n": 104,
+      "provenance": "Authentic & synthetic documents (3 classes)",
+      "source_manifest": "data/processed/pipeline1_final_v2/stage3_yolo11n/yolo11n_final_v2_manifest.csv"
+    },
+    {
+      "component": "A.3 YOLOv8s-seg V1",
+      "total_n": "424 imgs / 671 polygons",
+      "train_n": 281,
+      "val_n": 74,
+      "test_n": 69,
+      "provenance": "Quality-filtered polygon subset (0 cross-split overlap)",
+      "source_manifest": "data/processed/pipeline1_final_v2/stage3_yolov8s_seg/yolov8s_seg_dataset_manifest.csv"
+    },
+    {
+      "component": "A.4 Stage 4A V3 (ID Forgery)",
+      "total_n": 493,
+      "train_n": 297,
+      "val_n": 98,
+      "test_n": 98,
+      "provenance": "210 Authentic / 283 Synthetic Manipulated",
+      "source_manifest": "data/processed/authenticity/stage4a_v3/manifest_v3_locked.csv"
+    },
+    {
+      "component": "A.4 Stage 4B V4 (Doc Manip)",
+      "total_n": 650,
+      "train_n": 448,
+      "val_n": 101,
+      "test_n": 101,
+      "provenance": "303 Authentic / 347 Synthetic Manipulated (365 groups)",
+      "source_manifest": "data/processed/authenticity/stage4b_v4/manifest_v4_locked.csv"
+    },
+    {
+      "component": "A.5 Stage 4C Element-Level",
+      "total_n": "1,884 unique (2,794 masks)",
+      "train_n": "N/A",
+      "val_n": "N/A",
+      "test_n": "N/A",
+      "provenance": "57 Verified Auth / 30 Verified Manip / 1,797 Unverified",
+      "source_manifest": "data/processed/stage4c_element_level/stage4c_deduplicated_unique_manifest.csv"
+    },
+    {
+      "component": "B.3 SBERT V3 & RF Interview",
+      "total_n": 440,
+      "train_n": 284,
+      "val_n": 48,
+      "test_n": 108,
+      "provenance": "100% Professionally Validated Synthetic (EN/FIL/Taglish); Task C=0 authentic pairs",
+      "source_manifest": "data/processed/pipeline_2_sbert/"
+    }
+  ],
+  "figure_count": 14
+}

@@ -28,7 +28,7 @@ from ultralytics import YOLO
 # ---------------------------------------------------------------------------
 # Paths & Constants
 # ---------------------------------------------------------------------------
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
+PROJECT_ROOT = Path(__file__).resolve().parents[5]
 EXP_DIR = PROJECT_ROOT / "experiments" / "runs" / "stage3_yolo11n"
 DATASET_DIR = EXP_DIR / "dataset"
 DATASET_YAML = DATASET_DIR / "dataset.yaml"

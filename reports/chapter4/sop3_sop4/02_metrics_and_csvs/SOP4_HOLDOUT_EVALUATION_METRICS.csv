@@ -1,0 +1,11 @@
+model,schema,partition,n,accuracy,precision,recall,f1_score,macro_f1,balanced_accuracy,specificity,roc_auc,brier_score,ece,tn,fp,fn,tp
+CatBoost,27-predictor V2 (Calibrated),Combined Holdout (n=183),183,0.7596,0.6911,0.9341,0.7944,0.7525,0.7605,0.587,0.8275,0.16191,0.20081,54.0,38.0,6.0,85.0
+EBM,27-predictor V2 (Calibrated),Combined Holdout (n=183),183,0.6885,0.6149,1.0,0.7615,0.6563,0.6902,0.3804,0.8501,0.23657,0.26593,35.0,57.0,0.0,91.0
+Soft-Voting Ensemble,27-predictor V2 (Calibrated),Combined Holdout (n=183),183,0.7923,0.7054,1.0,0.8273,0.7835,0.7935,0.587,0.8868,0.17993,0.21173,54.0,38.0,0.0,91.0
+CatBoost,27-predictor V2 (Calibrated),Authentic-Only Holdout,24,0.8333,0.8333,0.9375,0.8824,0.7983,0.7812,0.625,0.8359,0.11576,0.11304,5.0,3.0,1.0,15.0
+EBM,27-predictor V2 (Calibrated),Authentic-Only Holdout,24,0.8333,0.8,1.0,0.8889,0.7778,0.75,0.5,0.8594,0.13355,0.14807,4.0,4.0,0.0,16.0
+Soft-Voting Ensemble,27-predictor V2 (Calibrated),Authentic-Only Holdout,24,0.875,0.8421,1.0,0.9143,0.8418,0.8125,0.625,0.8984,0.11402,0.13393,5.0,3.0,0.0,16.0
+CatBoost,27-predictor V2 (Calibrated),Synthetic-Only Holdout,159,0.7484,0.6667,0.9333,0.7778,0.744,0.7583,0.5833,0.8271,0.16888,0.21406,49.0,35.0,5.0,70.0
+EBM,27-predictor V2 (Calibrated),Synthetic-Only Holdout,159,0.6667,0.5859,1.0,0.7389,0.639,0.6845,0.369,0.8497,0.25212,0.28372,31.0,53.0,0.0,75.0
+Soft-Voting Ensemble,27-predictor V2 (Calibrated),Synthetic-Only Holdout,159,0.7799,0.6818,1.0,0.8108,0.7738,0.7917,0.5833,0.8851,0.18988,0.22347,49.0,35.0,0.0,75.0
+All Models,23-predictor V2 Ablation,Holdout,0,UNAVAILABLE (not run on holdout),,,,,,,,,,,,,

@@ -42,7 +42,7 @@ from sklearn.preprocessing import label_binarize
 from torch.utils.data import DataLoader, Dataset
 from torchvision import models, transforms
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[5]
 BACKEND_CLASSES = [
     "government_id",
     "certificate_of_indigency",

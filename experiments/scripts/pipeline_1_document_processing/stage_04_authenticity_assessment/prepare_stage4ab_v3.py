@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
 DOC_DIR = PROJECT_ROOT / "data" / "raw" / "supporting document"
 OUT_4A = PROJECT_ROOT / "data" / "processed" / "authenticity" / "stage4a_v3"
 OUT_4B = PROJECT_ROOT / "data" / "processed" / "authenticity" / "stage4b_v3"

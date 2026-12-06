@@ -1,0 +1,4 @@
+model,partition,raw_brier,cal_brier,raw_ece,cal_ece
+CatBoost,"Pooled OOF (n=733, 27-pred V2)",0.04508,0.04577,0.04347,0.03934
+EBM,"Pooled OOF (n=733, 27-pred V2)",0.04416,0.05293,0.0407,0.06198
+Soft-Voting Ensemble,"Pooled OOF (n=733, 27-pred V2)",0.03877,0.04348,0.04469,0.05813

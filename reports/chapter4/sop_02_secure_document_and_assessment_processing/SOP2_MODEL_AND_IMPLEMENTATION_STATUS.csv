@@ -1,0 +1,10 @@
+component,status,notes
+Pipeline 1 — Stage 1: ResNet-50 Final V3,IMPLEMENTED & LOCKED,Active production checkpoint; Final V2 preserved as benchmark
+Pipeline 1 — Stage 2A: PaddleOCR Printed,EXPERIMENTALLY EVALUATED,"V4/V3 evaluated; V2 clean corpus (9,732 crops) ready for retraining"
+Pipeline 1 — Stage 2B: PaddleOCR Handwritten,EXPERIMENTALLY EVALUATED,"V1 evaluated; V2 config proposed, pending dataset lock"
+Pipeline 1 — Stage 3: YOLO11n Final V2,IMPLEMENTED & LOCKED,Preferred localization baseline; YOLOv8s-seg V1 rejected as replacement
+Pipeline 1 — Stage 4A: EfficientNetV2-S V3,IMPLEMENTED & LOCKED (WITH LIMITATIONS),Calibrated T=0.1461; synthetic forgery provenance disclosed
+Pipeline 1 — Stage 4B: EfficientNetV2-S V4,IMPLEMENTED & LOCKED (WITH LIMITATIONS),Calibrated T=0.1000; global synthetic-rendering separability disclosed
+Pipeline 1 — Stage 4C: Element-Level RF,PROPOSED / PENDING VERIFICATION,"1,884 unique elements prepared; 1,797 require manual authenticity verification"
+Pipeline 2 — Pre/Post Interview SBERT V3 & RF,EXPERIMENTALLY EVALUATED (SYNTHETIC),No authentic paired pre/post interview transcripts yet (Task C=0)
+Evidence Consolidation & Security Layer,IMPLEMENTED IN BACKEND,"RBAC, encryption, SHA-256, PII masking, audit logging verified in code"

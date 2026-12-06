@@ -1,0 +1,7 @@
+# SOP 3 & SOP 4 — Source Verification Index
+- `reports/pipeline_2/stage_04_eligibility_classification/eligibility_classification/oof_predictions_10fold_v2_optimized.csv`
+- `reports/pipeline_2/stage_04_eligibility_classification/eligibility_classification/heldout_predictions_v2_optimized.csv`
+- `reports/pipeline_2/stage_04_eligibility_classification/eligibility_classification/ablation_24_vs_23_results.json`
+- `reports/pipeline_2/stage_04_eligibility_classification/eligibility_classification/v2_optimization_results.json`
+- `reports/pipeline_2/stage_04_eligibility_classification/eligibility_classification/shap_global_importance.csv`
+- `reports/pipeline_2/stage_04_eligibility_classification/eligibility_classification/ebm_global_importance.csv`

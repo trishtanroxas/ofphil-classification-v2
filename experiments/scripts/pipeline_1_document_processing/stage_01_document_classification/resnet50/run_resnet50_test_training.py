@@ -25,7 +25,7 @@ import torchvision.transforms as transforms
 from sklearn.metrics import accuracy_score, f1_score, classification_report
 import yaml
 
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
+PROJECT_ROOT = Path(__file__).resolve().parents[5]
 MANIFEST_PATH = PROJECT_ROOT / "data" / "interim" / "document_processing" / "ground_truth_annotations" / "group_split_manifest_resnet50.csv"
 OUT_DIR = PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "test_training" / "resnet50"
 OUT_DIR.mkdir(parents=True, exist_ok=True)

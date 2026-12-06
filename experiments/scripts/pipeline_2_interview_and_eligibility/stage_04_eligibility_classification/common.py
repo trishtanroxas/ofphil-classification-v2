@@ -21,7 +21,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
 CONFIG_PATH = PROJECT_ROOT / "experiments" / "configs" / "pipeline_3" / "pipeline_3_config.yaml"
 REPORT_DIR = PROJECT_ROOT / "experiments" / "reports" / "pipeline_3"
 VIZ_DIR = REPORT_DIR / "visualizations"

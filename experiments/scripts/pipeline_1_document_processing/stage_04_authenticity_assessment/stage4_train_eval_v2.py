@@ -33,7 +33,7 @@ from torchvision import models, transforms
 
 torch.set_num_threads(8)
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 OUT_DIR = ROOT / "experiments/reports/pipeline_1_document_processing/stage4_v2_optimization"
 CKPT_DIR = OUT_DIR / "checkpoints"
 CKPT_DIR.mkdir(parents=True, exist_ok=True)

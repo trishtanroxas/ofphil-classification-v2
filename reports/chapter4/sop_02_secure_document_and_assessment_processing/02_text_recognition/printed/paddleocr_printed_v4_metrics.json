@@ -1,0 +1,44 @@
+{
+  "best_epoch": 0,
+  "v3_val_baseline_fixed_loss": {
+    "n": 400,
+    "cer": 0.2247,
+    "wer": 0.3664,
+    "char_accuracy": 0.7753,
+    "norm_cer": 0.2145,
+    "norm_wer": 0.3357,
+    "norm_char_accuracy": 0.7855,
+    "exact_match_acc": 0.6825,
+    "norm_exact_match_acc": 0.725,
+    "loss": 0.7489,
+    "avg_latency_ms": 660.53
+  },
+  "v4_best_val_cer": 0.2247,
+  "v4_200_sample_benchmark": {
+    "n": 200,
+    "cer": 0.1695,
+    "wer": 0.3139,
+    "char_accuracy": 0.8305,
+    "norm_cer": 0.1666,
+    "norm_wer": 0.2801,
+    "norm_char_accuracy": 0.8334,
+    "exact_match_acc": 0.845,
+    "norm_exact_match_acc": 0.885,
+    "loss": 0.3293,
+    "avg_latency_ms": 44.34
+  },
+  "v4_full_test_1481": {
+    "n": 1481,
+    "cer": 0.2799,
+    "wer": 0.443,
+    "char_accuracy": 0.7201,
+    "norm_cer": 0.2605,
+    "norm_wer": 0.3855,
+    "norm_char_accuracy": 0.7395,
+    "exact_match_acc": 0.6347,
+    "norm_exact_match_acc": 0.7036,
+    "loss": 0.9547,
+    "avg_latency_ms": 43.6
+  },
+  "inference_exported": true
+}

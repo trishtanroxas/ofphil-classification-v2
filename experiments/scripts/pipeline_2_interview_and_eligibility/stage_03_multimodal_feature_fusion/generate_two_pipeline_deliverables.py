@@ -10,7 +10,7 @@ import nbformat as nbf
 from nbconvert.preprocessors import ExecutePreprocessor
 from nbconvert import HTMLExporter
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 OUT_DIR = ROOT / "experiments" / "reports" / "two_pipeline_fusion"
 SBERT_RF_METRICS = ROOT / "experiments" / "reports" / "pipeline_2" / "sbert_rf" / "sbert_rf_evaluation_metrics.json"
 ELIG_METRICS = OUT_DIR / "two_pipeline_eligibility_10fold_metrics.json"

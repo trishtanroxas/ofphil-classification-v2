@@ -1,0 +1,26 @@
+{
+  "CatBoost": {
+    "raw_brier": 0.04355,
+    "cal_brier": 0.04319,
+    "raw_ece": 0.0447,
+    "cal_ece": 0.03625,
+    "raw_log_loss": 0.15164,
+    "cal_log_loss": 0.14632
+  },
+  "EBM": {
+    "raw_brier": 0.04233,
+    "cal_brier": 0.04957,
+    "raw_ece": 0.03971,
+    "cal_ece": 0.06914,
+    "raw_log_loss": 0.17988,
+    "cal_log_loss": 0.17242
+  },
+  "Soft-Voting Ensemble": {
+    "raw_brier": 0.03914,
+    "cal_brier": 0.04147,
+    "raw_ece": 0.03609,
+    "cal_ece": 0.03824,
+    "raw_log_loss": 0.14161,
+    "cal_log_loss": 0.14877
+  }
+}

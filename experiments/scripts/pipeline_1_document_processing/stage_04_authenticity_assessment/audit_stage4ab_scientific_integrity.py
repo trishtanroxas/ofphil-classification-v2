@@ -19,7 +19,7 @@ from scipy.optimize import minimize_scalar
 from sklearn.metrics import accuracy_score, average_precision_score, brier_score_loss, roc_auc_score
 from torchvision import models, transforms
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
 
 
 def hamming64(h1: str, h2: str) -> int:

@@ -1,0 +1,10 @@
+metric,count,notes
+Unique authentic patients (ofphil_authentic_patients.csv),118,"119 rows, 118 unique charity_patient_no"
+Authentic records in unified eligibility dataset (ofphil_unified_cleaned.csv),133,115 unique patient_group IDs
+Authentic patients with verified visual document linkage,0,0 overlap between ResNet-50 anonymous_subject_id (SUBJ_*) and MSW_FA_* patient IDs
+Authentic patients with verified textual interview linkage (SBERT pre/post),0,SBERT dataset is 100% synthetic (135 Q&A records); 0 authentic pre/post transcripts
+Authentic patients with structured 23-predictor records,118,119 rows in authentic CSV; 133 authentic rows in 916-record unified CSV
+Authentic patients with ALL THREE modalities linked,0,BLOCKER: No cross-modality patient ID linkage exists
+Synthetic patients with verified multimodal linkage,0,"783 synthetic structured rows (117 groups), 659 synthetic docs, 135 synthetic Q&A are unlinked"
+Patients with missing modalities (structured-only),128,All 128 unique patient_groups in ofphil_unified_cleaned.csv lack linked visual & textual modalities
+Records with reliable eligibility labels (structured),916,133 authentic + 783 synthetic across 128 unique patient_groups

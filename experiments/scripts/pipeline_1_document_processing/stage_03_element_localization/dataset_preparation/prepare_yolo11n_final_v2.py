@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image, ImageOps
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[5]
 ANN_P = ROOT / "data/interim/document_processing/ground_truth_annotations/text_detection_annotations.csv"
 REG_P = ROOT / "data/interim/document_processing/ground_truth_annotations/source_document_registry.csv"
 S1_P = ROOT / "data/processed/pipeline1_final_v2/stage1_resnet50/manifest_final_v2_balanced_locked.csv"

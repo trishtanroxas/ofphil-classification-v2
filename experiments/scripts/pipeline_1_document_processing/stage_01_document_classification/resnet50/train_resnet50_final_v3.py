@@ -48,7 +48,7 @@ from sklearn.preprocessing import label_binarize
 from torch.utils.data import DataLoader, Dataset
 from torchvision import models, transforms
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[5]
 MANIFEST_PATH = PROJECT_ROOT / "data/processed/pipeline1_final_v2/stage1_resnet50/manifest_final_v2_balanced_locked.csv"
 OUT_DIR = PROJECT_ROOT / "models/pipeline_1/stage_01_document_classification/resnet50/final_v3"
 BACKEND_CLASSES = [

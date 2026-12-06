@@ -1,0 +1,36 @@
+{
+  "catboost_params": {
+    "iterations": 300,
+    "depth": 5,
+    "learning_rate": 0.03,
+    "l2_leaf_reg": 8,
+    "random_strength": 1,
+    "random_seed": 42,
+    "verbose": 0
+  },
+  "ebm_params": {
+    "max_rounds": 300,
+    "max_bins": 16,
+    "interactions": 0,
+    "min_samples_leaf": 15,
+    "learning_rate": 0.01,
+    "random_state": 42
+  },
+  "ensemble": {
+    "weights": {
+      "CatBoost": 0.5,
+      "EBM": 0.5
+    },
+    "threshold": 0.5
+  },
+  "ece_method": "10 equal-width bins on [0.0, 1.0]",
+  "calibration_method": "Platt scaling (LogisticRegression on logits) fitted via group-aware 3-fold inner StratifiedGroupKFold",
+  "training_duration_s": 46.99,
+  "environment": {
+    "python": "3.12.10",
+    "sklearn": "1.9.1",
+    "numpy": "2.3.5",
+    "pandas": "3.0.6"
+  },
+  "dataset_sha256": "a4d1b22b4bf36f14b774377add6e395fdd9356304b7ff107ba93c2fe553af500"
+}

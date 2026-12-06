@@ -15,7 +15,7 @@ from pathlib import Path
 
 import nbformat as nbf
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[5]
 NB_DIR = ROOT / "experiments" / "notebooks" / "chapter4"
 HTML_DIR = ROOT / "reports" / "pipeline_3_unified" / "html"
 

@@ -22,7 +22,7 @@ def find_project_root() -> Path:
     for p in Path(__file__).resolve().parents:
         if (p / "data").is_dir() and (p / "models").is_dir():
             return p
-    return Path(__file__).resolve().parents[4]
+    return Path(__file__).resolve().parents[5]
 
 
 ROOT = find_project_root()

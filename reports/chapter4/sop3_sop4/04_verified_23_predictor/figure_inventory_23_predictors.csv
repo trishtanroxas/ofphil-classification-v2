@@ -1,0 +1,21 @@
+filename,title
+01_cv_model_performance_comparison_300dpi.png,Cross-Validation Model Performance Comparison
+02_fold_by_fold_accuracy_300dpi.png,Fold-by-Fold Accuracy
+03_fold_by_fold_precision_300dpi.png,Fold-by-Fold Precision
+04_fold_by_fold_recall_300dpi.png,Fold-by-Fold Recall
+05_fold_by_fold_f1_score_300dpi.png,Fold-by-Fold F1-Score
+06_catboost_confusion_matrix_300dpi.png,CatBoost Confusion Matrix
+07_ebm_confusion_matrix_300dpi.png,EBM Confusion Matrix
+08_soft_voting_ensemble_confusion_matrix_300dpi.png,Soft-Voting Ensemble Confusion Matrix
+09_consolidated_roc_curves_300dpi.png,Consolidated ROC Curves
+10_consolidated_pr_curves_300dpi.png,Consolidated Precision-Recall Curves
+11_catboost_calibration_curve_300dpi.png,CatBoost Calibration Curve
+12_ebm_calibration_curve_300dpi.png,EBM Calibration Curve
+13_soft_voting_ensemble_calibration_curve_300dpi.png,Soft-Voting Ensemble Calibration Curve
+14_calibration_before_after_300dpi.png,Calibration Before and After Adjustment
+15_train_vs_val_performance_300dpi.png,Training vs Validation Performance
+16_shap_feature_importance_300dpi.png,SHAP Feature Importance
+17_shap_summary_plot_300dpi.png,SHAP Summary Plot
+18_ebm_global_feature_importance_300dpi.png,EBM Global Feature Importance
+19_authentic_vs_synthetic_holdout_300dpi.png,Authentic vs Synthetic Holdout Performance
+20_final_model_performance_comparison_300dpi.png,Final Model Performance Comparison

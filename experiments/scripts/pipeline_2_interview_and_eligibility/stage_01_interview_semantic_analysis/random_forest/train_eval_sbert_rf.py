@@ -57,7 +57,7 @@ from sklearn.preprocessing import StandardScaler
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[5]
 DATA_DIR = ROOT / "data" / "processed" / "pipeline_2_sbert"
 SBERT_CKPT = ROOT / "experiments" / "checkpoints" / "pipeline_2" / "sbert_multilingual_minilm_v3" / "best_model"
 RF_CKPT_DIR = ROOT / "experiments" / "checkpoints" / "pipeline_2" / "sbert_rf_v1"

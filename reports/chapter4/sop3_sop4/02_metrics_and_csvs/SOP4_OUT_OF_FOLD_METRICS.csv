@@ -1,0 +1,7 @@
+model,schema,n,accuracy,precision,recall,f1_score,macro_f1,balanced_accuracy,specificity,roc_auc,brier_score,ece,tn,fp,fn,tp
+CatBoost,27-predictor V2 (Calibrated),733,0.9441,0.9203,0.9728,0.9458,0.944,0.9439,0.9151,0.9814,0.04577,0.03934,334,31,10,358
+EBM,27-predictor V2 (Calibrated),733,0.9304,0.9295,0.9321,0.9308,0.9304,0.9304,0.9288,0.9816,0.05293,0.06198,339,26,25,343
+Soft-Voting Ensemble,27-predictor V2 (Calibrated),733,0.9454,0.9227,0.9728,0.9471,0.9454,0.9453,0.9178,0.9804,0.04348,0.05813,335,30,10,358
+CatBoost,23-predictor V2 Ablation (Calibrated),733,0.9345,0.9188,0.9538,0.936,0.936,0.9344,0.9151,0.9826,0.0459,0.0419,334,31,17,351
+EBM,23-predictor V2 Ablation (Calibrated),733,0.91,0.9171,0.9022,0.9096,0.9096,0.91,0.9178,0.9786,0.0528,0.0688,335,30,36,332
+Soft-Voting Ensemble,23-predictor V2 Ablation (Calibrated),733,0.9372,0.9215,0.9565,0.9387,0.9387,0.9372,0.9178,0.9818,0.0447,0.0512,335,30,16,352

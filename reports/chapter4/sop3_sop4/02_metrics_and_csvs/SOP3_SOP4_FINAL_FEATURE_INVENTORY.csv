@@ -1,0 +1,24 @@
+domain,predictor,modality,in_23_schema,in_27_schema
+Demographic Profile,household_size,Structured Tabular,True,True
+Demographic Profile,number_of_dependents,Structured Tabular,True,True
+Socioeconomic & Employment,monthly_family_income,Structured Tabular,True,True
+Socioeconomic & Employment,monthly_household_obligations_expenses,Structured Tabular,True,True
+Socioeconomic & Employment,monthly_utility_expenses,Structured Tabular,True,True
+Socioeconomic & Employment,employment_status,Structured Tabular,True,True
+Socioeconomic & Employment,residence_status,Structured Tabular,True,True
+Socioeconomic & Employment,housing_condition,Structured Tabular,True,True
+Socioeconomic & Employment,sectoral_membership,Structured Tabular,True,True
+Medical & Treatment,disability_status,Structured Tabular,True,True
+Medical & Treatment,diagnosis_severity,Structured Tabular,True,True
+Medical & Treatment,type_of_treatment_surgery,Structured Tabular,True,True
+Medical & Treatment,laterality,Structured Tabular,True,True
+Medical & Treatment,patient_clinical_type,Structured Tabular,True,True
+Financial & Assistance,cost_of_treatment,Structured Tabular,True,True
+Financial & Assistance,assistance_type,Structured Tabular,True,True
+Eligibility Documentation,certificate_of_indigency,Structured Tabular,True,True
+Eligibility Documentation,proof_of_income_employment,Structured Tabular,True,True
+Eligibility Documentation,government_id,Structured Tabular,True,True
+Eligibility Documentation,utility_bill_document,Structured Tabular,True,True
+Eligibility Documentation,referral_letter,Structured Tabular,True,True
+Eligibility Documentation,philhealth_document,Structured Tabular,True,True
+Eligibility Documentation,medical_record_diagnosis_treatment_plan,Structured Tabular,True,True

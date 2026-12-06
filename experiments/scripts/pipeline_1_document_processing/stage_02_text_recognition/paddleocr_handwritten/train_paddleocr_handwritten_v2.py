@@ -13,7 +13,7 @@ from typing import Any, Dict
 
 import yaml
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[5]
 DEFAULT_CONFIG = PROJECT_ROOT / "experiments" / "configs" / "paddleocr_handwritten_v2.yaml"
 
 

@@ -1,0 +1,8 @@
+mechanism,purpose,implementation,source_code,status,limitations
+Authentication & Authorization,Verify user identity and protect API endpoints,JWT token verification & password hashing,backend/app/core/security.py,IMPLEMENTED,Requires HTTPS/TLS in production deployment
+Role-Based Access Control (RBAC),"Enforce least-privilege access (social worker, admin, auditor)",Role decorator & permission matrix,backend/app/core/rbac.py; backend/security/access_control.py,IMPLEMENTED,Software-level RBAC; requires operational credential hygiene
+Data Encryption,Protect sensitive patient data at rest,Symmetric encryption utility for sensitive fields/files,backend/security/encryption.py,IMPLEMENTED,Key management relies on environment secret hygiene
+SHA-256 Integrity Verification,Detect file tampering and guarantee reproducible manifests,SHA-256 hashing on uploaded documents and dataset manifests,backend/security/file_integrity.py,IMPLEMENTED,"Verifies digital bit-integrity, not physical document provenance"
+PII Masking & Anonymization,"Prevent exposure of names, contact info, and IDs in ML/logs",Regex/field-level PII redaction and anonymous subject IDs,backend/security/data_masking.py,IMPLEMENTED,Free-text OCR/transcripts may still require manual redaction review
+Secure Temporary File Handling,Prevent leftover sensitive document crops on disk,Controlled temp file lifecycle and cleanup,backend/security/secure_tempfiles.py,IMPLEMENTED,Depends on graceful process teardown
+Audit Logging,Maintain traceable record of document/eligibility actions,Structured append-only security/application audit logs,backend/app/core/audit.py; backend/security/audit_logger.py,IMPLEMENTED,Local log storage; production requires centralized WORM log shipping

@@ -17,7 +17,7 @@ import pandas as pd
 import seaborn as sns
 from sklearn.metrics import precision_recall_curve, roc_curve, auc, average_precision_score
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 OUT_DIR = ROOT / "experiments/reports/pipeline_1_document_processing/stage4_v2_optimization"
 VIZ_DIR = OUT_DIR / "figures_300dpi"
 NB_DIR = ROOT / "experiments/notebooks/pipeline_1_document_processing/stage4_forgery_detection"

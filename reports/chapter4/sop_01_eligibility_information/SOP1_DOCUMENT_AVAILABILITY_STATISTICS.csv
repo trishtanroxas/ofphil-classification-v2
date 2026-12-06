@@ -1,0 +1,8 @@
+selected_predictor,display_name,present_n,present_pct,absent_n,absent_pct,unknown_n,unknown_pct,denominator_n,pipeline1_mapping
+certificate_of_indigency,Certificate of Indigency,65,54.62,34,28.57,20,16.81,119,Directly corresponds to Pipeline 1 class `certificate_of_indigency`
+proof_of_income_employment,Proof of Income / Employment,14,11.76,79,66.39,26,21.85,119,Structured availability indicator only (no Pipeline 1 image class)
+government_id,Government-issued ID,53,44.54,41,34.45,25,21.01,119,Directly corresponds to Pipeline 1 class `government_id`
+utility_bill_document,Utility Bill Document,26,21.85,60,50.42,33,27.73,119,Consolidates Pipeline 1 classes `electricity_bill` and `water_bill`
+referral_letter,Referral Letter,52,43.7,38,31.93,29,24.37,119,Structured availability indicator only (no Pipeline 1 image class)
+philhealth_document,PhilHealth Document,25,21.01,60,50.42,34,28.57,119,Structured availability indicator only (no Pipeline 1 image class)
+medical_record_diagnosis_treatment_plan,Medical Record / Diagnosis & Treatment Plan,64,53.78,32,26.89,23,19.33,119,Corresponds conceptually to Pipeline 1 class `medical_certificate` (plus broader clinical records)

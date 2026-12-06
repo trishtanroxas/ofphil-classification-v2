@@ -10,7 +10,7 @@ from pathlib import Path
 
 import nbformat as nbf
 
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
+PROJECT_ROOT = Path(__file__).resolve().parents[5]
 NB_OUT = PROJECT_ROOT / "experiments" / "notebooks" / "defense_final" / "03C_pipeline1_stage3_yolo11n_evaluation.ipynb"
 HTML_OUT = NB_OUT.with_suffix(".html")
 EXP_REP_DIR = PROJECT_ROOT / "experiments" / "runs" / "stage3_yolo11n" / "reports"

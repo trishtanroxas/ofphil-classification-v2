@@ -1,0 +1,15 @@
+population,variable,category,unit,retention_status,valid_n,missing_n,missing_pct,mean,std,median,min,max
+Authentic Unique Patients (n=119),age,Demographic Profile,years,Excluded (demographic fairness/ablation),119,0,0.0,54.18,12.69,55.0,17.0,80.0
+Unified Dataset (n=916),age,Demographic Profile,years,Excluded (demographic fairness/ablation),916,0,0.0,52.86,11.71,53.0,17.0,80.0
+Authentic Unique Patients (n=119),household_size,Demographic Profile,persons,Retained,107,12,10.08,4.06,1.93,4.0,1.0,13.0
+Unified Dataset (n=916),household_size,Demographic Profile,persons,Retained,883,33,3.6,3.79,1.59,3.9,1.0,13.0
+Authentic Unique Patients (n=119),number_of_dependents,Demographic Profile,persons,Retained,85,34,28.57,1.65,1.16,2.0,0.0,5.0
+Unified Dataset (n=916),number_of_dependents,Demographic Profile,persons,Retained,689,227,24.78,1.55,1.01,1.85,0.0,5.0
+Authentic Unique Patients (n=119),monthly_family_income,Socioeconomic and Employment Factors,PHP,Retained,101,18,15.13,18229.28,16096.6,15000.0,0.0,124250.0
+Unified Dataset (n=916),monthly_family_income,Socioeconomic and Employment Factors,PHP,Retained,831,85,9.28,21556.3,17993.73,24000.0,0.0,124250.0
+Authentic Unique Patients (n=119),monthly_household_obligations_expenses,Socioeconomic and Employment Factors,PHP,Retained,94,25,21.01,18408.48,9618.44,18750.0,0.0,46500.0
+Unified Dataset (n=916),monthly_household_obligations_expenses,Socioeconomic and Employment Factors,PHP,Retained,778,138,15.07,19850.48,8760.44,19500.0,0.0,46500.0
+Authentic Unique Patients (n=119),monthly_utility_expenses,Socioeconomic and Employment Factors,PHP,Retained,106,13,10.92,3128.99,2326.59,2900.0,0.0,15160.0
+Unified Dataset (n=916),monthly_utility_expenses,Socioeconomic and Employment Factors,PHP,Retained,868,48,5.24,3272.68,2136.73,3100.0,0.0,15160.0
+Authentic Unique Patients (n=119),cost_of_treatment,Financial and Assistance Factors,PHP,Retained,119,0,0.0,12612.42,8280.32,11000.0,1070.0,60500.0
+Unified Dataset (n=916),cost_of_treatment,Financial and Assistance Factors,PHP,Retained,916,0,0.0,13501.5,9390.81,12000.0,1070.0,68000.0

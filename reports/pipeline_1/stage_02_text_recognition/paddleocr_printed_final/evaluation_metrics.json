@@ -1,0 +1,126 @@
+{
+  "best_epoch": 1,
+  "best_val_cer": 0.2328,
+  "gpu_peak_memory_mb": 1945.0,
+  "val_baselines": {
+    "Pretrained_en_PP-OCRv5": {
+      "n": 1456,
+      "cer": 0.2795,
+      "wer": 0.4209,
+      "char_accuracy": 0.7205,
+      "norm_cer": 0.2645,
+      "norm_wer": 0.3791,
+      "norm_char_accuracy": 0.7355,
+      "exact_match_acc": 0.649,
+      "norm_exact_match_acc": 0.7033,
+      "val_loss": 1.4065,
+      "latency_ms_per_img": 12.973
+    },
+    "Retained_V3": {
+      "n": 1456,
+      "cer": 0.2328,
+      "wer": 0.3819,
+      "char_accuracy": 0.7672,
+      "norm_cer": 0.2175,
+      "norm_wer": 0.3404,
+      "norm_char_accuracy": 0.7825,
+      "exact_match_acc": 0.6799,
+      "norm_exact_match_acc": 0.7308,
+      "val_loss": 0.7609,
+      "latency_ms_per_img": 12.718
+    },
+    "Retained_V4": {
+      "n": 1456,
+      "cer": 0.2328,
+      "wer": 0.3819,
+      "char_accuracy": 0.7672,
+      "norm_cer": 0.2175,
+      "norm_wer": 0.3404,
+      "norm_char_accuracy": 0.7825,
+      "exact_match_acc": 0.6799,
+      "norm_exact_match_acc": 0.7308,
+      "val_loss": 0.7609,
+      "latency_ms_per_img": 12.721
+    }
+  },
+  "test_comparison": {
+    "Pretrained_en_PP-OCRv5": {
+      "n": 1481,
+      "cer": 0.3209,
+      "wer": 0.4743,
+      "char_accuracy": 0.6791,
+      "norm_cer": 0.3016,
+      "norm_wer": 0.4205,
+      "norm_char_accuracy": 0.6984,
+      "exact_match_acc": 0.5982,
+      "norm_exact_match_acc": 0.6658,
+      "val_loss": 1.5663,
+      "latency_ms_per_img": 12.787,
+      "model_size_mb": 66.82
+    },
+    "Retained_V3": {
+      "n": 1481,
+      "cer": 0.2799,
+      "wer": 0.443,
+      "char_accuracy": 0.7201,
+      "norm_cer": 0.2605,
+      "norm_wer": 0.3855,
+      "norm_char_accuracy": 0.7395,
+      "exact_match_acc": 0.6347,
+      "norm_exact_match_acc": 0.7036,
+      "val_loss": 0.9547,
+      "latency_ms_per_img": 12.857,
+      "model_size_mb": 66.82
+    },
+    "Retained_V4": {
+      "n": 1481,
+      "cer": 0.2799,
+      "wer": 0.443,
+      "char_accuracy": 0.7201,
+      "norm_cer": 0.2605,
+      "norm_wer": 0.3855,
+      "norm_char_accuracy": 0.7395,
+      "exact_match_acc": 0.6347,
+      "norm_exact_match_acc": 0.7036,
+      "val_loss": 0.9547,
+      "latency_ms_per_img": 12.849,
+      "model_size_mb": 66.82
+    },
+    "Final_FineTuned": {
+      "n": 1481,
+      "cer": 0.2799,
+      "wer": 0.443,
+      "char_accuracy": 0.7201,
+      "norm_cer": 0.2605,
+      "norm_wer": 0.3855,
+      "norm_char_accuracy": 0.7395,
+      "exact_match_acc": 0.6347,
+      "norm_exact_match_acc": 0.7036,
+      "val_loss": 0.9547,
+      "latency_ms_per_img": 12.861,
+      "model_size_mb": 66.82
+    }
+  },
+  "dataset_audit": {
+    "original_rows": 9885,
+    "valid_rows": 9885,
+    "excluded_invalid_rows": 0,
+    "unique_source_documents": 3,
+    "split_counts": {
+      "train": 6948,
+      "test": 1481,
+      "val": 1456
+    },
+    "original_source_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "final_source_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "leakage_free_verified": true
+  }
+}

@@ -1,0 +1,3 @@
+partition,total_records,unique_patient_groups,authentic_records,synthetic_records,eligible_n,ineligible_n
+Development (10-Fold CV),733,104,109,624,368,365
+Holdout,183,24,24,159,91,92

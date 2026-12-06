@@ -1,0 +1,82 @@
+{
+  "dataset_counts": {
+    "authentic_unique_patients": 119,
+    "authentic_encounters_in_unified": 133,
+    "authentic_patient_groups_in_unified": 115,
+    "synthetic_records_in_unified": 783,
+    "unified_total_records": 916
+  },
+  "class_distributions": {
+    "authentic_unique_patients": {
+      "total": 119,
+      "eligible": 75,
+      "eligible_pct": 63.03,
+      "ineligible": 44,
+      "ineligible_pct": 36.97
+    },
+    "authentic_encounters": {
+      "total": 133,
+      "eligible": 91,
+      "eligible_pct": 68.42,
+      "ineligible": 42,
+      "ineligible_pct": 31.58
+    },
+    "synthetic_records": {
+      "total": 783,
+      "eligible": 368,
+      "eligible_pct": 47.0,
+      "ineligible": 415,
+      "ineligible_pct": 53.0
+    },
+    "unified_dataset": {
+      "total": 916,
+      "eligible": 459,
+      "eligible_pct": 50.11,
+      "ineligible": 457,
+      "ineligible_pct": 49.89
+    }
+  },
+  "selected_predictors_count": 23,
+  "missing_predictors_in_unified_csv": [],
+  "interview_records": {
+    "authentic_total_patients": 119,
+    "authentic_with_interview_responses": 110,
+    "authentic_with_case_study_narrative": 110,
+    "pii_masked_interview_corpus_rows": 110,
+    "sbert_manifest": {
+      "source": "data\\raw\\tabular\\samples\\interview-qna-dataset.csv",
+      "total_synthetic_records": 135,
+      "task_a_relevance_rows": 135,
+      "task_b_categorization_rows": 135,
+      "task_d_extraction_rows": 360,
+      "task_c_pre_post_pairs_available": 0,
+      "task_c_note": "No authentic paired pre/post transcripts exist; annotation template created without fabricating ground truth.",
+      "split_counts": {
+        "train": 99,
+        "val": 18,
+        "test": 18
+      },
+      "languages": {
+        "Taglish": 45,
+        "English": 45,
+        "Filipino": 45
+      },
+      "categories": {
+        "Ambiguous or Incomplete Answers": 15,
+        "Basic Patient Interview": 15,
+        "Contradictory Information": 15,
+        "Demographic Information Extraction": 15,
+        "Filipino / English / Taglish Understanding": 15,
+        "Financial Information Extraction": 15,
+        "Multi-turn Context Retention": 15,
+        "Out-of-Scope Questions": 15,
+        "Safety and Ethical Compliance": 15
+      }
+    }
+  },
+  "source_hashes_sha256": {
+    "ofphil_authentic_patients.csv": "f17b5d7e72c2e4d7f19ada3cc9ad8e03494abd457a78145ac5577a4b8d10ef13",
+    "ofphil_unified_cleaned.csv": "a4d1b22b4bf36f14b774377add6e395fdd9356304b7ff107ba93c2fe553af500",
+    "ofphil_interview_pii_masked.csv": "13f19718bd93917500cb9188ca2eb6949889af5eb6d61219a4f1a11fe1c63236"
+  }
+}

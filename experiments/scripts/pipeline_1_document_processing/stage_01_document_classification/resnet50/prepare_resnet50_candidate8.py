@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image, ImageOps
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[5]
 RAW_PHYS = ROOT / "data/raw/supporting document/physical"
 C7_MANIFEST = ROOT / "experiments/reports/pipeline_1/resnet50_candidate7/group_split_manifest_resnet50_candidate7_seed707.csv"
 OUT_DIR = ROOT / "data/processed/classification/resnet50_candidate8"

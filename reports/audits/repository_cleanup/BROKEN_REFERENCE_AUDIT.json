@@ -1,0 +1,53 @@
+{
+  "total_files_moved": 181,
+  "total_files_archived": 27,
+  "python_syntax_checked": 109,
+  "python_syntax_passed": 109,
+  "python_syntax_errors": [],
+  "active_scripts_with_legacy_string_references": 7,
+  "legacy_reference_details": [
+    {
+      "file": "experiments/scripts/pipeline_1_document_processing/stage_04_authenticity_assessment/stage4_generate_deliverables_v2.py",
+      "legacy_tokens": [
+        "stage4_forgery_detection"
+      ]
+    },
+    {
+      "file": "experiments/scripts/pipeline_1_document_processing/stage_05_information_validation/evidence_consolidation/integrated_assessment.py",
+      "legacy_tokens": [
+        "stage2_ocr",
+        "stage3_localization"
+      ]
+    },
+    {
+      "file": "experiments/scripts/pipeline_2_interview_and_eligibility/stage_01_interview_semantic_analysis/random_forest/audit_pipeline2_datasets.py",
+      "legacy_tokens": [
+        "pipeline_2_interview_llm"
+      ]
+    },
+    {
+      "file": "experiments/scripts/pipeline_2_interview_and_eligibility/stage_01_interview_semantic_analysis/random_forest/generate_deliverables.py",
+      "legacy_tokens": [
+        "pipeline_2_interview_llm"
+      ]
+    },
+    {
+      "file": "experiments/scripts/pipeline_2_interview_and_eligibility/stage_03_multimodal_feature_fusion/verify_scientific_reconciliation.py",
+      "legacy_tokens": [
+        "pipeline_2_interview_llm"
+      ]
+    },
+    {
+      "file": "experiments/scripts/pipeline_2_interview_and_eligibility/stage_04_eligibility_classification/evaluation/consolidate_and_evaluate_pipeline3.py",
+      "legacy_tokens": [
+        "pipeline_3_ml_eligibility"
+      ]
+    },
+    {
+      "file": "experiments/scripts/pipeline_2_interview_and_eligibility/stage_04_eligibility_classification/soft_voting_ensemble/run_eligibility_inference.py",
+      "legacy_tokens": [
+        "pipeline_3_ml_eligibility"
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 import pandas as pd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
 RAW_TABULAR = PROJECT_ROOT / "data" / "interim" / "cleaned" / "ofphil_cleaned_tabular.csv"
 RAW_BENCHMARK = PROJECT_ROOT / "data" / "raw" / "tabular" / "samples" / "interview-qna-dataset.csv"
 

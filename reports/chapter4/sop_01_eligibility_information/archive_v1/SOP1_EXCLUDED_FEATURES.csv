@@ -1,0 +1,28 @@
+feature_name,exclusion_category,reason_for_exclusion
+charity_patient_no,Administrative Identifier,Unique patient chart identifier; non-predictive
+surname,Personally Identifiable Information (PII),Direct patient identifier; removed for privacy
+first_name,Personally Identifiable Information (PII),Direct patient identifier; removed for privacy
+middle_name,Personally Identifiable Information (PII),Direct patient identifier; removed for privacy
+contact_no,Personally Identifiable Information (PII),Direct patient contact number; removed for privacy
+address,Personally Identifiable Information (PII),Direct residential address; removed for privacy
+birthday,Personally Identifiable Information (PII),Direct DOB; removed for privacy
+philhealth_no,Personally Identifiable Information (PII),Government insurance ID number; removed for privacy
+age,Demographic (Excluded in 23-feature ablation),Excluded in 27->23 demographic ablation to reduce demographic bias
+sex,Demographic (Protected Attribute),Excluded to avoid gender bias in eligibility scoring
+marital_status,Demographic (Excluded in 23-feature ablation),Excluded in demographic ablation; household_size & dependents retained
+educational_attainment,Demographic (Excluded in 23-feature ablation),Excluded in demographic ablation; income & employment retained
+approved_financial_assistance,Post-Decision / Target Leakage,Recorded only after eligibility approval
+remaining_medical_expenses,Post-Decision / Target Leakage,Computed after approved financial assistance
+status,Post-Decision / Administrative,Case workflow status recorded post-decision
+eligibility,Target Variable,Ground truth label (mapped to binary target)
+case_study_narrative,Unstructured Narrative (Pipeline 2 Stage 01),"Processed via SBERT/RF interview validation, not direct tabular input"
+interview_responses,Unstructured Narrative (Pipeline 2 Stage 01),"Processed via SBERT/RF interview validation, not direct tabular input"
+social_economic_assessment,Sparse / Unstructured Assessment,Free-text social worker notes
+assessment_notes,Sparse / Unstructured Assessment,Free-text notes; high sparsity
+social_worker_assessment_rating,Post-Assessment / Leakage-Prone,Subjective rating closely tied to final decision
+relevant_social_worker_findings,Sparse / Unstructured Assessment,Free-text findings
+doctor,Administrative Identifier,Attending physician name; non-generalizable
+ap_consultant,Administrative Identifier,Consultant name; non-generalizable
+date_available,Administrative Timestamp,Scheduling date; non-predictive
+date_registered,Administrative Timestamp,Registration date; non-predictive
+follow_up_date,Post-Decision / Administrative,Post-intake follow-up schedule
