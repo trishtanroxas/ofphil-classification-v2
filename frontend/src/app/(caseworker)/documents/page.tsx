@@ -354,7 +354,7 @@ export default function DocumentManagementPage() {
             <option value="ALL">All Screening Statuses</option>
             <option value="NO_SUSPICIOUS_INDICATORS">No Suspicious Indicators</option>
             <option value="NEEDS_VERIFICATION">Needs Verification</option>
-            <option value="FLAGGED_FOR_MANUAL_REVIEW">Flagged for Manual Review</option>
+            <option value="FLAGGED_FOR_MANUAL_REVIEW">Suspicious Anomalies Detected</option>
             <option value="INSUFFICIENT_IMAGE_QUALITY">Insufficient Image Quality</option>
           </select>
         </div>
@@ -434,7 +434,9 @@ export default function DocumentManagementPage() {
                               : 'bg-amber-50 text-amber-800 border-amber-200'
                           }`}
                         >
-                          {doc.verification_status.replace(/_/g, ' ')}
+                          {doc.verification_status === 'FLAGGED_FOR_MANUAL_REVIEW'
+                            ? 'SUSPICIOUS ANOMALIES'
+                            : doc.verification_status.replace(/_/g, ' ')}
                         </span>
                       </td>
                       <td className="p-3.5 text-right">
@@ -447,7 +449,7 @@ export default function DocumentManagementPage() {
                             }}
                             className="px-2.5 py-1 text-xs font-semibold text-[#0B6B3A] hover:bg-[#E6F1EA] rounded border border-[#CBD5E1] inline-flex items-center gap-1 transition cursor-pointer"
                           >
-                            <Eye size={13} /> Inspect &amp; Review
+                            <Eye size={13} /> Inspect Report
                           </button>
                           <button
                             type="button"
@@ -681,7 +683,6 @@ export default function DocumentManagementPage() {
                   { id: 'signature' as const, label: '5. Signature' },
                   { id: 'stamp' as const, label: '6. Stamp/Seal' },
                   { id: 'aggregation' as const, label: '7. Evidence' },
-                  { id: 'msw' as const, label: '8. MSW Review' },
                 ].map((t) => (
                   <button
                     key={t.id}

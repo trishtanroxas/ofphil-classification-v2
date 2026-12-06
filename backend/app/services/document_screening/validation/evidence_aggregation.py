@@ -67,6 +67,8 @@ class EvidenceAggregationEngine:
         document_type: str = "general",
         classification_result: Optional[Dict[str, Any]] = None,
         edgedoc_result: Optional[Dict[str, Any]] = None,
+        logo_result: Optional[Dict[str, Any]] = None,
+        validation_result: Optional[Dict[str, Any]] = None,
     ) -> ScreeningAssessment:
         supporting_evidence: List[str] = []
         suspicious_modules: List[str] = []
@@ -170,27 +172,27 @@ class EvidenceAggregationEngine:
             screening_score = 40.0
             score_interpretation = "Insufficient Image Quality (Inconclusive Forensic Screening)"
 
-        # Rule 2: Flagged for manual review (high or medium tampering indicators)
+        # Rule 2: Elevated or moderate tampering / authenticity anomalies detected
         elif len(suspicious_modules) >= 2 or any(
             m in suspicious_modules for m in ("metadata_analysis", "copy_move_analysis")
         ):
             final_status = "FLAGGED_FOR_MANUAL_REVIEW"
             tamper_risk = "HIGH" if len(suspicious_modules) >= 2 else "MEDIUM"
             reason = f"Corroborated forensic anomalies detected in: {', '.join(suspicious_modules)}."
-            summary = f"Flagged for caseworker manual review due to {len(suspicious_modules)} suspicious forensic indicators."
+            summary = f"Elevated anomaly concern ({len(suspicious_modules)} suspicious indicators detected across screening stages)."
             confidence = "HIGH" if len(suspicious_modules) >= 2 else "MODERATE"
             penalty = 30.0 * len(suspicious_modules)
             screening_score = max(15.0, round(100.0 - penalty, 1))
-            score_interpretation = "Elevated Anomaly Concern (Requires Exhaustive Physical Verification)"
+            score_interpretation = "Elevated Anomaly Concern (Authenticity Discrepancies Detected)"
 
         elif len(suspicious_modules) == 1:
             final_status = "FLAGGED_FOR_MANUAL_REVIEW"
             tamper_risk = "MEDIUM"
-            reason = f"Isolated forensic anomaly detected in {suspicious_modules[0]} requiring caseworker examination."
-            summary = f"Isolated forensic indicator ({suspicious_modules[0]}) flagged for manual review."
+            reason = f"Isolated forensic anomaly detected in {suspicious_modules[0]}."
+            summary = f"Isolated anomaly detected ({suspicious_modules[0]}) in automated authenticity analysis."
             confidence = "MODERATE"
             screening_score = 65.0
-            score_interpretation = "Moderate Anomaly Concern (Isolated Indicator Requiring Review)"
+            score_interpretation = "Moderate Anomaly Concern (Isolated Indicator Detected)"
 
         # Rule 3: Needs verification (missing critical evidence, unverified checks, photocopies, missing signature)
         elif (
@@ -208,8 +210,8 @@ class EvidenceAggregationEngine:
             if not_evaluated_modules:
                 unverified_notes.append(f"{len(not_evaluated_modules)} unevaluated module(s)")
 
-            reason = f"Document lacks conclusive digital verification ({', '.join(unverified_notes)}). Verification by caseworker required."
-            summary = "Document requires secondary caseworker verification before clinical grant finalization."
+            reason = f"Document lacks complete digital evidence ({', '.join(unverified_notes)})."
+            summary = "Incomplete automated evidence coverage; secondary document verification recommended."
             confidence = "MODERATE"
             screening_score = 82.5
             score_interpretation = "Standard Screening Passed with Secondary Verifications Pending"
@@ -280,6 +282,18 @@ class EvidenceAggregationEngine:
                 "result": stamp_result.get("stamp_status", "NOT_EVALUATED"),
                 "finding": stamp_result.get("details", "Not evaluated"),
                 "artifact": (stamp_result.get("crop_artifacts") or [None])[0],
+            },
+            {
+                "check": "Logo Localization",
+                "result": (logo_result or {}).get("logo_status", "NOT_EVALUATED"),
+                "finding": (logo_result or {}).get("details", "Logo localization not evaluated"),
+                "artifact": ((logo_result or {}).get("crop_artifacts") or [None])[0],
+            },
+            {
+                "check": "Information Validation (Stage 5)",
+                "result": (validation_result or {}).get("status", "NOT_EVALUATED"),
+                "finding": (validation_result or {}).get("details", "Cross-check completed"),
+                "artifact": None,
             },
             {
                 "check": "Error Level Analysis (ELA)",

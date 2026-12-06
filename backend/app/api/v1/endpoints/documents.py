@@ -247,17 +247,25 @@ def get_forensic_artifact(
     role_norm = (x_user_role or "msw").strip().lower()
     if role_norm not in {UserRole.ADMIN.value, UserRole.MSW.value}:
         raise HTTPException(status_code=403, detail="Access forbidden")
+    artifact_aliases = {
+        "annotated_signatures": "signature_annotated",
+        "annotated_stamps": "stamp_annotated",
+        "annotated_logos": "logo_annotated",
+    }
+    resolved_name = artifact_aliases.get(artifact_name, artifact_name)
     allowed = {
         "ela", "laplacian", "orb_copy_move", "edge_gradient",
         "anomaly_heatmap", "anomaly_overlay",
-        "signature_annotated", "stamp_annotated",
+        "signature_annotated", "stamp_annotated", "logo_annotated",
         "signature_crop_1", "signature_crop_2", "signature_crop_3", "signature_crop_4", "signature_crop_5",
+        "signature_stroke_1", "signature_stroke_2", "signature_stroke_3", "signature_stroke_4", "signature_stroke_5",
         "stamp_crop_1", "stamp_crop_2", "stamp_crop_3", "stamp_crop_4", "stamp_crop_5",
+        "logo_crop_1", "logo_crop_2", "logo_crop_3", "logo_crop_4", "logo_crop_5",
     }
-    if artifact_name not in allowed:
+    if resolved_name not in allowed:
         raise HTTPException(status_code=400, detail="Unsupported artifact name")
     from app.services.document_authenticity_service import FORENSICS_DIR
-    artifact_path = FORENSICS_DIR / document_id / f"{artifact_name}.png"
+    artifact_path = FORENSICS_DIR / document_id / f"{resolved_name}.png"
     if not artifact_path.exists():
         raise HTTPException(status_code=404, detail="Forensic artifact not generated for this document")
     return FileResponse(path=str(artifact_path), media_type="image/png", content_disposition_type="inline")

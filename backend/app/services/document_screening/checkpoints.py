@@ -95,6 +95,19 @@ EDGEDOC_CANDIDATES: Tuple[Path, ...] = (
     PROJECT_ROOT / "models" / "phase_04" / "edgedoc" / "edgedoc_weights.pth",
 )
 
+TROCR_HANDWRITTEN_CANDIDATES: Tuple[Path, ...] = (
+    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage2_trocr_handwritten" / "best_model" / "model.safetensors",
+    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage2_trocr_handwritten" / "best_model" / "pytorch_model.bin",
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_02_ocr" / "trocr_handwritten" / "model.safetensors",
+)
+
+STAGE4C_RF_CANDIDATES: Tuple[Path, ...] = (
+    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4c_random_forest" / "best_model.joblib",
+    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4c_random_forest" / "rf_element_classifier.joblib",
+    PROJECT_ROOT / "reports" / "pipeline_1" / "stage_04_authenticity_assessment" / "element_level" / "models" / "rf_element_classifier.joblib",
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity_assessment" / "stage4c" / "rf_element_classifier.joblib",
+)
+
 
 def _resolve_with_explicit(
     explicit_path: Optional[str | Path],
@@ -127,13 +140,23 @@ def resolve_edgedoc_checkpoint(explicit_path: Optional[str | Path] = None) -> Tu
     return _resolve_with_explicit(explicit_path, ("EDGEDOC_WEIGHTS_PATH",), EDGEDOC_CANDIDATES)
 
 
+def resolve_trocr_checkpoint(explicit_path: Optional[str | Path] = None) -> Tuple[Optional[Path], List[Path]]:
+    return _resolve_with_explicit(explicit_path, ("TROCR_WEIGHTS_PATH",), TROCR_HANDWRITTEN_CANDIDATES)
+
+
+def resolve_stage4c_checkpoint(explicit_path: Optional[str | Path] = None) -> Tuple[Optional[Path], List[Path]]:
+    return _resolve_with_explicit(explicit_path, ("STAGE4C_WEIGHTS_PATH",), STAGE4C_RF_CANDIDATES)
+
+
 def pipeline1_checkpoint_status() -> Dict[str, Dict[str, object]]:
     """Return live resolved status and search paths for all Pipeline 1 ML weights."""
     specs = {
         "resnet50_stage1": resolve_resnet50_checkpoint(),
+        "trocr_stage2": resolve_trocr_checkpoint(),
         "yolo11n_stage3": resolve_yolo11n_checkpoint(),
         "efficientnetv2s_stage4a": resolve_stage4a_checkpoint(),
         "efficientnetv2s_stage4b": resolve_stage4b_checkpoint(),
+        "random_forest_stage4c": resolve_stage4c_checkpoint(),
         "edgedoc_legacy": resolve_edgedoc_checkpoint(),
     }
     return {

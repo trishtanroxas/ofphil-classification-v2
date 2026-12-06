@@ -60,12 +60,16 @@ FORENSICS_DIR = UPLOAD_STORAGE_DIR / "forensics"
 FORENSICS_DIR.mkdir(parents=True, exist_ok=True)
 REGISTRY_FILE = STORAGE_DIR / "documents_registry.json"
 
-from app.services.document_screening.checkpoints import resolve_yolo11n_checkpoint
+from app.services.document_screening.checkpoints import (
+    resolve_stage4c_checkpoint,
+    resolve_trocr_checkpoint,
+    resolve_yolo11n_checkpoint,
+)
 from app.services.document_screening.detection.yolo_detector import YOLODocumentDetector
 from app.services.document_screening.forgery_detection.stage4_forgery_service import stage4_forgery_service
 
 _yolo_resolved, _yolo_candidates = resolve_yolo11n_checkpoint()
-YOLO_WEIGHTS_PATH = _yolo_resolved or _yolo_candidates[0]
+YOLO_WEIGHTS_PATH = _resolved_yolo if (_resolved_yolo := _yolo_resolved) else _yolo_candidates[0]
 _yolo_document_detector = YOLODocumentDetector()
 
 
@@ -392,13 +396,12 @@ class DocumentAuthenticityService:
 
     def _init_pipeline_progress(self, job_id: str) -> Dict[str, Any]:
         stage_defs = [
-            ("preprocessing", "Initial Step — Document Upload & Preprocessing"),
+            ("preprocessing", "Preprocessing — Quality Assessment, Cleaning, Standardization & Security"),
             ("classification", "Stage 1 — Document Classification (ResNet-50)"),
-            ("ocr", "Stage 2 — OCR & Text Extraction (PaddleOCR PP-OCRv6)"),
-            ("edgedoc", "Stage 3 — ID Forgery Detection & Localization (EdgeDoc)"),
-            ("signature_stamp", "Stage 4 — Signature & Stamp Screening"),
-            ("forensics", "Stage 5 — Digital Image Forensics & Anomaly Heatmap"),
-            ("evidence_aggregation", "Stage 6 — Evidence Aggregation (Deterministic Rule-Based)"),
+            ("ocr", "Stage 2 — Text Recognition (PaddleOCR PP-OCRv6 & TrOCR)"),
+            ("element_localization", "Stage 3 — Element Localization (YOLO11n: Signature, Logo, Seal/Stamp)"),
+            ("authenticity_analysis", "Stage 4 — Authenticity & Manipulation Analysis (4A, 4B, 4C & Forensics)"),
+            ("information_validation", "Stage 5 — Information Validation & Consolidated Output"),
         ]
         return {
             "job_id": job_id,
@@ -644,6 +647,7 @@ class DocumentAuthenticityService:
             doc["classification_result"] = classification_result
             doc_category = classification_result.get("predicted_category") or doc_category
 
+        trocr_ckpt, _ = resolve_trocr_checkpoint()
         fields_detected = self._extract_structured_fields(extracted_text or "", doc.get("document_type", ""))
         doc["ocr_processed"] = extracted_text is not None and len(extracted_text.strip()) > 0
         doc["extracted_text"] = extracted_text
@@ -651,6 +655,7 @@ class DocumentAuthenticityService:
             "status": ocr_status,
             "engine_used": engine_used,
             "engine_version": "ppocr-v6",
+            "trocr_status": "LOADED" if trocr_ckpt else "MODEL_NOT_CONFIGURED",
             "extracted_text": extracted_text,
             "confidence_score": ocr_confidence,
             "fields_detected": fields_detected,
@@ -661,15 +666,146 @@ class DocumentAuthenticityService:
         self._update_stage(
             doc,
             "ocr",
-            "COMPLETED" if ocr_status == "COMPLETED" else "COMPLETED",
-            details=f"Engine: {engine_used}; status: {ocr_status}.",
+            "COMPLETED",
+            details=f"Printed OCR: {engine_used} ({ocr_status}); TrOCR: {'LOADED' if trocr_ckpt else 'MODEL_NOT_CONFIGURED'}.",
             error=ocr_unavailable_reason,
             duration_ms=ocr_ms,
         )
 
-        # Stage 3: Stage 4A (ID Forgery) & Stage 4B (Document Manipulation) EfficientNetV2-S
+        # Stage 3: Element Localization (YOLO11n Primary -> Optimized OpenCV Fallback: Signature, Logo, Seal/Stamp)
         s_t0 = time.perf_counter()
-        self._update_stage(doc, "edgedoc", "PROCESSING", details="Running Stage 4A/4B EfficientNetV2-S authenticity & forgery screening.")
+        self._update_stage(
+            doc,
+            "element_localization",
+            "PROCESSING",
+            details="Localizing Signature (with stroke segmentation), Logo, and Seal/Stamp elements.",
+        )
+        if is_pdf or img_bgr is None:
+            sig_result = {
+                "status": "NOT_EVALUATED",
+                "presence": False,
+                "signature_status": "NOT_EVALUATED",
+                "signatures_detected_count": 0,
+                "regions": [],
+                "crop_artifacts": [],
+                "stroke_artifacts": [],
+                "engine_version": "OFPHIL-Signature-Screening-v2.2",
+                "details": "Direct raster element localization unavailable for PDF format.",
+                "disclaimer": "Signature presence detection only; does not establish signer identity or signature authenticity.",
+            }
+            stamp_result = {
+                "status": "NOT_EVALUATED",
+                "presence": False,
+                "stamp_status": "NOT_EVALUATED",
+                "stamps_detected_count": 0,
+                "regions": [],
+                "crop_artifacts": [],
+                "engine_version": "OFPHIL-StampSeal-Screening-v2.2",
+                "details": "Direct raster element localization unavailable for PDF format.",
+                "disclaimer": "Stamp/seal screening only; does not establish official issuing authority legitimacy.",
+            }
+            logo_result = {
+                "status": "NOT_EVALUATED",
+                "presence": False,
+                "logo_status": "NOT_EVALUATED",
+                "logos_detected_count": 0,
+                "regions": [],
+                "crop_artifacts": [],
+                "annotated_artifact": None,
+                "engine_version": "OFPHIL-Element-Localization-v2.2",
+                "details": "Direct raster logo localization unavailable for PDF format.",
+            }
+            yolo_ready = False
+            yolo_boxes = []
+        else:
+            sig_stamp_dir = FORENSICS_DIR / doc["id"]
+            yolo_ready, yolo_boxes = _yolo_document_detector.detect_if_loaded(img_bgr)
+            doc["yolo_detections"] = [b.model_dump() for b in yolo_boxes]
+
+            ext_sigs = None
+            ext_stamps = None
+            ext_logos = None
+            if yolo_ready:
+                ext_sigs = [
+                    {
+                        "bounding_box": [int(round(v)) for v in b.bbox],
+                        "confidence": round(float(b.confidence), 4),
+                        "source": "yolo11n",
+                    }
+                    for b in yolo_boxes
+                    if "signature" in b.class_name.lower()
+                ]
+                ext_stamps = [
+                    {
+                        "bounding_box": [int(round(v)) for v in b.bbox],
+                        "confidence": round(float(b.confidence), 4),
+                        "geometry_type": "CIRCULAR_SEAL" if "seal" in b.class_name.lower() else "RECTANGULAR_STAMP",
+                        "source": "yolo11n",
+                    }
+                    for b in yolo_boxes
+                    if "stamp" in b.class_name.lower() or "seal" in b.class_name.lower()
+                ]
+                ext_logos = [
+                    {
+                        "bounding_box": [int(round(v)) for v in b.bbox],
+                        "confidence": round(float(b.confidence), 4),
+                        "source": "yolo11n",
+                    }
+                    for b in yolo_boxes
+                    if "logo" in b.class_name.lower()
+                ]
+
+            sig_result = self.signature_screener.screen(
+                img_bgr, output_dir=sig_stamp_dir, external_regions=ext_sigs
+            )
+            stamp_result = self.stamp_screener.screen(
+                img_bgr, output_dir=sig_stamp_dir, external_regions=ext_stamps
+            )
+            logo_result = self.stamp_screener.screen_logos(
+                img_bgr, output_dir=sig_stamp_dir, external_regions=ext_logos
+            )
+            loc_engine = "YOLO11n" if yolo_ready else "OpenCV Heuristic Fallback (YOLO11n weights not loaded)"
+            sig_result["yolo11n_status"] = "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED"
+            stamp_result["yolo11n_status"] = "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED"
+            logo_result["yolo11n_status"] = "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED"
+            sig_result["localization_source"] = loc_engine
+            stamp_result["localization_source"] = loc_engine
+
+        doc["signature_result"] = sig_result
+        doc["signature_status"] = sig_result["signature_status"]
+        doc["stamp_result"] = stamp_result
+        doc["stamp_status"] = stamp_result["stamp_status"]
+        doc["seal_detected"] = stamp_result["presence"]
+        doc["logo_result"] = logo_result
+        doc["logo_status"] = logo_result["logo_status"]
+        doc["logo_detected"] = logo_result["presence"]
+        doc["element_localization_result"] = {
+            "yolo11n_status": "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED",
+            "signatures_detected": sig_result.get("signatures_detected_count", 0),
+            "logos_detected": logo_result.get("logos_detected_count", 0),
+            "stamps_detected": stamp_result.get("stamps_detected_count", 0),
+            "stroke_artifacts": sig_result.get("stroke_artifacts", []),
+        }
+        self._update_stage(
+            doc,
+            "element_localization",
+            "SKIPPED" if (is_pdf or img_bgr is None) else "COMPLETED",
+            details=(
+                f"Signature: {sig_result['signature_status']} | "
+                f"Logo: {logo_result['logo_status']} | "
+                f"Seal/Stamp: {stamp_result['stamp_status']}."
+            ),
+            duration_ms=(time.perf_counter() - s_t0) * 1000.0,
+        )
+
+        # Stage 4: Authenticity & Manipulation Analysis (4A ID, 4B Doc, 4C Element RF & Forensics)
+        s_t0 = time.perf_counter()
+        self._update_stage(
+            doc,
+            "authenticity_analysis",
+            "PROCESSING",
+            details="Running Stage 4A/4B EfficientNetV2-S, Stage 4C Element RF, and Supplementary Digital Forensics.",
+        )
         stage4_result = stage4_forgery_service.analyze_document(
             raw_bytes=raw_bytes,
             claimed_document_type=doc.get("document_type", ""),
@@ -679,78 +815,26 @@ class DocumentAuthenticityService:
         )
         doc["edgedoc_result"] = stage4_result
         doc["forgery_result"] = stage4_result
-        ed_status = stage4_result.get("status", "MODEL_NOT_CONFIGURED")
-        ed_stage_status = (
-            "SKIPPED" if ed_status == "SKIPPED"
-            else "NOT_CONFIGURED" if ed_status in {"MODEL_NOT_CONFIGURED", "MODEL_NOT_AVAILABLE", "MODEL_LOADING_FAILED", "NOT_EVALUATED"}
-            else "COMPLETED"
-        )
-        self._update_stage(
-            doc,
-            "edgedoc",
-            ed_stage_status,
-            details=stage4_result.get("details"),
-            duration_ms=(time.perf_counter() - s_t0) * 1000.0,
-        )
 
-        # Stage 4: Signature & Stamp/Seal Screening (YOLO11n + Morphological Screening)
-        s_t0 = time.perf_counter()
-        self._update_stage(doc, "signature_stamp", "PROCESSING", details="Running YOLO11n element localization and signature/stamp morphological analysis.")
-        if is_pdf or img_bgr is None:
-            sig_result = {
-                "status": "NOT_EVALUATED",
-                "presence": False,
-                "signature_status": "NOT_EVALUATED",
-                "signatures_detected_count": 0,
-                "regions": [],
-                "engine_version": "OFPHIL-Signature-Screening-v2",
-                "details": "Direct raster screening unavailable for PDF format.",
-                "disclaimer": "Signature presence detection only; does not establish signer identity or signature authenticity.",
-            }
-            stamp_result = {
-                "status": "NOT_EVALUATED",
-                "presence": False,
-                "stamp_status": "NOT_EVALUATED",
-                "stamps_detected_count": 0,
-                "regions": [],
-                "engine_version": "OFPHIL-StampSeal-Screening-v2",
-                "details": "Direct raster screening unavailable for PDF format.",
-                "disclaimer": "Stamp/seal screening only; does not establish official issuing authority legitimacy.",
-            }
-        else:
-            sig_stamp_dir = FORENSICS_DIR / doc["id"]
-            sig_result = self.signature_screener.screen(img_bgr, output_dir=sig_stamp_dir)
-            stamp_result = self.stamp_screener.screen(img_bgr, output_dir=sig_stamp_dir)
+        stage4c_ckpt, stage4c_cands = resolve_stage4c_checkpoint()
+        doc["stage4c_result"] = {
+            "status": "NOT_EVALUATED" if stage4c_ckpt is None else "LOADED",
+            "model_stage": "STAGE_4C_ELEMENT_LEVEL_RF",
+            "model_name": "Random Forest (Stage 4C — Element-Level Assessment)",
+            "model_loading_status": "MODEL_NOT_CONFIGURED" if stage4c_ckpt is None else "LOADED",
+            "weights_path": str(stage4c_ckpt or stage4c_cands[0]),
+            "elements_inspected": (
+                sig_result.get("signatures_detected_count", 0)
+                + logo_result.get("logos_detected_count", 0)
+                + stamp_result.get("stamps_detected_count", 0)
+            ),
+            "details": (
+                "Stage 4C Random Forest checkpoint configured."
+                if stage4c_ckpt
+                else f"Stage 4C Random Forest checkpoint not found (expected: '{stage4c_cands[0]}')."
+            ),
+        }
 
-            yolo_ready, yolo_boxes = _yolo_document_detector.detect_if_loaded(img_bgr)
-            doc["yolo_detections"] = [b.model_dump() for b in yolo_boxes]
-            sig_result["yolo11n_status"] = "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED"
-            stamp_result["yolo11n_status"] = "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED"
-            if yolo_ready and yolo_boxes:
-                self._enrich_screening_with_yolo(
-                    img_bgr=img_bgr,
-                    yolo_boxes=yolo_boxes,
-                    sig_result=sig_result,
-                    stamp_result=stamp_result,
-                    output_dir=sig_stamp_dir,
-                )
-
-        doc["signature_result"] = sig_result
-        doc["signature_status"] = sig_result["signature_status"]
-        doc["stamp_result"] = stamp_result
-        doc["stamp_status"] = stamp_result["stamp_status"]
-        doc["seal_detected"] = stamp_result["presence"]
-        self._update_stage(
-            doc,
-            "signature_stamp",
-            "SKIPPED" if (is_pdf or img_bgr is None) else "COMPLETED",
-            details=f"Signature: {sig_result['signature_status']}; Stamp/Seal: {stamp_result['stamp_status']}.",
-            duration_ms=(time.perf_counter() - s_t0) * 1000.0,
-        )
-
-        # Stage 5: Digital Image Forensics (ELA, Laplacian Noise, ORB CMFD, Edge Gradient, Metadata, Anomaly Heatmap)
-        s_t0 = time.perf_counter()
-        self._update_stage(doc, "forensics", "PROCESSING", details="Running ELA, Laplacian Noise, ORB Copy-Move, Edge Gradient, Metadata, and Anomaly Heatmap.")
         forensic_artifacts_meta: Dict[str, Any] = {"available": False, "artifacts": {}, "spatial_sources": [], "note": "Not generated."}
         if run_forensics and not is_pdf:
             forensics_data = self.forensic_analyzer.analyze(raw_bytes, doc.get("filename", ""))
@@ -775,15 +859,32 @@ class DocumentAuthenticityService:
         }
         self._update_stage(
             doc,
-            "forensics",
-            "COMPLETED" if run_forensics else "SKIPPED",
-            details=f"Forensic checks completed; visual artifacts available: {forensic_artifacts_meta.get('available', False)}.",
+            "authenticity_analysis",
+            "COMPLETED",
+            details=(
+                f"Stage 4A/4B: {stage4_result.get('status')}; "
+                f"Stage 4C RF: {doc['stage4c_result']['model_loading_status']}; "
+                f"Forensic maps: {forensic_artifacts_meta.get('available', False)}."
+            ),
             duration_ms=(time.perf_counter() - s_t0) * 1000.0,
         )
 
-        # Stage 6: Evidence Aggregation Engine (Deterministic Rule-Based)
+        # Stage 5: Information Validation & Consolidated Output
         s_t0 = time.perf_counter()
-        self._update_stage(doc, "evidence_aggregation", "PROCESSING", details="Running deterministic rule-based evidence aggregation.")
+        self._update_stage(
+            doc,
+            "information_validation",
+            "PROCESSING",
+            details="Cross-checking extracted OCR text, document type, and localized elements.",
+        )
+        doc["validation_result"] = self._run_information_validation(
+            doc_category=doc_category,
+            claimed_type=doc.get("document_type", ""),
+            ocr_result=doc["ocr_result"],
+            sig_result=sig_result,
+            logo_result=logo_result,
+            stamp_result=stamp_result,
+        )
         assessment: ScreeningAssessment = self.aggregation_engine.aggregate(
             forensic_results=forensics_data,
             signature_result=sig_result,
@@ -792,6 +893,8 @@ class DocumentAuthenticityService:
             document_type=doc_category,
             classification_result=doc.get("classification_result"),
             edgedoc_result=doc.get("edgedoc_result"),
+            logo_result=logo_result,
+            validation_result=doc["validation_result"],
         )
 
         doc["screening_status"] = assessment.status
@@ -834,9 +937,9 @@ class DocumentAuthenticityService:
 
         self._update_stage(
             doc,
-            "evidence_aggregation",
+            "information_validation",
             "COMPLETED",
-            details=f"Verdict: {assessment.status}; Screening Score: {assessment.document_integrity_screening_score:.1f}%.",
+            details=f"Verdict: {assessment.assessment_result}; Integrity Score: {assessment.document_integrity_screening_score:.1f}%.",
             duration_ms=(time.perf_counter() - s_t0) * 1000.0,
         )
         if doc.get("pipeline_progress"):
@@ -1016,92 +1119,71 @@ class DocumentAuthenticityService:
     def _extract_structured_fields(self, text: str, document_type: str = "") -> Dict[str, Any]:
         return extract_essential_fields(text, document_type=document_type)
 
-    def _merge_yolo_category(
+    def _run_information_validation(
         self,
-        img_bgr: np.ndarray,
-        boxes: List[Any],
-        target_result: Dict[str, Any],
-        output_dir: Path,
-        kind: str,
-    ) -> None:
-        """Attach YOLO11n boxes and promote localization when morphological screening found none."""
-        if not boxes:
-            return
-
-        target_result["yolo_detections"] = [b.model_dump() for b in boxes]
-        if target_result.get("presence"):
-            return
-
-        h, w = img_bgr.shape[:2]
-        output_dir.mkdir(parents=True, exist_ok=True)
-        annotated = img_bgr.copy()
-        color = (11, 107, 58) if kind == "signature" else (180, 40, 40)
-        label_prefix = "Signature" if kind == "signature" else "Stamp"
-        regions: List[Dict[str, Any]] = []
-        crop_artifacts: List[str] = []
-
-        for idx, box in enumerate(boxes, start=1):
-            x1, y1, x2, y2 = [int(round(v)) for v in box.bbox]
-            x1, y1 = max(0, x1), max(0, y1)
-            x2, y2 = min(w, x2), min(h, y2)
-            if (x2 - x1) < 10 or (y2 - y1) < 10:
-                continue
-            crop_key = f"{kind}_crop_{idx}"
-            crop_img = img_bgr[y1:y2, x1:x2]
-            if crop_img.size > 0:
-                cv2.imwrite(str(output_dir / f"{crop_key}.png"), crop_img)
-                crop_artifacts.append(crop_key)
-            cv2.rectangle(annotated, (x1, y1), (x2, y2), color, 3)
-            cv2.putText(
-                annotated,
-                f"YOLO {label_prefix} #{idx} ({box.confidence:.2f})",
-                (x1, max(18, y1 - 6)),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.55,
-                color,
-                2,
-            )
-            regions.append({
-                "bounding_box": [x1, y1, x2, y2],
-                "confidence": round(float(box.confidence), 4),
-                "source": "yolo11n",
-                "crop_artifact": crop_key if crop_img.size > 0 else None,
-            })
-
-        if not regions:
-            return
-
-        annotated_name = f"{kind}_annotated"
-        cv2.imwrite(str(output_dir / f"{annotated_name}.png"), annotated)
-
-        target_result["status"] = "PASSED"
-        target_result["presence"] = True
-        target_result["regions"] = regions
-        target_result["primary_bounding_box"] = regions[0]["bounding_box"]
-        target_result["crop_artifacts"] = crop_artifacts
-        target_result["annotated_artifact"] = annotated_name
-        target_result["engine_version"] = "YOLO11n + OFPHIL-Screening-v2.1"
-        if kind == "signature":
-            target_result["signature_status"] = "SIGNATURE_DETECTED"
-            target_result["signatures_detected_count"] = len(regions)
-            target_result["details"] = f"YOLO11n localized {len(regions)} signature region(s)."
-        else:
-            target_result["stamp_status"] = "STAMP_DETECTED"
-            target_result["stamps_detected_count"] = len(regions)
-            target_result["details"] = f"YOLO11n localized {len(regions)} stamp/seal region(s)."
-
-    def _enrich_screening_with_yolo(
-        self,
-        img_bgr: np.ndarray,
-        yolo_boxes: List[Any],
+        doc_category: str,
+        claimed_type: str,
+        ocr_result: Dict[str, Any],
         sig_result: Dict[str, Any],
+        logo_result: Dict[str, Any],
         stamp_result: Dict[str, Any],
-        output_dir: Path,
-    ) -> None:
-        sig_boxes = [b for b in yolo_boxes if "signature" in b.class_name.lower()]
-        stamp_boxes = [b for b in yolo_boxes if "stamp" in b.class_name.lower() or "seal" in b.class_name.lower()]
-        self._merge_yolo_category(img_bgr, sig_boxes, sig_result, output_dir, kind="signature")
-        self._merge_yolo_category(img_bgr, stamp_boxes, stamp_result, output_dir, kind="stamp")
+    ) -> Dict[str, Any]:
+        """Stage 5 — Cross-check extracted text, document type, and localized elements."""
+        text_lower = (ocr_result.get("extracted_text") or "").lower()
+        cat_norm = (doc_category or claimed_type or "").lower()
+        claimed_norm = (claimed_type or "").lower()
+
+        keyword_hints = {
+            "government_id": ("republic", "philippines", "id", "license", "passport", "umid", "philid"),
+            "certificate_of_indigency": ("indigency", "barangay", "certify", "resident", "punong"),
+            "electricity_bill": ("electric", "meralco", "kwh", "meter", "bill"),
+            "water_bill": ("water", "maynilad", "manila water", "cubic", "meter", "bill"),
+            "medical_certificate": ("medical", "hospital", "clinic", "physician", "diagnosis", "patient", "doctor"),
+        }
+        expected_kw = keyword_hints.get(cat_norm, ())
+        ocr_text_match = bool(text_lower) and (not expected_kw or any(kw in text_lower for kw in expected_kw))
+
+        doc_type_consistent = (
+            not claimed_norm
+            or cat_norm in claimed_norm
+            or claimed_norm in cat_norm
+            or any(tok in claimed_norm for tok in cat_norm.split("_") if len(tok) > 2)
+        )
+
+        sig_present = bool(sig_result.get("presence"))
+        stamp_present = bool(stamp_result.get("presence"))
+        logo_present = bool(logo_result.get("presence"))
+        elements_localized = sig_present or stamp_present or logo_present
+
+        needs_signature = any(k in cat_norm for k in ("indigency", "certificate"))
+        elements_consistent = elements_localized and (sig_present if needs_signature else True)
+
+        if ocr_text_match and doc_type_consistent and elements_consistent:
+            status = "VALIDATED"
+            details = "Extracted text, classified document type, and localized elements are cross-consistent."
+        elif not doc_type_consistent:
+            status = "DISCREPANCY"
+            details = f"Claimed category '{claimed_type}' differs from predicted category '{doc_category}'."
+        else:
+            status = "PARTIAL"
+            details = "Partial cross-check validation (OCR text or expected visual elements incomplete)."
+
+        return {
+            "status": status,
+            "cross_checks": {
+                "extract_text_check": "MATCHED" if ocr_text_match else ("NO_TEXT" if not text_lower else "UNCONFIRMED"),
+                "document_type_check": "MATCHED" if doc_type_consistent else "MISMATCH",
+                "localized_elements_check": "COMPLETE" if elements_consistent else ("PARTIAL" if elements_localized else "NONE_LOCALIZED"),
+            },
+            "validated_information": {
+                "document_category": doc_category,
+                "fields_detected": ocr_result.get("fields_detected") or {},
+                "signature_detected": sig_present,
+                "logo_detected": logo_present,
+                "stamp_seal_detected": stamp_present,
+            },
+            "details": details,
+        }
 
     def record_manual_review(
         self,

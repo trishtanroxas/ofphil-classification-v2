@@ -55,7 +55,7 @@ export type DocAuthenticityLabel =
   | 'Processing'
   | 'No Suspicious Indicators'
   | 'Needs Verification'
-  | 'Flagged for Manual Review'
+  | 'Suspicious Anomalies'
   | 'Insufficient Image Quality'
   | 'Processing Failed';
 
@@ -134,10 +134,10 @@ function resolveDocAuthenticity(docOrAuth: any): {
     rawRisk === 'HIGH'
   ) {
     return {
-      label: 'Flagged for Manual Review',
+      label: 'Suspicious Anomalies',
       summary:
         customSummary ||
-        'Forensic anomalies or structural discrepancies detected. Authorized MSW manual review required.',
+        'Automated forensic or manipulation anomalies detected across document screening stages.',
       badgeCls: 'bg-rose-50 text-rose-800 border border-rose-300',
       bannerCls: 'bg-rose-50/80 border-rose-300 text-rose-950',
       iconCls: 'fa-triangle-exclamation text-rose-600',
@@ -5151,7 +5151,7 @@ function MSWAssessmentContent() {
                                     onClick={() => handleInspectDocument(d)}
                                     className="px-2.5 py-1 rounded-lg border border-[#0B6B3A] text-[#0B6B3A] hover:bg-[#E8F5EC] text-[11px] font-semibold cursor-pointer transition"
                                   >
-                                    Inspect &amp; Review
+                                    Inspect Report
                                   </button>
                                   <button
                                     type="button"
@@ -5286,7 +5286,7 @@ function MSWAssessmentContent() {
                       </strong>{' '}
                       &bull;{' '}
                       <strong className="text-rose-700">
-                        Flagged: {patientDocs.filter((d) => ['Flagged for Manual Review', 'Processing Failed'].includes(resolveDocAuthenticity(d).label)).length}
+                        Anomalies: {patientDocs.filter((d) => ['Suspicious Anomalies', 'Processing Failed'].includes(resolveDocAuthenticity(d).label)).length}
                       </strong>
                     </div>
                     <div>
