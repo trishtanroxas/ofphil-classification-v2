@@ -3,20 +3,24 @@ from typing import List, Optional
 import numpy as np
 from app.shared.schemas.pipeline_schemas import DocumentDetectionBox
 from app.shared.logging.logger import get_logger
+from app.services.document_screening.checkpoints import resolve_yolo11n_checkpoint
 
 logger = get_logger("YOLODocumentDetector")
 
 class YOLODocumentDetector:
     """
-    YOLO11s Document Element Detector.
+    YOLO11n Document Element Detector.
     Responsible for localizing functional document regions:
     Headers, Fields, Tables, Signature Blocks, and Official Stamps.
-    
+
     IMPORTANT: Localizes signature and stamp presence ONLY. Does NOT authenticate signatures.
     """
 
     def __init__(self, model_path: Optional[str] = None):
-        self.model_path = model_path
+        self._explicit_model_path = Path(model_path) if model_path else None
+        resolved, candidates = resolve_yolo11n_checkpoint(self._explicit_model_path)
+        self.model_path = str(resolved or candidates[0])
+        self._model = None
         self.classes = [
             "header",
             "patient_info_field",
@@ -26,15 +30,63 @@ class YOLODocumentDetector:
             "signature_region",
             "official_stamp_seal",
         ]
-        self._is_ready = bool(model_path and Path(model_path).exists())
+        self._is_ready = resolved is not None
+
+    def _ensure_loaded(self) -> bool:
+        if self._model is not None:
+            return True
+        resolved, _ = resolve_yolo11n_checkpoint(self._explicit_model_path)
+        if resolved is None:
+            self._is_ready = False
+            return False
+        self.model_path = str(resolved)
+        try:
+            from ultralytics import YOLO
+            self._model = YOLO(self.model_path)
+            self._is_ready = True
+            return True
+        except Exception as exc:
+            logger.warning(f"YOLO11n load skipped ({exc})")
+            self._is_ready = False
+            return False
+
+    def detect_if_loaded(
+        self, image: np.ndarray, conf_threshold: float = 0.25
+    ) -> tuple[bool, List[DocumentDetectionBox]]:
+        """Run YOLO11n inference ONLY when real trained weights and ultralytics are loaded."""
+        if not self._ensure_loaded() or self._model is None:
+            return False, []
+        return True, self._predict_boxes(image, conf_threshold=conf_threshold)
+
+    def _predict_boxes(
+        self, image: np.ndarray, conf_threshold: float = 0.25
+    ) -> List[DocumentDetectionBox]:
+        results = self._model.predict(image, conf=conf_threshold, verbose=False)
+        boxes_out: List[DocumentDetectionBox] = []
+        if results:
+            res = results[0]
+            names = getattr(res, "names", {}) or {}
+            for box in getattr(res, "boxes", []) or []:
+                cls_id = int(box.cls[0])
+                cls_name = str(names.get(cls_id, cls_id))
+                conf = float(box.conf[0])
+                xyxy = [float(v) for v in box.xyxy[0].tolist()]
+                boxes_out.append(
+                    DocumentDetectionBox(
+                        class_name=cls_name,
+                        confidence=round(conf, 4),
+                        bbox=xyxy,
+                    )
+                )
+        return boxes_out
 
     def detect_regions(self, image: np.ndarray, conf_threshold: float = 0.25) -> List[DocumentDetectionBox]:
         """
         Infers bounding boxes on document image.
-        If weights are not yet trained/loaded, returns structured scaffold or placeholder detections.
+        If weights or ultralytics are not available, returns structural heuristic placeholder.
         """
-        if not self._is_ready:
-            logger.info("YOLO11s weights not initialized. Running structural heuristic placeholder.")
+        if not self._ensure_loaded() or self._model is None:
+            logger.info("YOLO11n weights not initialized. Running structural heuristic placeholder.")
             h, w = image.shape[:2]
             return [
                 DocumentDetectionBox(
@@ -49,8 +101,4 @@ class YOLODocumentDetector:
                 ),
             ]
 
-        # In production runtime:
-        # from ultralytics import YOLO
-        # model = YOLO(self.model_path)
-        # results = model.predict(image, conf=conf_threshold)
-        return []
+        return self._predict_boxes(image, conf_threshold=conf_threshold)

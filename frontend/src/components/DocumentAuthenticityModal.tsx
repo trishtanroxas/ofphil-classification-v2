@@ -93,8 +93,11 @@ export function DocumentAuthenticityModal({
   const ocr = fullDoc?.ocr_result || {};
   const forensics = fullDoc?.forensics_result || {};
   const sig = fullDoc?.signature_result || {};
+  const logo = fullDoc?.logo_result || {};
   const stamp = fullDoc?.stamp_result || {};
   const edgedoc = fullDoc?.edgedoc_result || {};
+  const stage4c = fullDoc?.stage4c_result || {};
+  const validation = fullDoc?.validation_result || {};
   const auth = fullDoc?.authenticity_result || {};
 
   const assessmentResult = auth?.assessment_result || 'INCONCLUSIVE';
@@ -111,9 +114,9 @@ export function DocumentAuthenticityModal({
     { id: 'overview', label: '1. Overview & OCR', icon: <FileText className="w-3.5 h-3.5" /> },
     { id: 'progress', label: '2. Pipeline Progress', icon: <Activity className="w-3.5 h-3.5" /> },
     { id: 'forensics', label: '3. Digital Forensics', icon: <ScanSearch className="w-3.5 h-3.5" /> },
-    { id: 'signature_stamp', label: '4. Signature & Stamp', icon: <FileSignature className="w-3.5 h-3.5" /> },
-    { id: 'id_forgery', label: '5. ID Forgery Detection', icon: <ShieldAlert className="w-3.5 h-3.5" /> },
-    { id: 'evidence', label: '6. Evidence Aggregation', icon: <Scale className="w-3.5 h-3.5" /> },
+    { id: 'signature_stamp', label: '4. Elements & Strokes', icon: <FileSignature className="w-3.5 h-3.5" /> },
+    { id: 'id_forgery', label: '5. Forgery Analysis', icon: <ShieldAlert className="w-3.5 h-3.5" /> },
+    { id: 'evidence', label: '6. Validation & Evidence', icon: <Scale className="w-3.5 h-3.5" /> },
   ];
 
   const renderArtifactCard = (key: string, title: string, subtitle?: string, customUrl?: string) => {
@@ -259,18 +262,21 @@ export function DocumentAuthenticityModal({
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {(progressData?.stages || [
-                  { stage: 'Stage 1: Document Classification (ResNet-50)', status: cls?.model_loading_status || 'NOT_EVALUATED' },
-                  { stage: 'Stage 2: OCR & Text Extraction (PaddleOCR)', status: ocr?.status || 'NOT_EVALUATED' },
-                  { stage: 'Stage 3: ID Forgery Detection (EdgeDoc)', status: edgedoc?.status || 'NOT_EVALUATED' },
-                  { stage: 'Stage 4: Signature & Stamp Screening', status: sig?.signature_status || 'NOT_EVALUATED' },
-                  { stage: 'Stage 5: Digital Image Forensics', status: forensics?.ela_analysis?.status || 'NOT_EVALUATED' },
-                  { stage: 'Stage 6: Evidence Aggregation', status: auth?.assessment_result || 'INCONCLUSIVE' },
+                  { label: 'Preprocessing — Quality Assessment, Cleaning, Standardization & Security', status: 'COMPLETED' },
+                  { label: 'Stage 1 — Document Classification (ResNet-50)', status: cls?.model_loading_status || 'NOT_EVALUATED' },
+                  { label: 'Stage 2 — Text Recognition (PaddleOCR PP-OCRv6 & TrOCR)', status: ocr?.status || 'NOT_EVALUATED' },
+                  { label: 'Stage 3 — Element Localization (YOLO11n: Signature, Logo, Seal/Stamp)', status: sig?.signature_status || 'NOT_EVALUATED' },
+                  { label: 'Stage 4 — Authenticity & Manipulation Analysis (4A, 4B, 4C & Forensics)', status: edgedoc?.status || forensics?.ela_analysis?.status || 'NOT_EVALUATED' },
+                  { label: 'Stage 5 — Information Validation & Consolidated Output', status: auth?.assessment_result || 'INCONCLUSIVE' },
                 ]).map((st: any, idx: number) => (
-                  <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between">
-                    <span className="font-semibold text-slate-700">{st.stage || st.name}</span>
-                    <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10.5px]">
-                      {st.status}
-                    </span>
+                  <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-white space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-700">{st.label || st.stage || st.name}</span>
+                      <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10.5px] shrink-0">
+                        {st.status}
+                      </span>
+                    </div>
+                    {st.details && <div className="text-[11px] text-slate-500">{st.details}</div>}
                   </div>
                 ))}
               </div>
@@ -295,31 +301,50 @@ export function DocumentAuthenticityModal({
             </div>
           )}
 
-          {/* TAB 4: Signature & Stamp */}
+          {/* TAB 4: Element Localization (Signature, Logo, Seal/Stamp & Stroke Segmentation) */}
           {activeTab === 'signature_stamp' && (
             <div className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
-                  <div className="font-bold text-slate-800 uppercase text-[11px]">Signature Screening</div>
-                  <div>Detection Status: <span className="font-mono font-semibold">{sig?.signature_status || 'NOT_EVALUATED'}</span></div>
+                  <div className="font-bold text-slate-800 uppercase text-[11px]">Signature Localization &amp; Stroke</div>
+                  <div>Status: <span className="font-mono font-semibold">{sig?.signature_status || 'NOT_EVALUATED'}</span></div>
                   <div>Detected Regions: <span className="font-semibold">{sig?.signatures_detected_count ?? 0}</span></div>
-                  <div>Reference Matching: <span className="font-mono font-semibold">{sig?.reference_matching?.status || 'NOT_EVALUATED'}</span></div>
-                  <div className="text-[11px] text-slate-600">{sig?.details || 'Presence detection does not verify signer identity.'}</div>
+                  <div>Detector: <span className="font-mono text-[10.5px]">{sig?.localization_source || 'OpenCV Fallback'}</span></div>
+                  <div className="text-[11px] text-slate-600">{sig?.details || 'Presence detection and stroke segmentation only.'}</div>
                 </div>
                 <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
-                  <div className="font-bold text-slate-800 uppercase text-[11px]">Stamp &amp; Seal Screening</div>
-                  <div>Detection Status: <span className="font-mono font-semibold">{stamp?.stamp_status || 'NOT_EVALUATED'}</span></div>
+                  <div className="font-bold text-slate-800 uppercase text-[11px]">Logo Localization</div>
+                  <div>Status: <span className="font-mono font-semibold">{logo?.logo_status || 'NOT_EVALUATED'}</span></div>
+                  <div>Detected Regions: <span className="font-semibold">{logo?.logos_detected_count ?? 0}</span></div>
+                  <div>YOLO11n Status: <span className="font-mono text-[10.5px]">{logo?.yolo11n_status || 'MODEL_NOT_CONFIGURED'}</span></div>
+                  <div className="text-[11px] text-slate-600">{logo?.details || 'Institutional emblem/logo localization.'}</div>
+                </div>
+                <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+                  <div className="font-bold text-slate-800 uppercase text-[11px]">Stamp &amp; Seal Localization</div>
+                  <div>Status: <span className="font-mono font-semibold">{stamp?.stamp_status || 'NOT_EVALUATED'}</span></div>
                   <div>Detected Regions: <span className="font-semibold">{stamp?.stamps_detected_count ?? 0}</span></div>
                   <div>Reference Matching: <span className="font-mono font-semibold">{stamp?.reference_matching?.status || 'NOT_EVALUATED'}</span></div>
                   <div className="text-[11px] text-slate-600">{stamp?.details || 'Geometric detection does not verify issuing-authority legitimacy.'}</div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
                 {renderArtifactCard('original_sig_view', 'Original Document', fullDoc?.filename, originalUrl)}
-                {renderArtifactCard('annotated_signatures', 'Annotated Signature Document', 'Detected signature bounding boxes')}
-                {renderArtifactCard('annotated_stamps', 'Annotated Stamp Document', 'Detected stamp/seal bounding boxes')}
+                {renderArtifactCard('annotated_signatures', 'Annotated Signature Boxes', 'Localized signature bounding boxes')}
+                {renderArtifactCard('annotated_logos', 'Annotated Logo Boxes', 'Localized institutional emblem/logo boxes')}
+                {renderArtifactCard('annotated_stamps', 'Annotated Stamp Boxes', 'Localized stamp/seal bounding boxes')}
               </div>
+
+              {Array.isArray(sig?.stroke_artifacts) && sig.stroke_artifacts.length > 0 && (
+                <div>
+                  <div className="font-bold text-slate-800 uppercase text-[11px] mb-2">Signature Ink Segmentation &amp; Thinned Stroke Overlay</div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {sig.stroke_artifacts.map((strokeName: string, i: number) =>
+                      renderArtifactCard(strokeName, `Signature Stroke Segmentation #${i + 1}`, 'Original Crop | Segmented Ink Mask | Thinned Skeleton')
+                    )}
+                  </div>
+                </div>
+              )}
 
               {Array.isArray(sig?.crop_artifacts) && sig.crop_artifacts.length > 0 && (
                 <div>
@@ -327,6 +352,17 @@ export function DocumentAuthenticityModal({
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {sig.crop_artifacts.map((cropName: string, i: number) =>
                       renderArtifactCard(cropName, `Signature Crop #${i + 1}`)
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {Array.isArray(logo?.crop_artifacts) && logo.crop_artifacts.length > 0 && (
+                <div>
+                  <div className="font-bold text-slate-800 uppercase text-[11px] mb-2">Detected Logo Crops</div>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    {logo.crop_artifacts.map((cropName: string, i: number) =>
+                      renderArtifactCard(cropName, `Logo Crop #${i + 1}`)
                     )}
                   </div>
                 </div>
@@ -345,31 +381,72 @@ export function DocumentAuthenticityModal({
             </div>
           )}
 
-          {/* TAB 5: ID Forgery Detection (EdgeDoc) */}
+          {/* TAB 5: Stage 4A / 4B / 4C Authenticity & Manipulation Analysis */}
           {activeTab === 'id_forgery' && (
             <div className="space-y-4">
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-                <div className="font-bold text-slate-800 uppercase text-[11px]">EdgeDoc ID Forgery Detection &amp; Localization</div>
+                <div className="font-bold text-slate-800 uppercase text-[11px]">
+                  {edgedoc?.model_name || 'Stage 4A / 4B Forgery & Manipulation Detection (EfficientNetV2-S)'}
+                </div>
                 <div>Status: <span className="font-mono font-bold">{edgedoc?.status || 'MODEL_NOT_CONFIGURED'}</span></div>
                 <div>Model Loading Status: <span className="font-mono">{edgedoc?.model_loading_status || 'NOT_LOADED'}</span></div>
-                <div>Supported IDs: PhilID / ePhilID, Philippine Driver&apos;s License, Philippine Passport, UMID</div>
+                {edgedoc?.predicted_label && (
+                  <div>Predicted Label: <span className="font-mono font-semibold">{edgedoc.predicted_label}</span></div>
+                )}
+                {typeof edgedoc?.manipulation_probability === 'number' && (
+                  <div>
+                    Manipulation Probability:{' '}
+                    <span className="font-mono font-semibold">
+                      {(edgedoc.manipulation_probability * 100).toFixed(2)}%
+                    </span>
+                    {typeof edgedoc?.threshold === 'number' && (
+                      <span className="text-slate-500"> (threshold: {(edgedoc.threshold * 100).toFixed(0)}%)</span>
+                    )}
+                  </div>
+                )}
+                <div>Stage 4A Scope: Government IDs (PhilID/ePhilID, Driver&apos;s License, Passport, UMID)</div>
+                <div>Stage 4B Scope: Supporting Documents (Indigency Certificate, Utility Bills, Medical Certificate)</div>
                 <div className="text-[11px] text-amber-700 font-medium">Excluded Category: PhilHealth ID</div>
-                <div className="text-slate-600">{edgedoc?.details || 'EdgeDoc checkpoint not configured. No predictions or localization masks fabricated.'}</div>
+                <div className="text-slate-600">{edgedoc?.details || 'Trained Stage 4A/4B checkpoint not configured. No predictions fabricated.'}</div>
+              </div>
+              <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+                <div className="font-bold text-slate-800 uppercase text-[11px]">
+                  Stage 4C — Element-Level Manipulation Assessment (Random Forest)
+                </div>
+                <div>Model Loading Status: <span className="font-mono font-semibold">{stage4c?.model_loading_status || 'MODEL_NOT_CONFIGURED'}</span></div>
+                <div>Localized Elements Checked: <span className="font-semibold">{stage4c?.elements_inspected ?? 0}</span></div>
+                <div className="text-slate-600">{stage4c?.details || 'Stage 4C element-level Random Forest checkpoint not configured yet.'}</div>
               </div>
               {edgedoc?.localization_artifact && (
                 <div className="max-w-md">
-                  {renderArtifactCard(edgedoc.localization_artifact, 'EdgeDoc Forgery Localization Overlay')}
+                  {renderArtifactCard(edgedoc.localization_artifact, 'Forgery Localization Overlay')}
                 </div>
               )}
             </div>
           )}
 
-          {/* TAB 6: Evidence Aggregation */}
+          {/* TAB 6: Stage 5 Information Validation & Evidence Output */}
           {activeTab === 'evidence' && (
             <div className="space-y-4">
+              {validation?.status && (
+                <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-slate-800 uppercase text-[11px]">Stage 5 — Information Validation Cross-Checks</span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-800 font-mono text-[10.5px] font-bold">
+                      {validation.status}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px] text-slate-700">
+                    <div>Extract Text Check: <span className="font-mono font-semibold">{validation?.cross_checks?.extract_text_check || 'N/A'}</span></div>
+                    <div>Document Type Check: <span className="font-mono font-semibold">{validation?.cross_checks?.document_type_check || 'N/A'}</span></div>
+                    <div>Localized Elements: <span className="font-mono font-semibold">{validation?.cross_checks?.localized_elements_check || 'N/A'}</span></div>
+                  </div>
+                  <div className="text-[11px] text-slate-600">{validation?.details}</div>
+                </div>
+              )}
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
                 <div className="flex items-center justify-between">
-                  <div className="font-bold text-slate-800 uppercase text-[11px]">Stage 6 — Deterministic Evidence Aggregation</div>
+                  <div className="font-bold text-slate-800 uppercase text-[11px]">Consolidated Document Evidence Report</div>
                   <span className={`px-3 py-1 rounded-full text-xs font-bold border ${badgeColor}`}>
                     {assessmentResult}
                   </span>
