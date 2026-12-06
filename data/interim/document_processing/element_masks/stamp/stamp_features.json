@@ -1,0 +1,1226 @@
+[
+  {
+    "file_name": "med_f_012.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_012_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_071.jpg",
+    "box_index": 5,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_071_stamp05_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_058.jpg",
+    "box_index": 7,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_058_stamp07_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_063.jpg",
+    "box_index": 6,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_063_stamp06_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_053.jpg",
+    "box_index": 1,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_053_stamp01_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_026.jpg",
+    "box_index": 1,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_026_stamp01_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_062.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_062_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_057.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_057_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_036.jpg",
+    "box_index": 6,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_036_stamp06_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_037.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_037_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_059.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_059_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_069.jpg",
+    "box_index": 6,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_069_stamp06_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_040.jpg",
+    "box_index": 4,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_040_stamp04_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_049.jpg",
+    "box_index": 7,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_049_stamp07_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_009.jpg",
+    "box_index": 15,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_009_stamp15_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_024.jpg",
+    "box_index": 12,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_024_stamp12_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_044.jpg",
+    "box_index": 3,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_044_stamp03_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_037.jpg",
+    "box_index": 6,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_037_stamp06_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_058.jpg",
+    "box_index": 9,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_058_stamp09_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_035.jpg",
+    "box_index": 26,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_035_stamp26_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_028.jpg",
+    "box_index": 9,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_028_stamp09_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_013.jpg",
+    "box_index": 1,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_013_stamp01_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "ind_a_016.jpg",
+    "box_index": 10,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/ind_a_016_stamp10_mask.png",
+    "verification_status": "VERIFIED",
+    "manipulation_label": "AUTHENTIC",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_036.jpg",
+    "box_index": 14,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_036_stamp14_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_022.jpg",
+    "box_index": 12,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_022_stamp12_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_027.jpg",
+    "box_index": 16,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_027_stamp16_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_009.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_009_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_035.jpg",
+    "box_index": 6,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_035_stamp06_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_001.jpg",
+    "box_index": 14,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_001_stamp14_mask.png",
+    "verification_status": "VERIFIED",
+    "manipulation_label": "MANIPULATED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_017.jpg",
+    "box_index": 10,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_017_stamp10_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_056.jpg",
+    "box_index": 7,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_056_stamp07_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_036.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_036_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_009.jpg",
+    "box_index": 1,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_009_stamp01_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_047.jpg",
+    "box_index": 10,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_047_stamp10_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_006.jpg",
+    "box_index": 15,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_006_stamp15_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_004.jpg",
+    "box_index": 26,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_004_stamp26_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_021.jpg",
+    "box_index": 16,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_021_stamp16_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_022.jpg",
+    "box_index": 31,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_022_stamp31_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_007.jpg",
+    "box_index": 21,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_007_stamp21_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_021.jpg",
+    "box_index": 11,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_021_stamp11_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_029.jpg",
+    "box_index": 1,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_029_stamp01_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_051.jpg",
+    "box_index": 16,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_051_stamp16_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_039.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_039_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_066.jpg",
+    "box_index": 4,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_066_stamp04_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_015.jpg",
+    "box_index": 11,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_015_stamp11_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_064.jpg",
+    "box_index": 9,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_064_stamp09_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "ind_a_088.jpg",
+    "box_index": 11,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/ind_a_088_stamp11_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_057.jpg",
+    "box_index": 7,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_057_stamp07_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "water_a_018.jpg",
+    "box_index": 4,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/water_a_018_stamp04_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_004.jpg",
+    "box_index": 27,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_004_stamp27_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_026.jpg",
+    "box_index": 10,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_026_stamp10_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_060.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_060_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_061.jpg",
+    "box_index": 10,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_061_stamp10_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_068.jpg",
+    "box_index": 5,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_068_stamp05_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_055.jpg",
+    "box_index": 9,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_055_stamp09_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_054.jpg",
+    "box_index": 9,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_054_stamp09_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_014.jpg",
+    "box_index": 6,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_014_stamp06_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_040.jpg",
+    "box_index": 2,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_040_stamp02_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_030.jpg",
+    "box_index": 12,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_030_stamp12_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_016.jpg",
+    "box_index": 9,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_016_stamp09_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_035.jpg",
+    "box_index": 4,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_035_stamp04_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_015.jpg",
+    "box_index": 12,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_015_stamp12_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_031.jpg",
+    "box_index": 20,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_031_stamp20_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_036.jpg",
+    "box_index": 2,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_036_stamp02_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_014.jpg",
+    "box_index": 11,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_014_stamp11_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_043.jpg",
+    "box_index": 5,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_043_stamp05_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_009.jpg",
+    "box_index": 16,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_009_stamp16_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_052.jpg",
+    "box_index": 7,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_052_stamp07_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_069.jpg",
+    "box_index": 7,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_069_stamp07_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_048.jpg",
+    "box_index": 5,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_048_stamp05_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_008.jpg",
+    "box_index": 10,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_008_stamp10_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_011.jpg",
+    "box_index": 21,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_011_stamp21_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_029.jpg",
+    "box_index": 9,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_029_stamp09_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_071.jpg",
+    "box_index": 6,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_071_stamp06_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_023.jpg",
+    "box_index": 9,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_023_stamp09_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "ind_a_016.jpg",
+    "box_index": 17,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/ind_a_016_stamp17_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_017.jpg",
+    "box_index": 12,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_017_stamp12_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_045.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_045_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_038.jpg",
+    "box_index": 7,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_038_stamp07_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_011.jpg",
+    "box_index": 17,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_011_stamp17_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_007.jpg",
+    "box_index": 11,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_007_stamp11_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_036.jpg",
+    "box_index": 13,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_036_stamp13_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_036.jpg",
+    "box_index": 3,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_036_stamp03_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_034.jpg",
+    "box_index": 5,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_034_stamp05_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_020.jpg",
+    "box_index": 15,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_020_stamp15_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_033.jpg",
+    "box_index": 1,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_033_stamp01_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_067.jpg",
+    "box_index": 5,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_067_stamp05_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_021.jpg",
+    "box_index": 1,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_021_stamp01_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_068.jpg",
+    "box_index": 6,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_068_stamp06_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_052.jpg",
+    "box_index": 16,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_052_stamp16_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_025.jpg",
+    "box_index": 18,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_025_stamp18_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_064.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_064_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_024.jpg",
+    "box_index": 3,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_024_stamp03_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_061.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_061_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_065.jpg",
+    "box_index": 7,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_065_stamp07_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_070.jpg",
+    "box_index": 9,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_070_stamp09_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_063.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_063_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_027.jpg",
+    "box_index": 3,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_027_stamp03_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_006.jpg",
+    "box_index": 10,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_006_stamp10_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_053.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_053_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_052.jpg",
+    "box_index": 17,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_052_stamp17_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_027.jpg",
+    "box_index": 17,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_027_stamp17_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_038.jpg",
+    "box_index": 10,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_038_stamp10_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_055.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_055_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "ind_a_001.jpg",
+    "box_index": 9,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/ind_a_001_stamp09_mask.png",
+    "verification_status": "VERIFIED",
+    "manipulation_label": "AUTHENTIC",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_067.jpg",
+    "box_index": 3,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_067_stamp03_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_060.jpg",
+    "box_index": 7,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_060_stamp07_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_027.jpg",
+    "box_index": 13,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_027_stamp13_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_008.jpg",
+    "box_index": 26,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_008_stamp26_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_031.jpg",
+    "box_index": 21,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_031_stamp21_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_042.jpg",
+    "box_index": 7,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_042_stamp07_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_023.jpg",
+    "box_index": 34,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_023_stamp34_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_020.jpg",
+    "box_index": 12,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_020_stamp12_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_042.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_042_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_019.jpg",
+    "box_index": 11,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_019_stamp11_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_046.jpg",
+    "box_index": 10,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_046_stamp10_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_025.jpg",
+    "box_index": 12,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_025_stamp12_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_010.jpg",
+    "box_index": 11,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_010_stamp11_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_025.jpg",
+    "box_index": 17,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_025_stamp17_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_f_053.jpg",
+    "box_index": 9,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_053_stamp09_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_066.jpg",
+    "box_index": 5,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_066_stamp05_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_052.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_052_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_054.jpg",
+    "box_index": 7,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_054_stamp07_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_059.jpg",
+    "box_index": 10,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_059_stamp10_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_013.jpg",
+    "box_index": 7,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_013_stamp07_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_070.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_070_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_041.jpg",
+    "box_index": 12,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_041_stamp12_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_062.jpg",
+    "box_index": 9,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_062_stamp09_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_065.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_065_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_031.jpg",
+    "box_index": 6,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_031_stamp06_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_050.jpg",
+    "box_index": 5,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_050_stamp05_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_051.jpg",
+    "box_index": 5,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_051_stamp05_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_f_033.jpg",
+    "box_index": 8,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_f_033_stamp08_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "synthetic_or_fake_doc"
+  },
+  {
+    "file_name": "med_a_006.jpg",
+    "box_index": 14,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_006_stamp14_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_051.jpg",
+    "box_index": 2,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_051_stamp02_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  },
+  {
+    "file_name": "med_a_024.jpg",
+    "box_index": 17,
+    "element_type": "stamp",
+    "mask_path": "data/interim/document_processing/element_masks/stamp/med_a_024_stamp17_mask.png",
+    "verification_status": "UNVERIFIED",
+    "manipulation_label": "UNVERIFIED",
+    "provenance": "authentic_doc"
+  }
+]
