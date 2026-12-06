@@ -59,6 +59,12 @@ data/interim/*
 data/interim/document_processing/*
 !data/interim/document_processing/ground_truth_annotations/
 data/interim/document_processing/ground_truth_annotations/backups/
+!data/interim/document_processing/element_masks/
+data/interim/document_processing/element_masks/*
+!data/interim/document_processing/element_masks/*/
+data/interim/document_processing/element_masks/*/*
+!data/interim/document_processing/element_masks/*/*.csv
+!data/interim/document_processing/element_masks/*/*.json
 !data/**/.gitkeep
 
 # Model Weight Artifacts Exclusions
