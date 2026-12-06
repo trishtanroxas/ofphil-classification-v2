@@ -1,0 +1,2 @@
+element_type,source_document,box_index,mask_path,segmentation_quality,mask_verification_status,authenticity_label,verification_status,verified_manipulation_label,clean_training_eligible,circularity,contour_area_px,contour_perimeter_px,aspect_ratio,ink_coverage,mean_hue,mean_saturation,edge_density,texture_laplacian_var,connected_components
+seal,umid_a_006.jpg,9,data\interim\document_processing\element_masks\seal\umid_a_006_seal09_mask.png,CLEAN,VERIFIED,AUTHENTIC,VERIFIED,AUTHENTIC,True,0.3392,21523.0,3537.4,0.96,0.1693,93.01,152.31,0.0868,706.91,170
