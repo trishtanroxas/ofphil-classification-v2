@@ -2,6 +2,7 @@
 import React, { useEffect, useState, use } from 'react';
 import Link from 'next/link';
 import PatientAppShell from '@/components/PatientAppShell';
+import { useAuth } from '@/context/AuthContext';
 import { fetchApi } from '@/lib/api';
 
 export default function PatientEncounterDetailPage({
@@ -10,30 +11,63 @@ export default function PatientEncounterDetailPage({
   params: Promise<{ encounter_id: string }>;
 }) {
   const { encounter_id } = use(params);
+  const { user } = useAuth();
   const [encounter, setEncounter] = useState<any | null>(null);
+  const [patientCategory, setPatientCategory] = useState<'REGULAR' | 'CHARITY'>('REGULAR');
   const [documents, setDocuments] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function loadDetails() {
-      const pid = 'M26-11-00001';
+      const storedPid = typeof window !== 'undefined' ? localStorage.getItem('ofphil_user_id') : null;
+      const pid = (storedPid || user?.id || user?.username || 'M26-11-00001').trim();
       let found: any = null;
+      const matchesEncounter = (e: any) =>
+        Boolean(e) &&
+        ((e.assessment_id || e.id) === encounter_id ||
+          e.id === encounter_id ||
+          e.assessment_id === encounter_id);
 
       try {
         const savedEncs = JSON.parse(localStorage.getItem(`ofphil_encounters_${pid}`) || '[]');
         if (Array.isArray(savedEncs)) {
-          found = savedEncs.find(
-            (e: any) => (e.assessment_id || e.id) === encounter_id
-          );
+          found = savedEncs.find(matchesEncounter) || null;
+        }
+      } catch {}
+
+      try {
+        const sbRes = await fetchApi(`/patients/${pid}/encounters`);
+        if (!found && Array.isArray(sbRes?.encounters)) {
+          found = sbRes.encounters.find(matchesEncounter) || null;
+        }
+        if (!found && sbRes?.referral_links?.[encounter_id]?.linked_referral_id) {
+          try {
+            const refRes = await fetchApi(`/referrals/${encodeURIComponent(sbRes.referral_links[encounter_id].linked_referral_id)}`);
+            const snap = refRes?.referral?.encounter_snapshot;
+            if (snap) {
+              found = {
+                id: snap.encounter_id || encounter_id,
+                encounter_date: snap.encounter_date,
+                diagnosis: snap.diagnosis,
+                procedure: snap.procedure,
+                laterality: snap.laterality,
+                diagnosis_severity: snap.severity,
+                attending_doctor: snap.attending_doctor,
+                total_amount: snap.total_amount,
+                classification: 'REGULAR',
+              };
+            }
+          } catch {}
         }
       } catch {}
 
       try {
         const res = await fetchApi(`/patients/${pid}`);
+        if (res?.patient?.category) {
+          setPatientCategory(String(res.patient.category).toUpperCase() === 'CHARITY' ? 'CHARITY' : 'REGULAR');
+        }
         if (!found && Array.isArray(res?.encounters)) {
-          found = res.encounters.find(
-            (e: any) => (e.assessment_id || e.id) === encounter_id
-          );
+          found = res.encounters.find(matchesEncounter) || null;
         }
         const apiDocs = Array.isArray(res?.documents) ? res.documents : [];
         let localDocs: any[] = [];
@@ -67,13 +101,18 @@ export default function PatientEncounterDetailPage({
     }
 
     loadDetails();
-  }, [encounter_id]);
+  }, [encounter_id, user]);
+
+  const isCharityView =
+    patientCategory === 'CHARITY' ||
+    String(encounter?.classification || '').toUpperCase() === 'CHARITY';
 
   return (
     <PatientAppShell
       activeTab="dashboard"
-      pageTitle="Clinical Encounter & Case Details"
-      pageSubtitle={`Encounter Record ${encounter_id} — Ophthalmological Foundation of the Philippines`}
+      patientClassification={patientCategory}
+      pageTitle={isCharityView ? 'Clinical Encounter & Case Details' : 'Clinical Record Details'}
+      pageSubtitle={`${isCharityView ? 'Encounter Record' : 'Clinical Record'} ${encounter_id} — Ophthalmological Foundation of the Philippines`}
     >
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">

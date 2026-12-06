@@ -109,6 +109,7 @@ function PatientPortalContent() {
   }, [user]);
 
   const [encounters, setEncounters] = useState<any[]>([]);
+  const [selectedRecordModal, setSelectedRecordModal] = useState<any | null>(null);
   const [appointments, setAppointments] = useState<any[]>([]);
   const [reqApptModalOpen, setReqApptModalOpen] = useState(false);
   const [isSubmittingApptReq, setIsSubmittingApptReq] = useState(false);
@@ -121,13 +122,16 @@ function PatientPortalContent() {
   });
   const [dateWeekdayError, setDateWeekdayError] = useState<string | null>(null);
 
-  // Lock body scroll and dismiss on Escape when appointment modal is open
+  // Lock body scroll and dismiss on Escape when appointment or clinical record modal is open
   useEffect(() => {
-    if (reqApptModalOpen) {
+    if (reqApptModalOpen || selectedRecordModal) {
       const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       const handleEscape = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') setReqApptModalOpen(false);
+        if (e.key === 'Escape') {
+          setReqApptModalOpen(false);
+          setSelectedRecordModal(null);
+        }
       };
       window.addEventListener('keydown', handleEscape);
       return () => {
@@ -135,7 +139,7 @@ function PatientPortalContent() {
         window.removeEventListener('keydown', handleEscape);
       };
     }
-  }, [reqApptModalOpen]);
+  }, [reqApptModalOpen, selectedRecordModal]);
 
   const isMondayToFriday = (dateStr: string) => {
     if (!dateStr) return false;
@@ -1372,33 +1376,46 @@ function PatientPortalContent() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#EEF2EF]">
-                        {encounters.map((enc: any, idx: number) => (
-                          <tr
-                            key={idx}
-                            onClick={() => {
-                              window.location.href = `/portal/encounters/${enc.assessment_id || enc.id}`;
-                            }}
-                            className="hover:bg-[#E8F5EC]/60 transition cursor-pointer"
-                            title="Click to view full encounter details & submitted documentation"
-                          >
-                            <td className="py-3.5 px-5 font-mono font-bold text-[#10241A]">{enc.assessment_id || enc.id || 'OFP-ENC'}</td>
-                            <td className="py-3.5 px-5 text-[#5A7466] whitespace-nowrap">{enc.encounter_date}</td>
-                            <td className="py-3.5 px-5">
-                              <div className="font-semibold text-[#10241A]">{enc.diagnosis}</div>
-                              <div className="text-[11px] text-[#5A7466]">{enc.laterality}</div>
-                            </td>
-                            <td className="py-3.5 px-5 text-[#10241A]">{enc.procedure}</td>
-                            <td className="py-3.5 px-5 text-[#5A7466]">{enc.attending_doctor}</td>
-                            <td className="py-3.5 px-5 font-bold text-[#0B6B3A]">
-                              ₱{Number(enc.total_amount || 0).toLocaleString()}
-                            </td>
-                            <td className="py-3.5 px-5">
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E8F5EC] text-[#0B6B3A] border border-[#A7F3D0]">
-                                {enc.classification || patient.category}
-                              </span>
-                            </td>
-                          </tr>
-                        ))}
+                        {encounters.map((enc: any, idx: number) => {
+                          const isCharityRecord =
+                            String(patient.category || '').toUpperCase() === 'CHARITY' ||
+                            String(enc.classification || '').toUpperCase() === 'CHARITY';
+                          return (
+                            <tr
+                              key={idx}
+                              onClick={() => {
+                                if (isCharityRecord) {
+                                  window.location.href = `/portal/encounters/${enc.assessment_id || enc.id}`;
+                                } else {
+                                  setSelectedRecordModal(enc);
+                                }
+                              }}
+                              className="hover:bg-[#E8F5EC]/60 transition cursor-pointer"
+                              title={
+                                isCharityRecord
+                                  ? 'Click to view clinical encounter & case details'
+                                  : 'Click to view your clinical record details'
+                              }
+                            >
+                              <td className="py-3.5 px-5 font-mono font-bold text-[#10241A]">{enc.assessment_id || enc.id || 'OFP-ENC'}</td>
+                              <td className="py-3.5 px-5 text-[#5A7466] whitespace-nowrap">{enc.encounter_date}</td>
+                              <td className="py-3.5 px-5">
+                                <div className="font-semibold text-[#10241A]">{enc.diagnosis}</div>
+                                <div className="text-[11px] text-[#5A7466]">{enc.laterality}</div>
+                              </td>
+                              <td className="py-3.5 px-5 text-[#10241A]">{enc.procedure}</td>
+                              <td className="py-3.5 px-5 text-[#5A7466]">{enc.attending_doctor}</td>
+                              <td className="py-3.5 px-5 font-bold text-[#0B6B3A]">
+                                ₱{Number(enc.total_amount || 0).toLocaleString()}
+                              </td>
+                              <td className="py-3.5 px-5">
+                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E8F5EC] text-[#0B6B3A] border border-[#A7F3D0]">
+                                  {enc.classification || patient.category}
+                                </span>
+                              </td>
+                            </tr>
+                          );
+                        })}
                       </tbody>
                     </table>
                   </div>
@@ -2986,6 +3003,101 @@ function PatientPortalContent() {
             </div>
           )}
         </>
+      )}
+
+      {/* Modal: Regular Patient Clinical Record Details */}
+      {selectedRecordModal && typeof document !== 'undefined' && createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs"
+          onClick={() => setSelectedRecordModal(null)}
+        >
+          <div
+            className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[#D5E2D9] shadow-2xl text-xs font-sans"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-6 py-4 bg-white border-b border-[#EEF2EF] flex items-start justify-between sticky top-0 z-10">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#E8F5EC] text-[#0B6B3A] text-[10px] font-bold uppercase tracking-wider mb-1.5">
+                  <i className="fa-solid fa-file-medical text-[9.5px]" />
+                  <span>{selectedRecordModal.assessment_id || selectedRecordModal.id || 'CLINICAL RECORD'}</span>
+                </span>
+                <h3 className="font-['Outfit'] text-lg font-bold m-0 text-[#10241A]">
+                  Clinical Record Details
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedRecordModal(null)}
+                className="w-8 h-8 rounded-lg bg-transparent hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#10241A] flex items-center justify-center cursor-pointer border-0 shrink-0"
+                title="Close"
+              >
+                <i className="fa-solid fa-xmark text-sm" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#EEF2EF]">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-[#E8F5EC] text-[#0B6B3A] border border-[#A7F3D0]">
+                      {selectedRecordModal.encounter_date || selectedRecordModal.checkup_date || 'Logged'}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-emerald-100 text-emerald-800">
+                      {selectedRecordModal.laterality || 'OU'}
+                    </span>
+                    {(selectedRecordModal.diagnosis_severity || selectedRecordModal.severity_grade) && (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-amber-100 text-amber-800">
+                        {selectedRecordModal.diagnosis_severity || selectedRecordModal.severity_grade}
+                      </span>
+                    )}
+                    <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-slate-100 text-slate-700">
+                      {selectedRecordModal.classification || patient.category || 'REGULAR'}
+                    </span>
+                  </div>
+                  <h4 className="font-['Outfit'] text-lg font-bold text-[#10241A] m-0">
+                    {selectedRecordModal.diagnosis || 'Ophthalmology Assessment'}
+                  </h4>
+                  <p className="text-xs text-[#5A7466] m-0">
+                    <strong>Recommended Procedure:</strong> {selectedRecordModal.procedure || 'N/A'}
+                  </p>
+                </div>
+
+                <div className="text-right">
+                  <div className="text-[10.5px] font-bold uppercase text-[#64748B]">Medical Quotation</div>
+                  <div className="font-['Outfit'] text-xl font-extrabold text-[#0B6B3A]">
+                    &#8369;{Number(selectedRecordModal.total_amount ?? selectedRecordModal.total_quotation ?? 0).toLocaleString('en-PH', { minimumFractionDigits: 2 })}
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+                <div className="p-3.5 rounded-xl bg-[#FAFBF8] border border-[#EEF2EF] space-y-1">
+                  <div className="text-[10.5px] font-bold uppercase text-[#64748B]">Attending Eye Surgeon</div>
+                  <div className="font-bold text-[#10241A]">
+                    {selectedRecordModal.attending_doctor || selectedRecordModal.attending_surgeon || 'OFPHIL Medical Team'}
+                  </div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-[#FAFBF8] border border-[#EEF2EF] space-y-1">
+                  <div className="text-[10.5px] font-bold uppercase text-[#64748B]">Consultant Specialist</div>
+                  <div className="font-bold text-[#10241A]">
+                    {selectedRecordModal.consultant || 'OFPHIL Ophthalmology Consultant'}
+                  </div>
+                </div>
+                <div className="sm:col-span-2 p-3.5 rounded-xl bg-[#FAFBF8] border border-[#EEF2EF] space-y-1">
+                  <div className="text-[10.5px] font-bold uppercase text-[#64748B]">
+                    Clinical Description &amp; Examination Notes
+                  </div>
+                  <p className="text-[#10241A] m-0 leading-relaxed">
+                    {selectedRecordModal.clinical_description || selectedRecordModal.notes || 'No additional examination notes recorded.'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>,
+        document.body
       )}
 
       {/* Modal: Patient Request / Edit Clinic Appointment (Mon-Fri, 8:00 AM - 5:00 PM) */}
