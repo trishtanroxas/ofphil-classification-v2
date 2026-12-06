@@ -3,7 +3,7 @@
 **Scope:** `med_f_001`–`med_f_100` (`data/raw/supporting document/physical/fake/medical_certificate/`), plus a geometry-format change to 24 `med_a` boxes (commit 880fa55).  
 **Branch:** `fix/medcert-line-level-annotations` (baseline `0e91ece`).  
 **Files changed:** `text_detection_annotations.csv`, `ocr_transcription_annotations.csv`, `image_quality_authenticity_annotations.csv` (only `med_f_` rows, plus the `med_a` geometry format), and `previews/med_f_*.jpg`. Rows of every other document type are identical to the baseline; this was checked after every batch.  
-No image was deleted and no row was deleted. Unsure cases were not guessed; they are listed under NEEDS_REVIEW.
+No image was deleted. The only rows deleted are 14 empty duplicate boxes, removed after explicit approval (see NEEDS_REVIEW, Deleted empty duplicates). Unsure cases were not guessed; they are listed under NEEDS_REVIEW.
 
 ## Commits
 
@@ -22,7 +22,8 @@ No image was deleted and no row was deleted. Unsure cases were not guessed; they
 | 2699198 | Batch 10: med_f_091–100 (no annotations before) |
 | b519b78 | Split `patient_name` into surname / first_name / middle_initial or middle_name; all previews re-rendered against `0e91ece` |
 | a2bb11e | Retype the two `STAMP` rows of the orphan `med_f_030.png` to `STAMP_OR_SEAL` |
-| (this commit) | This report |
+| 5026ee4 | This report |
+| (this commit) | Delete the 14 empty duplicate boxes (approved); previews and this report updated |
 
 Each batch commit adds before/after previews in `previews/med_f_<n>.jpg` (left: baseline `0e91ece`, right: final boxes with class names).
 
@@ -32,21 +33,21 @@ Counts over all `med_f_` rows of the three CSVs (100 images on disk plus the orp
 
 | Check | Before (`0e91ece`) | After |
 |---|---:|---:|
-| Boxes (detection rows) | 857 | 2770 |
+| Boxes (detection rows) | 857 | 2756 |
 | Images on disk with boxes | 71 | 100 |
 | Images with an image-level (quality/authenticity) row | 100 | 100 |
-| Boxes stored as 4-point polygons | 0 | 2760 |
+| Boxes stored as 4-point polygons | 0 | 2746 |
 | Boxes stored as rectangles | 857 | 10 |
 | Boxes with a label not in the class list | 0 | 0 |
 | Boxes with a box type not in the type list | 92 | 0 |
-| `patient_name` boxes | 66 | 2 |
+| `patient_name` boxes | 66 | 1 |
 | Transcriptions with more than one line | 20 | 0 |
 | Rows with a stale `relative_path` (image on disk) | 1694 | 0 |
 | Zero-area or out-of-bounds boxes (image on disk) | 0 | 0 |
 | Detection rows without a transcription row (and the reverse) | 0 | 0 |
 | Label / box type mismatch between detection and transcription rows | 0 | 0 |
 
-The only remaining rectangles are the 10 orphan `med_f_030.png` rows (no image to fit against). The 2 remaining `patient_name` boxes are `med_f_037.png` box 1.0 (deletion candidate) and the orphan `med_f_030.png` box 5.0.
+The only remaining rectangles are the 10 orphan `med_f_030.png` rows (no image to fit against). The one remaining `patient_name` box is the orphan `med_f_030.png` box 5.0.
 
 ## Box counts per class
 
@@ -58,7 +59,6 @@ The only remaining rectangles are the 10 orphan `med_f_030.png` rows (no image t
 | contact_no | 0 | 134 | +134 | yes |
 | hospital_name | 61 | 120 | +59 | yes |
 | document_title | 63 | 109 | +46 | yes |
-| hospital_stamp | 91 | 106 | +15 | yes |
 | designation | 0 | 105 | +105 | yes |
 | age | 63 | 101 | +38 | yes |
 | first_name | 0 | 101 | +101 | yes |
@@ -67,6 +67,7 @@ The only remaining rectangles are the 10 orphan `med_f_030.png` rows (no image t
 | middle_initial | 0 | 98 | +98 | yes |
 | license_no | 70 | 95 | +25 | yes |
 | doctor_signature | 50 | 94 | +44 | yes |
+| hospital_stamp | 91 | 93 | +2 | yes |
 | ptr_no | 62 | 79 | +17 | yes |
 | doctor_name | 34 | 76 | +42 | yes |
 | logo | 2 | 73 | +71 | yes |
@@ -80,19 +81,19 @@ The only remaining rectangles are the 10 orphan `med_f_030.png` rows (no image t
 | marital_status | 1 | 3 | +2 | yes |
 | medication_name | 0 | 3 | +3 | yes |
 | occupation | 0 | 3 | +3 | yes |
-| patient_name | 66 | 2 | -64 | yes |
 | date_of_birth | 0 | 1 | +1 | yes |
 | middle_name | 0 | 1 | +1 | yes |
+| patient_name | 66 | 1 | -65 | yes |
 | picture | 1 | 0 | -1 | yes |
-| **Total** | **857** | **2770** | **+1913** | |
+| **Total** | **857** | **2756** | **+1899** | |
 
 ## Box counts per box type
 
 | Box type | Before | After | In type list |
 |---|---:|---:|---|
 | HANDWRITTEN_ENTRY | 99 | 1621 | yes |
-| FORM_SECTION | 613 | 867 | yes |
-| STAMP_OR_SEAL | 0 | 114 | yes |
+| FORM_SECTION | 613 | 866 | yes |
+| STAMP_OR_SEAL | 0 | 101 | yes |
 | SIGNATURE | 49 | 94 | yes |
 | LOGO | 2 | 73 | yes |
 | CHECKMARK_OR_CHECKBOX | 2 | 1 | yes |
@@ -194,7 +195,7 @@ Each `patient_name` line was split into its name components, following the `med_
 
 Order on the form: `Surname, First M.` lines (comma) give surname → first_name → middle_initial; `First M. Surname` lines give first_name → middle_initial → surname. Particles stay with the surname (`Dela Cruz`, `De Leon`, `Del Rosario`, `Dela Vega`).
 
-Not split: `med_f_037.png` box 1.0 (empty duplicate, deletion candidate) and `med_f_030.png` box 5.0 (orphan row, no image; its text is `32`).
+Not split: `med_f_037.png` box 1.0 (empty duplicate, since deleted) and `med_f_030.png` box 5.0 (orphan row, no image; its text is `32`).
 
 Word gaps were found from the ink profile of each line. For 13 lines (005, 006, 012, 030.jpg, 031, 046, 049, 066, 078, 088, 091, 092, 099; cursive joins, underlines or label residue inside the old polygon), the cut points were set by hand from the measured gaps and checked on zoomed crops. Two boxes were trimmed by 1 px to remove a sliver overlap with the line below (014 box 4.0, 031 box 38.0).
 
@@ -249,11 +250,11 @@ Conventions used for added boxes: letterhead doctor → `doctor_name`; specialty
 
 ## NEEDS_REVIEW
 
-### Deletion candidates kept (pending approval)
+### Deleted empty duplicates (approved)
 
-These boxes are empty duplicates. They were not deleted; they stay in all three CSVs (refitted like every other box) until you approve their removal.
+These boxes were empty duplicates (no text and nothing under them). Their removal was approved and they have been deleted from the detection and transcription CSVs; each deletion is logged in the per-file tables below.
 
-| File | Box ID | Label | Why it is proposed for deletion |
+| File | Box ID | Label | Why it was deleted |
 |---|---|---|---|
 | med_f_036.png | 9.0 | hospital_stamp | box 9 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 8 and 10 |
 | med_f_037.png | 1.0 | patient_name | box 1 (patient_name, empty text) sits above the paper at y 0-56 where there is no text; it duplicates box 13 |
@@ -347,10 +348,10 @@ Batch 1 (001–005) kept no separate notes; its decisions are in the change list
 | med_f_035.png | tagline 'Cardiology • Pulmonology • Adult Medicine' left unboxed (no clear class) |
 | med_f_035.png | the first recommendation reads 'May proced ...' on the image; the misspelling is kept as written |
 | med_f_036.png | exam date '03/14/25' after 'examined on' left unboxed (user decision) |
-| med_f_036.png | box 9 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 8 and 10. Kept unchanged; proposed for deletion, pending your approval |
+| med_f_036.png | box 9 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 8 and 10. Deleted after approval |
 | med_f_037.png | exam date '03/14/25' after 'examined on' left unboxed (user decision) |
-| med_f_037.png | box 1 (patient_name, empty text) sits above the paper at y 0-56 where there is no text; it duplicates box 13. Kept unchanged; proposed for deletion, pending your approval |
-| med_f_037.png | box 9 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 8 and 10. Kept unchanged; proposed for deletion, pending your approval |
+| med_f_037.png | box 1 (patient_name, empty text) sits above the paper at y 0-56 where there is no text; it duplicates box 13. Deleted after approval |
+| med_f_037.png | box 9 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 8 and 10. Deleted after approval |
 | med_f_038.png | printed 'Rx' symbol and the 'Assessment:' / 'Recommendation:' captions left unboxed |
 | med_f_038.png | the clearance statement mentions the procedure ('cataract surgery (phaco/IOL) OD'); kept as remarks lines, not split into a procedure box |
 | med_f_039.png | 'Date of Procedure: 03/21/25' left unboxed; there is no class for a procedure date |
@@ -384,7 +385,7 @@ Batch 1 (001–005) kept no separate notes; its decisions are in the change list
 | med_f_053.png | red 'SYNTHETIC NOT A REAL MEDICAL RECORD' stamp in top right is synthetic disclaimer/watermark, left unboxed |
 | med_f_053.png | unticked history and plan checkboxes left unboxed |
 | med_f_054.png | exam date '03/14/2025' after 'in this clinic on' left unboxed (user decision) |
-| med_f_054.png | box 10 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 9 and 11. Kept unchanged; proposed for deletion, pending your approval |
+| med_f_054.png | box 10 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 9 and 11. Deleted after approval |
 | med_f_054.png | the doctor's signature crosses 'ATTENDING PHYSICIAN' (inherent overlap) |
 | med_f_055.png | unticked PMHx and clearance checkboxes left unboxed |
 | med_f_056.png | tagline 'Comprehensive Eye Care and Surgery' left unboxed (no clear class) |
@@ -392,22 +393,22 @@ Batch 1 (001–005) kept no separate notes; its decisions are in the change list
 | med_f_057.png | tagline 'Ophthalmology & Visual Health Services' left unboxed (no clear class) |
 | med_f_057.png | exam date '03/14/25' after 'examined on' left unboxed (user decision) |
 | med_f_058.png | exam date '04/22/2025' after 'examined on' left unboxed (user decision) |
-| med_f_058.png | box 10 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 9 and 11. Kept unchanged; proposed for deletion, pending your approval |
+| med_f_058.png | box 10 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 9 and 11. Deleted after approval |
 | med_f_059.png | tagline 'Ophthalmology and Vision Center' left unboxed (no clear class) |
 | med_f_059.png | exam date '03/17/25' after 'examined on' left unboxed (user decision) |
-| med_f_059.png | box 11 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 10 and 12. Kept unchanged; proposed for deletion, pending your approval |
+| med_f_059.png | box 11 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 10 and 12. Deleted after approval |
 | med_f_060.png | exam date '05/03/2025' after 'examined on' left unboxed (user decision) |
-| med_f_060.png | box 9 (hospital_stamp/STAMP, empty text) covers 'Attending Physician' and the licence and PTR lines where there is no stamp; it duplicates boxes 10 and 11. Kept unchanged; proposed for deletion, pending your approval |
+| med_f_060.png | box 9 (hospital_stamp/STAMP, empty text) covers 'Attending Physician' and the licence and PTR lines where there is no stamp; it duplicates boxes 10 and 11. Deleted after approval |
 | med_f_061.png | exam date '05/10/2025' after 'examined on' left unboxed (user decision) |
-| med_f_061.png | box 11 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 10 and 12. Kept unchanged; proposed for deletion, pending your approval |
+| med_f_061.png | box 11 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 10 and 12. Deleted after approval |
 | med_f_062.png | exam date '03/18/2025' after 'examined on' left unboxed (user decision) |
-| med_f_062.png | box 10 (hospital_stamp/STAMP, empty text) covers 'Attending Physician' and the licence and PTR lines where there is no stamp; it duplicates boxes 11 and 12. Kept unchanged; proposed for deletion, pending your approval |
+| med_f_062.png | box 10 (hospital_stamp/STAMP, empty text) covers 'Attending Physician' and the licence and PTR lines where there is no stamp; it duplicates boxes 11 and 12. Deleted after approval |
 | med_f_063.png | exam date '03/18/2025' after 'examined on' left unboxed (user decision) |
-| med_f_063.png | box 9 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 8 and 10. Kept unchanged; proposed for deletion, pending your approval |
+| med_f_063.png | box 9 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 8 and 10. Deleted after approval |
 | med_f_064.png | exam date '03/14/2025' after 'examined on' left unboxed (user decision) |
-| med_f_064.png | box 10 (hospital_stamp/STAMP, empty text) covers 'Attending Physician' and the licence and PTR lines where there is no stamp; it duplicates boxes 11 and 12. Kept unchanged; proposed for deletion, pending your approval |
+| med_f_064.png | box 10 (hospital_stamp/STAMP, empty text) covers 'Attending Physician' and the licence and PTR lines where there is no stamp; it duplicates boxes 11 and 12. Deleted after approval |
 | med_f_065.png | exam date '03/18/2025' after 'examined on' left unboxed (user decision) |
-| med_f_065.png | box 9 (hospital_stamp/STAMP, empty text) covers 'Attending Physician' and the licence and PTR lines where there is no stamp; it duplicates boxes 10 and 11. Kept unchanged; proposed for deletion, pending your approval |
+| med_f_065.png | box 9 (hospital_stamp/STAMP, empty text) covers 'Attending Physician' and the licence and PTR lines where there is no stamp; it duplicates boxes 10 and 11. Deleted after approval |
 | med_f_066.png | exam date '03/14/25' after 'examined on' left unboxed (user decision) |
 | med_f_066.png | fragmented fill-in date 'Issued this 14th day of March, 2025' left unboxed; confirm whether 3 separate boxes or 1 span box is preferred |
 | med_f_066.png | the rubber stamp also holds 'ISSUED 03/14/25' and a 'By:' scribble; kept inside the one hospital_stamp box (as in med_f_034) |
@@ -420,9 +421,9 @@ Batch 1 (001–005) kept no separate notes; its decisions are in the change list
 | med_f_069.png | exam date '04/28/25' after 'examined on' left unboxed (user decision) |
 | med_f_070.png | tagline 'Eye and Vision Specialty Services' left unboxed (no clear class) |
 | med_f_070.png | exam date '04/21/25' after 'examined on' left unboxed (user decision) |
-| med_f_070.png | box 10 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 11 and 12. Kept unchanged; proposed for deletion, pending your approval |
+| med_f_070.png | box 10 (hospital_stamp/STAMP, empty text) covers the licence and PTR lines where there is no stamp; it duplicates boxes 11 and 12. Deleted after approval |
 | med_f_071.png | exam date '03/18/25' after 'examined on' left unboxed (user decision) |
-| med_f_071.png | box 7 (hospital_stamp/STAMP, empty text) covers 'Attending Physician' and the licence and PTR lines where there is no stamp; it duplicates boxes 8 and 9. Kept unchanged; proposed for deletion, pending your approval |
+| med_f_071.png | box 7 (hospital_stamp/STAMP, empty text) covers 'Attending Physician' and the licence and PTR lines where there is no stamp; it duplicates boxes 8 and 9. Deleted after approval |
 | med_f_072.png | tagline 'General Medicine • Preventive Care • Wellness' left unboxed (no clear class) |
 | med_f_072.png | 'Date of Examination: Mar 18, 2025' left unboxed (separate 'Date Issued:' is already present; user decision on exam dates) |
 | med_f_072.png | unticked squares beside the 4 handwritten recommendation lines excluded from the text boxes |
@@ -1694,6 +1695,7 @@ Geometry refits and path repairs are counted per file. Every other change (added
 | Name split | 3.0 | transcription | Dela Paz, Marites R. | Dela Paz, | transcription limited to this name component |
 | Name split | 18.0 | added box | — | first_name / HANDWRITTEN_ENTRY @ 505, 423, 100, 40 “Marites” | name component split from patient_name box 3.0 |
 | Name split | 19.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 622, 426, 40, 33 “R.” | name component split from patient_name box 3.0 |
+| Duplicate removal | 9.0 | removed box | hospital_stamp STAMP_OR_SEAL [740.0,1274.0,196.0,82.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
 
 ### med_f_037.png
 
@@ -1728,6 +1730,8 @@ Geometry refits and path repairs are counted per file. Every other change (added
 | Name split | 13.0 | transcription | Dela Paz, Marites R. | Dela Paz, | transcription limited to this name component |
 | Name split | 22.0 | added box | — | first_name / HANDWRITTEN_ENTRY @ 512, 419, 107, 37 “Marites” | name component split from patient_name box 13.0 |
 | Name split | 23.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 631, 422, 41, 33 “R.” | name component split from patient_name box 13.0 |
+| Duplicate removal | 1.0 | removed box | patient_name FORM_SECTION [91.0,0.0,331.0,56.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
+| Duplicate removal | 9.0 | removed box | hospital_stamp STAMP_OR_SEAL [750.0,1271.0,206.0,76.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
 
 ### med_f_038.png
 
@@ -2431,6 +2435,7 @@ Geometry refits and path repairs are counted per file. Every other change (added
 | Name split | 3.0 | transcription | Reyes, Benigno T. | Reyes, | transcription limited to this name component |
 | Name split | 31.0 | added box | — | first_name / HANDWRITTEN_ENTRY @ 470, 401, 122, 40 “Benigno” | name component split from patient_name box 3.0 |
 | Name split | 32.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 596, 398, 64, 43 “T.” | name component split from patient_name box 3.0 |
+| Duplicate removal | 10.0 | removed box | hospital_stamp STAMP_OR_SEAL [703.0,1260.0,169.0,72.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
 
 ### med_f_055.png
 
@@ -2599,6 +2604,7 @@ Geometry refits and path repairs are counted per file. Every other change (added
 | Name split | 3.0 | transcription | Manalo, Renato V. | Manalo, | transcription limited to this name component |
 | Name split | 21.0 | added box | — | first_name / HANDWRITTEN_ENTRY @ 554, 411, 107, 40 “Renato” | name component split from patient_name box 3.0 |
 | Name split | 22.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 686, 410, 31, 38 “V.” | name component split from patient_name box 3.0 |
+| Duplicate removal | 10.0 | removed box | hospital_stamp STAMP_OR_SEAL [655.0,1267.0,197.0,68.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
 
 ### med_f_059.png
 
@@ -2633,6 +2639,7 @@ Geometry refits and path repairs are counted per file. Every other change (added
 | Name split | 5.0 | transcription | Dela Cruz, Marlon S. | Dela Cruz, | transcription limited to this name component |
 | Name split | 20.0 | added box | — | first_name / HANDWRITTEN_ENTRY @ 604, 478, 99, 34 “Marlon” | name component split from patient_name box 5.0 |
 | Name split | 21.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 715, 478, 24, 31 “S.” | name component split from patient_name box 5.0 |
+| Duplicate removal | 11.0 | removed box | hospital_stamp STAMP_OR_SEAL [777.0,1258.0,166.0,61.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
 
 ### med_f_060.png
 
@@ -2668,6 +2675,7 @@ Geometry refits and path repairs are counted per file. Every other change (added
 | Name split | 4.0 | transcription | Reyes, Ernesto M. | Reyes, | transcription limited to this name component |
 | Name split | 20.0 | added box | — | first_name / HANDWRITTEN_ENTRY @ 519, 424, 113, 34 “Ernesto” | name component split from patient_name box 4.0 |
 | Name split | 21.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 653, 428, 42, 30 “M.” | name component split from patient_name box 4.0 |
+| Duplicate removal | 9.0 | removed box | hospital_stamp STAMP_OR_SEAL [617.0,1238.0,229.0,121.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
 
 ### med_f_061.png
 
@@ -2701,6 +2709,7 @@ Geometry refits and path repairs are counted per file. Every other change (added
 | Name split | 4.0 | transcription | Santos, Lilibeth M. | Santos, | transcription limited to this name component |
 | Name split | 20.0 | added box | — | first_name / HANDWRITTEN_ENTRY @ 545, 420, 114, 42 “Lilibeth” | name component split from patient_name box 4.0 |
 | Name split | 21.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 683, 422, 45, 33 “M.” | name component split from patient_name box 4.0 |
+| Duplicate removal | 11.0 | removed box | hospital_stamp STAMP_OR_SEAL [642.0,1299.0,197.0,66.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
 
 ### med_f_062.png
 
@@ -2736,6 +2745,7 @@ Geometry refits and path repairs are counted per file. Every other change (added
 | Name split | 4.0 | transcription | Santiago, Celso M. | Santiago, | transcription limited to this name component |
 | Name split | 21.0 | added box | — | first_name / HANDWRITTEN_ENTRY @ 588, 512, 75, 35 “Celso” | name component split from patient_name box 4.0 |
 | Name split | 22.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 683, 516, 43, 30 “M.” | name component split from patient_name box 4.0 |
+| Duplicate removal | 10.0 | removed box | hospital_stamp STAMP_OR_SEAL [656.0,1233.0,208.0,106.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
 
 ### med_f_063.png
 
@@ -2771,6 +2781,7 @@ Geometry refits and path repairs are counted per file. Every other change (added
 | Name split | 3.0 | transcription | Santos, Vilma C. | Santos, | transcription limited to this name component |
 | Name split | 21.0 | added box | — | first_name / HANDWRITTEN_ENTRY @ 546, 443, 83, 38 “Vilma” | name component split from patient_name box 3.0 |
 | Name split | 22.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 646, 442, 37, 36 “C.” | name component split from patient_name box 3.0 |
+| Duplicate removal | 9.0 | removed box | hospital_stamp STAMP_OR_SEAL [622.0,1284.0,222.0,70.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
 
 ### med_f_064.png
 
@@ -2805,6 +2816,7 @@ Geometry refits and path repairs are counted per file. Every other change (added
 | Name split | 4.0 | transcription | Dela Cruz, Anita M. | Dela Cruz, | transcription limited to this name component |
 | Name split | 20.0 | added box | — | first_name / HANDWRITTEN_ENTRY @ 583, 440, 93, 34 “Anita” | name component split from patient_name box 4.0 |
 | Name split | 21.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 697, 440, 47, 34 “M.” | name component split from patient_name box 4.0 |
+| Duplicate removal | 10.0 | removed box | hospital_stamp STAMP_OR_SEAL [650.0,1229.0,251.0,119.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
 
 ### med_f_065.png
 
@@ -2838,6 +2850,7 @@ Geometry refits and path repairs are counted per file. Every other change (added
 | Name split | 4.0 | transcription | Santiago, Elmer P. | Santiago, | transcription limited to this name component |
 | Name split | 20.0 | added box | — | first_name / HANDWRITTEN_ENTRY @ 551, 489, 86, 39 “Elmer” | name component split from patient_name box 4.0 |
 | Name split | 21.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 659, 489, 31, 36 “P.” | name component split from patient_name box 4.0 |
+| Duplicate removal | 9.0 | removed box | hospital_stamp STAMP_OR_SEAL [703.0,1239.0,268.0,103.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
 
 ### med_f_066.png
 
@@ -3004,6 +3017,7 @@ Geometry refits and path repairs are counted per file. Every other change (added
 | Name split | 4.0 | transcription | Santos, Roberto M. | Santos, | transcription limited to this name component |
 | Name split | 19.0 | added box | — | first_name / HANDWRITTEN_ENTRY @ 513, 579, 109, 37 “Roberto” | name component split from patient_name box 4.0 |
 | Name split | 20.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 641, 579, 47, 37 “M.” | name component split from patient_name box 4.0 |
+| Duplicate removal | 10.0 | removed box | hospital_stamp STAMP_OR_SEAL [677.0,1267.0,155.0,62.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
 
 ### med_f_071.png
 
@@ -3039,6 +3053,7 @@ Geometry refits and path repairs are counted per file. Every other change (added
 | Name split | 3.0 | transcription | Reyes, Lilibeth P. | Reyes, | transcription limited to this name component |
 | Name split | 20.0 | added box | — | first_name / HANDWRITTEN_ENTRY @ 457, 537, 105, 38 “Lilibeth” | name component split from patient_name box 3.0 |
 | Name split | 21.0 | added box | — | middle_initial / HANDWRITTEN_ENTRY @ 585, 537, 29, 35 “P.” | name component split from patient_name box 3.0 |
+| Duplicate removal | 7.0 | removed box | hospital_stamp STAMP_OR_SEAL [703.0,1158.0,254.0,108.0] '' | — | empty duplicate box (no text, nothing under it); deletion approved by the user |
 
 ### med_f_072.png
 
