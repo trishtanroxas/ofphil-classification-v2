@@ -1,0 +1,14 @@
+{
+  "PaddleOCR Printed": {
+    "status": "REAL_INFERENCE_OK",
+    "sample": "test_00000.png",
+    "prediction": "BAYVIEW EYE CARE",
+    "latency_ms": 1029.8
+  },
+  "PaddleOCR Handwritten": {
+    "status": "REAL_INFERENCE_OK",
+    "sample": "test_00000.png",
+    "prediction": "BAYVIEW EYE CARE",
+    "latency_ms": 335.0
+  }
+}

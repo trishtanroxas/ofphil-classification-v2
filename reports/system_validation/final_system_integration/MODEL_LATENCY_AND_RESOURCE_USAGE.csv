@@ -1,0 +1,7 @@
+model,load_ms,cold_ms,warm_ms,rss_mem_mb
+EfficientNetV2-S Stage 4A,427.6,205.97,171.43,689.4
+EfficientNetV2-S Stage 4B,342.3,239.2,156.06,785.0
+PaddleOCR Printed (Subprocess Bridge),0.0,5697.37,641.81,785.9
+PaddleOCR Handwritten (Subprocess Bridge),0.0,5432.7,634.09,785.9
+SBERT V2 Regularized,2211.5,185.7,185.7,1512.0
+Multimodal Eligibility Consolidation (23-Pred),0.0,388.8,17.53,1559.5

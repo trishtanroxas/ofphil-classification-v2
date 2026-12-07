@@ -1,0 +1,15 @@
+model_name,checkpoint_available,model_loaded,actual_inference_verified,backend_integrated,frontend_integrated,end_to_end_verified,experimental_only,remaining_blocker
+ResNet-50,YES,YES,YES,YES,YES,YES,NO,NONE
+PaddleOCR Printed,YES,YES,YES (venv_paddle),PARTIAL (subprocess bridge needed),YES,PARTIAL,NO,Dual-venv bridge (venv312 -> venv_paddle)
+PaddleOCR Handwritten,YES,YES,YES (venv_paddle),PARTIAL (subprocess bridge needed),YES,PARTIAL,NO,Dual-venv bridge (venv312 -> venv_paddle)
+YOLO11n,YES,YES,YES,YES,YES,YES,NO,Align active_model_registry to final_v3
+EfficientNetV2-S (Gov ID),YES,YES,PARTIAL (timm/custom head),YES,YES,PARTIAL,NO,Use exact Stage 4A loader class
+EfficientNetV2-S (Supporting Docs),YES,YES,PARTIAL (timm/custom head),YES,YES,PARTIAL,NO,Use exact Stage 4B loader class
+Signature Random Forest,YES,YES,YES (auto-mask E2E verified),NO,NO,NO,YES,Experimental only; awaiting authorization
+Logo Random Forest,YES,YES,YES (auto-mask E2E verified),NO,NO,NO,YES,Experimental only; awaiting authorization
+Stamp Random Forest,YES,YES,YES (auto-mask E2E verified),NO,NO,NO,YES,Experimental only; awaiting authorization
+SBERT (V2 Regularized),YES,YES,YES,PARTIAL (prod uses v3 ckpt),YES,PARTIAL,NO,Align prod checkpoint to selected V2 Regularized
+Interview Random Forest,YES,YES,YES,PARTIAL (prod uses v1 ckpt),YES,PARTIAL,NO,Align prod checkpoint to selected V2 RF
+CatBoost (23-Predictor),YES,YES,YES,YES,YES,YES,NO,NONE
+EBM (23-Predictor),YES,YES,YES,YES,YES,YES,NO,NONE
+Soft-Voting Ensemble (23-Predictor),YES,YES,YES,YES,YES,YES,NO,NONE

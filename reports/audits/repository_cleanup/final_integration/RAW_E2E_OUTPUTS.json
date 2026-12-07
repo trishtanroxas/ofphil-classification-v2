@@ -1,0 +1,144 @@
+{
+  "stage4a": {
+    "auth": {
+      "image": "umid_a_001.jpg",
+      "logit": -1.268,
+      "p_manipulated": 0.2196,
+      "p_authentic": 0.7804,
+      "predicted_label": "AUTHENTIC",
+      "threshold": 0.5,
+      "latency_ms": 232.2
+    },
+    "fake": {
+      "image": "umid_f_002.jpg",
+      "logit": 1.5107,
+      "p_manipulated": 0.8192,
+      "p_authentic": 0.1808,
+      "predicted_label": "SYNTHETIC_MANIPULATED",
+      "threshold": 0.5,
+      "latency_ms": 171.27
+    }
+  },
+  "stage4b": {
+    "auth": {
+      "image": "ind_a_001.jpeg",
+      "logit": -0.8075,
+      "p_manipulated": 0.3084,
+      "p_authentic": 0.6916,
+      "predicted_label": "AUTHENTIC",
+      "threshold": 0.5,
+      "latency_ms": 239.43
+    },
+    "fake": {
+      "image": "med_f_031.png",
+      "logit": 2.9393,
+      "p_manipulated": 0.9498,
+      "p_authentic": 0.0502,
+      "predicted_label": "SYNTHETIC_MANIPULATED",
+      "threshold": 0.5,
+      "latency_ms": 153.72
+    }
+  },
+  "paddleocr_bridge": {
+    "printed": {
+      "status": "ok",
+      "mode": "printed",
+      "checkpoint": "experiments/checkpoints/pipeline_1/paddleocr_printed/finetuned_final/best_model.pdparams",
+      "prediction": "BAYVIEW EYE CARE",
+      "latency_ms": 840.7,
+      "total_bridge_ms": 6869.21
+    },
+    "handwritten": {
+      "status": "ok",
+      "mode": "handwritten",
+      "checkpoint": "experiments/checkpoints/pipeline_1/paddleocr_handwritten_v1/best_model.pdparams",
+      "prediction": "BAYVIEW EYE CARE",
+      "latency_ms": 858.82,
+      "total_bridge_ms": 5720.47
+    }
+  },
+  "stage4c_auto": {
+    "signature": {
+      "element_category": "signature",
+      "status": "EXPERIMENTAL_PREDICTION_OK",
+      "experimental_only": true,
+      "advisory_note": "Experimental Stage 4C indicator only; not definitive proof of forgery.",
+      "p_authentic": 0.9361,
+      "p_manipulated": 0.0639,
+      "latency_ms": 1408.81
+    },
+    "logo": {
+      "element_category": "logo",
+      "status": "EXPERIMENTAL_PREDICTION_OK",
+      "experimental_only": true,
+      "advisory_note": "Experimental Stage 4C indicator only; not definitive proof of forgery.",
+      "p_authentic": 0.8363,
+      "p_manipulated": 0.1637,
+      "latency_ms": 116.84
+    },
+    "stamp": {
+      "element_category": "stamp",
+      "status": "EXPERIMENTAL_PREDICTION_OK",
+      "experimental_only": true,
+      "advisory_note": "Experimental Stage 4C indicator only; not definitive proof of forgery.",
+      "p_authentic": 0.644,
+      "p_manipulated": 0.356,
+      "latency_ms": 114.48
+    },
+    "ink_seal": {
+      "element_category": "ink_seal",
+      "status": "UNSUPPORTED_CATEGORY",
+      "reason": "Ink seals, dry seals, and ambiguous SEAL_OR_STAMP detections are not supported for binary Stage 4C RF classification.",
+      "experimental_only": true
+    },
+    "dry_seal": {
+      "element_category": "dry_seal",
+      "status": "UNSUPPORTED_CATEGORY",
+      "reason": "Ink seals, dry seals, and ambiguous SEAL_OR_STAMP detections are not supported for binary Stage 4C RF classification.",
+      "experimental_only": true
+    },
+    "SEAL_OR_STAMP": {
+      "element_category": "SEAL_OR_STAMP",
+      "status": "UNSUPPORTED_CATEGORY",
+      "reason": "Ink seals, dry seals, and ambiguous SEAL_OR_STAMP detections are not supported for binary Stage 4C RF classification.",
+      "experimental_only": true
+    }
+  },
+  "interview_sbert": [
+    {
+      "case": "English_Relevant",
+      "cosine_sim": 0.8661,
+      "status": "SCORED_OK",
+      "latency_ms": 191.0
+    },
+    {
+      "case": "Filipino_Relevant",
+      "cosine_sim": 0.358,
+      "status": "SCORED_OK",
+      "latency_ms": 13.9
+    },
+    {
+      "case": "Taglish_Incomplete",
+      "cosine_sim": 0.4997,
+      "status": "SCORED_OK",
+      "latency_ms": 16.4
+    },
+    {
+      "case": "Irrelevant",
+      "cosine_sim": 0.0412,
+      "status": "SCORED_OK",
+      "latency_ms": 13.1
+    },
+    {
+      "case": "Blank",
+      "cosine_sim": 0.0,
+      "status": "BLANK_RESPONSE_HANDLED",
+      "latency_ms": 0.0
+    }
+  ],
+  "multimodal_eligibility": {
+    "catboost": 0.9946,
+    "ebm": 1.0,
+    "soft_voting": 0.9973
+  }
+}
