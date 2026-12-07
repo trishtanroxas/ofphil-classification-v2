@@ -1,0 +1,8 @@
+doc_prefix,doc_code,weak_doc_provenance,mask_count
+photo,a,authentic_doc_provenance,391
+med,f,synthetic_or_fake_doc_provenance,316
+ind,a,authentic_doc_provenance,274
+elec,a,authentic_doc_provenance,102
+water,a,authentic_doc_provenance,69
+umid,a,authentic_doc_provenance,66
+umid,f,synthetic_or_fake_doc_provenance,48

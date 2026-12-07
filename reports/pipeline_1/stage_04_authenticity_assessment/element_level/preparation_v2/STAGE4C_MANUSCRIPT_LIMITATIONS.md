@@ -1,0 +1,5 @@
+# Stage 4C — Manuscript-Ready Limitations for Element-Level Random Forest
+
+1. **Element-Level Ground Truth Scarcity:** While segmentation masks and morphological/texture features were successfully extracted across signatures, logos, ink seals, and stamps, verified element-level authenticity labels remain concentrated in logos, whereas signatures, ink seals, dry seals, and stamps require further human element-level verification before supervised Random Forest training.
+2. **Document vs. Element Provenance Separation:** Document-level authenticity labels (authentic vs. synthetic/manipulated documents) cannot be directly propagated to individual elements without risking label noise, as synthetic documents may embed unmodified authentic elements.
+3. **Static Image Modality Constraint:** Binary signature stroke masks support static morphological analysis (stroke width, connected components, solidity, edge density, Hu moments) but cannot capture dynamic biometric properties such as writing pressure, velocity, or stroke order.
