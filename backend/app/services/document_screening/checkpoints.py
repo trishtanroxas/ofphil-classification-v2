@@ -65,6 +65,10 @@ YOLO11S_CANDIDATES: Tuple[Path, ...] = (
 # Backward-compatible alias for callers still importing YOLO11N_CANDIDATES
 YOLO11N_CANDIDATES: Tuple[Path, ...] = YOLO11S_CANDIDATES
 
+YOLOV8S_SEG_CANDIDATES: Tuple[Path, ...] = (
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_03_element_localization" / "yolo" / "yolov8s_seg_v1" / "weights" / "best.pt",
+)
+
 STAGE4A_CANDIDATES: Tuple[Path, ...] = (
     PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity" / "efficientnetv2_s_optionC2_v6_rrc_crop_20ep" / "best_model.pt",
 )
@@ -109,6 +113,10 @@ def resolve_yolo11n_checkpoint(explicit_path: Optional[str | Path] = None) -> Tu
     return _resolve_with_explicit(explicit_path, ("YOLO11N_WEIGHTS_PATH", "YOLO_WEIGHTS_PATH"), YOLO11N_CANDIDATES)
 
 
+def resolve_yolov8s_seg_checkpoint(explicit_path: Optional[str | Path] = None) -> Tuple[Optional[Path], List[Path]]:
+    return _resolve_with_explicit(explicit_path, ("YOLOV8S_SEG_WEIGHTS_PATH",), YOLOV8S_SEG_CANDIDATES)
+
+
 def resolve_stage4a_checkpoint(explicit_path: Optional[str | Path] = None) -> Tuple[Optional[Path], List[Path]]:
     return _resolve_with_explicit(explicit_path, ("STAGE4A_WEIGHTS_PATH",), STAGE4A_CANDIDATES)
 
@@ -135,6 +143,7 @@ def pipeline1_checkpoint_status() -> Dict[str, Dict[str, object]]:
         "resnet50_stage1": resolve_resnet50_checkpoint(),
         "trocr_stage2": resolve_trocr_checkpoint(),
         "yolo11n_stage3": resolve_yolo11n_checkpoint(),
+        "yolov8s_seg_stage3": resolve_yolov8s_seg_checkpoint(),
         "efficientnetv2s_stage4a": resolve_stage4a_checkpoint(),
         "efficientnetv2s_stage4b": resolve_stage4b_checkpoint(),
         "random_forest_stage4c": resolve_stage4c_checkpoint(),

@@ -68,6 +68,7 @@ def test_ml_predict_gated_by_default():
 
 
 def test_all_four_models_inference_and_explanations():
+    inv = {c["candidate"]: c for c in client.get("/api/v1/ml/models", headers=MSW_HEADERS).json()["candidates"]}
     for candidate in ("logistic_regression", "catboost", "ebm", "ensemble"):
         r = client.post(
             "/api/v1/ml/predict",
@@ -81,6 +82,9 @@ def test_all_four_models_inference_and_explanations():
         )
         assert r.status_code == 200, f"Candidate {candidate} failed: {r.text}"
         data = r.json()
+        if not inv[candidate]["artifact_exists"]:
+            assert data["status"] == "MODEL_ASSET_UNAVAILABLE"
+            continue
         assert data["prediction_enabled"] is True
         assert data["predicted_class"] in (0, 1)
         assert data["probabilities"] is not None

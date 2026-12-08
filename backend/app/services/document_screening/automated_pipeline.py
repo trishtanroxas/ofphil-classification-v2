@@ -795,7 +795,7 @@ class AutomatedDocumentAuthenticityPipeline:
             self.resnet50_ckpt = resolved
         ckpt = torch.load(self.resnet50_ckpt, map_location=self.device, weights_only=False)
         sd = ckpt.get("model_state_dict", ckpt) if isinstance(ckpt, dict) else ckpt
-        classes = list(ckpt.get("classes") or DOCUMENT_CATEGORIES) if isinstance(ckpt, dict) else list(DOCUMENT_CATEGORIES)
+        classes = list(ckpt.get("classes") or ckpt.get("class_names") or DOCUMENT_CATEGORIES) if isinstance(ckpt, dict) else list(DOCUMENT_CATEGORIES)
         model = models.resnet50(weights=None)
         if isinstance(sd, dict) and "fc.1.weight" in sd:
             dropout_p = float(ckpt.get("dropout", 0.3)) if isinstance(ckpt, dict) else 0.3
@@ -836,7 +836,7 @@ class AutomatedDocumentAuthenticityPipeline:
         if any(k.startswith("features.") for k in sd.keys()):
             model = models.efficientnet_v2_s(weights=None)
             in_features = model.classifier[1].in_features
-            num_out = int(sd["classifier.1.weight"].shape[0])
+            num_out = int(sd["classifier.1.weight"].shape[0]) if "classifier.1.weight" in sd else 2
             model.classifier[1] = nn.Linear(in_features, num_out)
             model.load_state_dict(sd, strict=True)
             model._num_outputs = num_out  # type: ignore[attr-defined]
@@ -890,6 +890,7 @@ class AutomatedDocumentAuthenticityPipeline:
         bgr_np = cv2.cvtColor(rgb_np, cv2.COLOR_RGB2BGR)
         preds = self._yolo_model.predict(
             source=bgr_np,
+            imgsz=1024,
             conf=DEFAULT_THRESHOLDS["yolo_conf_threshold"],
             verbose=False,
         )

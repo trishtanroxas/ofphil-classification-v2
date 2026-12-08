@@ -3,9 +3,32 @@ from typing import List, Optional
 import numpy as np
 from app.shared.schemas.pipeline_schemas import DocumentDetectionBox
 from app.shared.logging.logger import get_logger
-from app.services.document_screening.checkpoints import resolve_yolo11n_checkpoint
+from app.core.paths import PROJECT_ROOT
+from app.services.document_screening.checkpoints import (
+    YOLO11N_CANDIDATES,
+    resolve_checkpoint_path,
+    resolve_yolo11n_checkpoint,
+)
 
 logger = get_logger("YOLODocumentDetector")
+
+# Stage 3 deployed checkpoint: YOLO11n Final V4 (single-pass, 1024 px).
+# Selected on the locked leak-free test split (123 images / 333 boxes):
+# ALL mAP@50 0.7305 vs V3 0.5923; V5 (1280 px + seal crops) and 2x2 tiled
+# inference did not beat it (see reports/pipeline_1/stage_03_element_localization/yolo11n_final_v5/).
+STAGE3_YOLO11N_WEIGHTS = (
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_03_element_localization"
+    / "yolo" / "yolo11n_final_v4" / "weights" / "best.pt"
+)
+STAGE3_YOLO11N_IMGSZ = 1024
+_YOLO11N_ENV_VARS = ("YOLO11N_WEIGHTS_PATH", "YOLO_WEIGHTS_PATH")
+
+
+def _resolve_stage3_checkpoint(explicit_path: Optional[Path]):
+    """Explicit path > env override > deployed V4 weights > legacy candidates."""
+    if explicit_path is not None:
+        return resolve_yolo11n_checkpoint(explicit_path)
+    return resolve_checkpoint_path(_YOLO11N_ENV_VARS, (STAGE3_YOLO11N_WEIGHTS, *YOLO11N_CANDIDATES))
 
 class YOLODocumentDetector:
     """
@@ -18,7 +41,7 @@ class YOLODocumentDetector:
 
     def __init__(self, model_path: Optional[str] = None):
         self._explicit_model_path = Path(model_path) if model_path else None
-        resolved, candidates = resolve_yolo11n_checkpoint(self._explicit_model_path)
+        resolved, candidates = _resolve_stage3_checkpoint(self._explicit_model_path)
         self.model_path = str(resolved or candidates[0])
         self._model = None
         self.classes = [
@@ -35,7 +58,7 @@ class YOLODocumentDetector:
     def _ensure_loaded(self) -> bool:
         if self._model is not None:
             return True
-        resolved, _ = resolve_yolo11n_checkpoint(self._explicit_model_path)
+        resolved, _ = _resolve_stage3_checkpoint(self._explicit_model_path)
         if resolved is None:
             self._is_ready = False
             return False
@@ -61,7 +84,7 @@ class YOLODocumentDetector:
     def _predict_boxes(
         self, image: np.ndarray, conf_threshold: float = 0.25
     ) -> List[DocumentDetectionBox]:
-        results = self._model.predict(image, conf=conf_threshold, verbose=False)
+        results = self._model.predict(image, conf=conf_threshold, imgsz=STAGE3_YOLO11N_IMGSZ, verbose=False)
         boxes_out: List[DocumentDetectionBox] = []
         if results:
             res = results[0]
