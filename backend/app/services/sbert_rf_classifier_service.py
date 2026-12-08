@@ -25,8 +25,13 @@ import pandas as pd
 logger = logging.getLogger("SbertRfClassifierService")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_RF_CKPT = PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_2" / "sbert_rf_v1" / "sbert_rf_classifier.joblib"
-DEFAULT_SBERT_CKPT = PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_2" / "sbert_multilingual_minilm_v3" / "best_model"
+V4_RF_CKPT = PROJECT_ROOT / "models" / "pipeline_2" / "stage_01_interview_semantic_analysis" / "rf_v4_contrastive" / "interview_rf_v4_contrastive.joblib"
+V4_SBERT_CKPT = PROJECT_ROOT / "models" / "pipeline_2" / "stage_01_interview_semantic_analysis" / "sbert_v4_contrastive"
+LEGACY_RF_CKPT = PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_2" / "sbert_rf_v1" / "sbert_rf_classifier.joblib"
+LEGACY_SBERT_CKPT = PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_2" / "sbert_multilingual_minilm_v3" / "best_model"
+
+DEFAULT_RF_CKPT = V4_RF_CKPT if V4_RF_CKPT.exists() else LEGACY_RF_CKPT
+DEFAULT_SBERT_CKPT = V4_SBERT_CKPT if V4_SBERT_CKPT.exists() else LEGACY_SBERT_CKPT
 
 CURRENCY_RE = re.compile(r"(php|peso|pesos|₱|\b\d{3,6}\b|kita|sahod|sweldo|income|salary|budget|gastos|bayad|expense)", re.I)
 HOUSEHOLD_RE = re.compile(r"(pamilya|family|anak|children|asawa|spouse|kasama|members|katao|dependents|magulang|parents|bahay|house|room|rent|upa)", re.I)
@@ -140,7 +145,7 @@ class SbertRfClassifierService:
                 logger.info(
                     "Loaded Pipeline 2 models: SBERT=%s, RF=%s",
                     self.sbert_checkpoint.name,
-                    self._bundle.get("model_version", "unknown"),
+                    self._resolved_bundle_version(),
                 )
             except Exception as exc:
                 self._bundle = None
@@ -151,6 +156,15 @@ class SbertRfClassifierService:
                 self._loaded = True
             return self._bundle is not None and self._sbert is not None
 
+    def _resolved_bundle_version(self) -> str:
+        if not self._bundle:
+            return "UNAVAILABLE"
+        if "model_version" in self._bundle:
+            return str(self._bundle["model_version"])
+        if "rf_model" in self._bundle:
+            return "sbert_v4_contrastive+rf_v4"
+        return "sbert_rf_v1.0.0"
+
     @property
     def is_available(self) -> bool:
         return self._ensure_loaded()
@@ -158,7 +172,7 @@ class SbertRfClassifierService:
     @property
     def model_version(self) -> str:
         if self._ensure_loaded() and self._bundle:
-            return str(self._bundle.get("model_version", "sbert_rf_v1.0.0"))
+            return self._resolved_bundle_version()
         return "UNAVAILABLE"
 
     @property
@@ -224,36 +238,70 @@ class SbertRfClassifierService:
             abs_diff = np.abs(diff)
             hadamard = q_emb * r_emb
 
-            feat: Dict[str, float] = {
-                "sbert_cosine_sim": cos_sim,
-                "sbert_l2_distance": float(np.linalg.norm(diff, axis=1)[0]),
-                "sbert_l1_distance": float(np.sum(abs_diff, axis=1)[0]),
-                "sbert_abs_diff_mean": float(np.mean(abs_diff, axis=1)[0]),
-                "sbert_abs_diff_std": float(np.std(abs_diff, axis=1)[0]),
-                "sbert_abs_diff_max": float(np.max(abs_diff, axis=1)[0]),
-                "sbert_hadamard_mean": float(np.mean(hadamard, axis=1)[0]),
-                "sbert_hadamard_std": float(np.std(hadamard, axis=1)[0]),
-                "sbert_hadamard_max": float(np.max(hadamard, axis=1)[0]),
-            }
+            if "rf_model" in self._bundle:
+                # Pipeline 2 v4 Contrastive bundle (semantic_only scalars + Platt calibrator)
+                feat_v4: Dict[str, float] = {
+                    "sbert_cosine": cos_sim,
+                    "sbert_l2_dist": float(np.linalg.norm(diff, axis=1)[0]),
+                    "sbert_l1_mean": float(np.mean(abs_diff, axis=1)[0]),
+                    "sbert_hadamard_mean": float(np.mean(hadamard, axis=1)[0]),
+                }
+                if self._bundle.get("pca") is not None:
+                    pca_vals = self._bundle["pca"].transform(np.hstack([hadamard, abs_diff]))[0]
+                    for i, v in enumerate(pca_vals):
+                        feat_v4[f"sbert_pca_{i+1}"] = float(v)
+                if self._bundle.get("tfidf_vectorizer") is not None:
+                    feat_v4.update(_extract_single_structured_features(q, r))
+                    tfidf_vec = self._bundle["tfidf_vectorizer"]
+                    q_vec = tfidf_vec.transform([q])
+                    r_vec = tfidf_vec.transform([r])
+                    feat_v4["char_tfidf_sim"] = float(q_vec.multiply(r_vec).sum())
 
-            inter = np.hstack([hadamard, abs_diff])
-            pca_vals = self._bundle["pca"].transform(inter)[0]
-            for i, v in enumerate(pca_vals):
-                feat[f"sbert_pca_{i+1}"] = float(v)
+                feature_names = list(self._bundle["feature_names"])
+                X = pd.DataFrame([[feat_v4[name] for name in feature_names]], columns=feature_names)
+                clf = self._bundle["rf_model"]
+                threshold = float(self._bundle.get("threshold", 0.49))
+                p_raw = float(clf.predict_proba(X)[0, 1])
+                calibrator = self._bundle.get("calibrator")
+                if calibrator is not None:
+                    clipped = float(np.clip(p_raw, 1e-6, 1.0 - 1e-6))
+                    logit = np.array([[float(np.log(clipped / (1.0 - clipped)))]], dtype=float)
+                    prob = float(calibrator.predict_proba(logit)[0, 1])
+                else:
+                    prob = p_raw
+            else:
+                # Legacy v1 bundle (PCA + TF-IDF + 18 linguistic features)
+                feat: Dict[str, float] = {
+                    "sbert_cosine_sim": cos_sim,
+                    "sbert_l2_distance": float(np.linalg.norm(diff, axis=1)[0]),
+                    "sbert_l1_distance": float(np.sum(abs_diff, axis=1)[0]),
+                    "sbert_abs_diff_mean": float(np.mean(abs_diff, axis=1)[0]),
+                    "sbert_abs_diff_std": float(np.std(abs_diff, axis=1)[0]),
+                    "sbert_abs_diff_max": float(np.max(abs_diff, axis=1)[0]),
+                    "sbert_hadamard_mean": float(np.mean(hadamard, axis=1)[0]),
+                    "sbert_hadamard_std": float(np.std(hadamard, axis=1)[0]),
+                    "sbert_hadamard_max": float(np.max(hadamard, axis=1)[0]),
+                }
 
-            feat.update(_extract_single_structured_features(q, r))
+                inter = np.hstack([hadamard, abs_diff])
+                pca_vals = self._bundle["pca"].transform(inter)[0]
+                for i, v in enumerate(pca_vals):
+                    feat[f"sbert_pca_{i+1}"] = float(v)
 
-            tfidf_vec = self._bundle["tfidf_vectorizer"]
-            q_vec = tfidf_vec.transform([q])
-            r_vec = tfidf_vec.transform([r])
-            feat["char_tfidf_sim"] = float(q_vec.multiply(r_vec).sum())
+                feat.update(_extract_single_structured_features(q, r))
 
-            feature_names = self._bundle["feature_names"]
-            X = pd.DataFrame([[feat[name] for name in feature_names]], columns=feature_names)
+                tfidf_vec = self._bundle["tfidf_vectorizer"]
+                q_vec = tfidf_vec.transform([q])
+                r_vec = tfidf_vec.transform([r])
+                feat["char_tfidf_sim"] = float(q_vec.multiply(r_vec).sum())
 
-            clf = self._bundle["classifier"]
-            threshold = float(self._bundle.get("threshold", 0.5))
-            prob = float(clf.predict_proba(X)[0, 1])
+                feature_names = self._bundle["feature_names"]
+                X = pd.DataFrame([[feat[name] for name in feature_names]], columns=feature_names)
+
+                clf = self._bundle["classifier"]
+                threshold = float(self._bundle.get("threshold", 0.5))
+                prob = float(clf.predict_proba(X)[0, 1])
+
             pred_int = int(prob >= threshold)
             pred_class = "RELEVANT" if pred_int == 1 else "IRRELEVANT"
 
@@ -274,7 +322,7 @@ class SbertRfClassifierService:
                 "sbert_cosine_similarity": round(cos_sim, 4),
                 "threshold": threshold,
                 "uncertainty_flag": uncertain,
-                "model_version": str(self._bundle.get("model_version", "sbert_rf_v1.0.0")),
+                "model_version": self._resolved_bundle_version(),
             }
         except Exception as exc:
             logger.exception("SBERT-RF inference error: %s", exc)

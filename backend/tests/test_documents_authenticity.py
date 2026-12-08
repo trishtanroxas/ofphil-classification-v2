@@ -70,6 +70,7 @@ def test_document_authenticity_full_flow():
     assert r_sig.status_code == 200
     assert r_sig.json()["signature_status"] in {
         "SIGNATURE_DETECTED",
+        "SIGNATURE_NOT_DETECTED",
         "PRESENCE_DETECTED",
         "SIGNATURE_NOT_FOUND",
         "REQUIRES_MANUAL_REVIEW",

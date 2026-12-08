@@ -1074,6 +1074,7 @@ function MSWAssessmentContent() {
   const [discrepancyNotes, setDiscrepancyNotes] = useState('');
   const [approvalNotes, setApprovalNotes] = useState('');
   const [mlInventory, setMlInventory] = useState<any>(null);
+  const [ml23Prediction, setMl23Prediction] = useState<any>(null);
   const [dossierOpen, setDossierOpen] = useState(false);
   const [assessmentHistory, setAssessmentHistory] = useState<any[]>([]);
 
@@ -1416,6 +1417,88 @@ function MSWAssessmentContent() {
       }
     }
   }, [stage1FinancialClass, stage1FinancialLabel, stage1SuggestedSubsidy, mswDecisionTouched]);
+
+  // Trigger supplementary 23-predictor CatBoost + EBM prediction on Step 4
+  useEffect(() => {
+    if (activeStage !== 4 || !mlInventory?.active_23_predictor_ready) return;
+    let cancelled = false;
+    const utilitiesSum = (Number(electricityBillAmount || 0) || 0) + (Number(waterBillAmount || 0) || 0);
+    const livingLower = (livingSituation || '').toLowerCase();
+    const resStatus = livingLower.includes('rent') ? 'Rented' : livingLower.includes('own') ? 'Owned' : 'Informal Settler';
+    const secLabel = sectoral.seniorCitizens
+      ? 'Senior Citizen'
+      : sectoral.pwd
+      ? 'PWD'
+      : sectoral.informalSector
+      ? 'Informal Economy'
+      : sectoral.urbanPoor
+      ? 'Indigent'
+      : 'MISSING';
+    const hasDoc = (kw: string) =>
+      patientDocs.some((d) => String(d.document_type || d.filename || '').toUpperCase().includes(kw))
+        ? 'Present'
+        : 'Absent';
+    const planUpper = (presentTreatmentPlan || '').toUpperCase();
+    const laterality = planUpper.includes('OU') ? 'OU' : planUpper.includes('OD') ? 'OD' : planUpper.includes('OS') ? 'OS' : 'MISSING';
+    const txType = planUpper.includes('SURG') || planUpper.includes('PHACO') || planUpper.includes('EXTRACTION') ? 'Surgery' : 'Outpatient';
+
+    fetchApi('/ml/predict', {
+      method: 'POST',
+      headers: MSW_HDRS,
+      body: JSON.stringify({
+        assessment_id: assessmentId || undefined,
+        model_candidate: 'ensemble',
+        allow_experimental_binary: true,
+        api_classification: stage1FinancialClass,
+        features: {
+          age: Number(patAge || 45) || 45,
+          household_size: householdSizeCount,
+          number_of_dependents: Math.max(0, familyMembers.length),
+          monthly_family_income: Math.max(0, totalHouseholdIncome),
+          monthly_household_obligations_expenses: Math.max(0, totalMonthlyExpenses - utilitiesSum),
+          monthly_utility_expenses: Math.max(0, utilitiesSum),
+          cost_of_treatment: Math.max(0, Number(estimatedExpenses || 0) || 0),
+          sex: patSex || 'UNKNOWN',
+          marital_status: patCivilStatus || 'UNKNOWN',
+          employment_status: patOccupation ? (patOccupation.toLowerCase().includes('unemploy') ? 'Unemployed' : 'Self-Employed') : 'Unemployed',
+          residence_status: resStatus,
+          housing_condition: resStatus === 'Rented' ? 'Rented' : 'Semi-concrete',
+          sectoral_membership: secLabel,
+          disability_status: sectoral.pwd || String(disabilityStatus).toLowerCase().includes('visual') ? 'Visual Disability' : 'No',
+          diagnosis_severity: 'Moderate',
+          type_of_treatment_surgery: txType,
+          laterality,
+          patient_clinical_type: 'New',
+          assistance_type: 'FIRST ASSISTANCE',
+          certificate_of_indigency: docStatuses['SIGNED CERTIFICATE OF INDIGENCY'] !== 'Pending' || hasDoc('INDIGENCY') === 'Present' ? 'Present' : 'Absent',
+          proof_of_income_employment: hasDoc('INCOME') === 'Present' ? 'Present' : 'Absent',
+          government_id: docStatuses['GOVERNMENT ISSUED ID'] !== 'Pending' || hasDoc('ID') === 'Present' ? 'Present' : 'Absent',
+          utility_bill_document: docStatuses['ELECTRICITY BILL'] !== 'Pending' || docStatuses['WATER BILL'] !== 'Pending' || hasDoc('BILL') === 'Present' ? 'Present' : 'Absent',
+          referral_letter: hasDoc('REFERRAL') === 'Present' ? 'Present' : 'Absent',
+          philhealth_document: 'Present',
+          medical_record_diagnosis_treatment_plan: hasDoc('MEDICAL') === 'Present' ? 'Present' : 'Absent',
+        },
+      }),
+    })
+      .then((res) => {
+        if (!cancelled) setMl23Prediction(res);
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    activeStage,
+    mlInventory?.active_23_predictor_ready,
+    assessmentId,
+    stage1FinancialClass,
+    householdSizeCount,
+    totalHouseholdIncome,
+    totalMonthlyExpenses,
+    estimatedExpenses,
+    patientDocs.length,
+  ]);
 
   // Lock body scroll and dismiss modals on Escape key
   useEffect(() => {
@@ -5223,20 +5306,67 @@ function MSWAssessmentContent() {
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-white border border-[#CBD5E1] space-y-1.5">
-                    <div className="text-[10px] font-bold uppercase text-[#64748B]">B. MSW Procedure Quotation Subsidy Decision</div>
-                    <div className="text-base font-bold text-[#10241A]">
-                      {mswDecision === 'APPROVED'
-                        ? `Approved — ${mswSelectedTier}`
-                        : 'Declined — Full Pay (0% Subsidy)'}
-                    </div>
-                    <div className="text-xs text-[#0B6B3A] font-semibold">
-                      Procedure Quotation Subsidy: {mswDecision === 'APPROVED' ? `${mswSubsidyPct}% of Clinic Procedure Quotation` : '0% (Patient Full Pay)'}
-                    </div>
-                    <div className="text-[11px] text-[#475569]">
-                      Quotation Reference: ₱{Number(estimatedExpenses || 0).toLocaleString()} ({presentTreatmentPlan || 'Clinic Ophthalmic Procedure'})
-                    </div>
-                  </div>
+                  {(() => {
+                    const docCleanCount = patientDocs.filter((d) => resolveDocAuthenticity(d).label === 'No Suspicious Indicators').length;
+                    const docPendingCount = patientDocs.filter((d) => ['Needs Verification', 'Insufficient Image Quality', 'Processing'].includes(resolveDocAuthenticity(d).label)).length;
+                    const docAnomalyCount = patientDocs.filter((d) => ['Suspicious Anomalies', 'Processing Failed'].includes(resolveDocAuthenticity(d).label)).length;
+                    const s2Score = typeof interviewAssessment?.overall_consistency_score === 'number' ? interviewAssessment.overall_consistency_score : null;
+                    const s2Label = s2Score !== null ? `${s2Score.toFixed(1)}% (${interviewAssessment?.interpretation_label || interviewAssessment?.provisional_interpretation || 'Evaluated'})` : 'Pending Evaluation';
+
+                    let combinedRecTitle = `Recommended for Approval — ${stage1FinancialLabel} (${stage1SuggestedSubsidy}%)`;
+                    let combinedRecTone = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+                    if (stage1FinancialClass === 'FINANCIALLY_CAPACITATED') {
+                      combinedRecTitle = 'Not Financially Eligible — 0% Subsidy (Full Pay)';
+                      combinedRecTone = 'bg-slate-100 text-slate-700 border-slate-300';
+                    } else if (docAnomalyCount > 0) {
+                      combinedRecTitle = `Hold / Verify Documents — ${stage1FinancialLabel}`;
+                      combinedRecTone = 'bg-rose-50 text-rose-800 border-rose-200';
+                    } else if (patientDocs.length === 0 || (docCleanCount === 0 && docPendingCount > 0)) {
+                      combinedRecTitle = `Pending Documentary Evidence — ${stage1FinancialLabel}`;
+                      combinedRecTone = 'bg-amber-50 text-amber-800 border-amber-200';
+                    } else if (s2Score !== null && s2Score < 70) {
+                      combinedRecTitle = `Conditional / Clarify Interview — ${stage1FinancialLabel}`;
+                      combinedRecTone = 'bg-amber-50 text-amber-800 border-amber-200';
+                    }
+
+                    return (
+                      <div className="p-4 rounded-xl bg-white border border-[#CBD5E1] space-y-2">
+                        <div className="text-[10px] font-bold uppercase text-[#64748B]">
+                          B. Combined Basis (Stages 1+2+3) &amp; MSW Decision
+                        </div>
+                        <div className="text-base font-bold text-[#10241A]">
+                          {mswDecision === 'APPROVED'
+                            ? `MSW Selection: Approved — ${mswSelectedTier}`
+                            : 'MSW Selection: Declined — Full Pay (0% Subsidy)'}
+                        </div>
+                        <div className="text-xs text-[#0B6B3A] font-semibold">
+                          Procedure Quotation Subsidy: {mswDecision === 'APPROVED' ? `${mswSubsidyPct}% of Clinic Procedure Quotation` : '0% (Patient Full Pay)'}
+                        </div>
+                        <div className="text-[11px] text-[#475569]">
+                          Quotation Reference: ₱{Number(estimatedExpenses || 0).toLocaleString()} ({presentTreatmentPlan || 'Clinic Ophthalmic Procedure'})
+                        </div>
+                        <div className="pt-1.5 border-t border-slate-100 space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-[10px] font-bold uppercase text-[#64748B]">System Gate:</span>
+                            <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-bold border ${combinedRecTone}`}>
+                              {combinedRecTitle}
+                            </span>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5 text-[10px]">
+                            <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">
+                              Stage 1: {stage1FinancialLabel}
+                            </span>
+                            <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">
+                              Stage 2: {s2Label}
+                            </span>
+                            <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">
+                              Stage 3: {patientDocs.length === 0 ? '0 Docs' : docAnomalyCount > 0 ? `${docAnomalyCount} Anomaly` : `${docCleanCount}/${patientDocs.length} Clean`}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {legacyScores && (
@@ -5295,11 +5425,31 @@ function MSWAssessmentContent() {
                   </div>
                   <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] space-y-1">
                     <div className="font-bold text-[#334155]">Explainable ML Status (Supplementary Only)</div>
-                    <div className="text-[#64748B]">
-                      {mlInventory?.production_4tier_enabled
-                        ? 'Validated 4-tier ML model active.'
-                        : 'Gated (Awaiting clinical calibration). Pretrained EBM & CatBoost binary models verified in backend; MSW review remains authoritative.'}
-                    </div>
+                    {mlInventory?.active_23_predictor_ready ? (
+                      <div className="text-[#334155] space-y-1">
+                        <div>
+                          <strong>23-Predictor Calibrated Ensemble (CatBoost + EBM):</strong>{' '}
+                          {ml23Prediction?.prediction_enabled
+                            ? `${ml23Prediction.predicted_label} (${((ml23Prediction.probabilities?.class_1_indigent ?? 0) * 100).toFixed(1)}% eligibility prob)`
+                            : 'Active & Ready'}
+                        </div>
+                        {Array.isArray(ml23Prediction?.top_explanations) && ml23Prediction.top_explanations.length > 0 && (
+                          <div className="text-[10px] text-[#64748B]">
+                            Top signals:{' '}
+                            {ml23Prediction.top_explanations
+                              .slice(0, 3)
+                              .map((ex: any) => `${ex.feature} (${ex.contribution >= 0 ? '+' : ''}${ex.contribution})`)
+                              .join(' · ')}
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="text-[#64748B]">
+                        {mlInventory?.production_4tier_enabled
+                          ? 'Validated 4-tier ML model active.'
+                          : 'Gated (Awaiting clinical calibration). Deterministic financial & MSW evaluation remains authoritative.'}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

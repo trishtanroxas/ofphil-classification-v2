@@ -368,9 +368,10 @@ def evaluate_interview_assessment(
             )
         )
 
+    ml_ver = sbert_rf_classifier_service.model_version
     ml_summary = MLClassificationSummary(
-        model_name="SBERT v3 + Random Forest Classifier",
-        model_version=sbert_rf_classifier_service.model_version,
+        model_name="SBERT v4 Contrastive + Random Forest" if "v4" in ml_ver else "SBERT v3 + Random Forest Classifier",
+        model_version=ml_ver,
         active_status="ACTIVE" if ml_active else "UNAVAILABLE",
         target="response_relevance",
         total_evaluated=ml_total,
@@ -382,7 +383,7 @@ def evaluate_interview_assessment(
 
     exec_mode = "SBERT_RF_ACTIVE" if ml_active else "DETERMINISTIC_FALLBACK"
     model_rep = (
-        f"Interview Semantic Assessment (SBERT v3 + Random Forest {sbert_rf_classifier_service.model_version})"
+        f"Interview Semantic Assessment ({ml_summary.model_name} {ml_ver})"
         if ml_active
         else "Interview Semantic Assessment (Deterministic Fallback — Model Unavailable)"
     )

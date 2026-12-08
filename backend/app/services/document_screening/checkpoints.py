@@ -56,17 +56,19 @@ def resolve_checkpoint_path(
 
 
 RESNET50_CANDIDATES: Tuple[Path, ...] = (
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_01_document_classification" / "resnet50" / "final_v3" / "best_model.pt",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_final_v3" / "best_model.pt",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_final_v3" / "best_model.pth",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_candidate7" / "best_model.pth",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_candidate7" / "best_model.pt",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_candidate5" / "best_model.pth",
-    PROJECT_ROOT / "models" / "pipeline_1" / "stage_01_document_classification" / "resnet50" / "final_v3" / "best_model.pt",
     PROJECT_ROOT / "models" / "phase_04" / "resnet50" / "best_model.pt",
     PROJECT_ROOT / "models" / "phase_04" / "resnet50" / "best_model.pth",
 )
 
 YOLO11N_CANDIDATES: Tuple[Path, ...] = (
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_03_element_localization" / "yolo" / "yolo11n_final_v4" / "weights" / "best.pt",
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_03_element_localization" / "yolo" / "yolo11n_final_v3" / "weights" / "best.pt",
     PROJECT_ROOT / "experiments" / "stage3_yolo11n" / "runs" / "yolo11n_stage3_30ep" / "weights" / "best.pt",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage3_yolo11n" / "weights" / "best.pt",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage3_yolo11n" / "best.pt",
@@ -75,7 +77,12 @@ YOLO11N_CANDIDATES: Tuple[Path, ...] = (
     PROJECT_ROOT / "backend" / "models" / "trained" / "yolo" / "ofphil_yolo_detector" / "weights" / "best.pt",
 )
 
+YOLOV8S_SEG_CANDIDATES: Tuple[Path, ...] = (
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_03_element_localization" / "yolo" / "yolov8s_seg_v1" / "weights" / "best.pt",
+)
+
 STAGE4A_CANDIDATES: Tuple[Path, ...] = (
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity_assessment" / "government_id" / "stage4a_efficientnetv2s_v3" / "best_model.pt",
     PROJECT_ROOT / "reports" / "pipeline_1" / "stage_04_authenticity_assessment" / "stage4_v3_final" / "stage4a" / "best_model.pth",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4a_efficientnetv2s_id" / "best_model.pth",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4a_efficientnetv2s_id" / "best_model.pt",
@@ -84,6 +91,7 @@ STAGE4A_CANDIDATES: Tuple[Path, ...] = (
 )
 
 STAGE4B_CANDIDATES: Tuple[Path, ...] = (
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity_assessment" / "supporting_documents" / "stage4b_efficientnetv2s_v4" / "best_model.pt",
     PROJECT_ROOT / "reports" / "pipeline_1" / "stage_04_authenticity_assessment" / "stage4_v3_final" / "stage4b" / "best_model.pth",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4b_efficientnetv2s_documents" / "best_model.pth",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4b_efficientnetv2s_documents" / "best_model.pt",
@@ -128,6 +136,10 @@ def resolve_yolo11n_checkpoint(explicit_path: Optional[str | Path] = None) -> Tu
     return _resolve_with_explicit(explicit_path, ("YOLO11N_WEIGHTS_PATH", "YOLO_WEIGHTS_PATH"), YOLO11N_CANDIDATES)
 
 
+def resolve_yolov8s_seg_checkpoint(explicit_path: Optional[str | Path] = None) -> Tuple[Optional[Path], List[Path]]:
+    return _resolve_with_explicit(explicit_path, ("YOLOV8S_SEG_WEIGHTS_PATH",), YOLOV8S_SEG_CANDIDATES)
+
+
 def resolve_stage4a_checkpoint(explicit_path: Optional[str | Path] = None) -> Tuple[Optional[Path], List[Path]]:
     return _resolve_with_explicit(explicit_path, ("STAGE4A_WEIGHTS_PATH",), STAGE4A_CANDIDATES)
 
@@ -154,6 +166,7 @@ def pipeline1_checkpoint_status() -> Dict[str, Dict[str, object]]:
         "resnet50_stage1": resolve_resnet50_checkpoint(),
         "trocr_stage2": resolve_trocr_checkpoint(),
         "yolo11n_stage3": resolve_yolo11n_checkpoint(),
+        "yolov8s_seg_stage3": resolve_yolov8s_seg_checkpoint(),
         "efficientnetv2s_stage4a": resolve_stage4a_checkpoint(),
         "efficientnetv2s_stage4b": resolve_stage4b_checkpoint(),
         "random_forest_stage4c": resolve_stage4c_checkpoint(),

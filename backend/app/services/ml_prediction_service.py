@@ -27,15 +27,28 @@ logger = get_logger("MLPredictionService")
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
 MODELS_DIR = ROOT_DIR / "models"
+FINAL_23_DIR = MODELS_DIR / "pipeline_2" / "eligibility_classification" / "final_23_predictors"
+UNIFIED_V2_DIR = MODELS_DIR / "pipeline_2" / "eligibility_classification" / "unified_v2_optimized"
 PHASE05_DIR = MODELS_DIR / "pipeline_2" / "eligibility_classification" / "phase_05_oof"
 TRAINED_DIR = MODELS_DIR / "trained"
 
-SCHEMA_PATH = PHASE05_DIR / "phase05_split_and_schema.json"
+SCHEMA_PATH = FINAL_23_DIR / "ensemble_config_23.json"
+if not SCHEMA_PATH.exists():
+    SCHEMA_PATH = PHASE05_DIR / "phase05_split_and_schema.json"
 LR_MODEL_PATH = PHASE05_DIR / "logistic_regression_baseline.joblib"
 CB_MODEL_PATH = TRAINED_DIR / "gradient_boosting" / "catboost_model.joblib"
 EBM_MODEL_PATH = TRAINED_DIR / "interpretable" / "ebm_model.joblib"
 
+CB23_PATH = FINAL_23_DIR / "catboost_23.cbm"
+EBM23_PATH = FINAL_23_DIR / "ebm_23.joblib"
+PREP23_PATH = FINAL_23_DIR / "preprocessor_23.joblib"
+PLATT23_PATH = FINAL_23_DIR / "platt_calibrators_23.joblib"
+CFG23_PATH = FINAL_23_DIR / "ensemble_config_23.json"
+
 ML_HISTORY_FILE = STORAGE_DIR / "ml_predictions_history.json"
+
+_DOC_STATUS_YES = {"YES", "Y", "TRUE", "1", "PRESENT", "VERIFIED", "SUBMITTED"}
+_DOC_STATUS_NO = {"NO", "N", "FALSE", "0", "ABSENT", "MISSING", "NONE", "NOT_SUBMITTED"}
 
 
 def _utc_now() -> str:
@@ -47,9 +60,25 @@ class MLPredictionService:
         self._lr_model = None
         self._cb_model = None
         self._ebm_model = None
+        self._cb23_model = None
+        self._ebm23_model = None
+        self._prep23 = None
+        self._platt23: Optional[Dict[str, Any]] = None
+        self._cat_lookup: Dict[str, Dict[str, str]] = {}
         self._feature_schema = self._load_schema()
 
+    def _has_final23_bundle(self) -> bool:
+        return CB23_PATH.is_file() and EBM23_PATH.is_file() and PREP23_PATH.is_file()
+
     def _load_schema(self) -> Dict[str, Any]:
+        if CFG23_PATH.exists():
+            try:
+                cfg = json.loads(CFG23_PATH.read_text(encoding="utf-8"))
+                if "feature_order" in cfg and "feature_cols" not in cfg:
+                    cfg["feature_cols"] = cfg["feature_order"]
+                return cfg
+            except Exception as e:
+                logger.warning(f"Could not load 23-predictor schema: {e}")
         if SCHEMA_PATH.exists():
             try:
                 return json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -57,31 +86,29 @@ class MLPredictionService:
                 logger.warning(f"Could not load schema: {e}")
         return {
             "num_cols": [
-                "age", "household_size", "number_of_dependents",
-                "monthly_family_income", "monthly_household_obligations_expenses",
-                "monthly_utility_expenses", "cost_of_treatment"
-            ],
-            "cat_cols": [
-                "sex", "marital_status", "employment_status", "residence_status",
-                "educational_attainment", "housing_condition", "sectoral_membership",
-                "disability_status", "diagnosis_severity", "type_of_treatment_surgery",
-                "laterality", "patient_clinical_type", "assistance_type",
-                "certificate_of_indigency", "proof_of_income_employment",
-                "government_id", "utility_bill_document", "referral_letter",
-                "philhealth_document", "medical_record_diagnosis_treatment_plan"
-            ],
-            "feature_cols": [
-                "age", "household_size", "number_of_dependents",
+                "household_size", "number_of_dependents",
                 "monthly_family_income", "monthly_household_obligations_expenses",
                 "monthly_utility_expenses", "cost_of_treatment",
-                "sex", "marital_status", "employment_status", "residence_status",
-                "educational_attainment", "housing_condition", "sectoral_membership",
-                "disability_status", "diagnosis_severity", "type_of_treatment_surgery",
-                "laterality", "patient_clinical_type", "assistance_type",
-                "certificate_of_indigency", "proof_of_income_employment",
+            ],
+            "cat_cols": [
+                "employment_status", "residence_status", "housing_condition",
+                "sectoral_membership", "disability_status", "diagnosis_severity",
+                "type_of_treatment_surgery", "laterality", "patient_clinical_type",
+                "assistance_type", "certificate_of_indigency", "proof_of_income_employment",
                 "government_id", "utility_bill_document", "referral_letter",
-                "philhealth_document", "medical_record_diagnosis_treatment_plan"
-            ]
+                "philhealth_document", "medical_record_diagnosis_treatment_plan",
+            ],
+            "feature_cols": [
+                "household_size", "number_of_dependents",
+                "monthly_family_income", "monthly_household_obligations_expenses",
+                "monthly_utility_expenses", "cost_of_treatment",
+                "employment_status", "residence_status", "housing_condition",
+                "sectoral_membership", "disability_status", "diagnosis_severity",
+                "type_of_treatment_surgery", "laterality", "patient_clinical_type",
+                "assistance_type", "certificate_of_indigency", "proof_of_income_employment",
+                "government_id", "utility_bill_document", "referral_letter",
+                "philhealth_document", "medical_record_diagnosis_treatment_plan",
+            ],
         }
 
     def _load_lr(self):
@@ -99,19 +126,90 @@ class MLPredictionService:
             self._ebm_model = joblib.load(EBM_MODEL_PATH)
         return self._ebm_model
 
+    def _ensure_final23_loaded(self) -> bool:
+        if self._cb23_model is not None and self._ebm23_model is not None and self._prep23 is not None:
+            return True
+        if not self._has_final23_bundle():
+            return False
+        try:
+            from catboost import CatBoostClassifier
+
+            cb = CatBoostClassifier()
+            cb.load_model(str(CB23_PATH))
+            ebm = joblib.load(EBM23_PATH)
+            prep = joblib.load(PREP23_PATH)
+            platt = joblib.load(PLATT23_PATH) if PLATT23_PATH.is_file() else None
+
+            cat_lookup: Dict[str, Dict[str, str]] = {}
+            try:
+                enc = prep.named_transformers_["cat"].named_steps["encoder"]
+                cat_cols = prep.transformers_[1][2]
+                for col, cats in zip(cat_cols, enc.categories_):
+                    cat_lookup[col] = {str(c).strip().upper(): str(c) for c in cats}
+            except Exception:
+                pass
+
+            self._cb23_model = cb
+            self._ebm23_model = ebm
+            self._prep23 = prep
+            self._platt23 = platt
+            self._cat_lookup = cat_lookup
+            logger.info("Loaded Pipeline 2 23-predictor CatBoost + EBM calibrated ensemble.")
+            return True
+        except Exception as exc:
+            logger.warning(f"Failed loading 23-predictor bundle: {exc}")
+            return False
+
+    @staticmethod
+    def _apply_platt(calibrator: Any, p_raw: float) -> float:
+        if calibrator is None:
+            return float(p_raw)
+        clipped = float(np.clip(p_raw, 1e-6, 1.0 - 1e-6))
+        logit = np.array([[float(np.log(clipped / (1.0 - clipped)))]], dtype=float)
+        return float(calibrator.predict_proba(logit)[0, 1])
+
+    def _normalize_cat_for_23(self, col: str, raw_val: Any) -> str:
+        s = str(raw_val or "").strip()
+        up = s.upper()
+        lookup = self._cat_lookup.get(col, {})
+        if up in lookup:
+            return lookup[up]
+        # Handle Present/Absent binary document columns cleanly
+        if "PRESENT" in lookup or "ABSENT" in lookup:
+            if up in _DOC_STATUS_YES:
+                return lookup.get("PRESENT", "Present")
+            if up in _DOC_STATUS_NO:
+                return lookup.get("ABSENT", "Absent")
+        if col == "patient_clinical_type":
+            if "NEW" in up and "NEW" in lookup:
+                return lookup["NEW"]
+            if ("OLD" in up or "FOLLOW" in up) and "OLD" in lookup:
+                return lookup["OLD"]
+        if col == "assistance_type":
+            if "SECOND" in up and "SECOND ASSISTANCE" in lookup:
+                return lookup["SECOND ASSISTANCE"]
+            if "FIRST ASSISTANCE" in lookup:
+                return lookup["FIRST ASSISTANCE"]
+        if up in {"UNKNOWN", "", "NONE", "N/A"} and "MISSING" in lookup:
+            return lookup["MISSING"]
+        return s if s else "MISSING"
+
     def get_model_inventory(self) -> Dict[str, Any]:
+        final23_ready = self._has_final23_bundle()
         return {
             "production_4tier_enabled": False,
-            "architecture_phase": "Phase 05 Final System Alignment",
+            "active_23_predictor_ready": final23_ready,
+            "architecture_phase": "Pipeline 2 — Final 23-Predictor Calibrated CatBoost + EBM" if final23_ready else "Phase 05 Final System Alignment",
             "reason": (
-                "Four clinical classifiers (Logistic Regression baseline, CatBoost gradient booster, "
-                "EBM interpretable glassbox, and Soft-Voting Ensemble) are trained on 27 audited clinical features. "
-                "Final institutional charity eligibility decisions remain with the MSW."
+                "23-predictor calibrated CatBoost + EBM soft-voting ensemble is active as supplementary decision support; "
+                "final institutional charity classification remains with the MSW."
+                if final23_ready
+                else "Classifiers await validated deployment assets; MSW review remains authoritative."
             ),
             "candidates": [
                 {
                     "candidate": "logistic_regression",
-                    "name": "Logistic Regression Baseline",
+                    "name": "Logistic Regression Baseline (Superseded)",
                     "artifact_exists": LR_MODEL_PATH.exists(),
                     "artifact_path": str(LR_MODEL_PATH.name),
                     "classes": [0, 1],
@@ -120,36 +218,36 @@ class MLPredictionService:
                 },
                 {
                     "candidate": "catboost",
-                    "name": "CatBoost Classifier",
-                    "artifact_exists": CB_MODEL_PATH.exists(),
-                    "artifact_path": str(CB_MODEL_PATH.name),
+                    "name": "CatBoost Classifier (23-Predictor, Platt-Calibrated)" if final23_ready else "CatBoost Classifier",
+                    "artifact_exists": CB23_PATH.exists() or CB_MODEL_PATH.exists(),
+                    "artifact_path": CB23_PATH.name if CB23_PATH.exists() else CB_MODEL_PATH.name,
                     "classes": [0, 1],
-                    "feature_count": 27,
+                    "feature_count": 23 if final23_ready else 27,
                     "validated_for_ofphil_4tier": False,
                 },
                 {
                     "candidate": "ebm",
-                    "name": "Explainable Boosting Machine (EBM)",
-                    "artifact_exists": EBM_MODEL_PATH.exists(),
-                    "artifact_path": str(EBM_MODEL_PATH.name),
+                    "name": "Explainable Boosting Machine (23-Predictor, Platt-Calibrated)" if final23_ready else "Explainable Boosting Machine (EBM)",
+                    "artifact_exists": EBM23_PATH.exists() or EBM_MODEL_PATH.exists(),
+                    "artifact_path": EBM23_PATH.name if EBM23_PATH.exists() else EBM_MODEL_PATH.name,
                     "classes": [0, 1],
-                    "feature_count": 27,
+                    "feature_count": 23 if final23_ready else 27,
                     "validated_for_ofphil_4tier": False,
                 },
                 {
                     "candidate": "ensemble",
-                    "name": "Soft-Voting Ensemble (LR + CatBoost + EBM)",
-                    "artifact_exists": (LR_MODEL_PATH.exists() and CB_MODEL_PATH.exists() and EBM_MODEL_PATH.exists()),
-                    "artifact_path": "ensemble(lr,cb,ebm)",
+                    "name": "50/50 Soft-Voting Ensemble (CatBoost + EBM, 23-Predictor)" if final23_ready else "Soft-Voting Ensemble",
+                    "artifact_exists": final23_ready or (LR_MODEL_PATH.exists() and CB_MODEL_PATH.exists() and EBM_MODEL_PATH.exists()),
+                    "artifact_path": "final_23_predictors(cb23+ebm23)" if final23_ready else "ensemble(lr,cb,ebm)",
                     "classes": [0, 1],
-                    "feature_count": 27,
+                    "feature_count": 23 if final23_ready else 27,
                     "validated_for_ofphil_4tier": False,
                 },
             ],
         }
 
-    def _prepare_feature_dataframe(self, feat_dict: Dict[str, Any]) -> pd.DataFrame:
-        feature_cols = self._feature_schema.get("feature_cols", [])
+    def _prepare_feature_dataframe(self, feat_dict: Dict[str, Any], use_23_schema: bool = False) -> pd.DataFrame:
+        feature_cols = self._feature_schema.get("feature_cols") or self._feature_schema.get("feature_order", [])
         cat_cols = self._feature_schema.get("cat_cols", [])
         num_cols = self._feature_schema.get("num_cols", [])
 
@@ -162,13 +260,45 @@ class MLPredictionService:
                 row[c] = 0.0
 
         for c in cat_cols:
-            val = feat_dict.get(c, "UNKNOWN")
-            row[c] = str(val).strip().upper() if val is not None else "UNKNOWN"
+            val = feat_dict.get(c, "MISSING" if use_23_schema else "UNKNOWN")
+            row[c] = (
+                self._normalize_cat_for_23(c, val)
+                if use_23_schema
+                else (str(val).strip().upper() if val is not None else "UNKNOWN")
+            )
 
         df = pd.DataFrame([row])
         if feature_cols:
             df = df[feature_cols]
         return df
+
+    def _explain_final23(self, candidate: str, X_prep: np.ndarray, feat_dict: Dict[str, Any]) -> List[FeatureContribution]:
+        feature_cols = self._feature_schema.get("feature_cols") or self._feature_schema.get("feature_order", [])
+        scores: Optional[List[float]] = None
+        if candidate in ("ebm", "ensemble") and self._ebm23_model is not None:
+            try:
+                local_exp = self._ebm23_model.explain_local(X_prep)
+                scores = [float(v) for v in (local_exp.data(0).get("scores") or [])]
+            except Exception:
+                scores = None
+        if scores is None and self._cb23_model is not None:
+            try:
+                from catboost import Pool
+                shap_vals = self._cb23_model.get_feature_importance(data=Pool(X_prep), type="ShapValues")[0][:-1]
+                scores = [float(v) for v in shap_vals]
+            except Exception:
+                scores = None
+        if not scores:
+            return []
+        paired = sorted(zip(feature_cols[:len(scores)], scores), key=lambda x: abs(x[1]), reverse=True)[:6]
+        return [
+            FeatureContribution(
+                feature=fname,
+                value=feat_dict.get(fname, "encoded"),
+                contribution=round(float(val), 4),
+            )
+            for fname, val in paired
+        ]
 
     def _append_history(self, entry: Dict[str, Any]) -> None:
         try:
@@ -206,145 +336,105 @@ class MLPredictionService:
             return res
 
         feat_dict = payload.features.model_dump()
-        df = self._prepare_feature_dataframe(feat_dict)
         top_explanations: List[FeatureContribution] = []
+        used_23_schema = False
 
         try:
-            if candidate == "logistic_regression":
-                model = self._load_lr()
-                if model is None:
-                    return self._unavailable_response(candidate, "logistic_regression_baseline.joblib not found.", now, payload)
-                prob_arr = model.predict_proba(df)[0]
-                pred_class = int(np.argmax(prob_arr))
-                # Explainability: pipeline prep and coefficients
-                try:
-                    prep = model.named_steps["prep"]
-                    clf = model.named_steps["clf"]
-                    Xt = prep.transform(df)
-                    feature_names = prep.get_feature_names_out()
-                    coefs = clf.coef_[0]
-                    # Compute feature impacts
-                    if hasattr(Xt, "toarray"):
-                        Xt_vals = Xt.toarray()[0]
-                    else:
-                        Xt_vals = np.array(Xt)[0]
-                    impacts = Xt_vals * coefs
-                    paired = sorted(zip(feature_names, impacts), key=lambda x: abs(x[1]), reverse=True)[:6]
-                    for fname, score in paired:
-                        clean_name = fname.replace("num__", "").replace("cat__", "")
-                        top_explanations.append(FeatureContribution(
-                            feature=clean_name,
-                            value=feat_dict.get(clean_name, "encoded"),
-                            contribution=round(float(score), 4),
-                        ))
-                except Exception as e:
-                    logger.warning(f"LR explanation generation failed: {e}")
-                version = "logistic_regression_phase05_v1"
+            if candidate in ("catboost", "ebm", "ensemble") and self._ensure_final23_loaded():
+                used_23_schema = True
+                df23 = self._prepare_feature_dataframe(feat_dict, use_23_schema=True)
+                X_prep = self._prep23.transform(df23)
+                p_cb_raw = float(self._cb23_model.predict_proba(X_prep)[0, 1])
+                p_ebm_raw = float(self._ebm23_model.predict_proba(X_prep)[0, 1])
+                cal_cb = (self._platt23 or {}).get("CatBoost")
+                cal_ebm = (self._platt23 or {}).get("EBM")
+                p_cb_cal = self._apply_platt(cal_cb, p_cb_raw)
+                p_ebm_cal = self._apply_platt(cal_ebm, p_ebm_raw)
 
-            elif candidate == "catboost":
-                model = self._load_cb()
-                if model is None:
-                    return self._unavailable_response(candidate, "catboost_model.joblib not found.", now, payload)
-                prob_arr = model.predict_proba(df)[0]
-                pred_class = int(np.argmax(prob_arr))
-                try:
-                    from catboost import Pool
-                    prep = model.named_steps["prep"]
-                    clf = model.named_steps["clf"]
-                    Xt = prep.transform(df)
-                    pool = Pool(Xt)
-                    shap_vals = clf.get_feature_importance(data=pool, type="ShapValues")[0][:-1]
-                    feature_names = prep.get_feature_names_out()
-                    paired = sorted(zip(feature_names, shap_vals), key=lambda x: abs(x[1]), reverse=True)[:6]
-                    for fname, score in paired:
-                        clean_name = fname.replace("num__", "").replace("cat__", "")
-                        top_explanations.append(FeatureContribution(
-                            feature=clean_name,
-                            value=feat_dict.get(clean_name, "encoded"),
-                            contribution=round(float(score), 4),
-                        ))
-                except Exception as e:
-                    logger.warning(f"CatBoost explanation generation failed: {e}")
-                version = "catboost_phase05_v1"
+                weights = self._feature_schema.get("voting_weights") or {"CatBoost": 0.5, "EBM": 0.5}
+                w_cb = float(weights.get("CatBoost", 0.5))
+                w_ebm = float(weights.get("EBM", 0.5))
+                w_sum = max(1e-6, w_cb + w_ebm)
+                p_ens_cal = (w_cb * p_cb_cal + w_ebm * p_ebm_cal) / w_sum
 
-            elif candidate == "ebm":
-                model = self._load_ebm()
-                if model is None:
-                    return self._unavailable_response(candidate, "ebm_model.joblib not found.", now, payload)
-                prob_arr = model.predict_proba(df)[0]
-                pred_class = int(np.argmax(prob_arr))
-                try:
-                    prep = model.named_steps["prep"]
-                    clf = model.named_steps["clf"]
-                    Xt = prep.transform(df)
-                    local_exp = clf.explain_local(Xt)
-                    data_exp = local_exp.data(0)
-                    prep_names = prep.get_feature_names_out()
-                    scores = data_exp.get("scores", [])
-                    paired = sorted(
-                        zip(prep_names[:len(scores)], scores[:len(prep_names)]),
-                        key=lambda x: abs(float(x[1])),
-                        reverse=True
-                    )[:6]
-                    for fname, score in paired:
-                        clean_name = fname.replace("num__", "").replace("cat__", "")
-                        top_explanations.append(FeatureContribution(
-                            feature=clean_name,
-                            value=feat_dict.get(clean_name, "encoded"),
-                            contribution=round(float(score), 4),
-                        ))
-                except Exception as e:
-                    logger.warning(f"EBM explanation generation failed: {e}")
-                version = "ebm_phase05_v1"
+                thr = float(self._feature_schema.get("threshold", 0.5))
+                if candidate == "catboost":
+                    p_pos = p_cb_cal
+                    version = "catboost_23_predictors_v1"
+                elif candidate == "ebm":
+                    p_pos = p_ebm_cal
+                    version = "ebm_23_predictors_v1"
+                else:
+                    p_pos = p_ens_cal
+                    version = "soft_voting_ensemble_23_predictors_v1"
 
-            elif candidate == "ensemble":
-                lr = self._load_lr()
-                cb = self._load_cb()
-                ebm = self._load_ebm()
-                if not (lr and cb and ebm):
-                    return self._unavailable_response(candidate, "One or more ensemble models unavailable.", now, payload)
-                p_lr = lr.predict_proba(df)[0]
-                p_cb = cb.predict_proba(df)[0]
-                p_ebm = ebm.predict_proba(df)[0]
-                # Soft voting: average probabilities (1/3 weight each)
-                prob_arr = (p_lr + p_cb + p_ebm) / 3.0
-                pred_class = int(np.argmax(prob_arr))
-
-                # Aggregate top explanations from EBM and CatBoost
-                try:
-                    prep = ebm.named_steps["prep"]
-                    clf = ebm.named_steps["clf"]
-                    Xt = prep.transform(df)
-                    local_exp = clf.explain_local(Xt)
-                    data_exp = local_exp.data(0)
-                    prep_names = prep.get_feature_names_out()
-                    scores = data_exp.get("scores", [])
-                    paired = sorted(
-                        zip(prep_names[:len(scores)], scores[:len(prep_names)]),
-                        key=lambda x: abs(float(x[1])),
-                        reverse=True
-                    )[:6]
-                    for fname, score in paired:
-                        clean_name = fname.replace("num__", "").replace("cat__", "")
-                        top_explanations.append(FeatureContribution(
-                            feature=clean_name,
-                            value=feat_dict.get(clean_name, "encoded"),
-                            contribution=round(float(score), 4),
-                        ))
-                except Exception:
-                    pass
-                version = "soft_voting_ensemble_phase05_v1"
-
+                prob_arr = np.array([1.0 - p_pos, p_pos], dtype=float)
+                pred_class = int(p_pos >= thr)
+                top_explanations = self._explain_final23(candidate, X_prep, feat_dict)
             else:
-                return MLPredictResponse(
-                    prediction_enabled=False,
-                    status="UNSUPPORTED_MODEL_CANDIDATE",
-                    model_candidate=candidate,
-                    model_version="none",
-                    classes_supported=[],
-                    prediction_timestamp=now,
-                    provenance_note=f"Unknown model candidate '{candidate}'. Approved models: logistic_regression, catboost, ebm, ensemble.",
-                )
+                df = self._prepare_feature_dataframe(feat_dict, use_23_schema=False)
+                if candidate == "logistic_regression":
+                    model = self._load_lr()
+                    if model is None:
+                        return self._unavailable_response(candidate, "logistic_regression_baseline.joblib not found (superseded by 23-predictor CatBoost + EBM).", now, payload)
+                    prob_arr = model.predict_proba(df)[0]
+                    pred_class = int(np.argmax(prob_arr))
+                    try:
+                        prep = model.named_steps["prep"]
+                        clf = model.named_steps["clf"]
+                        Xt = prep.transform(df)
+                        feature_names = prep.get_feature_names_out()
+                        coefs = clf.coef_[0]
+                        Xt_vals = Xt.toarray()[0] if hasattr(Xt, "toarray") else np.array(Xt)[0]
+                        impacts = Xt_vals * coefs
+                        paired = sorted(zip(feature_names, impacts), key=lambda x: abs(x[1]), reverse=True)[:6]
+                        for fname, score in paired:
+                            clean_name = fname.replace("num__", "").replace("cat__", "")
+                            top_explanations.append(FeatureContribution(
+                                feature=clean_name,
+                                value=feat_dict.get(clean_name, "encoded"),
+                                contribution=round(float(score), 4),
+                            ))
+                    except Exception as e:
+                        logger.warning(f"LR explanation generation failed: {e}")
+                    version = "logistic_regression_phase05_v1"
+
+                elif candidate == "catboost":
+                    model = self._load_cb()
+                    if model is None:
+                        return self._unavailable_response(candidate, "catboost_model.joblib not found.", now, payload)
+                    prob_arr = model.predict_proba(df)[0]
+                    pred_class = int(np.argmax(prob_arr))
+                    version = "catboost_phase05_v1"
+
+                elif candidate == "ebm":
+                    model = self._load_ebm()
+                    if model is None:
+                        return self._unavailable_response(candidate, "ebm_model.joblib not found.", now, payload)
+                    prob_arr = model.predict_proba(df)[0]
+                    pred_class = int(np.argmax(prob_arr))
+                    version = "ebm_phase05_v1"
+
+                elif candidate == "ensemble":
+                    lr = self._load_lr()
+                    cb = self._load_cb()
+                    ebm = self._load_ebm()
+                    if not (lr and cb and ebm):
+                        return self._unavailable_response(candidate, "One or more ensemble models unavailable.", now, payload)
+                    prob_arr = (lr.predict_proba(df)[0] + cb.predict_proba(df)[0] + ebm.predict_proba(df)[0]) / 3.0
+                    pred_class = int(np.argmax(prob_arr))
+                    version = "soft_voting_ensemble_phase05_v1"
+
+                else:
+                    return MLPredictResponse(
+                        prediction_enabled=False,
+                        status="UNSUPPORTED_MODEL_CANDIDATE",
+                        model_candidate=candidate,
+                        model_version="none",
+                        classes_supported=[],
+                        prediction_timestamp=now,
+                        provenance_note=f"Unknown model candidate '{candidate}'. Approved models: logistic_regression, catboost, ebm, ensemble.",
+                    )
 
         except Exception as e:
             logger.error(f"Inference error with model {candidate}: {e}")
@@ -380,7 +470,10 @@ class MLPredictionService:
             requires_msw_review=True,
             prediction_timestamp=now,
             provenance_note=(
-                f"Prediction from approved Phase 05 {candidate} model using 27 clinical features. "
+                f"Prediction from Pipeline 2 final 23-predictor {candidate} model (Platt-calibrated). "
+                "AI provides decision support only; final charity classification authority rests with the MSW."
+                if used_23_schema
+                else f"Prediction from approved Phase 05 {candidate} model using 27 clinical features. "
                 "AI provides decision support only; final charity classification authority rests with the MSW."
             ),
         )
