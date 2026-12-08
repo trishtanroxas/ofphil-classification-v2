@@ -1,0 +1,7 @@
+data_asset,location,encryption_at_rest,strict_fail_safe,status
+Patient Names,storage/documents_registry.json (patient_name),AES-256-GCM (enc:aes256gcm:) when key configured,Yes (OFPHIL_REQUIRE_ENCRYPTION=true raises RuntimeError),ENFORCED_ON_WRITE
+Extracted OCR Text,storage/documents_registry.json (extracted_text & ocr_result.extracted_text),AES-256-GCM (enc:aes256gcm:) when key configured,Yes,ENFORCED_ON_WRITE
+Structured OCR Fields (Medical/Gov ID),storage/documents_registry.json (ocr_result.fields_detected),AES-256-GCM (enc:aes256gcm:) when key configured,Yes,ENFORCED_ON_WRITE
+Operational Metadata (IDs/Timestamps/Status),storage/documents_registry.json,Plaintext (non-PII operational keys),N/A,INTENTIONALLY_PLAINTEXT
+Original Uploaded Files,storage/documents/originals/*,SHA-256 hashed; encrypt_file() utility available but not yet wired into save_uploaded_document(),N/A,PARTIAL_ENHANCEMENT_PENDING
+Legacy Plaintext Registry Records,storage/documents_registry.json (14 existing records),Backward-compatible read; isolated migration tested PASS,Yes,MIGRATION_PENDING_OWNER_APPROVAL

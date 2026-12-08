@@ -1,0 +1,10 @@
+field_category,registry_field,pre_fix_state,post_fix_state,encryption_mechanism,notes
+Patient Identifiers,patient_id,Plaintext (lookup key),Plaintext (lookup key),N/A (indexed foreign key),Required for patient-document association; masked in logs
+Patient Names,patient_name,Plaintext in JSON,AES-256-GCM encrypted on write (enc:aes256gcm:),backend/security/encryption.py (AESGCM),Backward-compatible decryption for legacy records
+Extracted OCR Text,extracted_text,Plaintext in JSON,AES-256-GCM encrypted on write (enc:aes256gcm:),backend/security/encryption.py (AESGCM),Protected when OFPHIL_ENCRYPTION_KEY_B64 is set
+Nested OCR Text,ocr_result.extracted_text,Plaintext in JSON,AES-256-GCM encrypted on write (enc:aes256gcm:),backend/security/encryption.py (AESGCM),Protected when OFPHIL_ENCRYPTION_KEY_B64 is set
+Structured Document Fields,ocr_result.fields_detected,Plaintext in JSON,AES-256-GCM encrypted on write (enc:aes256gcm:),backend/security/encryption.py (AESGCM),Covers extracted names/addresses/IDs/medical fields
+Medical Information,ocr_result.fields_detected / extracted_text,Plaintext in JSON,AES-256-GCM encrypted on write (enc:aes256gcm:),backend/security/encryption.py (AESGCM),Protected via OCR text & structured fields encryption
+Government ID Information,ocr_result.fields_detected / extracted_text,Plaintext in JSON,AES-256-GCM encrypted on write (enc:aes256gcm:),backend/security/encryption.py (AESGCM),Protected via OCR text & structured fields encryption
+Consolidated Assessment Results,authenticity_result / screening_status,Plaintext metadata,Plaintext metadata (non-PII status),N/A,Contains screening status and non-PII risk indicators
+Original Document Files,storage/documents/originals/*,SHA-256 hashed on disk,SHA-256 hashed; AES-256-GCM utility available,backend/security/encryption.py (encrypt_file),Verified via isolated SHA-256 integrity suite

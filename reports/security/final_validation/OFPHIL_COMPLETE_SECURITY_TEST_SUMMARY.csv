@@ -1,0 +1,7 @@
+test_group,total_cases,passed,failed_or_gap,blocked,pass_rate_pct
+Backend & API Security,17,16,1,0,94.1
+Dataset Security (DS-SEC-01..18),18,14,4,0,77.8
+Model Artifact Security (ML-SEC-01..15),15,15,0,0,100.0
+Core Automated Security Remediation Suite,20,20,0,0,100.0
+Pipeline 1 Gov ID Regression Suite,14,14,0,0,100.0
+Authenticated Browser E2E Persistence,1,0,0,1,0.0

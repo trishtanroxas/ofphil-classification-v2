@@ -138,3 +138,9 @@ venv_paddle/
 
 # Track verified element segmentation masks
 !data/interim/document_processing/element_masks/**/*.png
+
+# Sensitive runtime registries, backups, and redundant model/report ZIP bundles
+storage/*_registry.json
+storage/backups/
+OFPHIL_TRAINED_MODELS_BUNDLE.zip
+reports/security/OFPHIL_SECURITY_FINAL_VALIDATION_PACKAGE.zip

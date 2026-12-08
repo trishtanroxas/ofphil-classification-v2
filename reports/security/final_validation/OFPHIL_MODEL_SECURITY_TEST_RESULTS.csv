@@ -1,0 +1,16 @@
+test_id,objective,expected,actual,status
+ML-SEC-01,Model inventory,All active checkpoints cataloged,7 active/experimental P1 checkpoints cataloged,PASS
+ML-SEC-02,Checkpoint SHA-256 manifest,Current fingerprints computed,7/7 SHA-256 hashes computed,PASS
+ML-SEC-03,Disposable tamper detection,Modified copy hash mismatch,MODEL_TAMPER_DETECTED=True,PASS
+ML-SEC-04,Trusted checkpoint resolution,Unified checkpoints.py resolver,Verified canonical paths,PASS
+ML-SEC-05,Legacy substitution prevention,No 4A->4B fallback,Verified in test_stage4a_never_falls_back_to_stage4b_when_unavailable,PASS
+ML-SEC-06,Model path validation,No user-controlled path override,Paths resolved server-side only,PASS
+ML-SEC-07,Model file access control,/models returns 404,/models returned 404,PASS
+ML-SEC-08,Secure deserialization audit,Restricted to trusted local checkpoints,PyTorch weights_only=False & joblib restricted to trusted local paths,PASS_WITH_NOTE
+ML-SEC-09,Architecture compatibility,strict=True 1-logit loading,Verified for Stage 4A v3 & Stage 4B v4,PASS
+ML-SEC-10,Class mapping integrity,Matches training scripts,"Verified 1=SYNTHETIC_MANIPULATED, 0=AUTHENTIC",PASS
+ML-SEC-11,Preprocessing integrity,384x384 ImageNet norm,Verified standalone vs backend parity,PASS
+ML-SEC-12,Threshold protection,Server-side 0.55 (4A) / 0.15 (4B),No unauthorized API override,PASS
+ML-SEC-13,Model failure handling,No fabricated predictions,Returns MODEL_NOT_CONFIGURED / MODEL_LOADING_FAILED,PASS
+ML-SEC-14,Model provenance,Training reports & metrics JSON,evaluation_metrics.json verified,PASS
+ML-SEC-15,Model preservation,Zero weight modifications,All weights unchanged,PASS

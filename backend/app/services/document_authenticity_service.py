@@ -110,7 +110,10 @@ class DocumentAuthenticityService:
             try:
                 data = json.loads(REGISTRY_FILE.read_text(encoding="utf-8"))
                 if isinstance(data, dict):
-                    self._records = data
+                    self._records = {
+                        k: self._decrypt_record_from_disk(v) if isinstance(v, dict) else v
+                        for k, v in data.items()
+                    }
             except Exception:
                 self._records = {}
 
@@ -291,10 +294,147 @@ class DocumentAuthenticityService:
             "manual_review": None,
         }
 
+    def _encrypt_field_if_configured(self, value: Any) -> Any:
+        import os
+        if value is None:
+            return value
+        if isinstance(value, str) and value.startswith("enc:aes256gcm:"):
+            return value
+        require_enc = os.environ.get("OFPHIL_REQUIRE_ENCRYPTION", "").strip().lower() in ("1", "true", "yes")
+        key_b64 = os.environ.get("OFPHIL_ENCRYPTION_KEY_B64", "").strip()
+        if not key_b64:
+            if require_enc:
+                raise RuntimeError("Encryption required (OFPHIL_REQUIRE_ENCRYPTION=true) but OFPHIL_ENCRYPTION_KEY_B64 is not set.")
+            return value
+        try:
+            import base64
+            from security.encryption import encrypt_bytes
+            raw = json.dumps(value, ensure_ascii=False).encode("utf-8")
+            token = base64.urlsafe_b64encode(encrypt_bytes(raw)).decode("ascii")
+            return f"enc:aes256gcm:{token}"
+        except Exception as exc:
+            if require_enc:
+                raise RuntimeError(f"Encryption failed under strict mode: {exc}") from exc
+            return value
+
+    def _decrypt_field_if_encrypted(self, value: Any) -> Any:
+        if not isinstance(value, str) or not value.startswith("enc:aes256gcm:"):
+            return value
+        try:
+            import base64
+            from security.encryption import decrypt_bytes
+            raw = decrypt_bytes(base64.urlsafe_b64decode(value[len("enc:aes256gcm:"):].encode("ascii")))
+            return json.loads(raw.decode("utf-8"))
+        except Exception:
+            return value
+
+    def _encrypt_record_for_disk(self, rec: Dict[str, Any]) -> Dict[str, Any]:
+        import copy
+        out = copy.deepcopy(rec)
+        for key in ("patient_name", "extracted_text"):
+            if key in out and out[key] is not None:
+                out[key] = self._encrypt_field_if_configured(out[key])
+        if isinstance(out.get("ocr_result"), dict):
+            ocr = out["ocr_result"]
+            if ocr.get("extracted_text") is not None:
+                ocr["extracted_text"] = self._encrypt_field_if_configured(ocr["extracted_text"])
+            if ocr.get("fields_detected") is not None:
+                ocr["fields_detected"] = self._encrypt_field_if_configured(ocr["fields_detected"])
+        return out
+
+    def _decrypt_record_from_disk(self, rec: Dict[str, Any]) -> Dict[str, Any]:
+        for key in ("patient_name", "extracted_text"):
+            if key in rec:
+                rec[key] = self._decrypt_field_if_encrypted(rec[key])
+        if isinstance(rec.get("ocr_result"), dict):
+            ocr = rec["ocr_result"]
+            if "extracted_text" in ocr:
+                ocr["extracted_text"] = self._decrypt_field_if_encrypted(ocr["extracted_text"])
+            if "fields_detected" in ocr:
+                ocr["fields_detected"] = self._decrypt_field_if_encrypted(ocr["fields_detected"])
+        return rec
+
+    def read_document_bytes(self, document_id: str) -> bytes:
+        """Read and transparently decrypt original document bytes in memory if encrypted at rest."""
+        rec = self._records.get(document_id)
+        if not rec:
+            raise FileNotFoundError(f"Document record '{document_id}' not found.")
+        sp = Path(rec.get("storage_path") or "")
+        if not sp.is_file():
+            raise FileNotFoundError(f"Document file not found for '{document_id}'.")
+        raw = sp.read_bytes()
+        if rec.get("file_encrypted") or str(sp).endswith(".enc"):
+            from security.encryption import decrypt_bytes
+            return decrypt_bytes(raw)
+        return raw
+
+    def verify_document_integrity(self, document_id: str) -> Dict[str, Any]:
+        """Verify stored SHA-256 hash(es) against the document file on disk (supports plaintext & AES-256-GCM .enc)."""
+        rec = self._records.get(document_id)
+        if not rec:
+            return {"document_id": document_id, "status": "RECORD_NOT_FOUND", "verified": False}
+        expected_hash = rec.get("sha256_hash") or rec.get("file_hash")
+        sp = Path(rec.get("storage_path") or "")
+        if not sp.is_file():
+            return {
+                "document_id": document_id,
+                "status": "FILE_MISSING",
+                "verified": False,
+                "expected_sha256": expected_hash,
+                "actual_sha256": None,
+            }
+        disk_bytes = sp.read_bytes()
+        is_enc = bool(rec.get("file_encrypted") or str(sp).endswith(".enc"))
+        if is_enc:
+            actual_ct_hash = hashlib.sha256(disk_bytes).hexdigest()
+            expected_ct_hash = rec.get("ciphertext_sha256")
+            if expected_ct_hash and actual_ct_hash != expected_ct_hash:
+                return {
+                    "document_id": document_id,
+                    "status": "INTEGRITY_MISMATCH",
+                    "verified": False,
+                    "encrypted_at_rest": True,
+                    "expected_ciphertext_sha256": expected_ct_hash,
+                    "actual_ciphertext_sha256": actual_ct_hash,
+                }
+            try:
+                from security.encryption import decrypt_bytes
+                plain_bytes = decrypt_bytes(disk_bytes)
+            except Exception:
+                return {
+                    "document_id": document_id,
+                    "status": "INTEGRITY_MISMATCH",
+                    "verified": False,
+                    "encrypted_at_rest": True,
+                    "details": "AES-256-GCM authentication tag verification failed.",
+                }
+            actual_hash = hashlib.sha256(plain_bytes).hexdigest()
+            matched = bool(expected_hash) and (actual_hash == expected_hash)
+            return {
+                "document_id": document_id,
+                "status": "VERIFIED" if matched else "INTEGRITY_MISMATCH",
+                "verified": matched,
+                "encrypted_at_rest": True,
+                "expected_sha256": expected_hash,
+                "actual_sha256": actual_hash,
+                "ciphertext_sha256": actual_ct_hash,
+            }
+        actual_hash = hashlib.sha256(disk_bytes).hexdigest()
+        matched = bool(expected_hash) and (actual_hash == expected_hash)
+        return {
+            "document_id": document_id,
+            "status": "VERIFIED" if matched else "INTEGRITY_MISMATCH",
+            "verified": matched,
+            "encrypted_at_rest": False,
+            "expected_sha256": expected_hash,
+            "actual_sha256": actual_hash,
+        }
+
     def _save_registry(self) -> None:
         try:
             REGISTRY_FILE.parent.mkdir(parents=True, exist_ok=True)
-            REGISTRY_FILE.write_text(json.dumps(self._records, indent=2), encoding="utf-8")
+            serialized = {doc_id: self._encrypt_record_for_disk(rec) for doc_id, rec in self._records.items()}
+            REGISTRY_FILE.write_text(json.dumps(serialized, indent=2), encoding="utf-8")
         except Exception:
             pass
 
@@ -368,11 +508,28 @@ class DocumentAuthenticityService:
             file_content=content,
         )
 
+        import os
         doc_id = f"doc-{uuid.uuid4().hex[:10]}"
         sha256 = hashlib.sha256(content).hexdigest()
-        storage_filename = f"{doc_id}_{clean_filename}"
-        storage_path = ORIGINALS_DIR / storage_filename
-        storage_path.write_bytes(content)
+        require_enc = os.environ.get("OFPHIL_REQUIRE_ENCRYPTION", "").strip().lower() in ("1", "true", "yes")
+        key_b64 = os.environ.get("OFPHIL_ENCRYPTION_KEY_B64", "").strip()
+        file_encrypted = False
+        ciphertext_sha256 = None
+
+        if key_b64:
+            from security.encryption import encrypt_bytes
+            encrypted_payload = encrypt_bytes(content)
+            storage_filename = f"{doc_id}_{clean_filename}.enc"
+            storage_path = ORIGINALS_DIR / storage_filename
+            storage_path.write_bytes(encrypted_payload)
+            file_encrypted = True
+            ciphertext_sha256 = hashlib.sha256(encrypted_payload).hexdigest()
+        elif require_enc:
+            raise RuntimeError("Encryption required (OFPHIL_REQUIRE_ENCRYPTION=true) but OFPHIL_ENCRYPTION_KEY_B64 is not set.")
+        else:
+            storage_filename = f"{doc_id}_{clean_filename}"
+            storage_path = ORIGINALS_DIR / storage_filename
+            storage_path.write_bytes(content)
 
         record = self._build_initial_record(
             doc_id=doc_id,
@@ -388,6 +545,8 @@ class DocumentAuthenticityService:
             uploaded_by=uploaded_by,
             assessment_id=assessment_id,
         )
+        record["file_encrypted"] = file_encrypted
+        record["ciphertext_sha256"] = ciphertext_sha256
 
         self._records[doc_id] = record
         self._save_registry()

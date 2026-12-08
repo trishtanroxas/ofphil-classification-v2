@@ -1,0 +1,4 @@
+dataset_group,encrypted_at_rest,access_control,notes
+"Pipeline 1 Image Datasets (data/raw, data/processed)",No (Plaintext on NTFS),Local OS ACL + Blocked HTTP /data (404),Not encrypted at rest to preserve training/eval compatibility
+Pipeline 2 Interview Datasets,No (Plaintext on NTFS),Local OS ACL + Blocked HTTP /data (404),Research-scoped storage
+Pipeline 3 Tabular Eligibility Datasets,No (Plaintext on NTFS),Local OS ACL + Blocked HTTP /data (404),Research-scoped storage

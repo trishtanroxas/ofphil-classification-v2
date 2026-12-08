@@ -1,0 +1,15 @@
+record_index,document_id,provenance_category,document_type,legacy_status,processing_status,ocr_status,ocr_engine_recorded,sha256_present,assessment_linked,abs_path_present,eligible_for_ml_metrics
+1,doc-001,SEEDED,Government Valid ID,processed,COMPLETED,None,Seeded,True,False,True,False
+2,doc-002,SEEDED,Initial Clinic Examination Record,processed,COMPLETED,None,Seeded,True,False,True,False
+3,doc-003,SEEDED,Barangay Certificate of Indigency,processed,COMPLETED,None,Seeded,True,False,True,False
+4,doc-004,SEEDED,Hospital Surgical Quotation,processed,COMPLETED,None,Seeded,True,False,True,False
+5,doc-005,SEEDED,Senior Citizen / Government Valid ID,processed,COMPLETED,None,Seeded,True,False,True,False
+6,doc-006,SEEDED,Ophthalmic Clinical Findings & Referral,processed,COMPLETED,None,Seeded,True,False,True,False
+7,doc-19da3072e1,HISTORICAL_LEGACY,SIGNED CERTIFICATE OF INDIGENCY,processed,COMPLETED,None,unavailable,True,True,True,False
+8,doc-8216a747d7,HISTORICAL_INCOMPLETE,SIGNED CERTIFICATE OF INDIGENCY,UPLOADED,UPLOADED,NOT_EVALUATED,PaddleOCR PP-OCRv6,True,False,True,False
+9,doc-4d31f62305,HISTORICAL_INCOMPLETE,SIGNED CERTIFICATE OF INDIGENCY,UPLOADED,UPLOADED,NOT_EVALUATED,PaddleOCR PP-OCRv6,True,False,True,False
+10,doc-5df9f42429,HISTORICAL_RUNTIME,SIGNED CERTIFICATE OF INDIGENCY,COMPLETED,COMPLETED,COMPLETED,PaddleOCR PP-OCRv6,True,False,True,False
+11,doc-eb0d8d4168,HISTORICAL_RUNTIME,SIGNED CERTIFICATE OF INDIGENCY,COMPLETED,COMPLETED,COMPLETED,PaddleOCR PP-OCRv6,True,False,True,False
+12,doc-c05b81031a,HISTORICAL_LEGACY,SIGNED CERTIFICATE OF INDIGENCY,processed,COMPLETED,None,unavailable,True,False,True,False
+13,doc-61d401c0ca,HISTORICAL_INCOMPLETE,SIGNED CERTIFICATE OF INDIGENCY,PROCESSING,PROCESSING,NOT_EVALUATED,PaddleOCR PP-OCRv6,True,False,True,False
+14,doc-8abc53d25e,RECENT_RUNTIME,GOVERNMENT ISSUED ID,COMPLETED,COMPLETED,COMPLETED,EasyOCR,True,True,True,False

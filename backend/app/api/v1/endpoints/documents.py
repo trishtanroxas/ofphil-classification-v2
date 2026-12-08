@@ -4,7 +4,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, Header, HTT
 from fastapi.responses import FileResponse
 
 from app.core.audit import log_audit_event
-from app.core.rbac import UserRole, require_roles
+from app.core.rbac import UserRole, get_current_authenticated_user, require_roles
 from app.schemas.document_schemas import (
     DocumentOCRResultResponse,
     DocumentProcessRequest,
@@ -114,10 +114,10 @@ def download_original_document(
     document_id: str,
     patient_id: Optional[str] = Query(default=None),
     inline: bool = Query(default=False),
-    x_user_role: str = Header(default="msw"),
-    x_user_id: str = Header(default="msw_lead"),
+    auth_user: Dict[str, Any] = Depends(get_current_authenticated_user),
 ):
-    role_norm = (x_user_role or "msw").strip().lower()
+    role_norm = str(auth_user.get("role") or "").strip().lower()
+    actor_pid = str(auth_user.get("sub") or "").strip().upper()
     if role_norm not in {UserRole.ADMIN.value, UserRole.MSW.value, UserRole.PATIENT.value}:
         raise HTTPException(
             status_code=403,
@@ -128,7 +128,6 @@ def download_original_document(
         raise HTTPException(status_code=404, detail="Document not found")
     if role_norm == UserRole.PATIENT.value:
         doc_pid = str(doc.get("patient_id") or "").strip().upper()
-        actor_pid = str(x_user_id or "").strip().upper()
         if not actor_pid or doc_pid != actor_pid:
             raise HTTPException(
                 status_code=403,
@@ -139,18 +138,33 @@ def download_original_document(
             status_code=403,
             detail="Access denied: Document belongs to another patient record.",
         )
-    storage_path = Path(doc.get("storage_path", ""))
-    if not storage_path.exists():
+    integrity = document_authenticity_service.verify_document_integrity(document_id)
+    if integrity["status"] == "FILE_MISSING":
         raise HTTPException(status_code=404, detail="Original document file not found in secure storage")
+    if not integrity["verified"]:
+        raise HTTPException(
+            status_code=409,
+            detail="Document integrity verification failed: SHA-256 hash mismatch.",
+        )
+    storage_path = Path(doc.get("storage_path", ""))
 
     log_audit_event(
         action="DOCUMENT_PREVIEW" if inline else "DOCUMENT_DOWNLOAD",
-        actor_id=x_user_id,
+        actor_id=actor_pid,
         role=role_norm,
         resource=f"patient_document:{document_id}",
         status="SUCCESS",
         details={"patient_id": doc.get("patient_id"), "sha256": doc.get("sha256_hash")},
     )
+    if doc.get("file_encrypted") or str(storage_path).endswith(".enc"):
+        from fastapi import Response
+        plain_bytes = document_authenticity_service.read_document_bytes(document_id)
+        disp = "inline" if inline else "attachment"
+        return Response(
+            content=plain_bytes,
+            media_type=doc.get("mime_type", "application/octet-stream"),
+            headers={"Content-Disposition": f'{disp}; filename="{doc.get("filename", "document")}"'},
+        )
     return FileResponse(
         path=str(storage_path),
         filename=doc.get("filename", "document"),

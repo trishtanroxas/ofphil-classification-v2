@@ -1,0 +1,6 @@
+dataset_id,pipeline,path,file_count,sensitivity,encryption_at_rest,git_tracked,notes
+DS-P1-RAW,Pipeline 1,data/raw,1297,HIGH (ID & supporting doc images),Filesystem ACL only,Partial (see Git audit),Original images preserved unmodified
+DS-P1-INTERIM,Pipeline 1,data/interim,5548,MEDIUM (derived crops/OCR),Filesystem ACL only,Partial,Derived processing artifacts
+DS-P1-PROCESSED,Pipeline 1/2/3,data/processed,20895,HIGH (locked splits & manifests),Filesystem ACL only,Partial,Includes stage4a_v3 & stage4b_v4 locked manifests
+DS-EXT,Pipeline 1/2/3,data/external,1149,LOW-MEDIUM (external benchmarks),Filesystem ACL only,Partial,Reference/external datasets
+DS-ARCHIVE,Historical,data/archieve,12,MEDIUM (legacy archive),Filesystem ACL only,Partial,Preserved historical artifacts

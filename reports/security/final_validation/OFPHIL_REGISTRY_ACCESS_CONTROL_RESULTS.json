@@ -1,0 +1,38 @@
+{
+  "audit_date": "2026-12-08",
+  "target": "storage/documents_registry.json",
+  "tests": [
+    {
+      "test_id": "AC-REG-01",
+      "description": "Direct static HTTP access to /storage/documents_registry.json",
+      "expected_status": 404,
+      "actual_status": 404,
+      "result": "PASS",
+      "notes": "Storage directory is not mounted as a public static route."
+    },
+    {
+      "test_id": "AC-REG-02",
+      "description": "Direct root HTTP access to /documents_registry.json",
+      "expected_status": 404,
+      "actual_status": 404,
+      "result": "PASS",
+      "notes": "Registry JSON file is not directly downloadable via HTTP."
+    },
+    {
+      "test_id": "AC-REG-03",
+      "description": "Unauthenticated GET /api/v1/documents",
+      "expected_status": "401 or 403",
+      "actual_status": 200,
+      "result": "FAIL_GAP_IDENTIFIED",
+      "notes": "GET /api/v1/documents currently returns 200 without Bearer token; requires auth dependency enforcement in production hardening."
+    },
+    {
+      "test_id": "AC-REG-04",
+      "description": "Git tracking check on storage/documents_registry.json",
+      "expected": "Untracked / gitignored",
+      "actual": "Tracked in Git (commits c05b40f, 2dd2164, e8d1567)",
+      "result": "FAIL_GAP_IDENTIFIED",
+      "notes": "Reported without unauthorized Git history rewriting; must be excluded from future commits."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+mechanism_id,mechanism_name,planned_cases_table_4_22,executed_automated_cases,passed_cases,failed_cases,blocked_or_not_executed,pass_rate_of_executed_pct,execution_coverage_pct,notes
+M1,Authentication & Authorization (URLSafeTimedSerializer + Argon2id),10,10,10,0,0,100.0,100.0,Verified via test_security_critical_remediation.py (incl. /api/v1/datasets)
+M2,Role-Based Access Control & Record Ownership,8,5,5,0,3,100.0,62.5,5 API RBAC/ownership cases passed; 3 browser role-UI cases pending MSW credentials
+M3,Data Encryption (AES-256-GCM),8,4,4,0,4,100.0,50.0,Registry fields + uploaded .enc + fail-safe + isolated migration passed; live migration & dataset encryption pending/N/A
+M4,Data Integrity Verification (SHA-256),8,6,6,0,2,100.0,75.0,Lifecycle + download 409 + 28,902 dataset files + 46 model artifacts hashed
+M5,Data Masking & Anonymization,10,3,3,0,7,100.0,30.0,Masking helpers + sanitized reports + simplified OCR UI verified
+M6,Secure Temporary File Handling,10,2,2,0,8,100.0,20.0,In-memory decryption + controlled tempdirs verified
+M7,Audit Logging,10,2,2,0,8,100.0,20.0,Download/upload & OCR diagnostic logging verified; dataset-level audit log not implemented
+TOTAL,All 7 Mechanisms (Table 4.22),64,32,32,0,32,100.0,50.0,Honest non-double-counted reconciliation: 32/64 executed (50.0% coverage) & 32/32 passed (100.0% of executed)

@@ -1,0 +1,8 @@
+mechanism,frontend,backend_api,storage_db,datasets,ml_models,pipeline_processing,repo_env
+1. Authentication & Authorization,PASS (Bearer token client),PASS (URLSafeTimedSerializer + Argon2id),PASS (API-gated),PARTIAL (/api/v1/datasets 200),PASS (/models 404),PASS (Bearer-gated),PASS (.env untracked)
+2. Role-Based Access Control,PASS (Role views),PASS (require_roles + ownership),PASS (Owner check),NOT_APPLICABLE,PASS (Server-only),PASS (Role-checked),NOT_APPLICABLE
+3. Data Encryption (AES-256-GCM),NOT_APPLICABLE (HTTPS in prod),PASS (Fail-safe strict mode),PARTIAL (Registry fields yes; uploads pending),GAP (NTFS ACL only),NOT_APPLICABLE,PASS (In-memory decrypt),PASS (No hardcoded keys)
+4. SHA-256 Integrity Verification,NOT_APPLICABLE,PASS (409 on download tamper),PASS (All 14 hashed),PASS (Manifest hashed),PASS (7 checkpoints hashed),PASS (Pre-download check),NOT_APPLICABLE
+5. Data Masking & Anonymization,PASS (Simplified OCR UI),PASS (mask_patient_identifier),PASS (Sanitized paths),PASS (Sanitized reports),NOT_APPLICABLE,PASS (No PII in logs),PASS (Sanitized reports)
+6. Secure Temporary File Handling,NOT_APPLICABLE,PASS (secure_tempfiles),PASS (Controlled dirs),NOT_APPLICABLE,NOT_APPLICABLE,PASS (Isolated tempdirs),NOT_APPLICABLE
+7. Audit Logging,NOT_APPLICABLE,PASS (log_audit_event),PASS (Download/upload logged),GAP (No dataset audit log),NOT_APPLICABLE,PASS (OCR diagnostic logs),NOT_APPLICABLE

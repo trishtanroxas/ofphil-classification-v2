@@ -1,0 +1,19 @@
+test_id,objective,expected,actual,status
+DS-SEC-01,Dataset inventory,Complete inventory,"5 directories, 28,901 files inventoried",PASS
+DS-SEC-02,SHA-256 manifest,Read-only hashes generated,5 locked manifests hashed,PASS
+DS-SEC-03,Disposable tampering detection,Hash mismatch detected,Tampered copy detected,PASS
+DS-SEC-04,Static route access control,/data returns 404,/data returned 404; /api/v1/datasets returned 200 (metadata),PARTIAL
+DS-SEC-05,Filesystem permissions,Restricted local dev account,Windows NTFS user-scoped ACL,PASS
+DS-SEC-06,PII detection audit,No PII reproduced in reports,Sanitized audit completed,PASS
+DS-SEC-07,Medical/socioeconomic protection,Restricted to research scope,Protected from public web routes,PASS
+DS-SEC-08,Masking & pseudonymization,Anonymized IDs in exports,Verified in masking helpers & exports,PASS
+DS-SEC-09,Image-based privacy,Original images preserved,No destructive redaction performed,PASS
+DS-SEC-10,EXIF metadata privacy,Inspected without modifying,Original images untouched,PASS
+DS-SEC-11,Dataset encryption coverage,Honest reporting,Filesystem ACL only; not encrypted at rest,DOCUMENTED_GAP
+DS-SEC-12,Export protection,No patient PII in reports,Verified sanitized deliverables,PASS
+DS-SEC-13,Dataset provenance,Documented manifests,Locked manifests verified,PASS
+DS-SEC-14,Version consistency,Matches active models,stage4a_v3 & stage4b_v4 matched,PASS
+DS-SEC-15,Backup protection,No public exposure,Local-only,PASS
+DS-SEC-16,Dataset Git tracking,Audit tracked files,"2,213 files under data/ tracked in Git",DOCUMENTED_GAP
+DS-SEC-17,Dataset audit traceability,Honest reporting,Dataset-level audit logging not implemented,DOCUMENTED_GAP
+DS-SEC-18,Dataset preservation,Zero modifications,All datasets untouched,PASS

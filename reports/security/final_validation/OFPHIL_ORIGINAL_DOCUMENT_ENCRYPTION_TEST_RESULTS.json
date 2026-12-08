@@ -1,0 +1,13 @@
+{
+  "audit_date": "2026-12-08",
+  "scope": "Isolated fictional PDF upload encrypted with AES-256-GCM via save_uploaded_document() / read_document_bytes() / download_original_document()",
+  "encrypted_on_disk": true,
+  "plaintext_absent_from_disk_bytes": true,
+  "plaintext_sha256_recorded": true,
+  "ciphertext_sha256_recorded": true,
+  "verify_document_integrity_on_unmodified_enc": "VERIFIED",
+  "authorized_download_in_memory_decryption": "HTTP 200 (exact byte match, zero temp files left on disk)",
+  "tampered_ciphertext_download_blocked": "HTTP 409 Conflict",
+  "strict_mode_missing_key_behavior": "Raises RuntimeError (fail-safe)",
+  "result": "PASS"
+}

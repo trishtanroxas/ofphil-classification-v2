@@ -1,0 +1,26 @@
+# Proposed Retraining Configurations (RTX 3050 4 GB VRAM Compatible)
+# Status: DRAFT — Do not execute until project owner selects and approves specific model(s).
+
+pipeline_2_part_a_sbert_rf:
+  model: paraphrase-multilingual-MiniLM-L12-v2 + RandomForestClassifier
+  proposed_dataset: data/processed/pipeline_2_sbert_v2/interview-qna-dataset-v2-generalized.csv
+  pre_training_checks: [exact_duplicate_check, paraphrase_group_separation, patient_level_grouping]
+  batch_size: 16
+  learning_rate: 2.0e-5
+  max_epochs: 10
+  early_stopping_patience: 3
+  regularization: weight_decay=0.01
+  checkpoint_selection: validation_macro_f1
+  hardware: RTX 3050 4GB VRAM (FP16 AMP)
+
+pipeline_1_stage2_paddleocr_handwritten:
+  model: PaddleOCR PP-OCRv5 Recognition (Handwritten)
+  proposed_dataset: data/processed/ocr_handwritten (expanded cursive crops)
+  pre_training_checks: [source_document_group_separation, exact_sha256_dedup]
+  batch_size: 16
+  learning_rate: 5.0e-4
+  max_epochs: 40
+  early_stopping_patience: 7
+  regularization: cosine_decay + label_smoothing
+  checkpoint_selection: validation_cer
+  hardware: RTX 3050 4GB VRAM (venv_paddle)

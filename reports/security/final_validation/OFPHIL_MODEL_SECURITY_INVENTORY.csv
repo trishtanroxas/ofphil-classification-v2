@@ -1,0 +1,8 @@
+model_id,pipeline,architecture,version,runtime_status,artifact_path
+P1-Stage1-ResNet50,Pipeline 1,ResNet-50,v3,ACTIVE,models/pipeline_1/stage_01_document_classification/resnet50/final_v3/best_model.pt
+P1-Stage3-YOLO11n,Pipeline 1,YOLO11n,v3,ACTIVE,models/pipeline_1/stage_03_element_localization/yolo/yolo11n_final_v3/weights/best.pt
+P1-Stage4A-EffNetV2S,Pipeline 1,EfficientNetV2-S (1-logit),v3,ACTIVE,models/pipeline_1/stage_04_authenticity_assessment/government_id/stage4a_efficientnetv2s_v3/best_model.pt
+P1-Stage4B-EffNetV2S,Pipeline 1,EfficientNetV2-S (1-logit),v4,ACTIVE,models/pipeline_1/stage_04_authenticity_assessment/supporting_documents/stage4b_efficientnetv2s_v4/best_model.pt
+P1-Stage4C-RF-Sig,Pipeline 1,RandomForest (12-feat),exp,EXPERIMENTAL,models/pipeline_1/stage_04_authenticity_assessment/element_level/random_forest/stage4c_rf_signature_experimental.joblib
+P1-Stage4C-RF-Logo,Pipeline 1,RandomForest (12-feat),exp,EXPERIMENTAL,models/pipeline_1/stage_04_authenticity_assessment/element_level/random_forest/stage4c_rf_logo_experimental.joblib
+P1-Stage4C-RF-Stamp,Pipeline 1,RandomForest (12-feat),exp,EXPERIMENTAL,models/pipeline_1/stage_04_authenticity_assessment/element_level/random_forest/stage4c_rf_stamp_experimental.joblib

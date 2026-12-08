@@ -4,7 +4,12 @@ import uuid
 from typing import List, Dict, Any, Optional
 from fastapi import APIRouter, HTTPException, UploadFile, File, Form, Header, Depends, Response, Request
 from app.core.config import get_settings
-from app.core.rbac import get_current_authenticated_patient
+from app.core.rbac import (
+    UserRole,
+    get_current_authenticated_patient,
+    get_current_authenticated_user,
+    require_roles,
+)
 from app.schemas.schemas import (
     APIResponse, HealthResponse, DatasetCreate, DatasetItem,
     DocumentItem, OCRProcessingRequest, OCRResultResponse,
@@ -36,11 +41,16 @@ def health_check():
 # 2. Synthetic Dataset Management
 # -------------------------------------------------------------
 @router.get("/datasets", response_model=List[DatasetItem])
-def list_datasets():
+def list_datasets(
+    role: UserRole = Depends(require_roles([UserRole.ADMIN, UserRole.MSW, UserRole.RESEARCHER])),
+):
     return db_store.datasets
 
 @router.post("/datasets", response_model=DatasetItem, status_code=201)
-def create_dataset(payload: DatasetCreate):
+def create_dataset(
+    payload: DatasetCreate,
+    role: UserRole = Depends(require_roles([UserRole.ADMIN, UserRole.RESEARCHER])),
+):
     new_item = {
         "id": f"ds-{uuid.uuid4().hex[:8]}",
         "name": payload.name,
@@ -535,10 +545,22 @@ def register_patient_record(payload: PatientRegisterRequest):
 
 
 @router.get("/patients/{patient_id}")
-def get_patient_dossier(patient_id: str):
+def get_patient_dossier(
+    patient_id: str,
+    auth_user: Dict[str, Any] = Depends(get_current_authenticated_user),
+):
     """
     Returns full patient detail, encounters, surgical procedure quotation, and case documents.
+    Enforces Bearer authentication, RBAC, and patient record-level ownership.
     """
+    role = str(auth_user.get("role") or "").strip().lower()
+    sub = str(auth_user.get("sub") or "").strip()
+    if role == "researcher":
+        raise HTTPException(status_code=403, detail="Access forbidden: researchers cannot retrieve direct patient PHI.")
+    if role == "patient" and sub.upper() != (patient_id or "").strip().upper():
+        raise HTTPException(status_code=403, detail="Access forbidden: patients may only access their own record.")
+    if role not in ("admin", "msw", "nurse", "patient"):
+        raise HTTPException(status_code=403, detail="Access forbidden: unauthorized role.")
     clean_target = (patient_id or "").strip()
     found_patient = None
     for item in REGISTERED_PATIENTS_REGISTRY:
@@ -576,6 +598,7 @@ def get_patient_dossier(patient_id: str):
 @router.get("/msw/patients/{patient_id}/dossier")
 def get_msw_patient_dossier(
     patient_id: str,
+    role: UserRole = Depends(require_roles([UserRole.ADMIN, UserRole.MSW, UserRole.NURSE])),
     x_user_role: str = Header(default="msw"),
     x_user_id: str = Header(default="msw_lead"),
 ):
@@ -857,6 +880,7 @@ class PatientClassificationChangeRequest(BaseModel):
 async def update_patient_classification(
     patient_id: str,
     payload: PatientClassificationChangeRequest,
+    role: UserRole = Depends(require_roles([UserRole.ADMIN])),
     x_user_role: Optional[str] = Header(default=None),
     x_user_id: Optional[str] = Header(default="admin_sys"),
 ):
@@ -1507,7 +1531,11 @@ class PatientUpdateRequest(BaseModel):
     assigned_msw: Optional[str] = None
 
 @router.put("/patients/{patient_id}")
-def update_patient_record(patient_id: str, payload: PatientUpdateRequest):
+def update_patient_record(
+    patient_id: str,
+    payload: PatientUpdateRequest,
+    role: UserRole = Depends(require_roles([UserRole.ADMIN, UserRole.MSW])),
+):
     for item in REGISTERED_PATIENTS_REGISTRY:
         if item.get("patient_id") == patient_id or item.get("id") == patient_id:
             protected_non_empty = {
@@ -1605,7 +1633,8 @@ def update_patient_record(patient_id: str, payload: PatientUpdateRequest):
 def list_patient_records(
     category: Optional[str] = None, # 'CHARITY', 'REGULAR'
     search: Optional[str] = None,
-    limit: int = 200
+    limit: int = 200,
+    role: UserRole = Depends(require_roles([UserRole.ADMIN, UserRole.MSW, UserRole.NURSE])),
 ):
     """
     Returns only legitimately registered patients. Raw thesis/research dataset is completely removed and excluded.

@@ -1,0 +1,21 @@
+endpoint,method,auth_state,role_or_claim,expected_http,actual_http,result
+/api/v1/health,GET,None (public),public,200,200,PASS
+/api/v1/documents,GET,Missing Bearer token,unauthenticated,401,401,PASS
+/api/v1/documents,GET,Spoofed x-user-role: admin,unauthenticated,401,401,PASS
+/api/v1/documents,GET,Empty Bearer token,unauthenticated,401,401,PASS
+/api/v1/documents,GET,Tampered Bearer token,unauthenticated,401,401,PASS
+/api/v1/documents,GET,Valid Bearer token,msw,200,200,PASS
+/api/v1/documents,GET,Valid Bearer token,patient,403,403,PASS
+/api/v1/patients,GET,Missing Bearer token,unauthenticated,401,401,PASS
+/api/v1/patients,GET,Spoofed x-user-role: msw,unauthenticated,401,401,PASS
+/api/v1/patients,GET,Valid Bearer token,admin,200,200,PASS
+/api/v1/patients,GET,Valid Bearer token,patient,403,403,PASS
+/api/v1/patients,GET,Valid Bearer token,researcher,403,403,PASS
+/api/v1/patients/{patient_id},GET,Missing Bearer token,unauthenticated,401,401,PASS
+/api/v1/patients/{patient_id},GET,Valid Bearer token (other patient),patient,403,403,PASS
+/api/v1/patients/{patient_id},GET,Valid Bearer token,researcher,403,403,PASS
+/api/v1/msw/patients/{patient_id}/dossier,GET,Missing Bearer token,unauthenticated,401,401,PASS
+/api/v1/documents/{document_id}/download,GET,Missing Bearer token,unauthenticated,401,401,PASS
+/api/v1/documents/{document_id}/download,GET,Valid Bearer token (unmodified),msw,200,200,PASS
+/api/v1/documents/{document_id}/download,GET,Valid Bearer token (tampered file),msw,409,409,PASS
+/storage/documents_registry.json,GET,None (static route check),public,404,404,PASS

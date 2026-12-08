@@ -1,0 +1,9 @@
+Command: .\venv312\Scripts\pytest.exe tests/test_security_critical_remediation.py tests/test_pipeline1_gov_id_regression.py -v --junitxml=reports/security/final_validation/OFPHIL_SECURITY_REGRESSION_RESULTS.xml
+Timestamp: 2026-12-08T11:14:49+08:00
+Exit Code: 0
+Duration: 18.10s
+Summary: 34 passed, 0 failed, 0 skipped, 3 warnings
+
+Passed Suites:
+- tests/test_security_critical_remediation.py: 20 passed (Auth, RBAC, Record-Level Ownership, AES-256-GCM, Fail-Safe Strict Mode, Isolated Legacy Migration, SHA-256 Lifecycle, Live Download 409 Tamper Block, Data Masking)
+- tests/test_pipeline1_gov_id_regression.py: 14 passed (Stage 4A/4B 1-logit strict loading, Standalone vs Backend parity, Non-substitution, PhilHealth exclusion, 4 Gov ID categories, Determinism, Stage 4C RF evaluation)

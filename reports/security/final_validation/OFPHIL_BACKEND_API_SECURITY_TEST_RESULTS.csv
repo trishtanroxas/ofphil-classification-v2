@@ -1,0 +1,18 @@
+test_id,endpoint,check_type,expected,actual,status
+API-SEC-01,/api/v1/health,Public health endpoint,HTTP 200,HTTP 200,PASS
+API-SEC-02,/api/v1/documents,Unauthenticated access,HTTP 401,HTTP 401,PASS
+API-SEC-03,/api/v1/patients,Unauthenticated access,HTTP 401,HTTP 401,PASS
+API-SEC-04,/api/v1/patients/{id},Unauthenticated access,HTTP 401,HTTP 401,PASS
+API-SEC-05,/api/v1/msw/patients/{id}/dossier,Unauthenticated access,HTTP 401,HTTP 401,PASS
+API-SEC-06,/api/v1/documents/{id}/download,Unauthenticated access,HTTP 401,HTTP 401,PASS
+API-SEC-07,/api/v1/documents,Spoofed x-user-role: admin,HTTP 401,HTTP 401,PASS
+API-SEC-08,/api/v1/documents,Tampered/empty Bearer token,HTTP 401,HTTP 401,PASS
+API-SEC-09,/api/v1/patients,Patient role RBAC denial,HTTP 403,HTTP 403,PASS
+API-SEC-10,/api/v1/patients/{other_id},Cross-patient ownership denial,HTTP 403,HTTP 403,PASS
+API-SEC-11,/api/v1/patients/{id},Researcher direct PHI denial,HTTP 403,HTTP 403,PASS
+API-SEC-12,/api/v1/documents/{id}/download,Tampered file SHA-256 block,HTTP 409,HTTP 409,PASS
+API-SEC-13,/data,Static dataset route isolation,HTTP 404,HTTP 404,PASS
+API-SEC-14,/models,Static model route isolation,HTTP 404,HTTP 404,PASS
+API-SEC-15,/storage/documents_registry.json,Static registry isolation,HTTP 404,HTTP 404,PASS
+API-SEC-16,/api/v1/documents/../../.env/download,Path traversal probe,HTTP 404,HTTP 404,PASS
+API-SEC-17,/api/v1/datasets,Unauthenticated dataset metadata list,HTTP 401 (recommended),HTTP 200,FAIL_MINOR_GAP

@@ -1,0 +1,6 @@
+test_id,test_case,document_scope,expected_status,actual_status,verified_flag,result
+INT-REG-01,Original unmodified disposable file SHA-256 verification,Fictional isolated temp file,VERIFIED,VERIFIED,True,PASS
+INT-REG-02,Modified disposable file tamper detection,Fictional isolated temp file,INTEGRITY_MISMATCH,INTEGRITY_MISMATCH,False,PASS
+INT-REG-03,Deleted/missing file handling,Fictional isolated temp file,FILE_MISSING,FILE_MISSING,False,PASS
+INT-REG-04,Non-existent document ID lookup,Fictional unknown ID,RECORD_NOT_FOUND,RECORD_NOT_FOUND,False,PASS
+INT-REG-05,AES-256-GCM field encryption-at-rest round-trip,Fictional patient record,enc:aes256gcm: + exact decrypt,enc:aes256gcm: + exact decrypt,True,PASS
