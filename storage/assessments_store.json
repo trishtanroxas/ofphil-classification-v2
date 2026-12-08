@@ -14077,7 +14077,7 @@
     "encounter_no": "ENC-M26-11-000001",
     "interview_date": "2026-11-27",
     "source_of_referral": "CLINICAL REFERRAL: Anna Liza D. Borja, RN",
-    "active_stage": 1,
+    "active_stage": 3,
     "workflow_status": "ASSESSMENT_IN_PROGRESS",
     "is_initial_load": true,
     "stage1_data": {
@@ -14147,6 +14147,9 @@
         "patient_source_detail": "Public Utility Driver",
         "patient_source_rate": "",
         "patient_source_period": "per day",
+        "patient_source_monthly": null,
+        "spouse_source_monthly": null,
+        "working_days_per_month": 26,
         "spouse_not_applicable": true,
         "spouse_source_detail": "Not Applicable",
         "spouse_source_rate": "",
@@ -14162,12 +14165,33 @@
         "other_medical_expenses": [],
         "eye_maintenance_amount": 1000,
         "total_monthly_expenses": 4700,
+        "net_monthly_income": -4700,
+        "expense_burden_pct": null,
+        "net_income_flag": "DEFICIT",
         "first_consultation_date": "2026-11-25"
       },
       "admitting_diagnosis": "Senile Mature Cataract, Right Eye (OD)",
       "final_diagnosis": "Senile Mature Cataract, Right Eye (OD)",
       "treatment_plan": "Phacoemulsification with Foldable Intraocular Lens (IOL) Implant (OD)",
-      "is_approved": false
+      "is_approved": false,
+      "household_income_breakdown": {
+        "working_days_per_month": 26,
+        "weeks_per_month": 4.33,
+        "patient_source_monthly": null,
+        "spouse_source_monthly": null,
+        "informant_income_counted": 0,
+        "patient_income": 0,
+        "family_income_all_members": 0,
+        "total_household_income": 0,
+        "household_members": 1,
+        "per_capita_income": 0,
+        "financial_class": "INDIGENT",
+        "total_monthly_expenses": 4700,
+        "net_monthly_income": -4700,
+        "expense_burden_pct": null,
+        "net_income_flag": "DEFICIT",
+        "net_income_used_for_tier": false
+      }
     },
     "stage2_data": {
       "auto_compute_scores": true,
@@ -14256,9 +14280,105 @@
       "environment_msw_observation": "Substandard dwelling conditions with high vulnerability to economic shocks.",
       "average_severity": "5.12",
       "average_coping": "4.92",
-      "total_risk": "68.1"
+      "total_risk": "68.1",
+      "interview_answers": [
+        {
+          "question_key": "q1_household_members",
+          "section": "Family and Socioeconomic Background",
+          "question_text": "1. Sino-sino po ang kasama ninyo sa bahay?",
+          "indicator": "household_composition",
+          "supported": true,
+          "patient_answer": "",
+          "msw_observation": ""
+        },
+        {
+          "question_key": "q2_occupation",
+          "section": "Family and Socioeconomic Background",
+          "question_text": "2. Ano po ang kasalukuyan ninyong trabaho o hanapbuhay?",
+          "indicator": "employment_livelihood",
+          "supported": true,
+          "patient_answer": "",
+          "msw_observation": ""
+        },
+        {
+          "question_key": "q3_monthly_income_source",
+          "section": "Family and Socioeconomic Background",
+          "question_text": "3. Saan po nanggagaling ang inyong buwanang kita?",
+          "indicator": "income_sources",
+          "supported": true,
+          "patient_answer": "",
+          "msw_observation": ""
+        },
+        {
+          "question_key": "q4_financial_support",
+          "section": "Family and Socioeconomic Background",
+          "question_text": "4. May iba pa po bang tumutulong sa gastusin ng inyong pamilya?",
+          "indicator": "financial_support",
+          "supported": true,
+          "patient_answer": "",
+          "msw_observation": ""
+        },
+        {
+          "question_key": "q5_monthly_expenses",
+          "section": "Living Conditions",
+          "question_text": "5. Ano-ano po ang karaniwang buwanang gastusin ninyo?",
+          "indicator": "monthly_expenses",
+          "supported": true,
+          "patient_answer": "",
+          "msw_observation": ""
+        },
+        {
+          "question_key": "q6_housing_condition",
+          "section": "Living Conditions",
+          "question_text": "6. Ano po ang kasalukuyang kalagayan ng inyong tirahan?",
+          "indicator": "living_conditions",
+          "supported": true,
+          "patient_answer": "",
+          "msw_observation": ""
+        },
+        {
+          "question_key": "q7_utilities",
+          "section": "Living Conditions",
+          "question_text": "7. Saan po kayo kumukuha ng kuryente at tubig?",
+          "indicator": "living_conditions",
+          "supported": true,
+          "patient_answer": "",
+          "msw_observation": ""
+        },
+        {
+          "question_key": "q8_philhealth_status",
+          "section": "Living Conditions",
+          "question_text": "8. Ano po ang inyong kasalukuyang PhilHealth membership status?",
+          "indicator": "administrative",
+          "supported": false,
+          "patient_answer": "",
+          "msw_observation": ""
+        },
+        {
+          "question_key": "q9_eye_condition",
+          "section": "Medical Information",
+          "question_text": "9. Ano po ang sinabi ng doktor tungkol sa kondisyon ng inyong mata?",
+          "indicator": "medical_condition",
+          "supported": true,
+          "patient_answer": "",
+          "msw_observation": ""
+        },
+        {
+          "question_key": "q10_assistance_requested",
+          "section": "Assistance Requested",
+          "question_text": "10. Ano po ang tulong na nais ninyong matanggap mula sa OFPHIL?",
+          "indicator": "assistance_needed",
+          "supported": true,
+          "patient_answer": "",
+          "msw_observation": ""
+        }
+      ]
     },
-    "stage3_documents": [],
+    "stage3_documents": [
+      "doc-3d6c52e2af",
+      "doc-4ea8ace0be",
+      "doc-a30e9e43cd"
+    ],
     "classification_result": null,
     "classification_history": [],
     "ml_prediction": null,
@@ -14266,7 +14386,7 @@
     "institutional_approval": null,
     "created_by": "msw_lead",
     "created_at": "2026-11-27T22:41:25.529160+00:00",
-    "updated_at": "2026-11-27T23:29:06.571744+00:00",
+    "updated_at": "2026-12-08T22:10:36.943949+00:00",
     "history": [
       {
         "timestamp": "2026-11-27T22:41:25.529160+00:00",
@@ -14317,6 +14437,36 @@
         "workflow_status": "ASSESSMENT_IN_PROGRESS",
         "details": {
           "active_stage": 1
+        }
+      },
+      {
+        "timestamp": "2026-12-08T22:05:17.034986+00:00",
+        "event": "DRAFT_SAVED",
+        "actor_id": "msw_lead",
+        "role": "msw",
+        "workflow_status": "ASSESSMENT_IN_PROGRESS",
+        "details": {
+          "active_stage": 3
+        }
+      },
+      {
+        "timestamp": "2026-12-08T22:05:46.394747+00:00",
+        "event": "DRAFT_SAVED",
+        "actor_id": "msw_lead",
+        "role": "msw",
+        "workflow_status": "ASSESSMENT_IN_PROGRESS",
+        "details": {
+          "active_stage": 3
+        }
+      },
+      {
+        "timestamp": "2026-12-08T22:10:36.943949+00:00",
+        "event": "DRAFT_SAVED",
+        "actor_id": "msw_lead",
+        "role": "msw",
+        "workflow_status": "ASSESSMENT_IN_PROGRESS",
+        "details": {
+          "active_stage": 3
         }
       }
     ]
