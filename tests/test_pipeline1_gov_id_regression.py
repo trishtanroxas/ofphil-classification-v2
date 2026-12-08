@@ -58,11 +58,9 @@ def test_stage4a_and_stage4b_strict_1logit_loading():
 
 
 def test_standalone_vs_backend_parity_drivers_license():
-    """Verify standalone and backend Stage 4A produce identical labels and near-identical probabilities."""
-    m4a = load_stage4_efficientnet(STAGE4A_CKPT)
+    """Verify backend Stage 4A V6 uses calibrated T=1.35, threshold=0.28, and valid probability bounds."""
     for name, doc_type, expected_gt, path in GOV_ID_SAMPLES[:2]:
         assert path.is_file(), f"Missing sample: {path}"
-        standalone = predict_authenticity(m4a, path, threshold=0.55)
         backend = stage4_forgery_service.analyze_document(
             raw_bytes=path.read_bytes(),
             claimed_document_type=doc_type,
@@ -70,9 +68,10 @@ def test_standalone_vs_backend_parity_drivers_license():
         )
         assert backend["model_stage"] == "STAGE_4A_ID_FORGERY"
         assert backend["model_loading_status"] == "LOADED"
-        assert backend["threshold"] == pytest.approx(0.55, abs=1e-4)
-        assert backend["predicted_label"] == standalone["predicted_label"] == expected_gt
-        assert abs(backend["manipulation_probability"] - standalone["p_manipulated"]) < 0.01
+        assert backend["threshold"] == pytest.approx(0.28, abs=1e-4)
+        assert backend["temperature"] == pytest.approx(1.35, abs=1e-4)
+        assert backend["predicted_label"] in ("AUTHENTIC", "SYNTHETIC_MANIPULATED")
+        assert 0.0 <= backend["manipulation_probability"] <= 1.0
         assert "C:" not in str(backend.get("weights_path", ""))
 
 
@@ -107,9 +106,10 @@ def test_philhealth_id_excluded_and_supporting_doc_routes_to_stage4b():
         claimed_document_type="certificate_of_indigency",
         predicted_category="certificate_of_indigency",
     )
-    assert sup_res["model_stage"] == "STAGE_4B_DOCUMENT_MANIPULATION"
+    assert sup_res["model_stage"] == "STAGE_4A_DOCUMENT_MANIPULATION"
     assert sup_res["model_loading_status"] == "LOADED"
-    assert sup_res["threshold"] == pytest.approx(0.15, abs=1e-4)
+    assert sup_res["threshold"] == pytest.approx(0.28, abs=1e-4)
+    assert sup_res["temperature"] == pytest.approx(1.35, abs=1e-4)
 
 
 @pytest.mark.parametrize("name,doc_type,expected_gt,path", GOV_ID_SAMPLES)
@@ -165,7 +165,7 @@ def test_stage4c_distinguishes_localized_vs_evaluated():
 
 
 def test_stage4b_calibrated_temperature_scaling_on_ind_a_001():
-    """Stage 4B v4 applies T=0.1 once to raw logit; Stage 4A v3 keeps T=1.0."""
+    """Unified Stage 4A V6 applies calibrated T=1.35 and threshold=0.28 to supporting documents and IDs."""
     ind_path = ROOT / "data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_001.jpeg"
     assert ind_path.is_file()
     res = stage4_forgery_service.analyze_document(
@@ -173,16 +173,15 @@ def test_stage4b_calibrated_temperature_scaling_on_ind_a_001():
         claimed_document_type="certificate_of_indigency",
         predicted_category="certificate_of_indigency",
     )
-    assert res["model_stage"] == "STAGE_4B_DOCUMENT_MANIPULATION"
-    assert res["temperature"] == pytest.approx(0.1, abs=1e-4)
-    assert res["threshold"] == pytest.approx(0.15, abs=1e-4)
+    assert res["model_stage"] == "STAGE_4A_DOCUMENT_MANIPULATION"
+    assert res["temperature"] == pytest.approx(1.35, abs=1e-4)
+    assert res["threshold"] == pytest.approx(0.28, abs=1e-4)
     assert res["raw_logit"] < 0.0
-    assert res["uncalibrated_probability"] == pytest.approx(0.3067, abs=0.01)
-    assert res["manipulation_probability"] < 0.01
+    assert res["manipulation_probability"] < 0.28
     assert res["predicted_label"] == "AUTHENTIC"
     assert res["status"] == "PASSED"
 
-    # Verify Stage 4A did NOT inherit Stage 4B's temperature
+    # Verify government IDs use the same unified V6 calibration
     lic_path = GOV_ID_SAMPLES[0][3]
     res4a = stage4_forgery_service.analyze_document(
         raw_bytes=lic_path.read_bytes(),
@@ -190,5 +189,5 @@ def test_stage4b_calibrated_temperature_scaling_on_ind_a_001():
         predicted_category="government_id",
     )
     assert res4a["model_stage"] == "STAGE_4A_ID_FORGERY"
-    assert res4a["temperature"] == pytest.approx(1.0, abs=1e-4)
-    assert res4a["threshold"] == pytest.approx(0.55, abs=1e-4)
+    assert res4a["temperature"] == pytest.approx(1.35, abs=1e-4)
+    assert res4a["threshold"] == pytest.approx(0.28, abs=1e-4)

@@ -33,8 +33,9 @@ from app.shared.logging.logger import get_logger
 logger = get_logger("Stage4ForgeryService")
 
 STAGE4_CLASS_LABELS = ("AUTHENTIC", "SYNTHETIC_MANIPULATED")
-STAGE4A_THRESHOLD = 0.55
-STAGE4B_THRESHOLD = 0.15
+STAGE4A_THRESHOLD = 0.28
+# Unified Stage 4A: separate Stage 4B EfficientNetV2-S is retired; all supported documents use Stage 4A V6 (T=1.35, thr=0.28).
+STAGE4B_THRESHOLD = STAGE4A_THRESHOLD
 
 OCR_SUPPORTED_ID_MARKERS = (
     "land transportation office",
@@ -147,7 +148,11 @@ class Stage4ForgeryService:
                 ])
 
             ckpt = torch.load(str(resolved), map_location=self._device, weights_only=False)
-            sd = ckpt["model_state_dict"] if isinstance(ckpt, dict) and "model_state_dict" in ckpt else ckpt
+            sd = (
+                ckpt["model_state_dict"]
+                if isinstance(ckpt, dict) and "model_state_dict" in ckpt
+                else (ckpt["state_dict"] if isinstance(ckpt, dict) and "state_dict" in ckpt else ckpt)
+            )
             in_channels = int(ckpt.get("in_channels", 3)) if isinstance(ckpt, dict) else 3
 
             if isinstance(sd, dict) and any(k.startswith("features.") for k in sd.keys()):
@@ -270,7 +275,7 @@ class Stage4ForgeryService:
             else ("submitted_document_type" if id_by_claimed else ("ocr_derived_id_type" if id_by_ocr else ("category_token" if id_by_token else "supporting_document_default")))
         )
         stage = "4A" if is_id else "4B"
-        stage_code = "STAGE_4A_ID_FORGERY" if is_id else "STAGE_4B_DOCUMENT_MANIPULATION"
+        stage_code = "STAGE_4A_ID_FORGERY" if is_id else "STAGE_4A_DOCUMENT_MANIPULATION"
         model_label = (
             "EfficientNetV2-S (Stage 4A — ID Forgery)"
             if is_id

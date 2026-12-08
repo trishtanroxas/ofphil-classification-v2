@@ -461,17 +461,25 @@ export function DocumentAuthenticityModal({
                     )}
                   </div>
                 )}
-                <div>Stage 4A Scope: Government IDs (PhilID/ePhilID, Driver&apos;s License, Passport, UMID)</div>
-                <div>Stage 4B Scope: Supporting Documents (Indigency Certificate, Utility Bills, Medical Certificate)</div>
-                <div className="text-slate-600">{edgedoc?.details || 'Trained Stage 4A/4B checkpoint not configured. No predictions fabricated.'}</div>
+                <div>Stage 4A Scope: Unified EfficientNetV2-S V6 (Government IDs &amp; Supporting Documents; T=1.35, thr=0.28)</div>
+                <div className="text-slate-600">{edgedoc?.details || 'Trained Stage 4A checkpoint not configured. No predictions fabricated.'}</div>
+                <div className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-1">
+                  Supplementary screening evidence only — never used for automatic patient disqualification.
+                </div>
               </div>
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
                 <div className="font-bold text-slate-800 uppercase text-[11px]">
-                  Stage 4C — Element-Level Manipulation Assessment (Random Forest)
+                  Stage 4B — Element-Level Forensic Analysis (OpenCV + scikit-image)
                 </div>
-                <div>Model Loading Status: <span className="font-mono font-semibold">{stage4c?.model_loading_status || 'MODEL_NOT_CONFIGURED'}</span></div>
-                <div>Localized Elements Checked: <span className="font-semibold">{stage4c?.elements_inspected ?? 0}</span></div>
-                <div className="text-slate-600">{stage4c?.details || 'Stage 4C element-level Random Forest checkpoint not configured yet.'}</div>
+                <div>Analysis Status: <span className="font-mono font-semibold">{stage4c?.model_loading_status || 'STAGE4B_OPENCV_SKIMAGE_ACTIVE'}</span></div>
+                <div>Localized Elements Analyzed: <span className="font-semibold">{fullDoc?.stage4b_element_forensics?.elements_analyzed ?? stage4c?.elements_inspected ?? 0}</span></div>
+                <div className="text-slate-600">{fullDoc?.stage4b_element_forensics?.summary || stage4c?.details || 'No localized elements detected for forensic measurement.'}</div>
+                {fullDoc?.stage4c_structural_forensics && (
+                  <div className="pt-1 border-t border-slate-200 text-slate-700">
+                    <span className="font-semibold">Stage 4C Structural Forensics:</span>{' '}
+                    {fullDoc.stage4c_structural_forensics.summary || fullDoc.stage4c_structural_forensics.status || 'Completed'}
+                  </div>
+                )}
               </div>
               {edgedoc?.localization_artifact && (
                 <div className="max-w-md">

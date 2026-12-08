@@ -56,30 +56,21 @@ def resolve_checkpoint_path(
 
 
 RESNET50_CANDIDATES: Tuple[Path, ...] = (
-    PROJECT_ROOT / "models" / "pipeline_1" / "stage_01_document_classification" / "resnet50" / "final_v3" / "best_model.pt",
-    PROJECT_ROOT / "models" / "pipeline_1" / "stage_01_document_classification" / "resnet50" / "final_v2" / "best_model.pt",
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_final_v3" / "best_model.pt",
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_candidate7" / "best_model.pth",
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_01_document_classification" / "resnet50" / "final_v6_jpeg95_10ep" / "best_model.pt",
 )
 
-YOLO11N_CANDIDATES: Tuple[Path, ...] = (
-    PROJECT_ROOT / "models" / "pipeline_1" / "stage_03_element_localization" / "yolo" / "yolo11n_final_v3" / "weights" / "best.pt",
-    PROJECT_ROOT / "models" / "pipeline_1" / "stage_03_element_localization" / "yolo" / "yolo11n_final_v2" / "weights" / "best.pt",
-    PROJECT_ROOT / "experiments" / "stage3_yolo11n" / "runs" / "yolo11n_stage3_30ep" / "weights" / "best.pt",
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage3_yolo11n" / "weights" / "best.pt",
+YOLO11S_CANDIDATES: Tuple[Path, ...] = (
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_03_element_localization" / "yolo11s_v2_highres960" / "weights" / "best.pt",
 )
+# Backward-compatible alias for callers still importing YOLO11N_CANDIDATES
+YOLO11N_CANDIDATES: Tuple[Path, ...] = YOLO11S_CANDIDATES
 
 STAGE4A_CANDIDATES: Tuple[Path, ...] = (
-    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity_assessment" / "government_id" / "stage4a_efficientnetv2s_v3" / "best_model.pt",
-    PROJECT_ROOT / "reports" / "pipeline_1" / "stage_04_authenticity_assessment" / "stage4_v3_final" / "stage4a" / "best_model.pth",
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4a_efficientnetv2s_id" / "best_model.pth",
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity" / "efficientnetv2_s_optionC2_v6_rrc_crop_20ep" / "best_model.pt",
 )
 
-STAGE4B_CANDIDATES: Tuple[Path, ...] = (
-    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity_assessment" / "supporting_documents" / "stage4b_efficientnetv2s_v4" / "best_model.pt",
-    PROJECT_ROOT / "reports" / "pipeline_1" / "stage_04_authenticity_assessment" / "stage4_v3_final" / "stage4b" / "best_model.pth",
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4b_efficientnetv2s_documents" / "best_model.pth",
-)
+# Unified Stage 4A: separate Stage 4B EfficientNetV2-S is retired; route any legacy 4B resolver to unified 4A V6.
+STAGE4B_CANDIDATES: Tuple[Path, ...] = STAGE4A_CANDIDATES
 
 EDGEDOC_CANDIDATES: Tuple[Path, ...] = (
     PROJECT_ROOT / "models" / "phase_04" / "edgedoc" / "edgedoc_weights.pth",

@@ -46,7 +46,8 @@ BATCH_SIZE = 2
 MAX_EPOCHS = 20
 PATIENCE = 10
 LR = 1e-4
-WEIGHT_DECAY = 1e-4
+WEIGHT_DECAY = 1e-3
+DROPOUT_P = 0.4
 POS_WEIGHT = 1.2164
 
 
@@ -252,16 +253,17 @@ def main():
     }, indent=2), encoding="utf-8")
 
     train_tf = transforms.Compose([
-        # Symmetric spatial shortcut mitigation (identical for authentic & manipulated): p=0.50
+        # Symmetric V6 spatial & photometric shortcut mitigation (identical for both classes; NO flips)
         transforms.RandomApply([
             transforms.RandomResizedCrop(IMG_SIZE, scale=(0.70, 1.00), ratio=(0.95, 1.05)),
-        ], p=0.50),
+        ], p=0.70),
         transforms.Resize((IMG_SIZE, IMG_SIZE)),
-        RandomJPEGRecompression(45, 95, p=0.50),
-        transforms.RandomApply([transforms.GaussianBlur(3, sigma=(0.1, 0.8))], p=0.20),
-        transforms.RandomGrayscale(p=0.20),
-        transforms.ColorJitter(brightness=0.15, contrast=0.20, saturation=0.15, hue=0.02),
-        transforms.RandomRotation(degrees=5),
+        transforms.RandomAffine(degrees=10, translate=(0.05, 0.05)),
+        transforms.RandomPerspective(distortion_scale=0.10, p=0.15),
+        RandomJPEGRecompression(45, 95, p=0.70),
+        transforms.RandomApply([transforms.GaussianBlur(3, sigma=(0.1, 0.8))], p=0.30),
+        transforms.RandomGrayscale(p=0.30),
+        transforms.ColorJitter(brightness=0.25, contrast=0.25, saturation=0.20, hue=0.02),
         transforms.ToTensor(),
         transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
     ])
@@ -277,6 +279,7 @@ def main():
     te_all_loader = DataLoader(OptionC2Dataset(te_all, eval_tf), batch_size=BATCH_SIZE, shuffle=False, num_workers=0, pin_memory=(device.type == "cuda"))
 
     model = models.efficientnet_v2_s(weights=models.EfficientNet_V2_S_Weights.IMAGENET1K_V1)
+    model.classifier[0] = nn.Dropout(p=DROPOUT_P, inplace=True)
     model.classifier[1] = nn.Linear(model.classifier[1].in_features, 1)
     model = model.to(device)
 

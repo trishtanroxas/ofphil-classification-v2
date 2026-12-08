@@ -982,7 +982,7 @@ class DocumentAuthenticityService:
             doc,
             "authenticity_analysis",
             "PROCESSING",
-            details="Running Stage 4A/4B EfficientNetV2-S, Stage 4C Element RF, and Supplementary Digital Forensics.",
+            details="Running Stage 4A Unified EfficientNetV2-S V6, Stage 4B Element-Level Forensics (OpenCV+skimage), and Stage 4C Digital & Structural Forensics.",
         )
         stage4_result = stage4_forgery_service.analyze_document(
             raw_bytes=raw_bytes,
@@ -995,13 +995,64 @@ class DocumentAuthenticityService:
         doc["edgedoc_result"] = stage4_result
         doc["forgery_result"] = stage4_result
 
-        from app.services.stage4c_auto_inference_service import evaluate_document_elements
-        doc["stage4c_result"] = evaluate_document_elements(
-            img_bgr=img_bgr if not is_pdf else None,
-            sig_regions=sig_result.get("regions") or [],
-            logo_regions=logo_result.get("regions") or [],
-            stamp_regions=stamp_result.get("regions") or [],
+        # Stage 4B — Element-Level Forensic Analysis (OpenCV + scikit-image; replaces legacy Random Forest)
+        from app.services.element_forensic_analysis_service import analyze_document_elements_forensics
+        from app.services.structural_consistency_service import analyze_structural_consistency
+
+        yolo_elements: List[Dict[str, Any]] = []
+        for el_cls, regs in (
+            ("SIGNATURE", sig_result.get("regions") or []),
+            ("LOGO", logo_result.get("regions") or []),
+            ("SEAL_OR_STAMP", stamp_result.get("regions") or []),
+        ):
+            for r in regs:
+                box = None
+                conf = 0.0
+                if isinstance(r, (list, tuple)) and len(r) == 4:
+                    box = [float(v) for v in r]
+                elif isinstance(r, dict):
+                    conf = float(r.get("confidence", 0.0) or 0.0)
+                    cand = r.get("box") or r.get("bbox_xyxy") or r.get("bbox")
+                    if isinstance(cand, (list, tuple)) and len(cand) == 4:
+                        box = [float(v) for v in cand]
+                    elif all(k in r for k in ("x1", "y1", "x2", "y2")):
+                        box = [float(r["x1"]), float(r["y1"]), float(r["x2"]), float(r["y2"])]
+                    elif all(k in r for k in ("x", "y", "w", "h")):
+                        box = [float(r["x"]), float(r["y"]), float(r["x"]) + float(r["w"]), float(r["y"]) + float(r["h"])]
+                if box and len(box) == 4:
+                    yolo_elements.append({
+                        "label": el_cls,
+                        "class_name": el_cls,
+                        "box": box,
+                        "bbox_xyxy": box,
+                        "confidence": conf,
+                    })
+
+        stage4b_forensics = (
+            analyze_document_elements_forensics(img_bgr, yolo_elements)
+            if (img_bgr is not None and not is_pdf)
+            else {"elements_evaluated": 0, "elements_localized": 0, "elements": [], "status": "NOT_EVALUATED"}
         )
+        n_4b_eval = int(stage4b_forensics.get("elements_evaluated", 0))
+        stage4b_forensics["elements_analyzed"] = n_4b_eval
+        doc["stage4b_element_forensics"] = stage4b_forensics
+
+        stage4c_structural = analyze_structural_consistency(
+            image_shape=(img_bgr.shape[0], img_bgr.shape[1]) if (img_bgr is not None and not is_pdf) else (0, 0),
+            document_category=doc_category,
+            ocr_boxes=(doc.get("ocr_result") or {}).get("boxes") or [],
+            element_detections=yolo_elements,
+        )
+        doc["stage4c_structural_forensics"] = stage4c_structural
+
+        # Backward-compatible summary key (legacy Random Forest retired)
+        doc["stage4c_result"] = {
+            "model_loading_status": "STAGE4B_OPENCV_SKIMAGE_ACTIVE",
+            "legacy_random_forest_retired": True,
+            "elements_inspected": n_4b_eval,
+            "details": f"Stage 4B OpenCV+scikit-image analyzed {n_4b_eval} localized element(s); Stage 4C structural status: {stage4c_structural.get('status', 'COMPLETED')}.",
+            "structural_status": stage4c_structural.get("status", "COMPLETED"),
+        }
 
         forensic_artifacts_meta: Dict[str, Any] = {"available": False, "artifacts": {}, "spatial_sources": [], "note": "Not generated."}
         if run_forensics and not is_pdf:
