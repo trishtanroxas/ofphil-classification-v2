@@ -1,5 +1,5 @@
-"""
-OFPHIL — EfficientNetV2-S Stage 4A Training (Option C2, Strict 20 Max Epochs)
+﻿"""
+OFPHIL â€” EfficientNetV2-S Stage 4A Training (Option C2, Strict 20 Max Epochs)
 - Dataset: manifest_optionC2_locked.csv (758 train / 184 full val / 158 conservative val / 262 conservative test / 380 locked test)
 - Encoding: 100% JPEG Q95 (0 Q85 references)
 - Config: Fresh ImageNet pretrained EfficientNetV2-S, 384x384, batch=2, max_epochs=20, patience=10,
@@ -8,10 +8,12 @@ OFPHIL — EfficientNetV2-S Stage 4A Training (Option C2, Strict 20 Max Epochs)
 - Checkpoint selection, temperature scaling, and threshold calibration on conservative validation (158) ONLY.
 - Supports graceful Ctrl+C without losing completed logs or checkpoints.
 """
+import argparse
 import csv
 import io
 import json
 import random
+import sys
 import time
 from pathlib import Path
 
@@ -32,9 +34,9 @@ from sklearn.metrics import (
 from tqdm import tqdm
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "data/processed/authenticity/efficientnetv2s_stage4a_jpeg95_v4_optionC2/manifest_optionC2_locked.csv"
-OUT_MODEL_DIR = ROOT / "models/pipeline_1/stage_04_authenticity/efficientnetv2_s_optionC2_20ep"
-OUT_REPORT_DIR = ROOT / "reports/pipeline_1/efficientnetv2_s_optionC2_20ep"
+MANIFEST = ROOT / "data/processed/authenticity/efficientnetv2s_stage4a_direct_raw_jpeg95_v5_optionC2/manifest_optionC2_direct_raw_q95_v5.csv"
+OUT_MODEL_DIR = ROOT / "models/pipeline_1/stage_04_authenticity/efficientnetv2_s_optionC2_v6_rrc_crop_20ep"
+OUT_REPORT_DIR = ROOT / "reports/pipeline_1/efficientnetv2_s_optionC2_v6_rrc_crop_20ep"
 OUT_MODEL_DIR.mkdir(parents=True, exist_ok=True)
 OUT_REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -66,6 +68,61 @@ class RandomJPEGRecompression:
         img.save(buf, format="JPEG", quality=random.randint(self.qmin, self.qmax))
         buf.seek(0)
         return Image.open(buf).convert("RGB")
+
+
+class ShortcutPerturbation:
+    """Deterministic dev-only perturbations used to probe shortcut reliance (validation only)."""
+
+    def __init__(self, mode):
+        self.mode = mode
+
+    def __call__(self, img):
+        from PIL import ImageFilter
+        m = self.mode
+        if m == "center_crop_70pct":
+            w, h = img.size
+            dw, dh = int(w * 0.15), int(h * 0.15)
+            return img.crop((dw, dh, w - dw, h - dh))
+        if m == "heavy_blur_sigma3":
+            return img.filter(ImageFilter.GaussianBlur(radius=3.0))
+        if m == "grayscale":
+            return img.convert("L").convert("RGB")
+        if m == "jpeg_q35":
+            buf = io.BytesIO()
+            img.save(buf, format="JPEG", quality=35)
+            buf.seek(0)
+            return Image.open(buf).convert("RGB")
+        if m == "downscale_64x64":
+            return img.resize((64, 64), Image.Resampling.BILINEAR).resize((384, 384), Image.Resampling.BILINEAR)
+        return img
+
+
+ROBUSTNESS_MODES = ["center_crop_70pct", "heavy_blur_sigma3", "grayscale", "jpeg_q35", "downscale_64x64"]
+
+
+def run_robustness_probes(model, va_rows, crit, device, out_dir, tag):
+    """Full-image vs perturbed validation (conservative val ONLY; never the locked test set)."""
+    norm = transforms.Compose([
+        transforms.Resize((IMG_SIZE, IMG_SIZE)),
+        transforms.ToTensor(),
+        transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
+    ])
+    results = {}
+    base_m, _, _ = evaluate_loader(
+        model, DataLoader(OptionC2Dataset(va_rows, norm), batch_size=BATCH_SIZE, shuffle=False, num_workers=0),
+        crit, device, desc=f"[Robust:{tag}] full_image")
+    results["full_image"] = base_m
+    for mode in ROBUSTNESS_MODES:
+        tf = transforms.Compose([ShortcutPerturbation(mode), norm])
+        m, _, _ = evaluate_loader(
+            model, DataLoader(OptionC2Dataset(va_rows, tf), batch_size=BATCH_SIZE, shuffle=False, num_workers=0),
+            crit, device, desc=f"[Robust:{tag}] {mode}")
+        results[mode] = m
+    (out_dir / f"robustness_probes_{tag}.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    print(f"\n=== ROBUSTNESS PROBES ({tag}, conservative val only) ===", flush=True)
+    for k, v in results.items():
+        print(f"  {k:20s} acc={v['accuracy']:.4f} rec={v['recall']:.4f} spec={v['specificity']:.4f} mF1={v['macro_f1']:.4f} AUC={v['roc_auc']:.4f} (TN={v['tn']} FP={v['fp']} FN={v['fn']} TP={v['tp']})", flush=True)
+    return results
 
 
 class OptionC2Dataset(Dataset):
@@ -107,18 +164,23 @@ def compute_binary_metrics(y_true, probs, threshold=0.5):
 
 
 @torch.no_grad()
-def evaluate_loader(model, loader, crit, device, temperature=1.0, threshold=0.5):
+def evaluate_loader(model, loader, crit, device, temperature=1.0, threshold=0.5, desc=None):
+    """Deterministic FP32 validation/test inference (no AMP) with explicit finiteness checks."""
     model.eval()
     total_loss = 0.0
     all_logits, all_labels = [], []
-    for x, y in loader:
+    it = tqdm(loader, desc=desc, leave=False, file=sys.stdout, dynamic_ncols=True) if desc else loader
+    for x, y in it:
         x = x.to(device, non_blocking=True)
         y = y.to(device, non_blocking=True)
-        with torch.amp.autocast("cuda", enabled=(device.type == "cuda")):
-            logits = model(x).squeeze(-1)
-            loss = crit(logits, y)
+        logits = model(x).squeeze(-1).float()
+        if not torch.isfinite(logits).all():
+            raise RuntimeError("Non-finite validation logits detected!")
+        loss = crit(logits, y.float())
+        if not torch.isfinite(loss):
+            raise RuntimeError("Non-finite validation loss detected!")
         total_loss += loss.item() * x.size(0)
-        all_logits.extend(logits.float().cpu().numpy().tolist())
+        all_logits.extend(logits.cpu().numpy().tolist())
         all_labels.extend(y.cpu().numpy().tolist())
     logits_np = np.asarray(all_logits, dtype=np.float64)
     probs_np = 1.0 / (1.0 + np.exp(-np.clip(logits_np / max(1e-3, temperature), -50, 50)))
@@ -146,33 +208,54 @@ def calibrate_on_val(logits_np, labels_np):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--diagnostic-1-epoch", action="store_true", help="Run 1 diagnostic epoch in a temp dir (no locked test eval).")
+    args = parser.parse_args()
+
     seed_all(SEED)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    use_bf16 = (device.type == "cuda" and torch.cuda.is_bf16_supported())
+    amp_dtype = torch.bfloat16 if use_bf16 else torch.float32
+    max_ep = 1 if args.diagnostic_1_epoch else MAX_EPOCHS
+    out_model_dir = (OUT_MODEL_DIR.parent / "_tmp_diag_1ep_v6_rrc") if args.diagnostic_1_epoch else OUT_MODEL_DIR
+    out_report_dir = (OUT_REPORT_DIR.parent / "_tmp_diag_1ep_v6_rrc") if args.diagnostic_1_epoch else OUT_REPORT_DIR
+    out_model_dir.mkdir(parents=True, exist_ok=True)
+    out_report_dir.mkdir(parents=True, exist_ok=True)
+
     gpu_name = torch.cuda.get_device_name(0) if device.type == "cuda" else "CPU"
-    print(f"[EfficientNetV2-S Option C2] Device: {device} ({gpu_name}) | Max Epochs: {MAX_EPOCHS}", flush=True)
+    print(f"[EfficientNetV2-S Option C2] Device: {device} ({gpu_name}) | Precision: {'BF16 AMP + FP32 Loss/Val' if use_bf16 else 'FP32'} | Max Epochs: {max_ep}", flush=True)
 
     rows = list(csv.DictReader(MANIFEST.open(encoding="utf-8")))
-    tr_rows = [r for r in rows if r["split"] == "train"]
-    va_cons = [r for r in rows if r["split"] == "val" and str(r.get("conservative_val_eligible")).lower() == "true"]
-    te_cons = [r for r in rows if r["split"] == "test" and str(r.get("conservative_eval_eligible")).lower() == "true"]
-    te_all = [r for r in rows if r["split"] == "test"]
-    print(f"[Dataset] Train={len(tr_rows)} | Conservative Val={len(va_cons)} | Primary Conservative Test={len(te_cons)} | Locked Test={len(te_all)}", flush=True)
+    def _sp(r): return r.get("optC2_split") or r.get("split", "")
+    tr_rows = [r for r in rows if _sp(r) == "train"]
+    va_cons = [r for r in rows if _sp(r) == "val" and str(r.get("conservative_val_eligible")).lower() == "true"]
+    te_cons = [r for r in rows if _sp(r) == "test" and str(r.get("conservative_eval_eligible")).lower() == "true"]
+    te_all = [r for r in rows if _sp(r) == "test"]
+    n_pos = sum(1 for r in tr_rows if int(r["label"]) == 1)
+    n_neg = sum(1 for r in tr_rows if int(r["label"]) == 0)
+    pos_weight_val = round(n_neg / max(1, n_pos), 4)
+    print(f"[Dataset] Train={len(tr_rows)} (neg={n_neg}, pos={n_pos}, pos_weight={pos_weight_val}) | Conservative Val={len(va_cons)} | Primary Conservative Test={len(te_cons)} | Locked Test={len(te_all)}", flush=True)
 
     # Save configs
-    (OUT_REPORT_DIR / "training_config.json").write_text(json.dumps({
+    (out_report_dir / "training_config.json").write_text(json.dumps({
         "model": "EfficientNetV2-S", "weights": "IMAGENET1K_V1", "img_size": IMG_SIZE,
-        "batch_size": BATCH_SIZE, "max_epochs": MAX_EPOCHS, "patience": PATIENCE,
+        "batch_size": BATCH_SIZE, "max_epochs": max_ep, "patience": PATIENCE,
         "optimizer": "AdamW", "lr": LR, "weight_decay": WEIGHT_DECAY,
-        "fp16_amp": True, "loss": "BCEWithLogitsLoss", "pos_weight": POS_WEIGHT,
-        "flips_enabled": False, "scheduler": "CosineAnnealingLR(T_max=20)",
+        "precision": "bf16_amp_train_fp32_loss_val" if use_bf16 else "fp32",
+        "loss": "BCEWithLogitsLoss", "pos_weight": POS_WEIGHT,
+        "flips_enabled": False, "scheduler": f"CosineAnnealingLR(T_max={MAX_EPOCHS})",
     }, indent=2), encoding="utf-8")
-    (OUT_REPORT_DIR / "dataset_config.json").write_text(json.dumps({
+    (out_report_dir / "dataset_config.json").write_text(json.dumps({
         "manifest": str(MANIFEST.relative_to(ROOT)), "total": len(rows),
         "train": len(tr_rows), "val_conservative": len(va_cons),
         "test_conservative": len(te_cons), "test_locked": len(te_all),
     }, indent=2), encoding="utf-8")
 
     train_tf = transforms.Compose([
+        # Symmetric spatial shortcut mitigation (identical for authentic & manipulated): p=0.50
+        transforms.RandomApply([
+            transforms.RandomResizedCrop(IMG_SIZE, scale=(0.70, 1.00), ratio=(0.95, 1.05)),
+        ], p=0.50),
         transforms.Resize((IMG_SIZE, IMG_SIZE)),
         RandomJPEGRecompression(45, 95, p=0.50),
         transforms.RandomApply([transforms.GaussianBlur(3, sigma=(0.1, 0.8))], p=0.20),
@@ -197,15 +280,14 @@ def main():
     model.classifier[1] = nn.Linear(model.classifier[1].in_features, 1)
     model = model.to(device)
 
-    crit = nn.BCEWithLogitsLoss(pos_weight=torch.tensor([POS_WEIGHT], dtype=torch.float32, device=device))
+    crit = nn.BCEWithLogitsLoss(pos_weight=torch.tensor([pos_weight_val], dtype=torch.float32, device=device))
     opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=MAX_EPOCHS, eta_min=1e-6)
-    scaler = torch.amp.GradScaler("cuda", enabled=(device.type == "cuda"))
 
-    csv_path = OUT_REPORT_DIR / "training_metrics.csv"
-    log_path = OUT_REPORT_DIR / "training.log"
-    best_ckpt = OUT_MODEL_DIR / "best_model.pt"
-    latest_ckpt = OUT_MODEL_DIR / "latest_model.pt"
+    csv_path = out_report_dir / "training_metrics.csv"
+    log_path = out_report_dir / "training.log"
+    best_ckpt = out_model_dir / "best_model.pt"
+    latest_ckpt = out_model_dir / "latest_model.pt"
 
     best_mf1 = -1.0
     best_ep = 0
@@ -221,27 +303,28 @@ def main():
         csv.DictWriter(f, fieldnames=fields).writeheader()
 
     try:
-        for ep in range(1, MAX_EPOCHS + 1):
+        for ep in range(1, max_ep + 1):
             t0 = time.time()
             if device.type == "cuda":
                 torch.cuda.reset_peak_memory_stats()
+            print(f"\n--- Epoch {ep:02d}/{max_ep} | LR={opt.param_groups[0]['lr']:.2e} ---", flush=True)
             model.train()
             tr_loss_sum = 0.0
             tr_logits_all, tr_labels_all = [], []
 
-            pbar = tqdm(tr_loader, desc=f"Epoch {ep:02d}/{MAX_EPOCHS}", leave=False, ncols=100)
-            for x, y in pbar:
+            pbar = tqdm(tr_loader, desc=f"Epoch {ep:02d}/{max_ep} [Train]", leave=False, file=sys.stdout, dynamic_ncols=True)
+            for step_i, (x, y) in enumerate(pbar):
                 x = x.to(device, non_blocking=True)
                 y = y.to(device, non_blocking=True)
                 opt.zero_grad(set_to_none=True)
-                with torch.amp.autocast("cuda", enabled=(device.type == "cuda")):
+                with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=use_bf16):
                     logits = model(x).squeeze(-1)
-                    loss = crit(logits, y)
-                scaler.scale(loss).backward()
-                scaler.unscale_(opt)
+                loss = crit(logits.float(), y.float())
+                if not torch.isfinite(loss):
+                    raise RuntimeError(f"Non-finite training loss at epoch {ep}, batch {step_i}!")
+                loss.backward()
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-                scaler.step(opt)
-                scaler.update()
+                opt.step()
                 tr_loss_sum += loss.item() * x.size(0)
                 tr_logits_all.extend(logits.detach().float().cpu().numpy().tolist())
                 tr_labels_all.extend(y.cpu().numpy().tolist())
@@ -254,7 +337,7 @@ def main():
             tr_m = compute_binary_metrics(tr_labels_all, tr_probs, threshold=0.5)
             tr_loss = round(tr_loss_sum / max(1, len(tr_labels_all)), 5)
 
-            va_m, _, _ = evaluate_loader(model, va_loader, crit, device, temperature=1.0, threshold=0.5)
+            va_m, _, _ = evaluate_loader(model, va_loader, crit, device, temperature=1.0, threshold=0.5, desc=f"Epoch {ep:02d}/{max_ep} [Val]  ")
             dur = round(time.time() - t0, 1)
             epoch_times.append(dur)
             eta_min = round((np.mean(epoch_times) * (MAX_EPOCHS - ep)) / 60.0, 1)
@@ -301,8 +384,14 @@ def main():
     except KeyboardInterrupt:
         print("\n[Interrupted by Ctrl+C] Completed epoch logs and checkpoints safely preserved.", flush=True)
 
-    # Validation-only calibration & locked test evaluation
-    if best_ckpt.exists():
+    # Validation-only robustness probes (full-image vs shortcut perturbations) â€” runs in diagnostic too
+    if (out_model_dir / "best_model.pt").exists():
+        _ck = torch.load(out_model_dir / "best_model.pt", map_location=device, weights_only=True)
+        model.load_state_dict(_ck["state_dict"])
+        run_robustness_probes(model, va_cons, crit, device, out_report_dir, "diagnostic_1ep" if args.diagnostic_1_epoch else "best_epoch")
+
+    # Validation-only calibration & locked test evaluation (skipped in diagnostic mode!)
+    if not args.diagnostic_1_epoch and best_ckpt.exists():
         ckpt = torch.load(best_ckpt, map_location=device, weights_only=True)
         model.load_state_dict(ckpt["state_dict"])
         _, val_logits, val_labels = evaluate_loader(model, va_loader, crit, device)
@@ -324,7 +413,7 @@ def main():
             "test_primary_conservative_262": te_c,
             "test_supplementary_locked_380": te_l,
         }
-        (OUT_REPORT_DIR / "evaluation_results.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+        (out_report_dir / "evaluation_results.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
         print("\n=== FINAL CALIBRATED EVALUATION ===", flush=True)
         print(f"Best Epoch={best_ep} | Temp={best_T} | Threshold={best_t}", flush=True)
         print("Val Conservative (158):", va_cal, flush=True)

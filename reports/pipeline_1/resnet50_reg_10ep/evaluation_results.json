@@ -1,0 +1,113 @@
+{
+  "model": "ResNet-50 (Regularized 10ep)",
+  "best_epoch": 10,
+  "checkpoint": "models\\pipeline_1\\stage_01_document_classification\\resnet50\\final_v7_reg_10ep\\best_model.pt",
+  "val_overall": {
+    "loss": 0.67678,
+    "accuracy": 0.9336,
+    "balanced_accuracy": 0.9087,
+    "macro_precision": 0.914,
+    "macro_recall": 0.9087,
+    "macro_f1": 0.9073,
+    "macro_roc_auc": 0.9929
+  },
+  "test_overall_205": {
+    "loss": 0.59304,
+    "accuracy": 0.9659,
+    "balanced_accuracy": 0.9483,
+    "macro_precision": 0.9611,
+    "macro_recall": 0.9483,
+    "macro_f1": 0.9538,
+    "macro_roc_auc": 0.9991
+  },
+  "test_conservative_161": {
+    "n": 161,
+    "accuracy": 0.9627,
+    "balanced_accuracy": 0.951,
+    "macro_precision": 0.9687,
+    "macro_recall": 0.951,
+    "macro_f1": 0.9581
+  },
+  "test_per_class_205": {
+    "government_id": {
+      "precision": 0.9866666666666667,
+      "recall": 0.9866666666666667,
+      "f1-score": 0.9866666666666667,
+      "support": 75.0
+    },
+    "certificate_of_indigency": {
+      "precision": 1.0,
+      "recall": 0.9393939393939394,
+      "f1-score": 0.96875,
+      "support": 33.0
+    },
+    "electricity_bill": {
+      "precision": 0.9444444444444444,
+      "recall": 0.85,
+      "f1-score": 0.8947368421052632,
+      "support": 20.0
+    },
+    "water_bill": {
+      "precision": 0.9411764705882353,
+      "recall": 1.0,
+      "f1-score": 0.9696969696969697,
+      "support": 48.0
+    },
+    "medical_certificate": {
+      "precision": 0.9333333333333333,
+      "recall": 0.9655172413793104,
+      "f1-score": 0.9491525423728814,
+      "support": 29.0
+    },
+    "accuracy": 0.9658536585365853,
+    "macro avg": {
+      "precision": 0.961124183006536,
+      "recall": 0.9483155694879833,
+      "f1-score": 0.9538006041683562,
+      "support": 205.0
+    },
+    "weighted avg": {
+      "precision": 0.9664976885062967,
+      "recall": 0.9658536585365853,
+      "f1-score": 0.9655334883725532,
+      "support": 205.0
+    }
+  },
+  "test_confusion_matrix_205": [
+    [
+      74,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      31,
+      0,
+      0,
+      2
+    ],
+    [
+      1,
+      0,
+      17,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      48,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      28
+    ]
+  ]
+}

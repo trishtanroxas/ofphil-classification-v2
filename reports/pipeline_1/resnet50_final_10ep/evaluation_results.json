@@ -1,0 +1,115 @@
+{
+  "model": "ResNet-50",
+  "max_epochs": 10,
+  "best_epoch": 9,
+  "checkpoint": "models\\pipeline_1\\stage_01_document_classification\\resnet50\\final_v6_jpeg95_10ep\\best_model.pt",
+  "activated_in_production": false,
+  "val_overall": {
+    "loss": 0.50109,
+    "accuracy": 0.9147,
+    "balanced_accuracy": 0.8841,
+    "macro_precision": 0.8898,
+    "macro_recall": 0.8841,
+    "macro_f1": 0.8799,
+    "macro_roc_auc": 0.992
+  },
+  "test_overall_205": {
+    "loss": 0.37551,
+    "accuracy": 0.9756,
+    "balanced_accuracy": 0.9635,
+    "macro_precision": 0.975,
+    "macro_recall": 0.9635,
+    "macro_f1": 0.9687,
+    "macro_roc_auc": 0.9987
+  },
+  "test_conservative_161": {
+    "n": 161,
+    "accuracy": 0.9752,
+    "balanced_accuracy": 0.9662,
+    "macro_precision": 0.982,
+    "macro_recall": 0.9662,
+    "macro_f1": 0.9731
+  },
+  "test_per_class_205": {
+    "government_id": {
+      "precision": 0.9866666666666667,
+      "recall": 0.9866666666666667,
+      "f1-score": 0.9866666666666667,
+      "support": 75.0
+    },
+    "certificate_of_indigency": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 33.0
+    },
+    "electricity_bill": {
+      "precision": 0.9473684210526315,
+      "recall": 0.9,
+      "f1-score": 0.9230769230769231,
+      "support": 20.0
+    },
+    "water_bill": {
+      "precision": 0.9411764705882353,
+      "recall": 1.0,
+      "f1-score": 0.9696969696969697,
+      "support": 48.0
+    },
+    "medical_certificate": {
+      "precision": 1.0,
+      "recall": 0.9310344827586207,
+      "f1-score": 0.9642857142857143,
+      "support": 29.0
+    },
+    "accuracy": 0.975609756097561,
+    "macro avg": {
+      "precision": 0.9750423116615068,
+      "recall": 0.9635402298850575,
+      "f1-score": 0.9687452547452547,
+      "support": 205.0
+    },
+    "weighted avg": {
+      "precision": 0.9762138488257947,
+      "recall": 0.975609756097561,
+      "f1-score": 0.9754696522989207,
+      "support": 205.0
+    }
+  },
+  "test_confusion_matrix_205": [
+    [
+      74,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      33,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      18,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      48,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      27
+    ]
+  ]
+}

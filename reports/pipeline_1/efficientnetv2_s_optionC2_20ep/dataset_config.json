@@ -1,0 +1,8 @@
+{
+  "manifest": "data\\processed\\authenticity\\efficientnetv2s_stage4a_jpeg95_v4_optionC2\\manifest_optionC2_locked.csv",
+  "total": 1322,
+  "train": 758,
+  "val_conservative": 158,
+  "test_conservative": 262,
+  "test_locked": 380
+}

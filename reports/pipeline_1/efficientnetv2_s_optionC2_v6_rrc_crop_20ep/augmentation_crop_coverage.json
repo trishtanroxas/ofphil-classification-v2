@@ -1,0 +1,11 @@
+{
+  "mean_crop_area_frac": 0.838,
+  "min_crop_area_frac": 0.7,
+  "p_region_fully_retained_given_crop": {
+    "center_50pct": 1.0,
+    "upper_band": 0.58,
+    "lower_band(signature/footer)": 0.579,
+    "full_page_margin_box": 0.052
+  },
+  "note": "No manipulation-region masks/bboxes exist in manifest or data/raw; region retention verified only via geometric coverage statistics."
+}
