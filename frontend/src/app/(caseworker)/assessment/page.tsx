@@ -777,99 +777,137 @@ function MSWAssessmentContent() {
     setFamilyMembers(familyMembers.filter((f) => f.id !== id));
   };
 
-  // STAGE 2: Structured MSW Qualitative Interview State (Text-Based Q&A)
-  const [interviewStartTime, setInterviewStartTime] = useState('09:00 AM');
-  const [interviewEndTime, setInterviewEndTime] = useState('09:45 AM');
+  // STAGE 2: Structured MSW Qualitative Interview State (blank by default for new interviews)
+  const [interviewStartTime, setInterviewStartTime] = useState('');
+  const [interviewEndTime, setInterviewEndTime] = useState('');
   const [assignedMsw, setAssignedMsw] = useState('Maria Santos, RSW');
   const [interviewedPerson, setInterviewedPerson] = useState<'PATIENT' | 'REPRESENTATIVE'>('PATIENT');
   const [representativeRelationship, setRepresentativeRelationship] = useState('');
   const [interviewMethod, setInterviewMethod] = useState<'FACE_TO_FACE' | 'TELECONSULTATION' | 'HOSPITAL_BEDSIDE' | 'HOME_VISIT'>('FACE_TO_FACE');
-  const [interviewStatus, setInterviewStatus] = useState<'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED'>('IN_PROGRESS');
-  const [consentObtained, setConsentObtained] = useState(true);
-  const [consentNotes, setConsentNotes] = useState('Patient/Representative signed social service intake acknowledgment and privacy consent.');
+  const [interviewStatus, setInterviewStatus] = useState<'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED'>('NOT_STARTED');
+  const [consentObtained, setConsentObtained] = useState(false);
+  const [consentNotes, setConsentNotes] = useState('');
   const [isReviewMode, setIsReviewMode] = useState(false);
   const [isSavingInterview, setIsSavingInterview] = useState(false);
 
-  // Subsection B: Patient and Family Background (Separated Patient Responses & MSW Observations)
-  const [livingSituation, setLivingSituation] = useState('Renting a small room in high-density settlement; informal tenancy');
-  const [livingSituationObs, setLivingSituationObs] = useState('Crowded living quarters; verified with barangay certificate of residency');
-  const [householdComposition, setHouseholdComposition] = useState('4 household members: patient, spouse, and 2 minor school-age children');
-  const [householdCompositionObs, setHouseholdCompositionObs] = useState('Two vulnerable minor dependents entirely reliant on parental labor');
-  const [familySupport, setFamilySupport] = useState('Spouse provides primary home caregiving, guided mobility, and basic nursing');
-  const [familySupportObs, setFamilySupportObs] = useState('Caregiver shows high dedication but experiences substantial emotional strain');
-  const [employmentSituation, setEmploymentSituation] = useState('Patient previously worked as daily informal utility driver; now incapacitated by cataract');
-  const [employmentObs, setEmploymentObs] = useState('Complete loss of primary family livelihood directly attributable to ocular disability');
-  const [incomeSources, setIncomeSources] = useState('Irregular earnings from spouse home laundry and occasional sibling assistance');
-  const [incomeSourcesObs, setIncomeSourcesObs] = useState('Combined monthly earnings below poverty threshold; unstable and intermittent');
-  const [financialResponsibilities, setFinancialResponsibilities] = useState('Monthly room rental (₱3,500), basic food sustenance, children educational needs');
-  const [financialResponsibilitiesObs, setFinancialResponsibilitiesObs] = useState('Zero emergency savings; family accumulating neighborhood sari-sari store debt');
+  // Unified Official OFPHIL 10-Question Interview Answers (stable question IDs; never prefilled with mock data)
+  const [officialInterviewAnswers, setOfficialInterviewAnswers] = useState<Record<string, string>>({});
+  const setOfficialAnswer = (questionId: string, value: string) => {
+    setOfficialInterviewAnswers((prev) => ({ ...prev, [questionId]: value }));
+    // Invalidate previous evaluation when any answer is edited
+    setInterviewAssessment(null);
+  };
 
-  // Subsection C: Medical and Financial Difficulties
-  const [medicalConditionSummary, setMedicalConditionSummary] = useState('Mature cataract with near-total visual acuity loss in operative eye; secondary glare');
-  const [medicalConditionObs, setMedicalConditionObs] = useState('Clinical referral confirms urgent surgical necessity to prevent bilateral blindness');
-  const [durationProblems, setDurationProblems] = useState('2 years progressive visual deterioration with significant functional impairment');
-  const [previousTreatment, setPreviousTreatment] = useState('Over-the-counter lubricant eyedrops; optical consultation with local optometrist');
-  const [presentTreatmentPlan, setPresentTreatmentPlan] = useState('Phacoemulsification with Foldable IOL (OS)');
-  const [admittingDiagnosis, setAdmittingDiagnosis] = useState('Senile Immature Cataract');
-  const [finalDiagnosis, setFinalDiagnosis] = useState('Senile Immature Cataract');
-  const [estimatedExpenses, setEstimatedExpenses] = useState('11600');
-  const [financialBarriers, setFinancialBarriers] = useState('Inability to afford hospital surgical package, intraocular lens, and post-op medication');
-  const [financialBarriersObs, setFinancialBarriersObs] = useState('Procedure quotation represents over 100% of entire monthly family earnings');
-  const [healthAccessibilityProblem, setHealthAccessibilityProblem] = useState('Lack of specialized ophthalmic surgical center in local municipal district');
-  const [availableHealthcareResources, setAvailableHealthcareResources] = useState('PhilHealth Indigent Member, Barangay Certificate of Indigency, Malasakit Referral');
+  // Subsection B: Family and Socioeconomic Background (blank by default for new interviews)
+  const [livingSituation, setLivingSituation] = useState('');
+  const [livingSituationObs, setLivingSituationObs] = useState('');
+  const [householdComposition, setHouseholdComposition] = useState('');
+  const [householdCompositionObs, setHouseholdCompositionObs] = useState('');
+  const [familySupport, setFamilySupport] = useState('');
+  const [familySupportObs, setFamilySupportObs] = useState('');
+  const [employmentSituation, setEmploymentSituation] = useState('');
+  const [employmentObs, setEmploymentObs] = useState('');
+  const [incomeSources, setIncomeSources] = useState('');
+  const [incomeSourcesObs, setIncomeSourcesObs] = useState('');
+  const [financialResponsibilities, setFinancialResponsibilities] = useState('');
+  const [financialResponsibilitiesObs, setFinancialResponsibilitiesObs] = useState('');
 
-  // Subsection D: Psychosocial Circumstances
-  const [accessibilityConcerns, setAccessibilityConcerns] = useState('Patient cannot safely travel alone; requires two jeepney transfers and companion fare');
-  const [accessibilityConcernsObs, setAccessibilityConcernsObs] = useState('Travel barriers pose safety hazards; companion wage loss is a major deterrent');
-  const [discriminationExperienced, setDiscriminationExperienced] = useState('Experienced job refusal and societal stigma due to visible white cataract pupillary reflex');
-  const [discriminationObs, setDiscriminationObs] = useState('Social isolation and withdrawal observed; loss of social status as productive worker');
-  const [safetyHazards, setSafetyHazards] = useState('Multiple indoor stumble incidents; unpaved wet pathways around dwelling');
-  const [safetyHazardsObs, setSafetyHazardsObs] = useState('High fall and domestic trauma risk without restoration of bilateral stereoscopic vision');
-  const [socialResponsibilities, setSocialResponsibilities] = useState('Traditional role as head of household and family protector now severely impaired');
-  const [socialResponsibilitiesObs, setSocialResponsibilitiesObs] = useState('Role reversal causing distress; spouse forced to seek outside daily labor');
-  const [supportSystems, setSupportSystems] = useState('Barangay health worker, parish medical assistance network, and extended family neighbors');
-  const [supportSystemsObs, setSupportSystemsObs] = useState('Informal community support present but financial capacity of neighbors is also limited');
-  const [basicNeedsLivingConditions, setBasicNeedsLivingConditions] = useState('Shared communal water meter; reliance on subsidized rice ration');
-  const [basicNeedsObs, setBasicNeedsObs] = useState('Basic caloric intake maintained with difficulty; vulnerable to inflationary food shocks');
-  const [copingCapacityNarrative, setCopingCapacityNarrative] = useState('Patient relies on faith and spouse encouragement, but feels burdened by inactivity');
-  const [copingCapacityObs, setCopingCapacityObs] = useState('Psychological resilience present; highly motivated for sight restoration and return to work');
+  // Subsection C: Medical Information and Financial Barriers (blank by default; clinical fields hydrated from referral)
+  const [medicalConditionSummary, setMedicalConditionSummary] = useState('');
+  const [medicalConditionObs, setMedicalConditionObs] = useState('');
+  const [durationProblems, setDurationProblems] = useState('');
+  const [previousTreatment, setPreviousTreatment] = useState('');
+  const [presentTreatmentPlan, setPresentTreatmentPlan] = useState('');
+  const [admittingDiagnosis, setAdmittingDiagnosis] = useState('');
+  const [finalDiagnosis, setFinalDiagnosis] = useState('');
+  const [estimatedExpenses, setEstimatedExpenses] = useState('');
+  const [financialBarriers, setFinancialBarriers] = useState('');
+  const [financialBarriersObs, setFinancialBarriersObs] = useState('');
+  const [healthAccessibilityProblem, setHealthAccessibilityProblem] = useState('');
+  const [availableHealthcareResources, setAvailableHealthcareResources] = useState('');
 
-  // Section V: Open-Ended Health Access Interview Questions
+  // Subsection D: Official OFPHIL Beneficiary Interview (blank by default for new interviews)
+  const [accessibilityConcerns, setAccessibilityConcerns] = useState('');
+  const [accessibilityConcernsObs, setAccessibilityConcernsObs] = useState('');
+  const [discriminationExperienced, setDiscriminationExperienced] = useState('');
+  const [discriminationObs, setDiscriminationObs] = useState('');
+  const [safetyHazards, setSafetyHazards] = useState('');
+  const [safetyHazardsObs, setSafetyHazardsObs] = useState('');
+  const [socialResponsibilities, setSocialResponsibilities] = useState('');
+  const [socialResponsibilitiesObs, setSocialResponsibilitiesObs] = useState('');
+  const [supportSystems, setSupportSystems] = useState('');
+  const [supportSystemsObs, setSupportSystemsObs] = useState('');
+  const [basicNeedsLivingConditions, setBasicNeedsLivingConditions] = useState('');
+  const [basicNeedsObs, setBasicNeedsObs] = useState('');
+  const [copingCapacityNarrative, setCopingCapacityNarrative] = useState('');
+  const [copingCapacityObs, setCopingCapacityObs] = useState('');
+
+  // Section V: Official OFPHIL Conversational Interview Questions (Filipino / Taglish, blank by default)
   const [healthFactors, setHealthFactors] = useState([
     {
-      factor: 'Absence of adequate health services',
-      patientReported: 'High surgical fee barrier; nearest specialty tertiary hospital requires substantial out-of-pocket payment.',
-      mswObservation: 'Nearest tertiary hospital with phacoemulsification equipment requires inter-city transport.',
+      factor: '1. Sino-sino po ang kasama ninyo sa bahay?',
+      patientReported: '',
+      mswObservation: '',
     },
     {
-      factor: 'Inaccessibility of Health Services',
-      patientReported: 'No direct ophthalmic subspecialist in local municipality; requires long travel with escort.',
-      mswObservation: 'Public transportation inaccessible for unaccompanied visually impaired patient.',
+      factor: '2. Ano po ang kasalukuyan ninyong trabaho o hanapbuhay?',
+      patientReported: '',
+      mswObservation: '',
     },
     {
-      factor: 'Absence of support services needed to use health services',
-      patientReported: 'Limited caregiver capacity; primary earner cannot take leave without wage loss.',
-      mswObservation: 'Caregiver wage loss represents substantial portion of weekly household sustenance.',
+      factor: '3. Saan po nanggagaling ang inyong buwanang kita?',
+      patientReported: '',
+      mswObservation: '',
     },
     {
-      factor: 'Absence of adequate Mental Health / Psychosocial Support services',
-      patientReported: 'Mild anxiety over deteriorating sight; community social worker supportive.',
-      mswObservation: 'Patient emotionally supported by spouse and parish counseling; well-oriented.',
+      factor: '4. May iba pa po bang tumutulong sa gastusin ng inyong pamilya?',
+      patientReported: '',
+      mswObservation: '',
+    },
+    {
+      factor: '5. Ano-ano po ang karaniwang buwanang gastusin ninyo?',
+      patientReported: '',
+      mswObservation: '',
+    },
+    {
+      factor: '6. Ano po ang kasalukuyang kalagayan ng inyong tirahan?',
+      patientReported: '',
+      mswObservation: '',
+    },
+    {
+      factor: '7. Saan po kayo kumukuha ng kuryente at tubig?',
+      patientReported: '',
+      mswObservation: '',
+    },
+    {
+      factor: '8. Ano po ang inyong kasalukuyang PhilHealth membership status?',
+      patientReported: '',
+      mswObservation: '',
+    },
+    {
+      factor: '9. Ano po ang sinabi ng doktor tungkol sa kondisyon ng inyong mata?',
+      patientReported: '',
+      mswObservation: '',
+    },
+    {
+      factor: '10. Ano po ang tulong na nais ninyong matanggap mula sa OFPHIL?',
+      patientReported: '',
+      mswObservation: '',
     },
   ]);
 
-  // Sections VI to IX: Open-Ended Psychosocial Interview Questions
-  const [discrimPatientReported, setDiscrimPatientReported] = useState('Faced hiring reluctance and wage discount due to visual impairment.');
-  const [discrimMswObs, setDiscrimMswObs] = useState('Economic marginalization directly linked to progressive cataract blindness.');
+  // Legacy-compatible Psychosocial Interview State (blank by default; preserved for historical records)
+  const [discrimPatientReported, setDiscrimPatientReported] = useState('');
+  const [discrimMswObs, setDiscrimMswObs] = useState('');
 
-  const [safetyPatientReported, setSafetyPatientReported] = useState('Frequent stumbling and disorientation at dusk.');
-  const [safetyMswObs, setSafetyMswObs] = useState('Home environment lacks handrails and adequate task lighting.');
+  const [safetyPatientReported, setSafetyPatientReported] = useState('');
+  const [safetyMswObs, setSafetyMswObs] = useState('');
 
-  const [rolePatientReported, setRolePatientReported] = useState('Unable to work or guide children safely.');
-  const [roleMswObs, setRoleMswObs] = useState('Breadwinner role strain; spouse forced into informal work.');
+  const [rolePatientReported, setRolePatientReported] = useState('');
+  const [roleMswObs, setRoleMswObs] = useState('');
 
-  const [envPatientReported, setEnvPatientReported] = useState('Congested rental room with communal water facility.');
-  const [envMswObs, setEnvMswObs] = useState('Substandard dwelling conditions with high vulnerability to economic shocks.');
+  const [envPatientReported, setEnvPatientReported] = useState('');
+  const [envMswObs, setEnvMswObs] = useState('');
 
   // Assessment Persistence & Read-Only Legacy Score Compatibility State
   const [assessmentId, setAssessmentId] = useState<string | null>(null);
@@ -1519,33 +1557,29 @@ function MSWAssessmentContent() {
     }
   }, [inspectDoc, dossierOpen]);
 
-  const buildInterviewAnswersList = () => [
-    { question_key: 'living_situation', question_text: 'Living Situation & Housing Tenancy', patient_answer: livingSituation, msw_observation: livingSituationObs },
-    { question_key: 'household_composition', question_text: 'Household Composition & Dependents', patient_answer: householdComposition, msw_observation: householdCompositionObs },
-    { question_key: 'family_support', question_text: 'Family Caregiving & Support', patient_answer: familySupport, msw_observation: familySupportObs },
-    { question_key: 'employment_situation', question_text: 'Employment & Livelihood Situation', patient_answer: employmentSituation, msw_observation: employmentObs },
-    { question_key: 'income_sources', question_text: 'Household Income Sources', patient_answer: incomeSources, msw_observation: incomeSourcesObs },
-    { question_key: 'financial_responsibilities', question_text: 'Monthly Household Financial Responsibilities', patient_answer: financialResponsibilities, msw_observation: financialResponsibilitiesObs },
-    { question_key: 'medical_condition_summary', question_text: 'Medical Condition & Visual Functional Impact', patient_answer: medicalConditionSummary, msw_observation: medicalConditionObs },
-    { question_key: 'financial_barriers', question_text: 'Procedure Quotation & Medical Expense Barriers', patient_answer: financialBarriers, msw_observation: financialBarriersObs },
-    { question_key: 'accessibility_concerns', question_text: 'Travel & Companion Accessibility Concerns', patient_answer: accessibilityConcerns, msw_observation: accessibilityConcernsObs },
-    { question_key: 'discrimination_experienced', question_text: 'Stigma & Employment Discrimination Experienced', patient_answer: discriminationExperienced, msw_observation: discriminationObs },
-    { question_key: 'safety_hazards', question_text: 'Home & Mobility Safety Hazards', patient_answer: safetyHazards, msw_observation: safetyHazardsObs },
-    { question_key: 'social_responsibilities', question_text: 'Family & Social Role Responsibilities', patient_answer: socialResponsibilities, msw_observation: socialResponsibilitiesObs },
-    { question_key: 'support_systems', question_text: 'Community & Extended Family Support Systems', patient_answer: supportSystems, msw_observation: supportSystemsObs },
-    { question_key: 'basic_needs_living_conditions', question_text: 'Basic Needs & Living Conditions', patient_answer: basicNeedsLivingConditions, msw_observation: basicNeedsObs },
-    { question_key: 'resilience_narrative', question_text: 'Patient & Family Resilience Narrative', patient_answer: copingCapacityNarrative, msw_observation: copingCapacityObs },
-    ...healthFactors.map((hf, idx) => ({
-      question_key: `health_factor_${idx + 1}`,
-      question_text: hf.factor,
-      patient_answer: hf.patientReported,
-      msw_observation: hf.mswObservation,
-    })),
-    { question_key: 'domain_discrimination', question_text: 'VI. Discrimination Burden', patient_answer: discrimPatientReported, msw_observation: discrimMswObs },
-    { question_key: 'domain_safety', question_text: 'VII. Safety / Hazards', patient_answer: safetyPatientReported, msw_observation: safetyMswObs },
-    { question_key: 'domain_roles', question_text: 'VIII. Social Roles', patient_answer: rolePatientReported, msw_observation: roleMswObs },
-    { question_key: 'domain_environment', question_text: 'IX. Environment & Basic Needs', patient_answer: envPatientReported, msw_observation: envMswObs },
-  ];
+  const OFFICIAL_INTERVIEW_SCHEMA = [
+    { question_key: 'q1_household_members', section: 'Family and Socioeconomic Background', question_text: '1. Sino-sino po ang kasama ninyo sa bahay?', indicator: 'household_composition', supported: true },
+    { question_key: 'q2_occupation', section: 'Family and Socioeconomic Background', question_text: '2. Ano po ang kasalukuyan ninyong trabaho o hanapbuhay?', indicator: 'employment_livelihood', supported: true },
+    { question_key: 'q3_monthly_income_source', section: 'Family and Socioeconomic Background', question_text: '3. Saan po nanggagaling ang inyong buwanang kita?', indicator: 'income_sources', supported: true },
+    { question_key: 'q4_financial_support', section: 'Family and Socioeconomic Background', question_text: '4. May iba pa po bang tumutulong sa gastusin ng inyong pamilya?', indicator: 'financial_support', supported: true },
+    { question_key: 'q5_monthly_expenses', section: 'Living Conditions', question_text: '5. Ano-ano po ang karaniwang buwanang gastusin ninyo?', indicator: 'monthly_expenses', supported: true },
+    { question_key: 'q6_housing_condition', section: 'Living Conditions', question_text: '6. Ano po ang kasalukuyang kalagayan ng inyong tirahan?', indicator: 'living_conditions', supported: true },
+    { question_key: 'q7_utilities', section: 'Living Conditions', question_text: '7. Saan po kayo kumukuha ng kuryente at tubig?', indicator: 'living_conditions', supported: true },
+    { question_key: 'q8_philhealth_status', section: 'Living Conditions', question_text: '8. Ano po ang inyong kasalukuyang PhilHealth membership status?', indicator: 'administrative', supported: false },
+    { question_key: 'q9_eye_condition', section: 'Medical Information', question_text: '9. Ano po ang sinabi ng doktor tungkol sa kondisyon ng inyong mata?', indicator: 'medical_condition', supported: true },
+    { question_key: 'q10_assistance_requested', section: 'Assistance Requested', question_text: '10. Ano po ang tulong na nais ninyong matanggap mula sa OFPHIL?', indicator: 'assistance_needed', supported: true },
+  ] as const;
+
+  const buildInterviewAnswersList = () =>
+    OFFICIAL_INTERVIEW_SCHEMA.map((q) => ({
+      question_key: q.question_key,
+      section: q.section,
+      question_text: q.question_text,
+      indicator: q.indicator,
+      supported: q.supported,
+      patient_answer: officialInterviewAnswers[q.question_key] || '',
+      msw_observation: '',
+    }));
 
   const triggerEvaluateInterview = async () => {
     setIsEvaluatingInterview(true);
@@ -3871,36 +3905,6 @@ function MSWAssessmentContent() {
                     </tbody>
                   </table>
                 </div>
-
-                {/* Household income breakdown: income ÷ members → tier, plus net income */}
-                <div className="mt-4 p-3.5 rounded-xl border border-[#E2E8F0] bg-[#FAFBF8] space-y-2 text-xs">
-                  <div className="font-bold text-[11px] uppercase tracking-wide text-[#0B6B3A]">
-                    Household Income Computation
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1 text-[#334155]">
-                    <div className="flex justify-between font-semibold text-[#10241A]"><span>Total household income (informant, patient &amp; family members)</span><span className="font-mono">{peso(totalHouseholdIncome)}</span></div>
-                    <div className="flex justify-between"><span>÷ Household members (incl. patient)</span><span className="font-mono">{householdSizeCount}</span></div>
-                    <div className="flex justify-between font-semibold text-[#10241A]"><span>= Monthly per capita income</span><span className="font-mono">{peso(stage1PerCapita)}</span></div>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#EEF2EF]">
-                    <span className="text-[#475569]">Stage 1 tier:</span>
-                    <strong className="text-[#10241A]">{stage1FinancialLabel}</strong>
-                    <span className="text-[#94A3B8]">&bull;</span>
-                    <span className="text-[#475569]">
-                      Net monthly income (household income − expenses): <strong className="font-mono">{peso(netMonthlyIncome)}</strong>
-                      {expenseBurdenPct !== null && totalHouseholdIncome > 0 ? ` (expenses ${expenseBurdenPct.toFixed(0)}% of income)` : ''}
-                    </span>
-                    {netIncomeFlag === 'DEFICIT' && (
-                      <span className="px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-bold">DEFICIT</span>
-                    )}
-                    {netIncomeFlag === 'HIGH_BURDEN' && (
-                      <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold">HIGH EXPENSE BURDEN</span>
-                    )}
-                  </div>
-                  <p className="text-[10px] text-[#64748B] m-0">
-                    The tier uses per capita income (OFPHIL brackets). Net income is shown for the MSW&apos;s Stage 4 decision and is not used in the tier.
-                  </p>
-                </div>
               </div>
             </div>
           )}
@@ -4125,67 +4129,53 @@ function MSWAssessmentContent() {
                       </div>
                     </div>
 
-                    {/* Read-Only Structured Q&A List (All Subsections B, C, D, V, and VI–IX) */}
+                    {/* Read-Only Synchronized 3-Column Q&A Table (Same 10 Official Questions as Edit Form) */}
                     <div className="bg-white border border-[#CBD5E1] rounded-xl overflow-x-auto">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
                           <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[10.5px] uppercase text-[#475569]">
-                            <th className="py-2.5 px-3 w-1/4">Interview Question / Domain</th>
-                            <th className="py-2.5 px-3 w-1/4">Patient / Representative Answer</th>
-                            <th className="py-2.5 px-3 w-1/4">MSW Clinical Observation</th>
-                            <th className="py-2.5 px-3 w-1/4">LLM Consistency Assessment</th>
+                            <th className="py-2.5 px-3 w-2/5">Interview Question</th>
+                            <th className="py-2.5 px-3 w-2/5">Patient / Representative Response</th>
+                            <th className="py-2.5 px-3 w-1/5">Response Assessment</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[#EEF2EF]">
                           {buildInterviewAnswersList().map((qa) => {
+                            const hasAnswer = Boolean((qa.patient_answer || '').trim());
                             const pq = (interviewAssessment?.per_question_assessments || []).find(
                               (p) => p.question_key === qa.question_key
                             );
+                            let statusLabel = 'Not Evaluated';
+                            let statusCls = 'bg-slate-100 text-slate-700 border-slate-200';
+                            if (!hasAnswer) {
+                              statusLabel = 'Not Answered';
+                            } else if (!qa.supported) {
+                              statusLabel = 'Not Applicable';
+                            } else if (pq) {
+                              const rawSt = String(pq.rf_predicted_class || pq.assessment_status || '').toUpperCase();
+                              if (rawSt.includes('FAIL') || rawSt.includes('ERROR')) {
+                                statusLabel = 'Evaluation Failed';
+                                statusCls = 'bg-rose-50 text-rose-800 border-rose-200';
+                              } else if (rawSt.includes('IRRELEVANT') || rawSt.includes('CLARIF') || pq.uncertainty_flag) {
+                                statusLabel = 'Needs Clarification';
+                                statusCls = 'bg-amber-50 text-amber-800 border-amber-200';
+                              } else if (rawSt.includes('RELEVANT') || rawSt.includes('CONSISTENT')) {
+                                statusLabel = 'Relevant';
+                                statusCls = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+                              }
+                            }
                             return (
                               <tr key={`rev-qa-${qa.question_key}`}>
                                 <td className="py-2.5 px-3 font-semibold text-[#10241A] align-top">
                                   {qa.question_text}
                                 </td>
                                 <td className="py-2.5 px-3 text-[#334155] whitespace-pre-wrap align-top">
-                                  {qa.patient_answer || '—'}
+                                  {hasAnswer ? qa.patient_answer : <span className="text-slate-400 italic">Not answered</span>}
                                 </td>
-                                <td className="py-2.5 px-3 text-[#14532D] whitespace-pre-wrap align-top">
-                                  {qa.msw_observation || '—'}
-                                </td>
-                                <td className="py-2.5 px-3 align-top bg-slate-50/40">
-                                  {pq ? (
-                                    <div className="space-y-1">
-                                      <div className="flex items-center gap-2">
-                                        <span className="text-[10px] text-slate-500 font-semibold">Completeness:</span>
-                                        <strong className="text-[11px] text-[#0B6B3A] font-mono">
-                                          {pq.response_completeness !== null && pq.response_completeness !== undefined
-                                            ? `${pq.response_completeness.toFixed(0)}%`
-                                            : 'NOT_EVALUATED'}
-                                        </strong>
-                                      </div>
-                                      <div className="flex items-center gap-2">
-                                        <span className="text-[10px] text-slate-500 font-semibold">Consistency:</span>
-                                        <strong className="text-[11px] text-[#10241A] font-mono">
-                                          {pq.information_consistency !== null && pq.information_consistency !== undefined
-                                            ? `${pq.information_consistency.toFixed(0)}%`
-                                            : 'NOT_EVALUATED'}
-                                        </strong>
-                                      </div>
-                                      <span
-                                        className={`text-[9px] uppercase font-bold px-1.5 py-0.2 rounded border inline-block ${
-                                          pq.assessment_status === 'CONSISTENT'
-                                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                            : pq.assessment_status === 'INCONSISTENT'
-                                            ? 'bg-rose-50 text-rose-800 border-rose-200'
-                                            : 'bg-slate-100 text-slate-700 border-slate-200'
-                                        }`}
-                                      >
-                                        {pq.assessment_status}
-                                      </span>
-                                    </div>
-                                  ) : (
-                                    <span className="text-[10px] text-slate-400 italic">Pending evaluation</span>
-                                  )}
+                                <td className="py-2.5 px-3 align-top">
+                                  <span className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-full border inline-block ${statusCls}`}>
+                                    {statusLabel}
+                                  </span>
                                 </td>
                               </tr>
                             );
@@ -4193,6 +4183,18 @@ function MSWAssessmentContent() {
                         </tbody>
                       </table>
                     </div>
+
+                    {/* Section-Level MSW Assessment Notes (Read-Only) */}
+                    {(livingSituationObs || basicNeedsObs || medicalConditionObs) && (
+                      <div className="p-3.5 rounded-xl bg-[#FAFBF8] border border-[#E2E8F0] space-y-1.5 text-xs">
+                        <div className="font-bold text-[#0B6B3A] text-[11px] uppercase tracking-wide">
+                          MSW Assessment Notes
+                        </div>
+                        {livingSituationObs && <div><strong>Family &amp; Socioeconomic:</strong> {livingSituationObs}</div>}
+                        {basicNeedsObs && <div><strong>Living Conditions:</strong> {basicNeedsObs}</div>}
+                        {medicalConditionObs && <div><strong>Assessment Notes:</strong> {medicalConditionObs}</div>}
+                      </div>
+                    )}
                   </div>
                 </fieldset>
               ) : null}
@@ -4368,655 +4370,252 @@ function MSWAssessmentContent() {
                 </div>
               </div>
 
-              {/* SECTION II-B: PATIENT & FAMILY BACKGROUND (SEPARATED RESPONSES & MSW OBSERVATIONS) */}
-              <div className="p-4 rounded-xl border border-[#E2E8F0] bg-white space-y-4">
-                <div className="flex items-center justify-between pb-2 border-b border-[#EEF2EF]">
-                  <div>
-                    <span className="font-bold text-xs text-[#0B6B3A] flex items-center gap-1.5 uppercase tracking-wide">
-                      <i className="fa-solid fa-people-roof text-sm" />
-                      <span>II-B. Patient &amp; Family Background</span>
-                    </span>
-                    <p className="text-[11px] text-[#5A7466] mt-0.5 mb-0">
-                      Dual-source documentation: Left column records patient disclosures; right column records verified clinical observations.
-                    </p>
-                  </div>
-                  <span className="text-[10px] font-bold uppercase text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
-                    INTERVIEW DUAL-PANEL
-                  </span>
-                </div>
-
-                <div className="space-y-4">
-                  {/* Living Situation */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="p-3 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                      <label className="block text-[10.5px] font-bold text-blue-900 uppercase">
-                        1. Living Situation (Patient Disclosure)
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={livingSituation}
-                        onChange={(e) => setLivingSituation(e.target.value)}
-                        placeholder="Patient description of home dwelling, ownership, tenancy, condition..."
-                        className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                      />
-                    </div>
-                    <div className="p-3 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                      <label className="block text-[10.5px] font-bold text-[#14532D] uppercase">
-                        MSW Clinical Observation &amp; Verification
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={livingSituationObs}
-                        onChange={(e) => setLivingSituationObs(e.target.value)}
-                        placeholder="Objective findings, barangay verification, physical environment notes..."
-                        className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Household Composition */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="p-3 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                      <label className="block text-[10.5px] font-bold text-blue-900 uppercase">
-                        2. Household Composition &amp; Dependents (Patient Disclosure)
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={householdComposition}
-                        onChange={(e) => setHouseholdComposition(e.target.value)}
-                        placeholder="Members residing in household, school-age children, elderly dependents..."
-                        className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                      />
-                    </div>
-                    <div className="p-3 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                      <label className="block text-[10.5px] font-bold text-[#14532D] uppercase">
-                        MSW Clinical Observation &amp; Dependent Risk
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={householdCompositionObs}
-                        onChange={(e) => setHouseholdCompositionObs(e.target.value)}
-                        placeholder="Assessment of family dependency ratio, vulnerable minor protection..."
-                        className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Family Support */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="p-3 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                      <label className="block text-[10.5px] font-bold text-blue-900 uppercase">
-                        3. Family Support System (Patient Disclosure)
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={familySupport}
-                        onChange={(e) => setFamilySupport(e.target.value)}
-                        placeholder="Available caregiver assistance, family members assisting with mobility..."
-                        className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                      />
-                    </div>
-                    <div className="p-3 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                      <label className="block text-[10.5px] font-bold text-[#14532D] uppercase">
-                        MSW Clinical Observation &amp; Caregiver Burden
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={familySupportObs}
-                        onChange={(e) => setFamilySupportObs(e.target.value)}
-                        placeholder="Observed caregiver stress, psychological bandwidth, mobility accompaniment..."
-                        className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Current Employment */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="p-3 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                      <label className="block text-[10.5px] font-bold text-blue-900 uppercase">
-                        4. Current Employment &amp; Livelihood (Patient Disclosure)
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={employmentSituation}
-                        onChange={(e) => setEmploymentSituation(e.target.value)}
-                        placeholder="Current employment status, informal jobs, daily wage, impact of blindness..."
-                        className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                      />
-                    </div>
-                    <div className="p-3 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                      <label className="block text-[10.5px] font-bold text-[#14532D] uppercase">
-                        MSW Clinical Observation &amp; Productivity Loss
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={employmentObs}
-                        onChange={(e) => setEmploymentObs(e.target.value)}
-                        placeholder="Evaluation of work incapacity directly attributable to ocular disability..."
-                        className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Income Sources & Financial Responsibilities */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="p-3 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                      <label className="block text-[10.5px] font-bold text-blue-900 uppercase">
-                        5. Income Sources &amp; Responsibilities (Patient Disclosure)
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={incomeSources}
-                        onChange={(e) => setIncomeSources(e.target.value)}
-                        placeholder="Reported earnings, informal assistance, debts, rent obligations..."
-                        className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                      />
-                    </div>
-                    <div className="p-3 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                      <label className="block text-[10.5px] font-bold text-[#14532D] uppercase">
-                        MSW Clinical Observation &amp; Financial Stability
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={financialResponsibilitiesObs}
-                        onChange={(e) => setFinancialResponsibilitiesObs(e.target.value)}
-                        placeholder="Verified per capita threshold, food security risk, emergency liquidity..."
-                        className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* SECTION II-C: MEDICAL & FINANCIAL DIFFICULTIES */}
-              <div className="p-4 rounded-xl border border-[#E2E8F0] bg-white space-y-4">
-                <div className="flex items-center justify-between pb-2 border-b border-[#EEF2EF]">
+              {/* SECTION II-B: FAMILY AND SOCIOECONOMIC BACKGROUND */}
+              <div className="p-4 rounded-xl border border-[#E2E8F0] bg-white space-y-3.5">
+                <div className="pb-2 border-b border-[#EEF2EF]">
                   <span className="font-bold text-xs text-[#0B6B3A] flex items-center gap-1.5 uppercase tracking-wide">
-                    <i className="fa-solid fa-hand-holding-dollar text-sm" />
-                    <span>II-C. Medical &amp; Financial Difficulties</span>
-                  </span>
-                  <span className="text-[10px] font-bold uppercase text-[#0B6B3A] bg-[#E8F5EC] px-2 py-0.5 rounded">
-                    TREATMENT BARRIERS
+                    <i className="fa-solid fa-people-roof text-sm" />
+                    <span>Family and Socioeconomic Background</span>
                   </span>
                 </div>
 
-                {/* Referral Cost & Socioeconomic Balance Reference */}
-                {activeReferral && (
-                  <div className="p-3.5 rounded-xl bg-[#F8FBF9] border border-[#D5E2D9] space-y-2 text-xs">
-                    <div className="flex items-center justify-between">
-                      <div className="font-bold text-[#10241A] flex items-center gap-2">
-                        <i className="fa-solid fa-scale-balanced text-[#0B6B3A]" />
-                        <span>Clinical Referral Quotation vs. Household Financial Capacity</span>
-                      </div>
-                      <span className="font-mono font-extrabold text-[#0B6B3A] text-sm">
-                        Total Medical Quotation: ₱{Number(activeReferral.total || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-[#E2ECE5] text-[11px]">
-                      <div>
-                        <span className="text-[#64748B]">Monthly Household Income:</span>{' '}
-                        <strong className="text-[#10241A]">₱{totalHouseholdIncome.toLocaleString()}</strong>
-                      </div>
-                      <div>
-                        <span className="text-[#64748B]">Quotation vs. Monthly Income:</span>{' '}
-                        <strong className="text-amber-700">
-                          {totalHouseholdIncome > 0
-                            ? `${((Number(activeReferral.total || 0) / totalHouseholdIncome) * 100).toFixed(0)}% of monthly earnings`
-                            : 'Exceeds household earnings (100%+)'}
-                        </strong>
-                      </div>
-                      <div>
-                        <span className="text-[#64748B]">Attending Surgeon:</span>{' '}
-                        <strong className="text-[#10241A]">{activeReferral.attending_doctor || 'Attending Doctor'}</strong>
-                      </div>
-                    </div>
-                    {Array.isArray(activeReferral.particulars) && activeReferral.particulars.length > 0 && (
-                      <div className="pt-1.5">
-                        <div className="text-[10px] font-bold uppercase text-[#5A7466] mb-1">Itemized Surgical Quotation:</div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                          {activeReferral.particulars.map((pt: any, idx: number) => (
-                            <div key={idx} className="flex justify-between bg-white px-2 py-1 rounded border border-[#E2ECE5] text-[11px]">
-                              <span className="text-[#334155]">{pt.description}</span>
-                              <span className="font-mono font-semibold text-[#0B6B3A]">₱{Number(pt.amount || 0).toLocaleString()}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="p-3 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                    <label className="block text-[10.5px] font-bold text-blue-900 uppercase">
-                      Current Medical Condition (Patient Disclosure)
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={medicalConditionSummary}
-                      onChange={(e) => setMedicalConditionSummary(e.target.value)}
-                      placeholder="Symptoms, vision loss impact on daily tasks..."
-                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                    />
-                  </div>
-                  <div className="p-3 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                    <label className="block text-[10.5px] font-bold text-[#14532D] uppercase">
-                      MSW Clinical Observation &amp; Urgent Procedure Need
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={medicalConditionObs}
-                      onChange={(e) => setMedicalConditionObs(e.target.value)}
-                      placeholder="Clinical referral cross-check, surgical urgency..."
-                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-2 border-t border-[#EEF2EF]">
+                <div className="space-y-3">
                   <div>
-                    <label className="block text-[10px] font-bold text-[#64748B] uppercase mb-1">DURATION OF PROBLEM</label>
-                    <input
-                      type="text"
-                      value={durationProblems}
-                      onChange={(e) => setDurationProblems(e.target.value)}
-                      placeholder="e.g. 2 years progressive blurring"
-                      className="w-full h-8 px-2.5 bg-white border border-[#CBD5E1] rounded"
+                    <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+                      1. Sino-sino po ang kasama ninyo sa bahay?
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={officialInterviewAnswers['q1_household_members'] || ''}
+                      onChange={(e) => setOfficialAnswer('q1_household_members', e.target.value)}
+                      placeholder="Enter patient response..."
+                      className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A]"
                     />
                   </div>
-                  <div>
-                    <label className="block text-[10px] font-bold text-[#64748B] uppercase mb-1">PREVIOUS TREATMENT</label>
-                    <input
-                      type="text"
-                      value={previousTreatment}
-                      onChange={(e) => setPreviousTreatment(e.target.value)}
-                      placeholder="e.g. OTC eyedrops"
-                      className="w-full h-8 px-2.5 bg-white border border-[#CBD5E1] rounded"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-bold text-[#64748B] uppercase mb-1">ESTIMATED EXPENSES (PHP)</label>
-                    <NumericInput
-                      mode="currency"
-                      value={estimatedExpenses}
-                      onValueChange={(v) => setEstimatedExpenses(v)}
-                      placeholder="e.g. 11600"
-                      className="w-full h-8 px-2.5 bg-white border border-[#CBD5E1] rounded font-bold text-[#0B6B3A]"
-                    />
-                  </div>
-                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="p-3 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                    <label className="block text-[10.5px] font-bold text-blue-900 uppercase">
-                      Financial Barriers to Treatment (Patient Disclosure)
+                  <div>
+                    <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+                      2. Ano po ang kasalukuyan ninyong trabaho o hanapbuhay?
                     </label>
                     <textarea
                       rows={2}
-                      value={financialBarriers}
-                      onChange={(e) => setFinancialBarriers(e.target.value)}
-                      placeholder="Inability to pay hospital fees, lens costs, transportation..."
-                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
+                      value={officialInterviewAnswers['q2_occupation'] || ''}
+                      onChange={(e) => setOfficialAnswer('q2_occupation', e.target.value)}
+                      placeholder="Enter patient response..."
+                      className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A]"
                     />
                   </div>
-                  <div className="p-3 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                    <label className="block text-[10.5px] font-bold text-[#14532D] uppercase">
-                      MSW Clinical Observation &amp; Subsidy Gap
+
+                  <div>
+                    <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+                      3. Saan po nanggagaling ang inyong buwanang kita?
                     </label>
                     <textarea
                       rows={2}
-                      value={financialBarriersObs}
-                      onChange={(e) => setFinancialBarriersObs(e.target.value)}
-                      placeholder="Out-of-pocket proportion relative to total monthly income..."
-                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
+                      value={officialInterviewAnswers['q3_monthly_income_source'] || ''}
+                      onChange={(e) => setOfficialAnswer('q3_monthly_income_source', e.target.value)}
+                      placeholder="Enter patient response..."
+                      className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+                      4. May iba pa po bang tumutulong sa gastusin ng inyong pamilya?
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={officialInterviewAnswers['q4_financial_support'] || ''}
+                      onChange={(e) => setOfficialAnswer('q4_financial_support', e.target.value)}
+                      placeholder="Enter patient response..."
+                      className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+                      5. Ano-ano po ang karaniwang buwanang gastusin ninyo?
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={officialInterviewAnswers['q5_monthly_expenses'] || ''}
+                      onChange={(e) => setOfficialAnswer('q5_monthly_expenses', e.target.value)}
+                      placeholder="Enter patient response..."
+                      className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A]"
+                    />
+                  </div>
+
+                  <div className="pt-2 border-t border-[#EEF2EF]">
+                    <label className="block text-[11px] font-semibold text-[#0B6B3A] mb-1">
+                      MSW Observations (Optional)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={livingSituationObs}
+                      onChange={(e) => setLivingSituationObs(e.target.value)}
+                      placeholder="Enter MSW observations..."
+                      className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A]"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* SECTION II-D: PSYCHOSOCIAL CIRCUMSTANCES */}
-              <div className="p-4 rounded-xl border border-[#E2E8F0] bg-white space-y-4">
-                <div className="flex items-center justify-between pb-2 border-b border-[#EEF2EF]">
+              {/* LIVING CONDITIONS */}
+              <div className="p-4 rounded-xl border border-[#E2E8F0] bg-white space-y-3.5">
+                <div className="pb-2 border-b border-[#EEF2EF]">
                   <span className="font-bold text-xs text-[#0B6B3A] flex items-center gap-1.5 uppercase tracking-wide">
-                    <i className="fa-solid fa-brain text-sm" />
-                    <span>II-D. Psychosocial Circumstances</span>
-                  </span>
-                  <span className="text-[10px] font-bold uppercase text-[#0B6B3A] bg-[#E8F5EC] px-2 py-0.5 rounded">
-                    EMOTIONAL &amp; FAMILY RESILIENCE
+                    <i className="fa-solid fa-house text-sm" />
+                    <span>Living Conditions</span>
                   </span>
                 </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="p-3 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                    <label className="block text-[10.5px] font-bold text-blue-900 uppercase">
-                      Stigma / Discrimination Experiences (Patient Answer)
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+                      6. Ano po ang kasalukuyang kalagayan ng inyong tirahan?
                     </label>
                     <textarea
                       rows={2}
-                      value={discriminationExperienced}
-                      onChange={(e) => setDiscriminationExperienced(e.target.value)}
-                      placeholder="Work refusal, social isolation due to visible cataract..."
-                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
+                      value={officialInterviewAnswers['q6_housing_condition'] || ''}
+                      onChange={(e) => setOfficialAnswer('q6_housing_condition', e.target.value)}
+                      placeholder="Enter patient response..."
+                      className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A]"
                     />
                   </div>
-                  <div className="p-3 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                    <label className="block text-[10.5px] font-bold text-[#14532D] uppercase">
-                      MSW Clinical Observation &amp; Discrimination Burden
+                  <div>
+                    <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+                      7. Saan po kayo kumukuha ng kuryente at tubig?
                     </label>
                     <textarea
                       rows={2}
-                      value={discriminationObs}
-                      onChange={(e) => setDiscriminationObs(e.target.value)}
-                      placeholder="Observed psychological withdrawal, employment marginalization..."
-                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
+                      value={officialInterviewAnswers['q7_utilities'] || ''}
+                      onChange={(e) => setOfficialAnswer('q7_utilities', e.target.value)}
+                      placeholder="Enter patient response..."
+                      className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A]"
                     />
                   </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="p-3 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                    <label className="block text-[10.5px] font-bold text-blue-900 uppercase">
-                      Safety Concerns &amp; Fall Hazards (Patient Answer)
+                  <div>
+                    <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+                      8. Ano po ang inyong kasalukuyang PhilHealth membership status?
                     </label>
                     <textarea
                       rows={2}
-                      value={safetyHazards}
-                      onChange={(e) => setSafetyHazards(e.target.value)}
-                      placeholder="Stumbling, cooking hazards, difficulty with stairs/paths..."
-                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
+                      value={officialInterviewAnswers['q8_philhealth_status'] || ''}
+                      onChange={(e) => setOfficialAnswer('q8_philhealth_status', e.target.value)}
+                      placeholder="Enter patient response..."
+                      className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A]"
                     />
                   </div>
-                  <div className="p-3 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                    <label className="block text-[10.5px] font-bold text-[#14532D] uppercase">
-                      MSW Clinical Observation &amp; Domestic Trauma Risk
+                  <div className="pt-2 border-t border-[#EEF2EF]">
+                    <label className="block text-[11px] font-semibold text-[#0B6B3A] mb-1">
+                      MSW Observations (Optional)
                     </label>
                     <textarea
                       rows={2}
-                      value={safetyHazardsObs}
-                      onChange={(e) => setSafetyHazardsObs(e.target.value)}
-                      placeholder="Physical safety hazards without bilateral stereoscopic restoration..."
-                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="p-3 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                    <label className="block text-[10.5px] font-bold text-blue-900 uppercase">
-                      Patient &amp; Family Resilience Narrative (Patient Answer)
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={copingCapacityNarrative}
-                      onChange={(e) => setCopingCapacityNarrative(e.target.value)}
-                      placeholder="Emotional support, faith, family encouragement, daily adaptation..."
-                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
-                    />
-                  </div>
-                  <div className="p-3 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                    <label className="block text-[10.5px] font-bold text-[#14532D] uppercase">
-                      MSW Clinical Observation &amp; Resilience Notes
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={copingCapacityObs}
-                      onChange={(e) => setCopingCapacityObs(e.target.value)}
-                      placeholder="Emotional orientation, motivation to regain independence and work..."
-                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded text-xs"
+                      value={basicNeedsObs}
+                      onChange={(e) => setBasicNeedsObs(e.target.value)}
+                      placeholder="Enter MSW observations..."
+                      className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A]"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* SECTION IV: MEDICAL DATA */}
-              <div className="p-4 rounded-xl border border-[#E2E8F0] bg-white space-y-4">
-                <div className="flex items-center justify-between pb-2 border-b border-[#EEF2EF]">
+              {/* MEDICAL INFORMATION */}
+              <div className="p-4 rounded-xl border border-[#E2E8F0] bg-white space-y-3.5">
+                <div className="pb-2 border-b border-[#EEF2EF]">
                   <span className="font-bold text-xs text-[#0B6B3A] flex items-center gap-1.5 uppercase tracking-wide">
                     <i className="fa-solid fa-stethoscope text-sm" />
-                    <span>IV. Medical Data (Diagnostic Profile)</span>
+                    <span>Medical Information</span>
                   </span>
-                  <span className="text-[11px] text-[#94A3B8]">Clinical Reference</span>
                 </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#475569] mb-1">ADMITTING DIAGNOSIS</label>
+                    <label className="block text-[11px] font-semibold text-[#475569] mb-1">Admitting Diagnosis</label>
                     <input
                       type="text"
                       value={admittingDiagnosis}
                       onChange={(e) => setAdmittingDiagnosis(e.target.value)}
-                      className="w-full h-9 px-3 border border-[#CBD5E1] rounded-lg text-xs"
+                      placeholder="From verified clinical referral..."
+                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded-lg text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#475569] mb-1">FINAL DIAGNOSIS</label>
+                    <label className="block text-[11px] font-semibold text-[#475569] mb-1">Final Diagnosis</label>
                     <input
                       type="text"
                       value={finalDiagnosis}
                       onChange={(e) => setFinalDiagnosis(e.target.value)}
-                      className="w-full h-9 px-3 border border-[#CBD5E1] rounded-lg text-xs"
+                      placeholder="From verified clinical referral..."
+                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded-lg text-xs"
                     />
                   </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#475569] mb-1">PRESENT TREATMENT PLAN</label>
+                    <label className="block text-[11px] font-semibold text-[#475569] mb-1">Present Treatment Plan / Procedure</label>
                     <input
                       type="text"
                       value={presentTreatmentPlan}
                       onChange={(e) => setPresentTreatmentPlan(e.target.value)}
-                      className="w-full h-9 px-3 border border-[#CBD5E1] rounded-lg text-xs"
+                      placeholder="From verified clinical referral..."
+                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded-lg text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#475569] mb-1">HEALTH ACCESSIBILITY PROBLEM</label>
+                    <label className="block text-[11px] font-semibold text-[#475569] mb-1">Estimated Procedure Cost (PHP)</label>
                     <input
                       type="text"
-                      value={healthAccessibilityProblem}
-                      onChange={(e) => setHealthAccessibilityProblem(e.target.value)}
-                      placeholder="e.g. High cost of surgical consumables and lack of local facility"
-                      className="w-full h-9 px-3 border border-[#CBD5E1] rounded-lg text-xs"
+                      value={estimatedExpenses}
+                      onChange={(e) => setEstimatedExpenses(e.target.value)}
+                      placeholder="0.00"
+                      className="w-full p-2 bg-white border border-[#CBD5E1] rounded-lg text-xs"
                     />
                   </div>
                 </div>
-              </div>
-
-              {/* V. HEALTH (PHYSICAL & MENTAL HEALTH SERVICES / ACCESS) — OPEN-ENDED INTERVIEW QUESTIONS */}
-              <div className="p-4 rounded-xl border border-[#E2E8F0] bg-white space-y-4">
-                <div className="flex items-center justify-between pb-2 border-b border-[#EEF2EF]">
-                  <span className="font-bold text-xs text-[#0B6B3A] flex items-center gap-1.5 uppercase tracking-wide">
-                    <i className="fa-solid fa-heart-pulse text-sm" />
-                    <span>V. HEALTH (PHYSICAL &amp; MENTAL HEALTH SERVICES / ACCESS)</span>
-                  </span>
-                  <span className="text-[10px] font-bold uppercase text-[#0B6B3A] bg-[#E8F5EC] px-2 py-0.5 rounded">
-                    OPEN-ENDED INTERVIEW Q&amp;A
-                  </span>
-                </div>
-
-                <div className="space-y-3.5">
-                  {healthFactors.map((hf, i) => (
-                    <div key={i} className="p-3.5 bg-[#FAFBF8] border border-[#CBD5E1] rounded-xl space-y-2.5">
-                      <div className="font-semibold text-xs text-[#1E293B] flex items-center justify-between">
-                        <span>{i + 1}. {hf.factor}</span>
-                        <span className="text-[10px] text-[#64748B] font-normal">Open-Ended Interview Question</span>
-                      </div>
-
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                        <div className="p-2.5 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                          <label className="block text-[10px] font-bold text-blue-900 uppercase">
-                            Patient / Representative Answer
-                          </label>
-                          <textarea
-                            rows={2}
-                            value={hf.patientReported}
-                            onChange={(e) => {
-                              const updated = [...healthFactors];
-                              updated[i].patientReported = e.target.value;
-                              setHealthFactors(updated);
-                            }}
-                            placeholder="Describe the patient's answer on accessibility barriers or difficulties..."
-                            className="w-full p-2 border border-[#CBD5E1] rounded text-xs bg-white focus:outline-none focus:border-[#0B6B3A]"
-                          />
-                        </div>
-
-                        <div className="p-2.5 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                          <label className="block text-[10px] font-bold text-[#14532D] uppercase">
-                            MSW Clinical Observation
-                          </label>
-                          <textarea
-                            rows={2}
-                            value={hf.mswObservation}
-                            onChange={(e) => {
-                              const updated = [...healthFactors];
-                              updated[i].mswObservation = e.target.value;
-                              setHealthFactors(updated);
-                            }}
-                            placeholder="MSW clinical observation, supporting context, and referral cross-check..."
-                            className="w-full p-2 border border-[#CBD5E1] rounded text-xs bg-white focus:outline-none focus:border-[#0B6B3A]"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  ))}
+                <div>
+                  <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+                    9. Ano po ang sinabi ng doktor tungkol sa kondisyon ng inyong mata?
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={officialInterviewAnswers['q9_eye_condition'] || ''}
+                    onChange={(e) => setOfficialAnswer('q9_eye_condition', e.target.value)}
+                    placeholder="Enter patient response..."
+                    className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A]"
+                  />
                 </div>
               </div>
 
-              {/* VI to IX. PSYCHOSOCIAL DOMAINS — OPEN-ENDED INTERVIEW QUESTIONS */}
-              <div className="p-4 bg-white border border-[#E2E8F0] rounded-xl space-y-4">
-                <div className="flex items-center justify-between pb-2 border-b border-[#EEF2EF]">
+              {/* ASSISTANCE REQUESTED & MSW ASSESSMENT NOTES */}
+              <div className="p-4 rounded-xl border border-[#E2E8F0] bg-white space-y-3.5">
+                <div className="pb-2 border-b border-[#EEF2EF]">
                   <span className="font-bold text-xs text-[#0B6B3A] flex items-center gap-1.5 uppercase tracking-wide">
-                    <i className="fa-solid fa-layer-group text-sm" />
-                    <span>VI to IX. Psychosocial Domains (Interview Questions &amp; MSW Observations)</span>
-                  </span>
-                  <span className="text-[10px] font-bold uppercase text-[#0B6B3A] bg-[#E8F5EC] px-2 py-0.5 rounded">
-                    OPEN-ENDED INTERVIEW Q&amp;A
+                    <i className="fa-solid fa-hand-holding-heart text-sm" />
+                    <span>Assistance Requested &amp; MSW Assessment Notes</span>
                   </span>
                 </div>
-
-                <div className="space-y-3.5">
-                  {/* VI. Discrimination Burden */}
-                  <div className="p-3.5 bg-[#FAFBF8] border border-[#CBD5E1] rounded-xl space-y-2.5">
-                    <div className="font-bold text-xs text-[#1E293B]">VI. Discrimination Burden</div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                      <div className="p-2.5 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                        <label className="block text-[10px] font-bold text-blue-900 uppercase">
-                          Patient / Representative Answer
-                        </label>
-                        <textarea
-                          rows={2}
-                          value={discrimPatientReported}
-                          onChange={(e) => setDiscrimPatientReported(e.target.value)}
-                          placeholder="Patient's answer regarding any discrimination or stigma experienced..."
-                          className="w-full p-2 border border-[#CBD5E1] rounded text-xs bg-white focus:outline-none focus:border-[#0B6B3A]"
-                        />
-                      </div>
-                      <div className="p-2.5 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                        <label className="block text-[10px] font-bold text-[#14532D] uppercase">
-                          MSW Clinical Observation
-                        </label>
-                        <textarea
-                          rows={2}
-                          value={discrimMswObs}
-                          onChange={(e) => setDiscrimMswObs(e.target.value)}
-                          placeholder="MSW clinical observation..."
-                          className="w-full p-2 border border-[#CBD5E1] rounded text-xs bg-white focus:outline-none focus:border-[#0B6B3A]"
-                        />
-                      </div>
-                    </div>
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#1E293B] mb-1">
+                      10. Ano po ang tulong na nais ninyong matanggap mula sa OFPHIL?
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={officialInterviewAnswers['q10_assistance_requested'] || ''}
+                      onChange={(e) => setOfficialAnswer('q10_assistance_requested', e.target.value)}
+                      placeholder="Enter patient response..."
+                      className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A]"
+                    />
                   </div>
-
-                  {/* VII. Safety / Hazards */}
-                  <div className="p-3.5 bg-[#FAFBF8] border border-[#CBD5E1] rounded-xl space-y-2.5">
-                    <div className="font-bold text-xs text-[#1E293B]">VII. Safety / Hazards</div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                      <div className="p-2.5 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                        <label className="block text-[10px] font-bold text-blue-900 uppercase">
-                          Patient / Representative Answer
-                        </label>
-                        <textarea
-                          rows={2}
-                          value={safetyPatientReported}
-                          onChange={(e) => setSafetyPatientReported(e.target.value)}
-                          placeholder="Patient's answer regarding safety risks or mobility hazards..."
-                          className="w-full p-2 border border-[#CBD5E1] rounded text-xs bg-white focus:outline-none focus:border-[#0B6B3A]"
-                        />
-                      </div>
-                      <div className="p-2.5 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                        <label className="block text-[10px] font-bold text-[#14532D] uppercase">
-                          MSW Clinical Observation
-                        </label>
-                        <textarea
-                          rows={2}
-                          value={safetyMswObs}
-                          onChange={(e) => setSafetyMswObs(e.target.value)}
-                          placeholder="MSW domestic hazard observation..."
-                          className="w-full p-2 border border-[#CBD5E1] rounded text-xs bg-white focus:outline-none focus:border-[#0B6B3A]"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* VIII. Social Roles */}
-                  <div className="p-3.5 bg-[#FAFBF8] border border-[#CBD5E1] rounded-xl space-y-2.5">
-                    <div className="font-bold text-xs text-[#1E293B]">VIII. Social Roles</div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                      <div className="p-2.5 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                        <label className="block text-[10px] font-bold text-blue-900 uppercase">
-                          Patient / Representative Answer
-                        </label>
-                        <textarea
-                          rows={2}
-                          value={rolePatientReported}
-                          onChange={(e) => setRolePatientReported(e.target.value)}
-                          placeholder="Patient's answer regarding family, breadwinner, or caregiving role strain..."
-                          className="w-full p-2 border border-[#CBD5E1] rounded text-xs bg-white focus:outline-none focus:border-[#0B6B3A]"
-                        />
-                      </div>
-                      <div className="p-2.5 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                        <label className="block text-[10px] font-bold text-[#14532D] uppercase">
-                          MSW Clinical Observation
-                        </label>
-                        <textarea
-                          rows={2}
-                          value={roleMswObs}
-                          onChange={(e) => setRoleMswObs(e.target.value)}
-                          placeholder="MSW breadwinner or caregiving role strain observation..."
-                          className="w-full p-2 border border-[#CBD5E1] rounded text-xs bg-white focus:outline-none focus:border-[#0B6B3A]"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* IX. Environment & Basic Needs */}
-                  <div className="p-3.5 bg-[#FAFBF8] border border-[#CBD5E1] rounded-xl space-y-2.5">
-                    <div className="font-bold text-xs text-[#1E293B]">IX. Environment &amp; Basic Needs</div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                      <div className="p-2.5 rounded-lg border border-blue-100 bg-blue-50/40 space-y-1">
-                        <label className="block text-[10px] font-bold text-blue-900 uppercase">
-                          Patient / Representative Answer
-                        </label>
-                        <textarea
-                          rows={2}
-                          value={envPatientReported}
-                          onChange={(e) => setEnvPatientReported(e.target.value)}
-                          placeholder="Patient's answer regarding dwelling and daily basic needs..."
-                          className="w-full p-2 border border-[#CBD5E1] rounded text-xs bg-white focus:outline-none focus:border-[#0B6B3A]"
-                        />
-                      </div>
-                      <div className="p-2.5 rounded-lg border border-emerald-100 bg-[#F0FDF4]/50 space-y-1">
-                        <label className="block text-[10px] font-bold text-[#14532D] uppercase">
-                          MSW Clinical Observation
-                        </label>
-                        <textarea
-                          rows={2}
-                          value={envMswObs}
-                          onChange={(e) => setEnvMswObs(e.target.value)}
-                          placeholder="MSW living condition observation..."
-                          className="w-full p-2 border border-[#CBD5E1] rounded text-xs bg-white focus:outline-none focus:border-[#0B6B3A]"
-                        />
-                      </div>
-                    </div>
+                  <div className="pt-2 border-t border-[#EEF2EF]">
+                    <label className="block text-[11px] font-semibold text-[#0B6B3A] mb-1">
+                      MSW Assessment Notes (Optional)
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={medicalConditionObs}
+                      onChange={(e) => setMedicalConditionObs(e.target.value)}
+                      placeholder="Enter MSW observations..."
+                      className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs focus:outline-none focus:border-[#0B6B3A]"
+                    />
                   </div>
                 </div>
               </div>

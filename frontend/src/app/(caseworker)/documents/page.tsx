@@ -128,7 +128,7 @@ export default function DocumentManagementPage() {
           doc_type: d.document_type || 'Barangay Indigency Certificate',
           filename: d.filename || 'uploaded_document.pdf',
           uploaded_at: d.uploaded_at ? String(d.uploaded_at).split(' ')[0] : '2026-11-28',
-          verification_status: d.screening_status || d.verification_status || 'NEEDS_VERIFICATION',
+          verification_status: d.verification_status_label || d.screening_status || d.verification_status || 'Needs Verification',
           seal_detected: d.seal_detected ?? false,
           tamper_risk: d.tamper_risk || 'UNDETERMINED',
           signature_status: d.signature_status || 'NOT_EVALUATED',
@@ -331,7 +331,7 @@ export default function DocumentManagementPage() {
             <option value="ALL">All Screening Statuses</option>
             <option value="NO_SUSPICIOUS_INDICATORS">No Suspicious Indicators</option>
             <option value="NEEDS_VERIFICATION">Needs Verification</option>
-            <option value="FLAGGED_FOR_MANUAL_REVIEW">Suspicious Anomalies Detected</option>
+            <option value="FLAGGED_FOR_MANUAL_REVIEW">Needs Verification (Indicators Flagged)</option>
             <option value="INSUFFICIENT_IMAGE_QUALITY">Insufficient Image Quality</option>
           </select>
         </div>
@@ -411,9 +411,12 @@ export default function DocumentManagementPage() {
                               : 'bg-amber-50 text-amber-800 border-amber-200'
                           }`}
                         >
-                          {doc.verification_status === 'FLAGGED_FOR_MANUAL_REVIEW'
-                            ? 'SUSPICIOUS ANOMALIES'
-                            : doc.verification_status.replace(/_/g, ' ')}
+                          {doc.verification_status === 'FLAGGED_FOR_MANUAL_REVIEW' ||
+                          doc.verification_status === 'SUSPICIOUS_ANOMALIES'
+                            ? 'Needs Verification'
+                            : doc.verification_status === 'NO_SUSPICIOUS_INDICATORS'
+                              ? 'No Indicators Flagged'
+                              : doc.verification_status.replace(/_/g, ' ')}
                         </span>
                       </td>
                       <td className="p-3.5 text-right">

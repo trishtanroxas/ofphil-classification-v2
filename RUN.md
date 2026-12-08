@@ -28,8 +28,7 @@ Ensure you are in the project root (`ofphil-classification-v2`):
 
 ### Option A: Using the Activated `venv312` (Recommended)
 ```powershell
-.\venv312\Scripts\Activate.ps1
-python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
+.\venv312\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
 ```
 
 ### Option B: Direct Python Execution

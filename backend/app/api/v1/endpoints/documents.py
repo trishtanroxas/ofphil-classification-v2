@@ -173,6 +173,40 @@ def download_original_document(
     )
 
 
+@router.patch("/{document_id}/category")
+def correct_document_category(
+    document_id: str,
+    payload: Dict[str, Any],
+    role: UserRole = Depends(require_roles([UserRole.ADMIN, UserRole.MSW, UserRole.NURSE])),
+    x_user_id: Optional[str] = Header(default="msw_caseworker"),
+):
+    """Authorized document category correction with audit history and Stage 5 validation recomputation."""
+    new_category = str(payload.get("category") or payload.get("document_type") or "").strip()
+    if not new_category:
+        raise HTTPException(status_code=400, detail="Missing 'category' field.")
+    try:
+        res = document_authenticity_service.correct_document_category(
+            document_id=document_id,
+            new_category=new_category,
+            corrected_by=x_user_id or role.value,
+            reason=str(payload.get("reason") or ""),
+            document_subtype=payload.get("document_subtype"),
+        )
+        log_audit_event(
+            action="DOCUMENT_CATEGORY_CORRECTED",
+            actor_id=x_user_id or role.value,
+            role=role.value,
+            resource=f"patient_document:{document_id}",
+            status="SUCCESS",
+            details=res["audit_entry"],
+        )
+        return res
+    except KeyError:
+        raise HTTPException(status_code=404, detail=f"Document {document_id} not found")
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
+
+
 @router.post("/{document_id}/process", response_model=DocumentProcessingStatusResponse)
 def process_document(
     document_id: str,

@@ -371,4 +371,202 @@ def extract_essential_fields(raw_text: str, document_type: str = "") -> Dict[str
     fields["address"] = extracted_address or "NOT_DETECTED"
     fields["purpose"] = extracted_purpose or "NOT_DETECTED"
 
+    # Document-specific high-precision extraction (strict label rejection & format validation)
+    dt_low = (document_type or "").lower()
+    if any(k in dt_low for k in ("government_id", "driver", "license", "philid", "passport", "umid")) or any(
+        k in lower for k in ("driver's license", "drivers license", "land transportation office", "philsys", "unified multi-purpose")
+    ):
+        gov = _extract_gov_id_fields(clean_lines, flat)
+        fields.update(gov)
+        if gov.get("full_name"):
+            fields["name"] = gov["full_name"]
+        if gov.get("address"):
+            fields["address"] = gov["address"]
+    elif "indigency" in dt_low or "indigency" in lower or "barangay" in lower:
+        ind = _extract_indigency_fields(clean_lines, flat)
+        fields.update(ind)
+        if ind.get("full_name_of_beneficiary"):
+            fields["name"] = ind["full_name_of_beneficiary"]
+        if ind.get("purpose"):
+            fields["purpose"] = ind["purpose"]
+    elif any(k in dt_low for k in ("electricity", "water", "bill")):
+        bill = _extract_utility_bill_fields(clean_lines, flat)
+        fields.update(bill)
+        if bill.get("account_holder"):
+            fields["name"] = bill["account_holder"]
+        if bill.get("service_address"):
+            fields["address"] = bill["service_address"]
+    elif "medical" in dt_low or "medical certificate" in lower:
+        med = _extract_medical_cert_fields(clean_lines, flat)
+        fields.update(med)
+        if med.get("patient_name"):
+            fields["name"] = med["patient_name"]
+
     return fields
+
+
+_LABEL_NOISE_RE = re.compile(
+    r"^(?:last\s*name|first\s*name|middle\s*name|nationality|sex|date\s*of\s*birth|weight|height|address|"
+    r"license\s*no\.?|expiration\s*date|agency\s*code|blood\s*type|eyes\s*color|restrictions|conditions|"
+    r"signature\s*of\s*licensee|assistant\s*secretary|punong\s*barangay|barangay\s*captain)$",
+    re.IGNORECASE,
+)
+
+_DATE_TOKEN_RE = re.compile(
+    r"\b(?:\d{4}[/\-]\d{1,2}[/\-]\d{1,2}|\d{1,2}[/\-]\d{1,2}[/\-]\d{2,4}|"
+    r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|"
+    r"Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},?\s+\d{4}|"
+    r"\d{1,2}\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|"
+    r"Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4})\b",
+    re.IGNORECASE,
+)
+
+
+def _is_label_noise(val: str) -> bool:
+    s = (val or "").strip(" :,-.")
+    if not s or len(s) < 2:
+        return True
+    return bool(_LABEL_NOISE_RE.match(s))
+
+
+def _mask_id_number(raw: str) -> str:
+    s = re.sub(r"\s+", "", raw or "").strip()
+    if len(s) <= 4:
+        return "****"
+    return "*" * (len(s) - 4) + s[-4:]
+
+
+def _extract_gov_id_fields(clean_lines: List[str], flat: str) -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+    low = flat.lower()
+    if "driver" in low or "land transportation" in low or "lto" in low:
+        out["id_type"] = "Driver's License"
+    elif "philsys" in low or "philippine identification" in low or "ephilid" in low:
+        out["id_type"] = "Philippine National ID / ePhilID"
+    elif "passport" in low:
+        out["id_type"] = "Passport"
+    elif "umid" in low or "unified multi-purpose" in low:
+        out["id_type"] = "UMID"
+    else:
+        out["id_type"] = "Government-Issued ID"
+
+    # Full Name: look for line immediately after "Last Name, First Name, Middle Name"
+    for i, ln in enumerate(clean_lines):
+        if re.search(r"last\s*name.*first\s*name", ln, re.I) and i + 1 < len(clean_lines):
+            cand = clean_lines[i + 1].strip()
+            if not _is_label_noise(cand) and not re.search(r"\d{4}", cand):
+                out["full_name"] = cand
+                break
+
+    # Dates: strictly match valid date tokens only (never "Weight" or agency codes)
+    dates = _DATE_TOKEN_RE.findall(flat)
+    if dates:
+        # Sort by year if YYYY/MM/DD present: earliest is DOB, latest (>2020) is Expiration Date
+        def _yr(d: str) -> int:
+            m = re.search(r"(19\d{2}|20\d{2})", d)
+            return int(m.group(1)) if m else 0
+        dated = sorted([(d, _yr(d)) for d in dates if _yr(d) >= 1920], key=lambda x: x[1])
+        if dated:
+            out["date_of_birth"] = dated[0][0]
+        exp_cands = [d for d, y in dated if y >= 2022 and d != out.get("date_of_birth")]
+        if exp_cands:
+            out["expiration_date"] = exp_cands[-1]
+
+    # License / ID Number (masked)
+    m_lic = re.search(r"\b([A-Z]\d{2}-\d{2}-\d{6}|\d{4}-\d{4}-\d{4}-\d{4}|CRN-\d{4}-\d{7}-\d|[A-Z]\d{7}[A-Z]?)\b", flat)
+    if m_lic:
+        out["masked_id_number"] = _mask_id_number(m_lic.group(1))
+
+    # Address: line(s) after "Address" label, stopping before License No / Expiration / Agency Code
+    for i, ln in enumerate(clean_lines):
+        if re.match(r"^address\b", ln, re.I):
+            after = re.sub(r"^address\s*[:\-]?\s*", "", ln, flags=re.I).strip()
+            addr_parts = [after] if after and not _is_label_noise(after) else []
+            for j in range(i + 1, min(len(clean_lines), i + 3)):
+                nxt = clean_lines[j].strip()
+                if re.search(r"(?:license\s*no|expiration|agency\s*code|blood\s*type|restrictions|conditions)", nxt, re.I):
+                    break
+                if not _is_label_noise(nxt):
+                    addr_parts.append(nxt)
+            joined = ", ".join(p.strip(" ,") for p in addr_parts if p.strip(" ,"))
+            if len(joined) >= 6:
+                out["address"] = joined
+            break
+
+    return out
+
+
+def _extract_indigency_fields(clean_lines: List[str], flat: str) -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+    # Beneficiary name from common certificate patterns (excluding barangay officials)
+    m_name = re.search(
+        r"(?:this\s+is\s+to\s+certify\s+that|this\s+certification\s+is\s+hereby\s+granted\s+to|"
+        r"issued\s+upon\s+the\s+request\s+of)\s+"
+        r"(?:(?:Mr|Mrs|Ms|Miss|Mr\.?/Ms\.?)\.?\s+)?"
+        r"([A-Z][A-Za-zñÑ.\-'\s]{2,55}?)"
+        r"(?=\s*,?\s*(?:of\s+legal|is\s+a|a\s+bona\s*fide|residing|born|\d{1,3}\s+years|for\s+the\s+purpose|for\s+whatever|$))",
+        flat,
+        re.IGNORECASE,
+    )
+    if m_name:
+        cand = _clean_name(m_name.group(1))
+        if cand and not re.search(r"punong\s+barangay|barangay\s+captain|secretary", cand, re.I):
+            out["full_name_of_beneficiary"] = cand
+
+    # Complete meaningful purpose (do NOT assume medical assistance)
+    m_purp = re.search(
+        r"(?:for\s+the\s+purpose\s+of|issued\s+upon\s+the\s+request\s+of\s+[^.]*?\s+for)\s+([^.]{4,140}?)(?=\.|Issued\s+this|$)",
+        flat,
+        re.IGNORECASE,
+    )
+    if m_purp:
+        p = _clean_purpose(m_purp.group(1))
+        if p:
+            out["purpose"] = p
+
+    # Date Issued ("Issued this 15th day of January 2026" or standard date)
+    m_iss = re.search(
+        r"issued\s+this\s+(\d{1,2}(?:st|nd|rd|th)?\s+day\s+of\s+[A-Za-z]+,?\s+\d{4})",
+        flat,
+        re.IGNORECASE,
+    )
+    if m_iss:
+        out["date_issued"] = m_iss.group(1).strip()
+    else:
+        dates = _DATE_TOKEN_RE.findall(flat)
+        if dates:
+            out["date_issued"] = dates[-1]
+    return out
+
+
+def _extract_utility_bill_fields(clean_lines: List[str], flat: str) -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+    m_acc = re.search(r"(?:account\s+name|customer\s+name|account\s+holder)\s*[:\-]\s*([A-Za-zñÑ.,\s\-]{3,60})", flat, re.I)
+    if m_acc:
+        out["account_holder"] = m_acc.group(1).strip(" ,.-")
+    m_addr = re.search(r"(?:service\s+address|billing\s+address)\s*[:\-]\s*([^|\n]{6,100})", flat, re.I)
+    if m_addr:
+        out["service_address"] = m_addr.group(1).strip(" ,.-")
+    m_per = re.search(r"(?:billing\s+period|bill\s+period)\s*[:\-]\s*([A-Za-z0-9/\-\s,]{4,40})", flat, re.I)
+    if m_per:
+        out["billing_period"] = m_per.group(1).strip(" ,.-")
+    return out
+
+
+def _extract_medical_cert_fields(clean_lines: List[str], flat: str) -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+    m_pat = re.search(r"(?:patient(?:'s)?\s+name|name\s+of\s+patient)\s*[:\-]\s*([A-Za-zñÑ.,\s\-]{3,60})", flat, re.I)
+    if m_pat:
+        cand = _clean_name(m_pat.group(1))
+        if cand:
+            out["patient_name"] = cand
+    m_diag = re.search(r"(?:diagnosis|impression|findings)\s*[:\-]\s*([^.\n]{3,140})", flat, re.I)
+    if m_diag:
+        out["diagnosis"] = m_diag.group(1).strip(" ,.-")
+    m_doc = re.search(r"(?:attending\s+physician|physician|dr\.)\s*[:\-]?\s*([A-Za-zñÑ.,\s\-]{3,50})", flat, re.I)
+    if m_doc:
+        out["attending_physician"] = m_doc.group(1).strip(" ,.-")
+    dates = _DATE_TOKEN_RE.findall(flat)
+    if dates:
+        out["date_issued"] = dates[-1]
+    return out

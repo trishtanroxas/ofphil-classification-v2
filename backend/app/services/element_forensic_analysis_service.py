@@ -148,23 +148,54 @@ def analyze_element_crop(
     mean_hsv = [round(float(v), 1) for v in fg_hsv.mean(axis=0)]
 
     subtype_note = None
-    if str(element_type).upper() in ("SEAL_OR_STAMP", "SEAL", "STAMP"):
-        subtype_note = "Ambiguous SEAL_OR_STAMP subtype preserved; general observable forensic measurements reported."
+    seal_subtype = None
+    etype_u = str(element_type).upper()
+    if etype_u in ("SEAL_OR_STAMP", "SEAL", "STAMP"):
+        p90_sat = float(np.percentile(hsv_img[:, :, 1], 90))
+        std_gray = float(np.std(gray))
+        if p90_sat < 30.0 and std_gray < 28.0:
+            seal_subtype = "dry_or_embossed_seal"
+            subtype_note = "SEAL_OR_STAMP (dry/embossed seal appearance): low saturation/contrast; visible ink is not required and zero ink is not evidence of forgery."
+        elif p90_sat >= 35.0 or fg_ratio >= 0.04:
+            seal_subtype = "ink_stamp"
+            subtype_note = "SEAL_OR_STAMP (inked stamp appearance): contour, circularity, and visible ink distribution measured."
+        else:
+            seal_subtype = "unknown"
+            subtype_note = "Ambiguous SEAL_OR_STAMP subtype; general observable geometric and texture measurements reported."
+
+    mean_w_px = round(float(widths.mean()), 2)
+    min_w_px = round(float(widths.min()), 2)
+    max_w_px = round(float(widths.max()), 2)
+    std_w_px = round(float(widths.std()), 2)
+    aspect_r = round(w / float(max(1, h)), 4)
 
     return {
         "element_id": element_id,
         "element_type": element_type,
         "status": "EVALUATED",
         "bbox_xyxy": bbox_xyxy,
-        "crop_dimensions": {"width_px": w, "height_px": h, "aspect_ratio": round(w / float(max(1, h)), 4)},
+        # Top-level flat measurement keys for direct frontend rendering
+        "stroke_length_px": skel_len_px,
+        "stroke_thickness_mean_px": mean_w_px,
+        "stroke_thickness_min_px": min_w_px,
+        "stroke_thickness_max_px": max_w_px,
+        "stroke_thickness_std_px": std_w_px,
+        "stroke_continuity": continuity,
+        "foreground_ratio": fg_ratio,
+        "ink_coverage_pct": round(fg_ratio * 100.0, 2),
+        "circularity": circularity,
+        "aspect_ratio": aspect_r,
+        "edge_density": edge_density,
+        "seal_subtype": seal_subtype,
+        "crop_dimensions": {"width_px": w, "height_px": h, "aspect_ratio": aspect_r},
         "image_quality": {"laplacian_blur_var": round(blur_var, 2)},
         "stroke_characteristics": {
             "skeleton_length_px": skel_len_px,
-            "stroke_width_min_px": round(float(widths.min()), 2),
-            "stroke_width_max_px": round(float(widths.max()), 2),
-            "stroke_width_mean_px": round(float(widths.mean()), 2),
+            "stroke_width_min_px": min_w_px,
+            "stroke_width_max_px": max_w_px,
+            "stroke_width_mean_px": mean_w_px,
             "stroke_width_median_px": round(float(np.median(widths)), 2),
-            "stroke_width_std_px": round(float(widths.std()), 2),
+            "stroke_width_std_px": std_w_px,
             "stroke_continuity_px_per_cc": continuity,
             "endpoints_count": endpoints,
             "junctions_count": junctions,

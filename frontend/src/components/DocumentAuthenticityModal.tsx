@@ -1,14 +1,12 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   X,
   ZoomIn,
   ZoomOut,
   RotateCcw,
   FileText,
-  Activity,
-  ScanSearch,
   FileSignature,
   ShieldAlert,
   Scale,
@@ -16,6 +14,9 @@ import {
   AlertTriangle,
   HelpCircle,
   Image as ImageIcon,
+  ChevronDown,
+  ChevronRight,
+  Info,
 } from 'lucide-react';
 
 export interface DocumentAuthenticityModalProps {
@@ -29,27 +30,195 @@ export interface DocumentAuthenticityModalProps {
   onClose: () => void;
 }
 
-type ModalTab =
-  | 'overview'
-  | 'progress'
-  | 'forensics'
-  | 'signature_stamp'
-  | 'id_forgery'
-  | 'evidence';
+type ModalTab = 'overview' | 'elements' | 'forensics' | 'validation';
 
 const FORENSIC_ARTIFACTS = [
-  { key: 'ela', label: 'Error Level Analysis (ELA)', desc: 'JPEG recompression error residual map' },
-  { key: 'laplacian', label: 'Laplacian Noise Analysis', desc: 'High-frequency noise residual variance map' },
-  { key: 'orb_copy_move', label: 'ORB Copy-Move Detection', desc: 'Keypoint duplication & clone-region links' },
-  { key: 'edge_gradient', label: 'Edge Gradient Analysis', desc: 'Sobel/Canny edge sharpness disparity map' },
-  { key: 'anomaly_heatmap', label: 'Forensic Anomaly Heatmap', desc: 'Combined spatial map (ELA 50% + Laplacian 25% + Edge 25%)' },
-  { key: 'anomaly_overlay', label: 'Anomaly Overlay', desc: 'Spatial anomaly heatmap overlaid on original document' },
+  { key: 'ela', label: 'Error Level Analysis (ELA)', desc: 'Compression residual map' },
+  { key: 'laplacian', label: 'Noise Residual Map', desc: 'High-frequency noise variance' },
+  { key: 'orb_copy_move', label: 'Copy-Move Keypoints', desc: 'Duplicated region links' },
+  { key: 'edge_gradient', label: 'Edge Gradient Map', desc: 'Edge sharpness disparity' },
+  { key: 'anomaly_heatmap', label: 'Anomaly Heatmap', desc: 'Combined spatial anomaly map' },
+  { key: 'anomaly_overlay', label: 'Anomaly Overlay', desc: 'Heatmap overlaid on document' },
 ];
+
+function humanizeLabel(raw?: string | null): string {
+  if (!raw) return 'Not available';
+  return String(raw)
+    .replace(/[_-]+/g, ' ')
+    .trim()
+    .toLowerCase()
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .replace(/\bId\b/g, 'ID')
+    .replace(/\bOcr\b/g, 'OCR')
+    .replace(/\bMsw\b/g, 'MSW');
+}
+
+function maskIdNumber(raw?: string | null): string | null {
+  if (!raw) return null;
+  const clean = raw.trim();
+  if (clean.length <= 4) return '••••';
+  return `${'•'.repeat(Math.max(4, clean.length - 4))}${clean.slice(-4)}`;
+}
+
+function extractStructuredFields(categoryRaw: string, text: string): { label: string; value: string }[] {
+  const cat = (categoryRaw || '').toLowerCase();
+  const lines = (text || '')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const full = lines.join('\n');
+
+  const matchFirst = (patterns: RegExp[]): string | null => {
+    for (const rx of patterns) {
+      const m = full.match(rx);
+      if (m && m[1] && m[1].trim().length >= 2) {
+        const val = m[1].trim().replace(/\s+/g, ' ');
+        // Guard against treating issuing officers as patient/beneficiary
+        if (!/\b(punong barangay|barangay captain|secretary|chairman|mayor|officer)\b/i.test(val)) {
+          return val;
+        }
+      }
+    }
+    return null;
+  };
+
+  if (cat.includes('indigency')) {
+    return [
+      {
+        label: 'Full Name of Beneficiary',
+        value:
+          matchFirst([
+            /certify\s+that\s+(?:mr\.?|ms\.?|mrs\.?)?\s*([A-Z][A-Za-z.\s,'-]{3,60}?)(?:,|\s+of\s+legal|\s+is\s+a|\n)/i,
+            /beneficiary\s*[:\-]\s*([^\n]{3,60})/i,
+          ]) || 'Not extracted',
+      },
+      {
+        label: 'Purpose',
+        value:
+          matchFirst([
+            /purpose\s*(?:of)?\s*[:\-]?\s*([^\n.]{4,90})/i,
+            /for\s+(medical\s+assistance|financial\s+assistance|hospitalization|charity\s+assistance|burial\s+assistance|educational\s+assistance)[^\n.]*/i,
+          ]) || 'Not extracted',
+      },
+      {
+        label: 'Date Issued',
+        value:
+          matchFirst([
+            /(?:issued|given)\s+(?:this\s+)?([0-9]{1,2}(?:st|nd|rd|th)?\s+day\s+of\s+[A-Za-z]+\s*,?\s*[0-9]{4})/i,
+            /(?:date\s+issued|date)\s*[:\-]\s*([A-Za-z0-9,\s/\-]{6,30})/i,
+          ]) || 'Not extracted',
+      },
+    ];
+  }
+
+  if (cat.includes('government') || cat.includes('id') || cat.includes('license') || cat.includes('passport') || cat.includes('philid') || cat.includes('umid')) {
+    const idType =
+      /driver'?s?\s+license/i.test(full)
+        ? "Driver's License"
+        : /philippine\s+identification|philsys|philid/i.test(full)
+          ? 'Philippine Identification (PhilID)'
+          : /passport/i.test(full)
+            ? 'Philippine Passport'
+            : /umid|unified\s+multi/i.test(full)
+              ? 'UMID'
+              : 'Not extracted';
+    const rawIdNo = matchFirst([
+      /(?:license\s*no\.?|id\s*no\.?|crn|pcn|passport\s*no\.?)\s*[:\-]?\s*([A-Z0-9\-]{5,24})/i,
+    ]);
+    return [
+      {
+        label: 'Full Name',
+        value:
+          matchFirst([
+            /(?:last\s*name|name)\s*[:\-]?\s*([A-Z][A-Za-z,\s.'-]{4,60})/i,
+          ]) || 'Not extracted',
+      },
+      {
+        label: 'Date of Birth',
+        value:
+          matchFirst([
+            /(?:date\s+of\s+birth|birth\s*date|dob)\s*[:\-]?\s*([A-Za-z0-9,/\-\s]{6,25})/i,
+          ]) || 'Not extracted',
+      },
+      {
+        label: 'Address',
+        value:
+          matchFirst([/(?:address)\s*[:\-]?\s*([^\n]{6,100})/i]) || 'Not extracted',
+      },
+      { label: 'ID Type', value: idType },
+      { label: 'Masked ID Number', value: maskIdNumber(rawIdNo) || 'Not extracted' },
+      {
+        label: 'Expiration Date',
+        value:
+          matchFirst([
+            /(?:expiration\s+date|valid\s+until|expiry)\s*[:\-]?\s*([A-Za-z0-9,/\-\s]{6,25})/i,
+          ]) || 'Not extracted',
+      },
+    ];
+  }
+
+  if (cat.includes('electric') || cat.includes('water') || cat.includes('bill')) {
+    return [
+      {
+        label: 'Account Holder',
+        value:
+          matchFirst([
+            /(?:account\s+name|customer\s+name|name)\s*[:\-]\s*([^\n]{3,60})/i,
+          ]) || 'Not extracted',
+      },
+      {
+        label: 'Service Address',
+        value:
+          matchFirst([
+            /(?:service\s+address|address)\s*[:\-]\s*([^\n]{6,100})/i,
+          ]) || 'Not extracted',
+      },
+      {
+        label: 'Billing Period',
+        value:
+          matchFirst([
+            /(?:billing\s+period|bill\s+period|statement\s+date)\s*[:\-]\s*([^\n]{5,50})/i,
+          ]) || 'Not extracted',
+      },
+    ];
+  }
+
+  if (cat.includes('medical')) {
+    return [
+      {
+        label: 'Patient Name',
+        value:
+          matchFirst([/(?:patient\s*name|name)\s*[:\-]\s*([^\n]{3,60})/i]) || 'Not extracted',
+      },
+      {
+        label: 'Diagnosis',
+        value:
+          matchFirst([/(?:diagnosis|impression)\s*[:\-]\s*([^\n]{3,100})/i]) || 'Not extracted',
+      },
+      {
+        label: 'Date Issued',
+        value:
+          matchFirst([/(?:date\s+issued|date)\s*[:\-]\s*([A-Za-z0-9,\s/\-]{6,30})/i]) || 'Not extracted',
+      },
+      {
+        label: 'Attending Physician',
+        value:
+          matchFirst([
+            /(?:attending\s+physician|physician|doctor)\s*[:\-]\s*([^\n]{3,60})/i,
+            /(Dr\.?\s+[A-Z][A-Za-z.\s'-]{3,50})/,
+          ]) || 'Not extracted',
+      },
+    ];
+  }
+
+  return [
+    { label: 'Extracted Text Status', value: full ? 'Text extracted (expand below to review)' : 'Not extracted' },
+  ];
+}
 
 export function DocumentAuthenticityModal({
   doc,
   apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1',
-  details,
   onClose,
 }: DocumentAuthenticityModalProps) {
   const [activeTab, setActiveTab] = useState<ModalTab>('overview');
@@ -58,27 +227,67 @@ export function DocumentAuthenticityModal({
   const [lightbox, setLightbox] = useState<{ url: string; title: string } | null>(null);
   const [zoom, setZoom] = useState<number>(1);
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
+  const [blobUrls, setBlobUrls] = useState<Record<string, string>>({});
+
+  // Expandable disclosures (collapsed by default for clean MSW UX)
+  const [showRawOcr, setShowRawOcr] = useState(false);
+  const [showProcessingStatus, setShowProcessingStatus] = useState(false);
+  const [showElementTech, setShowElementTech] = useState(false);
+  const [showForensicVisuals, setShowForensicVisuals] = useState(false);
+  const [showForensicTech, setShowForensicTech] = useState(false);
+  const [editingCategory, setEditingCategory] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState('government_id');
+  const [savingCategory, setSavingCategory] = useState(false);
+
+  const handleSaveCategoryCorrection = async () => {
+    if (!docId || savingCategory) return;
+    setSavingCategory(true);
+    try {
+      const res = await fetch(`${apiBase}/documents/${encodeURIComponent(docId)}/category`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+        body: JSON.stringify({
+          category: selectedCategory,
+          reason: 'Authorized MSW category correction from verification modal',
+        }),
+      });
+      if (res.ok) {
+        const updated = await res.json();
+        setFullDoc((prev: any) => ({
+          ...prev,
+          document_type: updated.document_type,
+          canonical_category: updated.canonical_category,
+          document_subtype: updated.document_subtype,
+          validation_result: updated.validation_result || prev.validation_result,
+        }));
+        setEditingCategory(false);
+      }
+    } catch {} finally {
+      setSavingCategory(false);
+    }
+  };
 
   const docId = doc?.id || doc?.document_id;
 
-  useEffect(() => {
-    if (!docId) return;
+  const getAuthHeaders = (): Record<string, string> => {
     const token =
       typeof window !== 'undefined'
         ? localStorage.getItem('ofphil_token') || sessionStorage.getItem('ofphil_token')
         : null;
-    const authHeaders: Record<string, string> = token
-      ? { Authorization: `Bearer ${token}` }
-      : {};
-    // Fetch latest document state & pipeline progress so modal close/reopen always preserves live status
-    fetch(`${apiBase}/documents/${encodeURIComponent(docId)}`, { headers: authHeaders })
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  };
+
+  useEffect(() => {
+    if (!docId) return;
+    const headers = getAuthHeaders();
+    fetch(`${apiBase}/documents/${encodeURIComponent(docId)}`, { headers })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d) setFullDoc((prev: any) => ({ ...prev, ...d }));
       })
       .catch(() => {});
 
-    fetch(`${apiBase}/documents/${encodeURIComponent(docId)}/progress`, { headers: authHeaders })
+    fetch(`${apiBase}/documents/${encodeURIComponent(docId)}/progress`, { headers })
       .then((r) => (r.ok ? r.json() : null))
       .then((p) => {
         if (p) setProgressData(p);
@@ -90,52 +299,9 @@ export function DocumentAuthenticityModal({
     `${apiBase}/documents/${encodeURIComponent(docId)}/artifacts/${encodeURIComponent(name)}`;
   const originalUrl = `${apiBase}/documents/${encodeURIComponent(docId)}/download`;
 
-  const openLightbox = (url: string, title: string) => {
-    setZoom(1);
-    setLightbox({ url, title });
-  };
-
-  const cls = fullDoc?.classification_result || {};
-  const ocr = fullDoc?.ocr_result || {};
-  const forensics = fullDoc?.forensics_result || {};
-  const sig = fullDoc?.signature_result || {};
-  const logo = fullDoc?.logo_result || {};
-  const stamp = fullDoc?.stamp_result || {};
-  const edgedoc = fullDoc?.edgedoc_result || {};
-  const stage4c = fullDoc?.stage4c_result || {};
-  const validation = fullDoc?.validation_result || {};
-  const auth = fullDoc?.authenticity_result || {};
-
-  const assessmentResult = auth?.assessment_result || 'INCONCLUSIVE';
-  const badgeColor =
-    assessmentResult === 'AUTHENTIC'
-      ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-      : assessmentResult === 'COUNTERFEIT'
-        ? 'bg-red-100 text-red-800 border-red-300'
-        : assessmentResult === 'NEEDS_VERIFICATION'
-          ? 'bg-amber-100 text-amber-800 border-amber-300'
-          : 'bg-slate-100 text-slate-800 border-slate-300';
-
-  const tabs: { id: ModalTab; label: string; icon: React.ReactNode }[] = [
-    { id: 'overview', label: '1. Overview & OCR', icon: <FileText className="w-3.5 h-3.5" /> },
-    { id: 'progress', label: '2. Pipeline Progress', icon: <Activity className="w-3.5 h-3.5" /> },
-    { id: 'forensics', label: '3. Digital Forensics', icon: <ScanSearch className="w-3.5 h-3.5" /> },
-    { id: 'signature_stamp', label: '4. Elements & Strokes', icon: <FileSignature className="w-3.5 h-3.5" /> },
-    { id: 'id_forgery', label: '5. Forgery Analysis', icon: <ShieldAlert className="w-3.5 h-3.5" /> },
-    { id: 'evidence', label: '6. Validation & Evidence', icon: <Scale className="w-3.5 h-3.5" /> },
-  ];
-
-  const [blobUrls, setBlobUrls] = useState<Record<string, string>>({});
-
   const ensureAuthorizedImage = (url: string) => {
     if (!url || blobUrls[url] || brokenImages[url]) return;
-    // Mark as loading via a ref-less check by fetching once
-    const token =
-      typeof window !== 'undefined'
-        ? localStorage.getItem('ofphil_token') || sessionStorage.getItem('ofphil_token')
-        : null;
-    const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
-    fetch(url, { headers })
+    fetch(url, { headers: getAuthHeaders() })
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.blob();
@@ -155,6 +321,26 @@ export function DocumentAuthenticityModal({
       });
   };
 
+  const openAuthorizedLightbox = async (url: string, title: string) => {
+    setZoom(1);
+    if (url.startsWith('blob:')) {
+      setLightbox({ url, title });
+      return;
+    }
+    if (blobUrls[url]) {
+      setLightbox({ url: blobUrls[url], title });
+      return;
+    }
+    try {
+      const r = await fetch(url, { headers: getAuthHeaders() });
+      if (!r.ok) return;
+      const blob = await r.blob();
+      const objUrl = URL.createObjectURL(blob);
+      setBlobUrls((prev) => ({ ...prev, [url]: objUrl }));
+      setLightbox({ url: objUrl, title });
+    } catch {}
+  };
+
   useEffect(() => {
     return () => {
       Object.values(blobUrls).forEach((u) => {
@@ -164,6 +350,82 @@ export function DocumentAuthenticityModal({
       });
     };
   }, []);
+
+  const cls = fullDoc?.classification_result || {};
+  const ocr = fullDoc?.ocr_result || {};
+  const forensics = fullDoc?.forensics_result || {};
+  const sig = fullDoc?.signature_result || {};
+  const logo = fullDoc?.logo_result || {};
+  const stamp = fullDoc?.stamp_result || {};
+  const stage4a = fullDoc?.edgedoc_result || fullDoc?.forgery_result || {};
+  const stage4b = fullDoc?.stage4b_element_forensics || {};
+  const stage4cStruct = fullDoc?.stage4c_structural_forensics || {};
+  const acquisition = fullDoc?.acquisition_assessment || {};
+  const reliability = fullDoc?.forensic_reliability || {};
+  const reliabilityFindings: any[] = Array.isArray(reliability?.findings) ? reliability.findings : [];
+  const reliableIndicators = reliabilityFindings.filter((f) => f.evidence_state === 'Potential Indicator Detected');
+  const uncertainFindings = reliabilityFindings.filter((f) => f.evidence_state === 'Insufficient Evidence');
+  const qualityWarnings = reliabilityFindings.filter((f) => f.evidence_state === 'Image Quality Warning');
+  const validation = fullDoc?.validation_result || {};
+  const auth = fullDoc?.authenticity_result || {};
+
+  const submittedCategory = humanizeLabel(fullDoc?.doc_type || fullDoc?.document_type || 'Not specified');
+  const detectedCategory = humanizeLabel(cls?.category_name || 'Not evaluated');
+  const categoryMismatch =
+    cls?.category_name &&
+    (fullDoc?.doc_type || fullDoc?.document_type) &&
+    !submittedCategory.toLowerCase().includes(detectedCategory.toLowerCase()) &&
+    !detectedCategory.toLowerCase().includes(submittedCategory.toLowerCase());
+
+  const isManipFlagged =
+    String(stage4a?.predicted_label || '').toUpperCase().includes('MANIPULATED') ||
+    String(stage4a?.status || '').toUpperCase().includes('MANIPULATED') ||
+    (typeof stage4a?.manipulation_probability === 'number' &&
+      typeof stage4a?.threshold === 'number' &&
+      stage4a.manipulation_probability >= stage4a.threshold);
+
+  const assessmentResult = auth?.assessment_result || 'INCONCLUSIVE';
+  const headerStatusLabel =
+    fullDoc?.verification_status_label ||
+    (reliability?.overall_assessment_label === 'Potential Manipulation Indicators'
+      ? 'Needs Verification'
+      : reliability?.overall_assessment_label) ||
+    (assessmentResult === 'AUTHENTIC'
+      ? 'No Indicators Flagged'
+      : assessmentResult === 'COUNTERFEIT' || isManipFlagged
+        ? 'Needs Verification'
+        : assessmentResult === 'NEEDS_VERIFICATION'
+          ? 'Needs Verification'
+          : 'Insufficient Evidence');
+
+  const badgeColor =
+    assessmentResult === 'AUTHENTIC' && !isManipFlagged
+      ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+      : 'bg-amber-100 text-amber-900 border-amber-300';
+
+  const rawOcrText = ocr?.extracted_text || fullDoc?.extracted_text || '';
+  const structuredFields = useMemo<{ label: string; value: string }[]>(() => {
+    if (Array.isArray(ocr?.structured_fields) && ocr.structured_fields.length > 0) {
+      return ocr.structured_fields.map((f: any) => ({
+        label: String(f.label || ''),
+        value: String(f.value || 'Not Extracted'),
+      }));
+    }
+    return extractStructuredFields(cls?.category_name || fullDoc?.document_type || '', rawOcrText);
+  }, [ocr?.structured_fields, cls?.category_name, fullDoc?.document_type, rawOcrText]);
+
+  const totalDetectedElements =
+    (sig?.signatures_detected_count ?? 0) +
+    (stamp?.stamps_detected_count ?? 0) +
+    (logo?.logos_detected_count ?? 0);
+  const totalAnalyzedElements = stage4b?.elements_analyzed ?? stage4b?.elements_evaluated ?? 0;
+
+  const tabs: { id: ModalTab; label: string; icon: React.ReactNode }[] = [
+    { id: 'overview', label: 'Overview', icon: <FileText className="w-3.5 h-3.5" /> },
+    { id: 'elements', label: 'Elements', icon: <FileSignature className="w-3.5 h-3.5" /> },
+    { id: 'forensics', label: 'Forensic Analysis', icon: <ShieldAlert className="w-3.5 h-3.5" /> },
+    { id: 'validation', label: 'Validation', icon: <Scale className="w-3.5 h-3.5" /> },
+  ];
 
   const renderArtifactCard = (key: string, title: string, subtitle?: string, customUrl?: string) => {
     const url = customUrl || artifactUrl(key);
@@ -176,32 +438,32 @@ export function DocumentAuthenticityModal({
       <div key={key} className="border border-slate-200 rounded-xl bg-white overflow-hidden flex flex-col">
         <div className="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <div>
-            <div className="text-xs font-bold text-slate-800">{title}</div>
-            {subtitle && <div className="text-[10.5px] text-slate-500">{subtitle}</div>}
+            <div className="text-xs font-semibold text-slate-800">{title}</div>
+            {subtitle && <div className="text-[11px] text-slate-500">{subtitle}</div>}
           </div>
           {!isBroken && resolvedSrc && (
             <button
               type="button"
-              onClick={() => openLightbox(resolvedSrc, title)}
-              className="text-[11px] font-semibold text-emerald-700 hover:underline flex items-center gap-1"
+              onClick={() => openAuthorizedLightbox(resolvedSrc, title)}
+              className="text-[11px] font-semibold text-[#0B6B3A] hover:underline flex items-center gap-1"
             >
               <ZoomIn className="w-3.5 h-3.5" /> Zoom
             </button>
           )}
         </div>
-        <div className="p-2 flex-1 flex items-center justify-center bg-slate-950/5 min-h-[160px]">
+        <div className="p-2 flex-1 flex items-center justify-center bg-slate-50/50 min-h-[150px]">
           {isBroken ? (
             <div className="text-center text-slate-400 text-xs py-6 px-3 flex flex-col items-center gap-1.5">
-              <ImageIcon className="w-6 h-6 opacity-50" />
-              <span>Artifact not available for this document</span>
+              <ImageIcon className="w-5 h-5 opacity-50" />
+              <span>Preview not available</span>
             </div>
           ) : !resolvedSrc ? (
-            <div className="text-center text-slate-400 text-xs py-6 px-3">Loading preview...</div>
+            <div className="text-center text-slate-400 text-xs py-6 px-3">Loading preview…</div>
           ) : (
             <img
               src={resolvedSrc}
               alt={title}
-              onClick={() => openLightbox(resolvedSrc, title)}
+              onClick={() => openAuthorizedLightbox(resolvedSrc, title)}
               onError={() => setBrokenImages((prev) => ({ ...prev, [url]: true }))}
               className="max-h-52 object-contain rounded cursor-zoom-in"
             />
@@ -213,21 +475,20 @@ export function DocumentAuthenticityModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-3.5 bg-[#0B6B3A] text-white flex items-center justify-between shrink-0">
-          <div>
-            <h2 className="text-sm font-bold tracking-tight">
-              Document Authenticity &amp; Forensic Verification — {fullDoc?.filename || docId}
+        <div className="px-5 py-3.5 bg-[#0B6B3A] text-white flex items-center justify-between shrink-0 gap-3">
+          <div className="min-w-0">
+            <h2 className="text-sm font-bold tracking-tight truncate">
+              Document Verification — {fullDoc?.filename || docId}
             </h2>
-            <p className="text-[11px] text-emerald-100">
-              Patient: {fullDoc?.patient_id} · Type: {fullDoc?.doc_type || fullDoc?.document_type || 'N/A'} · SHA-256:{' '}
-              <span className="font-mono">{(fullDoc?.sha256_hash || 'N/A').slice(0, 16)}…</span>
+            <p className="text-[11px] text-emerald-100 truncate">
+              Patient: {fullDoc?.patient_id || 'N/A'} · Submitted: {submittedCategory}
             </p>
           </div>
-          <div className="flex items-center gap-2.5">
-            <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${badgeColor}`}>
-              {assessmentResult}
+          <div className="flex items-center gap-2 shrink-0">
+            <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${badgeColor}`}>
+              {headerStatusLabel}
             </span>
             <button
               type="button"
@@ -240,17 +501,17 @@ export function DocumentAuthenticityModal({
           </div>
         </div>
 
-        {/* 6-Tab Navigation */}
-        <div className="px-4 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-1.5 shrink-0">
+        {/* 4-Tab Navigation */}
+        <div className="px-5 py-2.5 bg-white border-b border-slate-200 flex flex-wrap gap-2 shrink-0">
           {tabs.map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => setActiveTab(t.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition border ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition border ${
                 activeTab === t.id
                   ? 'bg-[#E8F5EC] border-[#0B6B3A] text-[#0B6B3A]'
-                  : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+                  : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
               }`}
             >
               {t.icon}
@@ -259,339 +520,521 @@ export function DocumentAuthenticityModal({
           ))}
         </div>
 
-        {/* Tab Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
-          {/* TAB 1: Overview & OCR */}
+        {/* Body */}
+        <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs bg-white">
+          {/* TAB 1: OVERVIEW */}
           {activeTab === 'overview' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-3">
-                <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
-                  <div className="font-bold text-slate-800 uppercase text-[11px]">Document Classification (ResNet-50)</div>
-                  <div>Predicted Category: <span className="font-semibold">{cls?.category_name || 'Not Evaluated'}</span></div>
-                  <div>
-                    Model Status:{' '}
-                    <span className="font-mono font-semibold text-slate-700">
-                      {cls?.model_loading_status || cls?.classification_status || 'NOT_EVALUATED'}
-                    </span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="space-y-4">
+                {/* Document Category */}
+                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                  <div className="flex items-center justify-between">
+                    <div className="font-bold text-slate-800 text-xs">Document Category</div>
+                    <button
+                      type="button"
+                      onClick={() => setEditingCategory((v) => !v)}
+                      className="text-[11px] font-semibold text-[#0B6B3A] hover:underline"
+                    >
+                      {editingCategory ? 'Cancel' : 'Correct Category'}
+                    </button>
                   </div>
-                  {typeof cls?.confidence === 'number' && (
-                    <div>Classification Confidence: <span className="font-semibold">{(cls.confidence <= 1 ? cls.confidence * 100 : cls.confidence).toFixed(1)}%</span></div>
-                  )}
-                </div>
-
-                <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2">
-                  <div className="font-bold text-slate-800 uppercase text-[11px]">
-                    Document Information Extraction
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div>
+                      <div className="text-[11px] text-slate-500">Submitted Category</div>
+                      <div className="font-semibold text-slate-800">
+                        {submittedCategory}
+                        {fullDoc?.document_subtype ? ` (${fullDoc.document_subtype})` : ''}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[11px] text-slate-500">AI-Detected Category</div>
+                      <div className="font-semibold text-[#0B6B3A]">{detectedCategory}</div>
+                    </div>
                   </div>
-                  <div className="text-[11px] text-slate-600">
-                    Status: <span className="font-semibold">{ocr?.status || 'NOT_EVALUATED'}</span>
-                    {typeof ocr?.confidence_score === 'number' && (
-                      <> · Extraction Confidence: <span className="font-semibold">{(ocr.confidence_score <= 1 ? ocr.confidence_score * 100 : ocr.confidence_score).toFixed(1)}%</span></>
-                    )}
-                  </div>
-                  {ocr?.unavailable_reason && (
-                    <div className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-2.5 py-1.5">
-                      {ocr.unavailable_reason}
+                  {editingCategory && (
+                    <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                      <select
+                        value={selectedCategory}
+                        onChange={(e) => setSelectedCategory(e.target.value)}
+                        className="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"
+                      >
+                        <option value="government_id">Government-Issued ID</option>
+                        <option value="certificate_of_indigency">Certificate of Indigency</option>
+                        <option value="electricity_bill">Electricity Bill</option>
+                        <option value="water_bill">Water Bill</option>
+                        <option value="medical_certificate">Medical Certificate</option>
+                      </select>
+                      <button
+                        type="button"
+                        disabled={savingCategory}
+                        onClick={handleSaveCategoryCorrection}
+                        className="px-3 py-1.5 rounded-lg bg-[#0B6B3A] text-white text-xs font-semibold hover:bg-[#09572F] disabled:opacity-50"
+                      >
+                        {savingCategory ? 'Saving…' : 'Save Correction'}
+                      </button>
                     </div>
                   )}
-                  <pre className="p-3 rounded-lg bg-slate-950 text-slate-100 text-[11px] whitespace-pre-wrap max-h-60 overflow-y-auto font-mono">
-                    {ocr?.extracted_text || fullDoc?.extracted_text || 'No text extracted.'}
-                  </pre>
-                </div>
-              </div>
-              <div>{renderArtifactCard('original', 'Original Uploaded Document', fullDoc?.filename, originalUrl)}</div>
-            </div>
-          )}
-
-          {/* TAB 2: Pipeline Progress */}
-          {activeTab === 'progress' && (
-            <div className="space-y-3">
-              <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between">
-                <div>
-                  <div className="font-bold text-slate-800">Overall Pipeline Status</div>
-                  <div className="text-[11px] text-slate-500">
-                    Persisted on backend — closing and reopening this modal preserves stage status.
-                  </div>
-                </div>
-                <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">
-                  {progressData?.processing_status || fullDoc?.processing_state?.processing_status || 'COMPLETED'}
-                </span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {(progressData?.stages || [
-                  { label: 'Preprocessing — Quality Assessment, Cleaning, Standardization & Security', status: 'COMPLETED' },
-                  { label: 'Stage 1 — Document Classification (ResNet-50)', status: cls?.model_loading_status || 'NOT_EVALUATED' },
-                  { label: 'Stage 2 — Document Information Extraction', status: ocr?.status || 'NOT_EVALUATED' },
-                  { label: 'Stage 3 — Element Localization (YOLO11n: Signature, Logo, Seal/Stamp)', status: sig?.signature_status || 'NOT_EVALUATED' },
-                  { label: 'Stage 4 — Authenticity & Manipulation Analysis (4A, 4B, 4C & Forensics)', status: edgedoc?.status || forensics?.ela_analysis?.status || 'NOT_EVALUATED' },
-                  { label: 'Stage 5 — Information Validation & Consolidated Output', status: auth?.assessment_result || 'INCONCLUSIVE' },
-                ]).map((st: any, idx: number) => (
-                  <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-white space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-slate-700">{st.label || st.stage || st.name}</span>
-                      <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10.5px] shrink-0">
-                        {st.status}
+                  {categoryMismatch && (
+                    <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 flex items-start gap-1.5">
+                      <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                      <span>
+                        Submitted category differs from the AI-detected document type. Please verify before approval.
                       </span>
                     </div>
-                    {st.details && <div className="text-[11px] text-slate-500">{st.details}</div>}
+                  )}
+                </div>
+
+                {/* Important Extracted Information */}
+                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <div className="font-bold text-slate-800 text-xs">Important Extracted Information</div>
+                    <span className="text-[11px] text-slate-500">
+                      {ocr?.status ? humanizeLabel(ocr.status) : 'Not evaluated'}
+                    </span>
                   </div>
-                ))}
+                  <div className="divide-y divide-slate-100">
+                    {structuredFields.map((f) => (
+                      <div key={f.label} className="py-1.5 flex justify-between gap-3">
+                        <span className="text-slate-500">{f.label}</span>
+                        <span
+                          className={`font-medium text-right ${
+                            f.value === 'Not extracted' ? 'text-slate-400 italic' : 'text-slate-800'
+                          }`}
+                        >
+                          {f.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowRawOcr((v) => !v)}
+                    className="text-[11px] font-semibold text-[#0B6B3A] hover:underline flex items-center gap-1 pt-1"
+                  >
+                    {showRawOcr ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                    View Full Extracted Text
+                  </button>
+                  {showRawOcr && (
+                    <pre className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[11px] whitespace-pre-wrap max-h-48 overflow-y-auto font-mono">
+                      {rawOcrText || 'No text extracted.'}
+                    </pre>
+                  )}
+                </div>
+
+                {/* Compact Expandable Processing Status */}
+                <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setShowProcessingStatus((v) => !v)}
+                    className="w-full px-4 py-2.5 flex items-center justify-between text-left hover:bg-slate-50"
+                  >
+                    <div className="flex items-center gap-2">
+                      {showProcessingStatus ? (
+                        <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                      ) : (
+                        <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
+                      )}
+                      <span className="font-semibold text-slate-800">Overall Processing Status</span>
+                    </div>
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
+                      {humanizeLabel(
+                        progressData?.processing_status ||
+                          fullDoc?.processing_state?.processing_status ||
+                          'Completed'
+                      )}
+                    </span>
+                  </button>
+                  {showProcessingStatus && (
+                    <div className="px-4 pb-3 pt-1 border-t border-slate-100 space-y-1.5">
+                      {(progressData?.stages || [
+                        { label: 'Document Classification', status: cls?.model_loading_status || 'Completed' },
+                        { label: 'Information Extraction', status: ocr?.status || 'Completed' },
+                        { label: 'Element Localization', status: totalDetectedElements > 0 ? 'Detected' : 'None detected' },
+                        { label: 'Manipulation & Forensic Screening', status: stage4a?.status || 'Completed' },
+                        { label: 'Information Validation', status: validation?.status || 'Completed' },
+                      ]).map((st: any, idx: number) => (
+                        <div key={idx} className="flex items-center justify-between text-[11px]">
+                          <span className="text-slate-600">{st.label || st.stage || st.name}</span>
+                          <span className="font-medium text-slate-800">{humanizeLabel(st.status)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div>{renderArtifactCard('original', 'Original Document', fullDoc?.filename, originalUrl)}</div>
+            </div>
+          )}
+
+          {/* TAB 2: ELEMENTS */}
+          {activeTab === 'elements' && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div className="p-3 rounded-xl border border-slate-200 bg-white">
+                  <div className="text-[11px] text-slate-500">Signatures Detected</div>
+                  <div className="text-lg font-bold text-slate-800">{sig?.signatures_detected_count ?? 0}</div>
+                </div>
+                <div className="p-3 rounded-xl border border-slate-200 bg-white">
+                  <div className="text-[11px] text-slate-500">Seals / Stamps Detected</div>
+                  <div className="text-lg font-bold text-slate-800">{stamp?.stamps_detected_count ?? 0}</div>
+                </div>
+                <div className="p-3 rounded-xl border border-slate-200 bg-white">
+                  <div className="text-[11px] text-slate-500">Logos Detected</div>
+                  <div className="text-lg font-bold text-slate-800">{logo?.logos_detected_count ?? 0}</div>
+                </div>
+                <div className="p-3 rounded-xl border border-slate-200 bg-white">
+                  <div className="text-[11px] text-slate-500">Elements Analyzed (Forensics)</div>
+                  <div className="text-lg font-bold text-[#0B6B3A]">
+                    {totalAnalyzedElements} / {stage4b?.elements_detected ?? totalDetectedElements}
+                  </div>
+                </div>
+              </div>
+
+              {/* Localized Crops */}
+              {(sig?.crop_artifacts?.length > 0 ||
+                stamp?.crop_artifacts?.length > 0 ||
+                logo?.crop_artifacts?.length > 0) && (
+                <div className="space-y-2">
+                  <div className="font-bold text-slate-800">Localized Element Crops</div>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    {(sig?.crop_artifacts || []).map((c: string, i: number) =>
+                      renderArtifactCard(c, `Signature #${i + 1}`)
+                    )}
+                    {(stamp?.crop_artifacts || []).map((c: string, i: number) =>
+                      renderArtifactCard(c, `Seal / Stamp #${i + 1}`)
+                    )}
+                    {(logo?.crop_artifacts || []).map((c: string, i: number) =>
+                      renderArtifactCard(c, `Logo #${i + 1}`)
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Stroke Segmentation Overlays */}
+              {Array.isArray(sig?.stroke_artifacts) && sig.stroke_artifacts.length > 0 && (
+                <div className="space-y-2">
+                  <div className="font-bold text-slate-800">Signature Stroke Segmentation</div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {sig.stroke_artifacts.map((s: string, i: number) =>
+                      renderArtifactCard(s, `Signature Stroke #${i + 1}`, 'Crop · Ink Mask · Thinned Skeleton')
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Element Forensic Measurements */}
+              {Array.isArray(stage4b?.elements) && stage4b.elements.length > 0 && (
+                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                  <div className="font-bold text-slate-800">Visual &amp; Stroke Measurements</div>
+                  <div className="divide-y divide-slate-100">
+                    {stage4b.elements.map((el: any, idx: number) => {
+                      const etype = String(el.element_type || '').toUpperCase();
+                      const sc = el.stroke_characteristics || {};
+                      const gc = el.geometric_characteristics || {};
+                      const cd = el.crop_dimensions || {};
+                      const sLen = el.stroke_length_px ?? sc.skeleton_length_px;
+                      const sThick = el.stroke_thickness_mean_px ?? sc.stroke_width_mean_px;
+                      const sCont = el.stroke_continuity ?? sc.stroke_continuity_px_per_cc;
+                      const fgRat = el.foreground_ratio ?? gc.foreground_coverage_ratio;
+                      const inkPct = typeof fgRat === 'number' ? `${(fgRat * 100).toFixed(1)}%` : null;
+                      const circ = el.circularity ?? gc.circularity;
+                      const edgeD = el.edge_density ?? gc.edge_density;
+                      const aspect = el.aspect_ratio ?? cd.aspect_ratio;
+                      const isEval = el.status === 'EVALUATED';
+
+                      let metricText = el.reason || 'Measurements unavailable due to insufficient foreground segmentation.';
+                      if (isEval) {
+                        if (etype === 'SIGNATURE') {
+                          metricText = `Stroke length: ${sLen} px · Mean thickness: ${sThick} px · Ink coverage: ${inkPct ?? 'N/A'} · Continuity: ${sCont} px/cc`;
+                        } else if (etype === 'SEAL_OR_STAMP' || etype === 'SEAL' || etype === 'STAMP') {
+                          const sub = el.seal_subtype === 'dry_or_embossed_seal'
+                            ? 'Dry/Embossed Seal (no ink required)'
+                            : el.seal_subtype === 'ink_stamp'
+                            ? `Ink Stamp (ink: ${inkPct ?? 'N/A'})`
+                            : 'Unknown Subtype';
+                          metricText = `${sub} · Circularity: ${circ} · Edge density: ${edgeD}`;
+                        } else {
+                          metricText = `Aspect ratio: ${aspect} · Circularity: ${circ} · Edge density: ${edgeD} · Coverage: ${inkPct ?? 'N/A'}`;
+                        }
+                      }
+
+                      return (
+                        <div key={idx} className="py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                          <span className="font-semibold text-slate-800">
+                            {humanizeLabel(el.element_type)} #{idx + 1}
+                          </span>
+                          <span className="text-slate-600">{metricText}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Expandable Technical Details */}
+              <div className="rounded-xl border border-slate-200 bg-white">
+                <button
+                  type="button"
+                  onClick={() => setShowElementTech((v) => !v)}
+                  className="w-full px-4 py-2.5 flex items-center gap-2 text-left text-[11px] font-semibold text-slate-600 hover:bg-slate-50"
+                >
+                  {showElementTech ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                  Technical Details &amp; Annotated Full-Page Boxes
+                </button>
+                {showElementTech && (
+                  <div className="p-4 pt-2 border-t border-slate-100 space-y-3">
+                    <div className="text-[11px] text-slate-600">
+                      Localization Engine: <span className="font-mono">{sig?.localization_source || 'YOLO11s'}</span>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      {renderArtifactCard('annotated_signatures', 'Signature Bounding Boxes')}
+                      {renderArtifactCard('annotated_stamps', 'Seal / Stamp Bounding Boxes')}
+                      {renderArtifactCard('annotated_logos', 'Logo Bounding Boxes')}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           )}
 
-          {/* TAB 3: Digital Forensics */}
+          {/* TAB 3: FORENSIC ANALYSIS */}
           {activeTab === 'forensics' && (
             <div className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                {FORENSIC_ARTIFACTS.map((item) => renderArtifactCard(item.key, item.label, item.desc))}
-              </div>
-              <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
-                <div className="font-bold text-slate-800 uppercase text-[11px] mb-1">
-                  Metadata Analysis (Non-Spatial — Excluded from Anomaly Heatmap)
-                </div>
-                <div className="text-slate-700">
-                  Status: <span className="font-mono font-semibold">{forensics?.metadata_analysis?.status || 'NOT_EVALUATED'}</span> —{' '}
-                  {forensics?.metadata_analysis?.details || 'No EXIF metadata details available.'}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 4: Element Localization (Signature, Logo, Seal/Stamp & Stroke Segmentation) */}
-          {activeTab === 'signature_stamp' && (
-            <div className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
-                  <div className="font-bold text-slate-800 uppercase text-[11px]">Signature Localization &amp; Stroke</div>
-                  <div>Status: <span className="font-mono font-semibold">{sig?.signature_status || 'NOT_EVALUATED'}</span></div>
-                  <div>Detected Regions: <span className="font-semibold">{sig?.signatures_detected_count ?? 0}</span></div>
-                  <div>Detector: <span className="font-mono text-[10.5px]">{sig?.localization_source || 'OpenCV Fallback'}</span></div>
-                  <div className="text-[11px] text-slate-600">{sig?.details || 'Presence detection and stroke segmentation only.'}</div>
-                </div>
-                <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
-                  <div className="font-bold text-slate-800 uppercase text-[11px]">Logo Localization</div>
-                  <div>Status: <span className="font-mono font-semibold">{logo?.logo_status || 'NOT_EVALUATED'}</span></div>
-                  <div>Detected Regions: <span className="font-semibold">{logo?.logos_detected_count ?? 0}</span></div>
-                  <div>YOLO11n Status: <span className="font-mono text-[10.5px]">{logo?.yolo11n_status || 'MODEL_NOT_CONFIGURED'}</span></div>
-                  <div className="text-[11px] text-slate-600">{logo?.details || 'Institutional emblem/logo localization.'}</div>
-                </div>
-                <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
-                  <div className="font-bold text-slate-800 uppercase text-[11px]">Stamp &amp; Seal Localization</div>
-                  <div>Status: <span className="font-mono font-semibold">{stamp?.stamp_status || 'NOT_EVALUATED'}</span></div>
-                  <div>Detected Regions: <span className="font-semibold">{stamp?.stamps_detected_count ?? 0}</span></div>
-                  <div>Reference Matching: <span className="font-mono font-semibold">{stamp?.reference_matching?.status || 'NOT_EVALUATED'}</span></div>
-                  <div className="text-[11px] text-slate-600">{stamp?.details || 'Geometric detection does not verify issuing-authority legitimacy.'}</div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-                {renderArtifactCard('original_sig_view', 'Original Document', fullDoc?.filename, originalUrl)}
-                {renderArtifactCard('annotated_signatures', 'Annotated Signature Boxes', 'Localized signature bounding boxes')}
-                {renderArtifactCard('annotated_logos', 'Annotated Logo Boxes', 'Localized institutional emblem/logo boxes')}
-                {renderArtifactCard('annotated_stamps', 'Annotated Stamp Boxes', 'Localized stamp/seal bounding boxes')}
-              </div>
-
-              {Array.isArray(sig?.stroke_artifacts) && sig.stroke_artifacts.length > 0 && (
-                <div>
-                  <div className="font-bold text-slate-800 uppercase text-[11px] mb-2">Signature Ink Segmentation &amp; Thinned Stroke Overlay</div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {sig.stroke_artifacts.map((strokeName: string, i: number) =>
-                      renderArtifactCard(strokeName, `Signature Stroke Segmentation #${i + 1}`, 'Original Crop | Segmented Ink Mask | Thinned Skeleton')
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {Array.isArray(sig?.crop_artifacts) && sig.crop_artifacts.length > 0 && (
-                <div>
-                  <div className="font-bold text-slate-800 uppercase text-[11px] mb-2">Detected Signature Crops</div>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    {sig.crop_artifacts.map((cropName: string, i: number) =>
-                      renderArtifactCard(cropName, `Signature Crop #${i + 1}`)
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {Array.isArray(logo?.crop_artifacts) && logo.crop_artifacts.length > 0 && (
-                <div>
-                  <div className="font-bold text-slate-800 uppercase text-[11px] mb-2">Detected Logo Crops</div>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    {logo.crop_artifacts.map((cropName: string, i: number) =>
-                      renderArtifactCard(cropName, `Logo Crop #${i + 1}`)
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {Array.isArray(stamp?.crop_artifacts) && stamp.crop_artifacts.length > 0 && (
-                <div>
-                  <div className="font-bold text-slate-800 uppercase text-[11px] mb-2">Detected Stamp Crops</div>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    {stamp.crop_artifacts.map((cropName: string, i: number) =>
-                      renderArtifactCard(cropName, `Stamp Crop #${i + 1}`)
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* TAB 5: Stage 4A / 4B / 4C Authenticity & Manipulation Analysis */}
-          {activeTab === 'id_forgery' && (
-            <div className="space-y-4">
-              <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-                <div className="font-bold text-slate-800 uppercase text-[11px]">
-                  {edgedoc?.model_name || 'Stage 4A / 4B Forgery & Manipulation Detection (EfficientNetV2-S)'}
-                </div>
-                <div>Status: <span className="font-mono font-bold">{edgedoc?.status || 'MODEL_NOT_CONFIGURED'}</span></div>
-                <div>Model Loading Status: <span className="font-mono">{edgedoc?.model_loading_status || 'NOT_LOADED'}</span></div>
-                {edgedoc?.predicted_label && (
-                  <div>Predicted Label: <span className="font-mono font-semibold">{edgedoc.predicted_label}</span></div>
-                )}
-                {typeof edgedoc?.manipulation_probability === 'number' && (
-                  <div>
-                    Manipulation Probability:{' '}
-                    <span className="font-mono font-semibold">
-                      {(edgedoc.manipulation_probability * 100).toFixed(2)}%
-                    </span>
-                    {typeof edgedoc?.threshold === 'number' && (
-                      <span className="text-slate-500"> (threshold: {(edgedoc.threshold * 100).toFixed(0)}%)</span>
-                    )}
-                  </div>
-                )}
-                <div>Stage 4A Scope: Unified EfficientNetV2-S V6 (Government IDs &amp; Supporting Documents; T=1.35, thr=0.28)</div>
-                <div className="text-slate-600">{edgedoc?.details || 'Trained Stage 4A checkpoint not configured. No predictions fabricated.'}</div>
-                <div className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-1">
-                  Supplementary screening evidence only — never used for automatic patient disqualification.
-                </div>
-              </div>
-              <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
-                <div className="font-bold text-slate-800 uppercase text-[11px]">
-                  Stage 4B — Element-Level Forensic Analysis (OpenCV + scikit-image)
-                </div>
-                <div>Analysis Status: <span className="font-mono font-semibold">{stage4c?.model_loading_status || 'STAGE4B_OPENCV_SKIMAGE_ACTIVE'}</span></div>
-                <div>Localized Elements Analyzed: <span className="font-semibold">{fullDoc?.stage4b_element_forensics?.elements_analyzed ?? stage4c?.elements_inspected ?? 0}</span></div>
-                <div className="text-slate-600">{fullDoc?.stage4b_element_forensics?.summary || stage4c?.details || 'No localized elements detected for forensic measurement.'}</div>
-                {fullDoc?.stage4c_structural_forensics && (
-                  <div className="pt-1 border-t border-slate-200 text-slate-700">
-                    <span className="font-semibold">Stage 4C Structural Forensics:</span>{' '}
-                    {fullDoc.stage4c_structural_forensics.summary || fullDoc.stage4c_structural_forensics.status || 'Completed'}
-                  </div>
-                )}
-              </div>
-              {edgedoc?.localization_artifact && (
-                <div className="max-w-md">
-                  {renderArtifactCard(edgedoc.localization_artifact, 'Forgery Localization Overlay')}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* TAB 6: Stage 5 Information Validation & Evidence Output */}
-          {activeTab === 'evidence' && (
-            <div className="space-y-4">
-              {validation?.status && (
-                <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-800 uppercase text-[11px]">Stage 5 — Information Validation Cross-Checks</span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-800 font-mono text-[10.5px] font-bold">
-                      {validation.status}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px] text-slate-700">
-                    <div>Extract Text Check: <span className="font-mono font-semibold">{validation?.cross_checks?.extract_text_check || 'N/A'}</span></div>
-                    <div>Document Type Check: <span className="font-mono font-semibold">{validation?.cross_checks?.document_type_check || 'N/A'}</span></div>
-                    <div>Localized Elements: <span className="font-mono font-semibold">{validation?.cross_checks?.localized_elements_check || 'N/A'}</span></div>
-                  </div>
-                  <div className="text-[11px] text-slate-600">{validation?.details}</div>
-                </div>
-              )}
-              <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="font-bold text-slate-800 uppercase text-[11px]">Consolidated Document Evidence Report</div>
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold border ${badgeColor}`}>
-                    {assessmentResult}
+              {/* Manipulation Screening */}
+              <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-bold text-slate-800">Document Manipulation Screening</div>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                      isManipFlagged
+                        ? 'bg-amber-50 text-amber-900 border-amber-300'
+                        : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                    }`}
+                  >
+                    {isManipFlagged
+                      ? 'Needs Verification — Potential Manipulation Indicator'
+                      : 'No Manipulation Indicator Flagged'}
                   </span>
                 </div>
-                <p className="text-slate-700 leading-relaxed">
-                  {auth?.assessment_explanation || auth?.reason || 'No aggregation explanation available.'}
-                </p>
-                <p className="text-[11px] text-slate-500 italic">
-                  {auth?.disclaimer || 'Automated forensic screening provides supporting evidence only and never automatically rejects a patient.'}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div className="p-3 rounded-xl border border-emerald-200 bg-emerald-50/50">
-                  <div className="font-bold text-emerald-800 flex items-center gap-1.5 mb-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> Passed Checks ({(auth?.passed_checks || []).length})
+                {acquisition?.display_label && (
+                  <div className="text-[11px] text-slate-600">
+                    Document Acquisition:{' '}
+                    <span className="font-semibold text-slate-800">{acquisition.display_label}</span>
                   </div>
-                  <ul className="list-disc pl-4 space-y-0.5 text-emerald-900">
-                    {(auth?.passed_checks || []).length === 0 ? <li>None</li> : auth.passed_checks.map((c: string) => <li key={c}>{c}</li>)}
-                  </ul>
-                </div>
-                <div className="p-3 rounded-xl border border-red-200 bg-red-50/50">
-                  <div className="font-bold text-red-800 flex items-center gap-1.5 mb-1">
-                    <AlertTriangle className="w-3.5 h-3.5" /> Suspicious Findings ({(auth?.suspicious_findings || []).length})
-                  </div>
-                  <ul className="list-disc pl-4 space-y-0.5 text-red-900">
-                    {(auth?.suspicious_findings || []).length === 0 ? <li>None</li> : auth.suspicious_findings.map((c: string) => <li key={c}>{c}</li>)}
-                  </ul>
-                </div>
-                <div className="p-3 rounded-xl border border-amber-200 bg-amber-50/50">
-                  <div className="font-bold text-amber-800 flex items-center gap-1.5 mb-1">
-                    <HelpCircle className="w-3.5 h-3.5" /> Unevaluated Checks ({(auth?.unevaluated_checks || []).length})
-                  </div>
-                  <ul className="list-disc pl-4 space-y-0.5 text-amber-900">
-                    {(auth?.unevaluated_checks || []).length === 0 ? <li>None</li> : auth.unevaluated_checks.map((c: string) => <li key={c}>{c}</li>)}
-                  </ul>
+                )}
+                <div className="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex items-start gap-2">
+                  <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#0B6B3A]" />
+                  <span>
+                    {isManipFlagged
+                      ? 'An automated screening indicator requires verification. This finding alone does not establish document manipulation.'
+                      : reliability?.disclaimer ||
+                        'Supplementary screening evidence only. Automated indicators do not constitute proof of forgery and never automatically disqualify a patient.'}
+                  </span>
                 </div>
               </div>
 
-              {/* 10-Row Evidence Table */}
-              <div className="border border-slate-200 rounded-xl overflow-hidden">
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead className="bg-slate-100 text-slate-600 text-[10.5px] uppercase">
-                    <tr>
-                      <th className="py-2 px-3">Check / Module</th>
-                      <th className="py-2 px-3">Result</th>
-                      <th className="py-2 px-3">Finding</th>
-                      <th className="py-2 px-3">Artifact</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200">
-                    {(auth?.evidence_table || []).length === 0 ? (
-                      <tr>
-                        <td colSpan={4} className="py-4 text-center text-slate-400">
-                          Run document processing to populate the 10-row evidence table.
-                        </td>
-                      </tr>
+              {/* Acquisition-Aware Reliability Findings */}
+              {reliabilityFindings.length > 0 && (
+                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                  <div className="font-bold text-slate-800">Forensic Reliability Breakdown</div>
+                  <div className="divide-y divide-slate-100">
+                    {reliabilityFindings.map((f: any, idx: number) => (
+                      <div key={idx} className="py-2 flex flex-wrap items-start justify-between gap-2 text-[11px]">
+                        <div className="space-y-0.5 max-w-2xl">
+                          <div className="font-semibold text-slate-800">{f.module}</div>
+                          <div className="text-slate-600">{f.explanation}</div>
+                        </div>
+                        <span className="px-2 py-0.5 rounded-full text-[10.5px] font-semibold border bg-slate-50 text-slate-700 border-slate-200 shrink-0">
+                          {f.evidence_state}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Digital & Structural Forensic Findings */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1.5">
+                  <div className="font-bold text-slate-800">Digital Forensic Findings</div>
+                  <div className="text-slate-600">
+                    Metadata Status:{' '}
+                    <span className="font-semibold text-slate-800">
+                      {humanizeLabel(forensics?.metadata_analysis?.status || 'Not evaluated')}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-600 m-0">
+                    {forensics?.metadata_analysis?.details || 'No metadata anomalies recorded.'}
+                  </p>
+                </div>
+                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-1.5">
+                  <div className="font-bold text-slate-800">Structural Forensic Findings</div>
+                  <div className="text-slate-600">
+                    Layout Consistency:{' '}
+                    <span className="font-semibold text-slate-800">
+                      {humanizeLabel(stage4cStruct?.status || 'Completed')}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-600 m-0">
+                    {stage4cStruct?.summary || 'Structural layout checks completed.'}
+                  </p>
+                </div>
+              </div>
+
+              {/* Expandable Supporting Visualizations */}
+              <div className="rounded-xl border border-slate-200 bg-white">
+                <button
+                  type="button"
+                  onClick={() => setShowForensicVisuals((v) => !v)}
+                  className="w-full px-4 py-2.5 flex items-center gap-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  {showForensicVisuals ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                  Supporting Forensic Visualizations (ELA, Noise, Edge, Overlay)
+                </button>
+                {showForensicVisuals && (
+                  <div className="p-4 pt-2 border-t border-slate-100 grid grid-cols-1 md:grid-cols-3 gap-3">
+                    {FORENSIC_ARTIFACTS.map((item) => renderArtifactCard(item.key, item.label, item.desc))}
+                    {stage4a?.localization_artifact &&
+                      renderArtifactCard(stage4a.localization_artifact, 'Manipulation Attention Map')}
+                  </div>
+                )}
+              </div>
+
+              {/* Expandable Technical Details */}
+              <div className="rounded-xl border border-slate-200 bg-white">
+                <button
+                  type="button"
+                  onClick={() => setShowForensicTech((v) => !v)}
+                  className="w-full px-4 py-2.5 flex items-center gap-2 text-left text-[11px] font-semibold text-slate-600 hover:bg-slate-50"
+                >
+                  {showForensicTech ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                  Technical Model Details
+                </button>
+                {showForensicTech && (
+                  <div className="p-4 pt-2 border-t border-slate-100 text-[11px] text-slate-600 space-y-1 font-mono">
+                    <div>Status: {stage4a?.status || 'NOT_EVALUATED'}</div>
+                    <div>Model Loading: {stage4a?.model_loading_status || 'NOT_LOADED'}</div>
+                    {typeof stage4a?.manipulation_probability === 'number' && (
+                      <div>Raw Probability: {(stage4a.manipulation_probability * 100).toFixed(2)}%</div>
+                    )}
+                    {typeof stage4a?.threshold === 'number' && (
+                      <div>Operating Threshold: {(stage4a.threshold * 100).toFixed(0)}%</div>
+                    )}
+                    {typeof stage4a?.temperature === 'number' && (
+                      <div>Calibration Temperature: {stage4a.temperature}</div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 4: VALIDATION */}
+          {activeTab === 'validation' && (
+            <div className="space-y-4">
+              {/* Consolidated Summary */}
+              <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-bold text-slate-800">Consolidated Document Evidence Summary</div>
+                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeColor}`}>
+                    {headerStatusLabel}
+                  </span>
+                </div>
+                <p className="text-slate-700 leading-relaxed m-0">
+                  {auth?.assessment_explanation || auth?.reason || 'Automated screening completed for caseworker review.'}
+                </p>
+                <p className="text-[11px] text-slate-500 italic m-0">
+                  {auth?.disclaimer ||
+                    'Automated screening provides supporting evidence only and never automatically rejects a patient.'}
+                </p>
+              </div>
+
+              {/* Required Information & Cross-Checks */}
+              {validation?.status && (
+                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                  <div className="font-bold text-slate-800">Required Information &amp; Consistency Checks</div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+                    <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="text-slate-500">Extracted Text Check</div>
+                      <div className="font-semibold text-slate-800">
+                        {humanizeLabel(validation?.cross_checks?.extract_text_check || 'Not evaluated')}
+                      </div>
+                    </div>
+                    <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="text-slate-500">Document Category Check</div>
+                      <div className="font-semibold text-slate-800">
+                        {humanizeLabel(validation?.cross_checks?.document_type_check || 'Not evaluated')}
+                      </div>
+                    </div>
+                    <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="text-slate-500">Visual Elements Check</div>
+                      <div className="font-semibold text-slate-800">
+                        {humanizeLabel(validation?.cross_checks?.localized_elements_check || 'Not evaluated')}
+                      </div>
+                    </div>
+                  </div>
+                  {validation?.details && <p className="text-[11px] text-slate-600 m-0">{validation.details}</p>}
+                </div>
+              )}
+
+              {/* Separated Findings: Potential Manipulation / Uncertain Forensic / Information Discrepancies / Image Quality */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="p-3.5 rounded-xl border border-amber-200 bg-amber-50/40">
+                  <div className="font-bold text-amber-900 flex items-center gap-1.5 mb-1.5">
+                    <AlertTriangle className="w-3.5 h-3.5" /> Potential Manipulation Indicators ({reliableIndicators.length})
+                  </div>
+                  <ul className="list-disc pl-4 space-y-0.5 text-amber-950 text-[11px]">
+                    {reliableIndicators.length === 0 ? (
+                      <li>None flagged</li>
                     ) : (
-                      auth.evidence_table.map((row: any, i: number) => (
-                        <tr key={i} className="hover:bg-slate-50">
-                          <td className="py-2 px-3 font-semibold text-slate-800">{row.check}</td>
-                          <td className="py-2 px-3 font-mono text-[11px]">{row.result}</td>
-                          <td className="py-2 px-3 text-slate-600">{row.finding}</td>
-                          <td className="py-2 px-3">
-                            {row.artifact ? (
-                              <button
-                                type="button"
-                                onClick={() => openLightbox(artifactUrl(row.artifact), row.check)}
-                                className="text-emerald-700 font-semibold hover:underline"
-                              >
-                                View
-                              </button>
-                            ) : (
-                              <span className="text-slate-400">—</span>
-                            )}
-                          </td>
-                        </tr>
+                      reliableIndicators.map((f: any, idx: number) => (
+                        <li key={idx}><strong>{f.module}:</strong> {f.explanation}</li>
                       ))
                     )}
-                  </tbody>
-                </table>
+                  </ul>
+                </div>
+
+                <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
+                  <div className="font-bold text-slate-800 flex items-center gap-1.5 mb-1.5">
+                    <HelpCircle className="w-3.5 h-3.5" /> Uncertain Forensic Findings ({uncertainFindings.length})
+                  </div>
+                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700 text-[11px]">
+                    {uncertainFindings.length === 0 ? (
+                      <li>None</li>
+                    ) : (
+                      uncertainFindings.map((f: any, idx: number) => (
+                        <li key={idx}><strong>{f.module}:</strong> {f.explanation}</li>
+                      ))
+                    )}
+                  </ul>
+                </div>
+
+                <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
+                  <div className="font-bold text-slate-800 flex items-center gap-1.5 mb-1.5">
+                    <Info className="w-3.5 h-3.5" /> Document Information Discrepancies ({categoryMismatch ? 1 : 0})
+                  </div>
+                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700 text-[11px]">
+                    {categoryMismatch ? (
+                      <li>Submitted category ({submittedCategory}) differs from AI-detected category ({detectedCategory})</li>
+                    ) : (
+                      <li>No document category discrepancies</li>
+                    )}
+                  </ul>
+                </div>
+
+                <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
+                  <div className="font-bold text-slate-800 flex items-center gap-1.5 mb-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0B6B3A]" /> Image Quality Warnings ({qualityWarnings.length})
+                  </div>
+                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700 text-[11px]">
+                    {qualityWarnings.length === 0 ? (
+                      <li>None recorded (quality warnings never constitute proof of manipulation)</li>
+                    ) : (
+                      qualityWarnings.map((f: any, idx: number) => <li key={idx}>{f.explanation}</li>)
+                    )}
+                  </ul>
+                </div>
               </div>
             </div>
           )}

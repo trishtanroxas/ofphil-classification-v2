@@ -908,7 +908,7 @@ class DocumentAuthenticityService:
                     {
                         "bounding_box": [int(round(v)) for v in b.bbox],
                         "confidence": round(float(b.confidence), 4),
-                        "source": "yolo11n",
+                        "source": "yolo11s",
                     }
                     for b in yolo_boxes
                     if "signature" in b.class_name.lower()
@@ -918,7 +918,7 @@ class DocumentAuthenticityService:
                         "bounding_box": [int(round(v)) for v in b.bbox],
                         "confidence": round(float(b.confidence), 4),
                         "geometry_type": "CIRCULAR_SEAL" if "seal" in b.class_name.lower() else "RECTANGULAR_STAMP",
-                        "source": "yolo11n",
+                        "source": "yolo11s",
                     }
                     for b in yolo_boxes
                     if "stamp" in b.class_name.lower() or "seal" in b.class_name.lower()
@@ -927,7 +927,7 @@ class DocumentAuthenticityService:
                     {
                         "bounding_box": [int(round(v)) for v in b.bbox],
                         "confidence": round(float(b.confidence), 4),
-                        "source": "yolo11n",
+                        "source": "yolo11s",
                     }
                     for b in yolo_boxes
                     if "logo" in b.class_name.lower()
@@ -942,12 +942,16 @@ class DocumentAuthenticityService:
             logo_result = self.stamp_screener.screen_logos(
                 img_bgr, output_dir=sig_stamp_dir, external_regions=ext_logos
             )
-            loc_engine = "YOLO11n" if yolo_ready else "OpenCV Heuristic Fallback (YOLO11n weights not loaded)"
-            sig_result["yolo11n_status"] = "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED"
-            stamp_result["yolo11n_status"] = "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED"
-            logo_result["yolo11n_status"] = "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED"
+            loc_engine = "YOLO11s" if yolo_ready else "OpenCV Heuristic Fallback (YOLO11s weights not loaded)"
+            sig_result["yolo11s_status"] = "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED"
+            stamp_result["yolo11s_status"] = "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED"
+            logo_result["yolo11s_status"] = "LOADED" if yolo_ready else "MODEL_NOT_CONFIGURED"
+            sig_result["yolo11n_status"] = sig_result["yolo11s_status"]
+            stamp_result["yolo11n_status"] = stamp_result["yolo11s_status"]
+            logo_result["yolo11n_status"] = logo_result["yolo11s_status"]
             sig_result["localization_source"] = loc_engine
             stamp_result["localization_source"] = loc_engine
+            logo_result["localization_source"] = loc_engine
 
         doc["signature_result"] = sig_result
         doc["signature_status"] = sig_result["signature_status"]
@@ -1000,33 +1004,55 @@ class DocumentAuthenticityService:
         from app.services.structural_consistency_service import analyze_structural_consistency
 
         yolo_elements: List[Dict[str, Any]] = []
-        for el_cls, regs in (
-            ("SIGNATURE", sig_result.get("regions") or []),
-            ("LOGO", logo_result.get("regions") or []),
-            ("SEAL_OR_STAMP", stamp_result.get("regions") or []),
-        ):
-            for r in regs:
-                box = None
-                conf = 0.0
-                if isinstance(r, (list, tuple)) and len(r) == 4:
-                    box = [float(v) for v in r]
-                elif isinstance(r, dict):
-                    conf = float(r.get("confidence", 0.0) or 0.0)
-                    cand = r.get("box") or r.get("bbox_xyxy") or r.get("bbox")
-                    if isinstance(cand, (list, tuple)) and len(cand) == 4:
-                        box = [float(v) for v in cand]
-                    elif all(k in r for k in ("x1", "y1", "x2", "y2")):
-                        box = [float(r["x1"]), float(r["y1"]), float(r["x2"]), float(r["y2"])]
-                    elif all(k in r for k in ("x", "y", "w", "h")):
-                        box = [float(r["x"]), float(r["y"]), float(r["x"]) + float(r["w"]), float(r["y"]) + float(r["h"])]
-                if box and len(box) == 4:
+        # Authoritative source: YOLO11s detections when loaded, falling back to screener regions
+        if yolo_ready and yolo_boxes:
+            for b in yolo_boxes:
+                cname = b.class_name.upper()
+                if "SIGNATURE" in cname:
+                    el_cls = "SIGNATURE"
+                elif "SEAL" in cname or "STAMP" in cname:
+                    el_cls = "SEAL_OR_STAMP"
+                elif "LOGO" in cname:
+                    el_cls = "LOGO"
+                else:
+                    el_cls = cname
+                box = [float(v) for v in b.bbox]
+                if len(box) == 4:
                     yolo_elements.append({
                         "label": el_cls,
                         "class_name": el_cls,
                         "box": box,
                         "bbox_xyxy": box,
-                        "confidence": conf,
+                        "confidence": round(float(b.confidence), 4),
                     })
+        else:
+            for el_cls, regs in (
+                ("SIGNATURE", sig_result.get("regions") or []),
+                ("LOGO", logo_result.get("regions") or []),
+                ("SEAL_OR_STAMP", stamp_result.get("regions") or []),
+            ):
+                for r in regs:
+                    box = None
+                    conf = 0.0
+                    if isinstance(r, (list, tuple)) and len(r) == 4:
+                        box = [float(v) for v in r]
+                    elif isinstance(r, dict):
+                        conf = float(r.get("confidence", 0.0) or 0.0)
+                        cand = r.get("bounding_box") or r.get("box") or r.get("bbox_xyxy") or r.get("bbox")
+                        if isinstance(cand, (list, tuple)) and len(cand) == 4:
+                            box = [float(v) for v in cand]
+                        elif all(k in r for k in ("x1", "y1", "x2", "y2")):
+                            box = [float(r["x1"]), float(r["y1"]), float(r["x2"]), float(r["y2"])]
+                        elif all(k in r for k in ("x", "y", "w", "h")):
+                            box = [float(r["x"]), float(r["y"]), float(r["x"]) + float(r["w"]), float(r["y"]) + float(r["h"])]
+                    if box and len(box) == 4:
+                        yolo_elements.append({
+                            "label": el_cls,
+                            "class_name": el_cls,
+                            "box": box,
+                            "bbox_xyxy": box,
+                            "confidence": conf,
+                        })
 
         stage4b_forensics = (
             analyze_document_elements_forensics(img_bgr, yolo_elements)
@@ -1034,6 +1060,7 @@ class DocumentAuthenticityService:
             else {"elements_evaluated": 0, "elements_localized": 0, "elements": [], "status": "NOT_EVALUATED"}
         )
         n_4b_eval = int(stage4b_forensics.get("elements_evaluated", 0))
+        stage4b_forensics["elements_detected"] = len(yolo_elements)
         stage4b_forensics["elements_analyzed"] = n_4b_eval
         doc["stage4b_element_forensics"] = stage4b_forensics
 
@@ -1070,6 +1097,66 @@ class DocumentAuthenticityService:
             }
 
         doc["forensics_result"] = forensics_data
+
+        # Acquisition-aware forensic reliability assessment (never suppresses genuine Stage 4A flags)
+        from app.services.document_screening.document_acquisition_service import assess_document_acquisition
+        from app.services.document_screening.forensic_evidence_reliability_service import build_forensic_reliability_report
+
+        acquisition_info = assess_document_acquisition(
+            raw_bytes=raw_bytes,
+            filename=doc.get("filename", ""),
+            mime_type=doc.get("mime_type", ""),
+            img_bgr=img_bgr,
+            is_pdf=is_pdf,
+        )
+        doc["acquisition_assessment"] = acquisition_info
+        reliability_report = build_forensic_reliability_report(
+            acquisition=acquisition_info,
+            forensics_result=forensics_data,
+            stage4a_result=stage4_result,
+            stage4c_structural=stage4c_structural,
+            document_category=doc_category,
+        )
+        doc["forensic_reliability"] = reliability_report
+
+        # OCR post-processing & automatic targeted EasyOCR fallback when required fields are missing
+        from app.services.document_screening.category_mapping import normalize_document_category
+        from app.services.document_screening.ocr_postprocessing_service import (
+            extract_structured_fields,
+            run_targeted_easyocr_fallback,
+        )
+
+        canon_cat, _, _ = normalize_document_category(doc_category or doc.get("document_type"))
+        ocr_engine_name = (doc.get("ocr_result") or {}).get("engine") or "PaddleOCR"
+        ocr_post = extract_structured_fields(
+            canonical_category=canon_cat,
+            raw_text=str((doc.get("ocr_result") or {}).get("extracted_text") or ""),
+            source_engine=str(ocr_engine_name),
+        )
+        if ocr_post.get("fallback_recommended") and img_bgr is not None and not is_pdf:
+            ocr_post = run_targeted_easyocr_fallback(
+                img_bgr=img_bgr,
+                canonical_category=canon_cat,
+                primary_post=ocr_post,
+            )
+        if isinstance(doc.get("ocr_result"), dict):
+            doc["ocr_result"]["structured_fields"] = ocr_post["fields"]
+            doc["ocr_result"]["normalized_text"] = ocr_post["normalized_text"]
+            doc["ocr_result"]["missing_fields"] = ocr_post["missing_fields"]
+            doc["ocr_result"]["fallback_recommended"] = ocr_post["fallback_recommended"]
+            doc["ocr_result"]["fallback_executed"] = ocr_post.get("fallback_executed", False)
+            doc["ocr_result"]["fallback_status"] = ocr_post.get("fallback_status")
+            doc["ocr_result"]["fallback_recovered_fields"] = ocr_post.get("fallback_recovered_fields", [])
+
+        # Single authoritative verification status label for frontend list & modal
+        rel_lbl = reliability_report.get("overall_assessment_label")
+        if rel_lbl == "Potential Manipulation Indicators":
+            doc["verification_status_label"] = "Needs Verification"
+        elif rel_lbl in ("No Indicators Flagged", "Needs Verification", "Insufficient Evidence"):
+            doc["verification_status_label"] = rel_lbl
+        else:
+            doc["verification_status_label"] = "Needs Verification"
+
         doc["forensic_artifacts"] = {
             "available": forensic_artifacts_meta.get("available", False),
             "artifact_keys": list((forensic_artifacts_meta.get("artifacts") or {}).keys()),
@@ -1247,7 +1334,7 @@ class DocumentAuthenticityService:
 
         if self._yolo_model is not None:
             try:
-                results = self._yolo_model(img_bgr, verbose=False)
+                results = self._yolo_model(img_bgr, imgsz=960, verbose=False)
                 for r in results:
                     for b in r.boxes:
                         cls_name = self._yolo_model.names[int(b.cls[0])].upper()
@@ -1469,6 +1556,85 @@ class DocumentAuthenticityService:
             "deleted_role": role,
             "deleted_at": _utc_now_iso(),
             "sha256": removed.get("sha256_hash"),
+        }
+
+    def correct_document_category(
+        self,
+        document_id: str,
+        new_category: str,
+        corrected_by: str,
+        reason: str = "",
+        document_subtype: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Authorized category correction with immutable audit trail and Stage 5 validation recomputation.
+
+        Never alters Stage 4A manipulation probability, SHA-256 hash, original file, or patient association.
+        """
+        from app.services.document_screening.category_mapping import (
+            normalize_document_category,
+            categories_match,
+        )
+
+        doc = self._records.get(document_id)
+        if not doc:
+            raise KeyError(f"Document {document_id} not found")
+
+        canonical_key, display_name, inferred_subtype = normalize_document_category(new_category)
+        if not canonical_key:
+            raise ValueError(f"Unsupported document category: {new_category}")
+
+        previous_category = doc.get("document_type") or doc.get("doc_type") or ""
+        if "original_submitted_category" not in doc:
+            doc["original_submitted_category"] = previous_category
+
+        audit_list = doc.setdefault("category_correction_audit", [])
+        audit_entry = {
+            "previous_category": previous_category,
+            "new_category": display_name,
+            "canonical_category": canonical_key,
+            "document_subtype": document_subtype or inferred_subtype,
+            "corrected_by": corrected_by,
+            "reason": reason or "Authorized category correction",
+            "corrected_at": _utc_now_iso(),
+        }
+        audit_list.append(audit_entry)
+
+        doc["document_type"] = display_name
+        doc["canonical_category"] = canonical_key
+        if document_subtype or inferred_subtype:
+            doc["document_subtype"] = document_subtype or inferred_subtype
+
+        # Recompute Stage 5 category validation without altering Stage 4A manipulation screening
+        ai_cat = (doc.get("classification_result") or {}).get("category_name") or ""
+        matched = categories_match(display_name, ai_cat)
+        val = doc.setdefault("validation_result", {})
+        cross = val.setdefault("cross_checks", {})
+        has_extracted_text = bool(str((doc.get("ocr_result") or {}).get("extracted_text") or "").strip())
+        cross["extract_text_check"] = "PASS" if has_extracted_text else "MISSING_TEXT"
+        if matched is True:
+            cross["document_type_check"] = "MATCHED"
+            val["status"] = "VALIDATED" if has_extracted_text else "PARTIAL_VALIDATION"
+            val["details"] = (
+                f"Submitted category ({display_name}) matches AI-detected category ({ai_cat})."
+                if has_extracted_text
+                else f"Category matches ({display_name}), but extracted text is empty."
+            )
+        elif matched is False:
+            cross["document_type_check"] = "MISMATCH"
+            val["status"] = "DISCREPANCY"
+            val["details"] = (
+                f"Submitted category ({display_name}) differs from AI-detected category ({ai_cat})."
+            )
+
+        # Keep Stage 4A independent — never touch manipulation_probability or threshold
+        self._save_registry()
+        return {
+            "document_id": document_id,
+            "canonical_category": canonical_key,
+            "document_type": display_name,
+            "document_subtype": doc.get("document_subtype"),
+            "validation_result": val,
+            "audit_entry": audit_entry,
         }
 
 

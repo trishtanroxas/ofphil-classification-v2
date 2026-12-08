@@ -1642,6 +1642,10 @@ def list_patient_records(
     """
     from app.services.referral_service import referral_service
 
+    # Ensure in-memory registry stays synced with persistent disk storage
+    if not REGISTERED_PATIENTS_REGISTRY and PATIENTS_REGISTRY_FILE.exists():
+        REGISTERED_PATIENTS_REGISTRY[:] = _load_patients_registry()
+
     records = []
     for item in REGISTERED_PATIENTS_REGISTRY:
         reg_type = str(item.get("registration_type") or item.get("category") or "REGULAR").strip().upper()
