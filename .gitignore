@@ -148,3 +148,8 @@ reports/security/OFPHIL_SECURITY_FINAL_VALIDATION_PACKAGE.zip
 # Colab dataset & model export ZIP archives
 colab_exports/**/*.zip
 exports/**/*.zip
+
+# Generated thesis Chapter 4 & consolidated report bundles
+reports/OFPHIL_CHAPTER4_FINAL_MODEL_RESULTS/
+reports/OFPHIL_CHAPTER4_FINAL_MODEL_RESULTS.zip
+reports/OFPHIL_FINAL_RESEARCH_RESULTS/
