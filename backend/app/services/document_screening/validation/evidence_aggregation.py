@@ -72,24 +72,28 @@ class EvidenceAggregationEngine:
     ) -> ScreeningAssessment:
         supporting_evidence: List[str] = []
         suspicious_modules: List[str] = []
+        quality_warning_modules: List[str] = []
         insufficient_modules: List[str] = []
         not_evaluated_modules: List[str] = []
         passed_modules: List[str] = []
 
         # Audit forensic checks
+
         for module_name, check_data in forensic_results.items():
             mod_status = check_data.get("status", "NOT_EVALUATED")
             mod_details = check_data.get("details", "")
             if mod_status == "SUSPICIOUS":
                 suspicious_modules.append(module_name)
                 supporting_evidence.append(f"[{module_name.upper()}] Suspicious finding: {mod_details}")
+            elif mod_status == "QUALITY_WARNING":
+                quality_warning_modules.append(module_name)
+                supporting_evidence.append(f"[{module_name.upper()}] Image quality / forensic warning: {mod_details}")
             elif mod_status == "INSUFFICIENT_EVIDENCE":
                 insufficient_modules.append(module_name)
             elif mod_status == "NOT_EVALUATED":
                 not_evaluated_modules.append(module_name)
             elif mod_status == "PASSED":
                 passed_modules.append(module_name)
-                # Keep note of passed evidence
                 if "disparity" in mod_details or "Uniform" in mod_details or "meets" in mod_details:
                     supporting_evidence.append(f"[{module_name.upper()}] Consistent: {mod_details}")
 
@@ -186,13 +190,32 @@ class EvidenceAggregationEngine:
             score_interpretation = "Elevated Anomaly Concern (Authenticity Discrepancies Detected)"
 
         elif len(suspicious_modules) == 1:
-            final_status = "FLAGGED_FOR_MANUAL_REVIEW"
-            tamper_risk = "MEDIUM"
-            reason = f"Isolated forensic anomaly detected in {suspicious_modules[0]}."
-            summary = f"Isolated anomaly detected ({suspicious_modules[0]}) in automated authenticity analysis."
+            # Distinguish conflicting evidence (e.g., EfficientNetV2-S PASSED vs single forensic indicator)
+            if "stage4_forgery_detection" in passed_modules and "stage4_forgery_detection" not in suspicious_modules:
+                final_status = "CONFLICTING_EVIDENCE"
+                tamper_risk = "UNDETERMINED"
+                reason = f"Conflicting evidence: classifier passed while {suspicious_modules[0]} raised a forensic indicator."
+                summary = f"Conflicting evidence between classifier and {suspicious_modules[0]}; review recommended."
+                confidence = "MODERATE"
+                screening_score = 72.0
+                score_interpretation = "Conflicting Evidence (Review Recommended)"
+            else:
+                final_status = "FLAGGED_FOR_MANUAL_REVIEW"
+                tamper_risk = "MEDIUM"
+                reason = f"Isolated forensic anomaly detected in {suspicious_modules[0]}."
+                summary = f"Isolated anomaly detected ({suspicious_modules[0]}) in automated authenticity analysis."
+                confidence = "MODERATE"
+                screening_score = 65.0
+                score_interpretation = "Potential Manipulation Detected (Isolated Indicator)"
+
+        elif quality_warning_modules:
+            final_status = "IMAGE_QUALITY_WARNING"
+            tamper_risk = "LOW"
+            reason = f"Image quality / acquisition warning in: {', '.join(quality_warning_modules)} (no corroborated manipulation indicators)."
+            summary = "Image quality warning detected (blur or acquisition noise variation); no manipulation indicators confirmed."
             confidence = "MODERATE"
-            screening_score = 65.0
-            score_interpretation = "Moderate Anomaly Concern (Isolated Indicator Detected)"
+            screening_score = 84.0
+            score_interpretation = "Image Quality Warning (No Manipulation Indicators Detected)"
 
         # Rule 3: Needs verification (missing critical evidence, unverified checks, photocopies, missing signature)
         elif (

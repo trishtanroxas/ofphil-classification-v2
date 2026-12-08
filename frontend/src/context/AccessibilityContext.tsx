@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
+import { fetchApi } from '@/lib/api';
 
 export type FontSizeOption = '100%' | '110%' | '120%' | '130%';
 export type ThemeModeOption = 'Light' | 'Dark' | 'High Contrast';
@@ -117,18 +118,19 @@ export function AccessibilityProvider({ children }: { children: React.ReactNode 
 
     if (!isAuthenticated) return;
 
-    // Synchronize with backend user preferences
+    // Synchronize with backend user preferences using authenticated fetchApi (attaches Bearer token)
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch(`${API_BASE}/admin/settings/accessibility`, {
+        const token = typeof window !== 'undefined'
+          ? localStorage.getItem('ofphil_token') || sessionStorage.getItem('ofphil_token')
+          : null;
+        if (!token) return;
+        const serverPrefs = await fetchApi('/admin/settings/accessibility', {
           headers: {
-            'x-user-role': actorRole,
             'x-user-id': actorId,
           },
         });
-        if (!res.ok || cancelled) return;
-        const serverPrefs = await res.json();
         if (serverPrefs && !cancelled) {
           const merged: AccessibilityPreferences = {
             fontSize: serverPrefs.fontSize || initial.fontSize,
@@ -164,17 +166,20 @@ export function AccessibilityProvider({ children }: { children: React.ReactNode 
         // ignore storage errors
       }
       if (isAuthenticated) {
-        fetch(`${API_BASE}/admin/settings/accessibility`, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-user-role': actorRole,
-            'x-user-id': actorId,
-          },
-          body: JSON.stringify(next),
-        }).catch(() => {
-          // Graceful fallback without breaking UI
-        });
+        const token = typeof window !== 'undefined'
+          ? localStorage.getItem('ofphil_token') || sessionStorage.getItem('ofphil_token')
+          : null;
+        if (token) {
+          fetchApi('/admin/settings/accessibility', {
+            method: 'PUT',
+            headers: {
+              'x-user-id': actorId,
+            },
+            body: JSON.stringify(next),
+          }).catch(() => {
+            // Graceful fallback without breaking UI
+          });
+        }
       }
     },
     [storageKey, isAuthenticated, actorRole, actorId]

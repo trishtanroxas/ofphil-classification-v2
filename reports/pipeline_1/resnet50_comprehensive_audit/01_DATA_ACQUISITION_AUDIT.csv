@@ -1,0 +1,6 @@
+document_category,total,jpeg_count,png_count,landscape,portrait,shortcut_risk_level
+government_id,504,229,275,244,260,SUSPECTED (54.6% PNG; mixed orientation)
+certificate_of_indigency,197,197,0,2,195,SUSPECTED (100% JPEG; 99% portrait)
+electricity_bill,180,160,20,2,178,MODERATE (88.9% JPEG; 99% portrait)
+water_bill,174,174,0,3,171,SUSPECTED (100% JPEG; 98% portrait)
+medical_certificate,199,129,70,4,195,MODERATE (64.8% JPEG / 35.2% PNG; 98% portrait)

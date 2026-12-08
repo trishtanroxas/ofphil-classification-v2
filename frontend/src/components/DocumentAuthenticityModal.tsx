@@ -60,10 +60,16 @@ export function DocumentAuthenticityModal({
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
   const docId = doc?.id || doc?.document_id;
-  const authHeaders = { 'x-user-role': 'msw', 'x-user-id': 'msw_lead' };
 
   useEffect(() => {
     if (!docId) return;
+    const token =
+      typeof window !== 'undefined'
+        ? localStorage.getItem('ofphil_token') || sessionStorage.getItem('ofphil_token')
+        : null;
+    const authHeaders: Record<string, string> = token
+      ? { Authorization: `Bearer ${token}` }
+      : {};
     // Fetch latest document state & pipeline progress so modal close/reopen always preserves live status
     fetch(`${apiBase}/documents/${encodeURIComponent(docId)}`, { headers: authHeaders })
       .then((r) => (r.ok ? r.json() : null))
@@ -119,9 +125,53 @@ export function DocumentAuthenticityModal({
     { id: 'evidence', label: '6. Validation & Evidence', icon: <Scale className="w-3.5 h-3.5" /> },
   ];
 
+  const [blobUrls, setBlobUrls] = useState<Record<string, string>>({});
+
+  const ensureAuthorizedImage = (url: string) => {
+    if (!url || blobUrls[url] || brokenImages[url]) return;
+    // Mark as loading via a ref-less check by fetching once
+    const token =
+      typeof window !== 'undefined'
+        ? localStorage.getItem('ofphil_token') || sessionStorage.getItem('ofphil_token')
+        : null;
+    const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
+    fetch(url, { headers })
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.blob();
+      })
+      .then((blob) => {
+        const objUrl = URL.createObjectURL(blob);
+        setBlobUrls((prev) => {
+          if (prev[url]) {
+            URL.revokeObjectURL(objUrl);
+            return prev;
+          }
+          return { ...prev, [url]: objUrl };
+        });
+      })
+      .catch(() => {
+        setBrokenImages((prev) => ({ ...prev, [url]: true }));
+      });
+  };
+
+  useEffect(() => {
+    return () => {
+      Object.values(blobUrls).forEach((u) => {
+        try {
+          URL.revokeObjectURL(u);
+        } catch {}
+      });
+    };
+  }, []);
+
   const renderArtifactCard = (key: string, title: string, subtitle?: string, customUrl?: string) => {
     const url = customUrl || artifactUrl(key);
     const isBroken = brokenImages[url];
+    const resolvedSrc = blobUrls[url];
+    if (!resolvedSrc && !isBroken) {
+      ensureAuthorizedImage(url);
+    }
     return (
       <div key={key} className="border border-slate-200 rounded-xl bg-white overflow-hidden flex flex-col">
         <div className="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
@@ -129,10 +179,10 @@ export function DocumentAuthenticityModal({
             <div className="text-xs font-bold text-slate-800">{title}</div>
             {subtitle && <div className="text-[10.5px] text-slate-500">{subtitle}</div>}
           </div>
-          {!isBroken && (
+          {!isBroken && resolvedSrc && (
             <button
               type="button"
-              onClick={() => openLightbox(url, title)}
+              onClick={() => openLightbox(resolvedSrc, title)}
               className="text-[11px] font-semibold text-emerald-700 hover:underline flex items-center gap-1"
             >
               <ZoomIn className="w-3.5 h-3.5" /> Zoom
@@ -145,11 +195,13 @@ export function DocumentAuthenticityModal({
               <ImageIcon className="w-6 h-6 opacity-50" />
               <span>Artifact not available for this document</span>
             </div>
+          ) : !resolvedSrc ? (
+            <div className="text-center text-slate-400 text-xs py-6 px-3">Loading preview...</div>
           ) : (
             <img
-              src={url}
+              src={resolvedSrc}
               alt={title}
-              onClick={() => openLightbox(url, title)}
+              onClick={() => openLightbox(resolvedSrc, title)}
               onError={() => setBrokenImages((prev) => ({ ...prev, [url]: true }))}
               className="max-h-52 object-contain rounded cursor-zoom-in"
             />
@@ -411,7 +463,6 @@ export function DocumentAuthenticityModal({
                 )}
                 <div>Stage 4A Scope: Government IDs (PhilID/ePhilID, Driver&apos;s License, Passport, UMID)</div>
                 <div>Stage 4B Scope: Supporting Documents (Indigency Certificate, Utility Bills, Medical Certificate)</div>
-                <div className="text-[11px] text-amber-700 font-medium">Excluded Category: PhilHealth ID</div>
                 <div className="text-slate-600">{edgedoc?.details || 'Trained Stage 4A/4B checkpoint not configured. No predictions fabricated.'}</div>
               </div>
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">

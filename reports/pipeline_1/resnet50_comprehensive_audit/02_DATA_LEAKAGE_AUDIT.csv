@@ -1,0 +1,4 @@
+check_type,tr_va,tr_te,va_te,classification,notes
+SHA-256 exact duplicate,0,0,0,VERIFIED,Zero exact duplicates across all partitions
+source_document_id overlap,0,0,0,VERIFIED,Zero recorded source_document_id overlaps across splits
+Multi-angle repeated ID provenance,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,221 government_id records tagged UNVERIFIED_REPEATED_ID_PROVENANCE

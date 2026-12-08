@@ -119,3 +119,44 @@ def sort_ocr_detections_reading_order(
     combined = " ".join(sorted_line_texts)
     avg_conf = float(sum(all_confs) / len(all_confs)) if all_confs else 0.0
     return combined, avg_conf, len(sorted_line_texts), sorted_line_texts
+
+
+def reconstruct_layout_aware_reading_order(
+    detections: Sequence[Tuple[Any, str, float]],
+) -> str:
+    """Layout-aware reading order separating header, main body, and left sidebar columns."""
+    if not detections:
+        return ""
+    metrics = []
+    for det in detections:
+        if len(det) < 3 or not str(det[1]).strip():
+            continue
+        x_min, y_min, x_max, y_max, y_mid, h = _extract_box_metrics(det[0])
+        metrics.append((det, x_min, y_min, x_max, y_max))
+    if not metrics:
+        return ""
+
+    page_w = max(m[3] for m in metrics)
+    page_h = max(m[4] for m in metrics)
+    if page_w <= 0 or page_h <= 0:
+        return sort_ocr_detections_reading_order(detections)[0]
+
+    header_dets, sidebar_dets, body_dets = [], [], []
+    for det, x_min, y_min, x_max, _ in metrics:
+        if y_min < 0.16 * page_h:
+            header_dets.append(det)
+        elif x_max < 0.34 * page_w:
+            sidebar_dets.append(det)
+        else:
+            body_dets.append(det)
+
+    # Only separate sidebar if both sidebar (>=3 boxes) and main body (>=3 boxes) are substantial
+    if len(sidebar_dets) >= 3 and len(body_dets) >= 3:
+        parts = []
+        if header_dets:
+            parts.append(sort_ocr_detections_reading_order(header_dets)[0])
+        parts.append(sort_ocr_detections_reading_order(body_dets)[0])
+        parts.append("[Sidebar]\n" + sort_ocr_detections_reading_order(sidebar_dets)[0])
+        return "\n\n".join(p for p in parts if p.strip())
+
+    return sort_ocr_detections_reading_order(detections)[0]

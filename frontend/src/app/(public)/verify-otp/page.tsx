@@ -349,7 +349,7 @@ function VerifyOtpContent() {
       if (res && res.status === 'authenticated') {
         sessionStorage.removeItem('ofphil_pending_2fa');
         sessionStorage.removeItem('ofphil_logged_out');
-        login(res.role || effectiveRole, res.user_name, res.user_id);
+        login(res.role || effectiveRole, res.user_name, res.user_id, res.access_token);
         showLoading('Two-Factor Authentication verified. Opening portal...');
         window.location.replace(res.redirect_url);
       }

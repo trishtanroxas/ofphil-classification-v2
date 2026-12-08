@@ -1,0 +1,6 @@
+test_id,scenario,expected,actual,result
+MA-FIX-01,Create assessment for new fictional referral with no existing assessment,Creates 1 new assessment record,1 record created (asmt-*),PASS
+MA-FIX-02,Re-invoke create_assessment when existing record is ASSESSMENT_IN_PROGRESS (case-varied IDs),Resumes existing assessment_id with 0 duplicates,Returned identical assessment_id; total count = 1,PASS
+MA-FIX-03,Re-invoke create_assessment when existing record is PENDING_MSW_REVIEW via charity_case_no,Resumes existing assessment_id with 0 duplicates,Returned identical assessment_id; total count = 1,PASS
+MA-FIX-04,Case-insensitive list_assessments lookup by patient_id / referral_id / charity_case_no,Returns exact 1 linked record for all 3 identifiers,1 record returned for all 3 lookups,PASS
+MA-FIX-05,Frontend Dossier CTA logic for existing non-terminal assessment,Renders Resume Assessment linking to assessment_id + referral_id,Verified in patients/[patient_id]/page.tsx,PASS

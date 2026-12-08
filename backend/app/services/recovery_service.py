@@ -921,6 +921,9 @@ class PasswordRecoveryService:
             details={"method": sess.get("delivery_method")},
         )
 
+        from app.core.security import create_access_token
+        access_token = create_access_token(sub=sess["user_id"], role=role)
+
         return Verify2FAResponse(
             status="authenticated",
             role=role,
@@ -928,6 +931,8 @@ class PasswordRecoveryService:
             user_name=sess["user_name"],
             redirect_url=redirect_url,
             message="Two-Factor Authentication successful.",
+            access_token=access_token,
+            token_type="bearer",
         )
 
     def request_profile_password_otp(self, payload: ProfilePasswordOTPRequest) -> ProfilePasswordOTPResponse:

@@ -19,7 +19,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isHydrated: boolean;
   isLoggingOut: boolean;
-  login: (role: UserRole, usernameOrId?: string, customUserId?: string) => void;
+  login: (role: UserRole, usernameOrId?: string, customUserId?: string, accessToken?: string) => void;
   logout: (redirectUrl?: string) => Promise<void>;
 }
 
@@ -120,9 +120,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const savedRole = localStorage.getItem('ofphil_current_role') as UserRole | null;
       const savedUserId = localStorage.getItem('ofphil_user_id');
       const savedUserName = localStorage.getItem('ofphil_user_name');
+      const savedToken = localStorage.getItem('ofphil_token') || sessionStorage.getItem('ofphil_token');
       const loggedOutFlag = sessionStorage.getItem('ofphil_logged_out') === 'true';
 
-      if (savedRole && DEFAULT_USERS[savedRole] && !loggedOutFlag) {
+      if (savedRole && DEFAULT_USERS[savedRole] && savedToken && !loggedOutFlag) {
         const baseUser = DEFAULT_USERS[savedRole];
         const restoredUser: AuthUser = {
           ...baseUser,
@@ -155,10 +156,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const handlePageShowOrPopState = () => {
       const currentPath = window.location.pathname;
       const savedRole = localStorage.getItem('ofphil_current_role') as UserRole | null;
+      const savedToken = localStorage.getItem('ofphil_token') || sessionStorage.getItem('ofphil_token');
       const loggedOutFlag = sessionStorage.getItem('ofphil_logged_out') === 'true';
       const lastRole = localStorage.getItem('ofphil_last_role');
 
-      if ((!savedRole || loggedOutFlag) && !isPublicRoute(currentPath)) {
+      if ((!savedRole || !savedToken || loggedOutFlag) && !isPublicRoute(currentPath)) {
         const targetLogin = getLoginUrlForPath(currentPath, lastRole);
         window.location.replace(targetLogin);
       }
@@ -178,11 +180,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!isHydrated) return;
 
     const savedRole = localStorage.getItem('ofphil_current_role') as UserRole | null;
+    const savedToken = localStorage.getItem('ofphil_token') || sessionStorage.getItem('ofphil_token');
     const loggedOutFlag = sessionStorage.getItem('ofphil_logged_out') === 'true';
     const lastRole = localStorage.getItem('ofphil_last_role');
 
-    // 1. If not authenticated and trying to access a protected route (e.g. via browser Back button after logout)
-    if ((!savedRole || loggedOutFlag) && !isPublicRoute(pathname)) {
+    // 1. If not authenticated (or missing Bearer token) and trying to access a protected route
+    if ((!savedRole || !savedToken || loggedOutFlag) && !isPublicRoute(pathname)) {
       const targetLogin = getLoginUrlForPath(pathname, lastRole);
       window.location.replace(targetLogin);
       return;
@@ -220,7 +223,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [pathname, isHydrated, isAuthenticated, role]);
 
-  const login = (newRole: UserRole, customName?: string, customUserId?: string) => {
+  const login = (newRole: UserRole, customName?: string, customUserId?: string, accessToken?: string) => {
     const baseUser = DEFAULT_USERS[newRole] || DEFAULT_USERS.admin;
     const resolvedId = customUserId || (newRole === 'patient' && customName ? customName : baseUser.id);
     const finalUser: AuthUser = {
@@ -242,6 +245,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       if (customName) {
         localStorage.setItem('ofphil_user_name', customName);
+      }
+      if (accessToken) {
+        localStorage.setItem('ofphil_token', accessToken);
       }
     } catch (e) {}
   };
@@ -269,6 +275,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       localStorage.removeItem('ofphil_current_role');
       localStorage.removeItem('ofphil_user_id');
       localStorage.removeItem('ofphil_user_name');
+      localStorage.removeItem('ofphil_token');
       sessionStorage.clear();
       sessionStorage.setItem('ofphil_logged_out', 'true');
     } catch (e) {}

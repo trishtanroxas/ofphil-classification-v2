@@ -941,3 +941,60 @@ def v3_export_signature_features():
     return FileResponse(str(sig_svc.FEATURES_CSV), media_type="text/csv", filename="signature_stroke_features.csv")
 
 
+class AutoFitBoxPayload(BaseModel):
+    relative_path: str
+    box: Dict[str, Any]
+    padding_px: int = Field(default=2, ge=0, le=10)
+    snap_edges: bool = True
+
+
+class AutoFitAllBoxesPayload(BaseModel):
+    relative_path: str
+    boxes: List[Dict[str, Any]] = Field(default_factory=list)
+    padding_px: int = Field(default=2, ge=0, le=10)
+    snap_edges: bool = True
+
+
+@router.post("/autofit_box")
+def autofit_bounding_box(payload: AutoFitBoxPayload):
+    """Auto-fit a single YOLO bounding box using OpenCV in original-resolution coordinates."""
+    import cv2
+    from app.services import bbox_autofit_service as af_svc
+
+    img_path = svc.safe_resolve_under(svc.DOC_DIR, payload.relative_path)
+    if not img_path or not img_path.exists():
+        raise HTTPException(status_code=404, detail="Image not found.")
+    img_bgr = cv2.imread(str(img_path))
+    if img_bgr is None:
+        raise HTTPException(status_code=400, detail="Unable to read image.")
+
+    return af_svc.autofit_single_box(
+        img_bgr=img_bgr,
+        box=payload.box,
+        padding_px=payload.padding_px,
+        snap_edges=payload.snap_edges,
+    )
+
+
+@router.post("/autofit_all_boxes")
+def autofit_all_bounding_boxes(payload: AutoFitAllBoxesPayload):
+    """Auto-fit all provided YOLO bounding boxes using OpenCV in original-resolution coordinates."""
+    import cv2
+    from app.services import bbox_autofit_service as af_svc
+
+    img_path = svc.safe_resolve_under(svc.DOC_DIR, payload.relative_path)
+    if not img_path or not img_path.exists():
+        raise HTTPException(status_code=404, detail="Image not found.")
+    img_bgr = cv2.imread(str(img_path))
+    if img_bgr is None:
+        raise HTTPException(status_code=400, detail="Unable to read image.")
+
+    return af_svc.autofit_all_boxes(
+        img_bgr=img_bgr,
+        boxes=payload.boxes,
+        padding_px=payload.padding_px,
+        snap_edges=payload.snap_edges,
+    )
+
+
+

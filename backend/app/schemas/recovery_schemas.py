@@ -119,6 +119,8 @@ class Verify2FAResponse(BaseModel):
     user_name: str
     redirect_url: str
     message: str
+    access_token: Optional[str] = None
+    token_type: str = "bearer"
 
 
 class ProfilePasswordOTPRequest(BaseModel):

@@ -114,14 +114,53 @@ export function MSWPatientsContent({
     }
   }, [tabFromQuery, initialTab]);
 
+  const fetchSeqRef = React.useRef(0);
+
+  const isReferralRejected = (r: ReferralRecordItem): boolean => {
+    const s = String(r.status || '').trim().toUpperCase();
+    return s === 'MSW REJECTED' || s === 'REJECTED' || s === 'DECLINED' || s === 'CANCELLED';
+  };
+
+  const isReferralMswApproved = (r: ReferralRecordItem): boolean => {
+    if (isReferralRejected(r)) return false;
+    const s = String(r.status || '').trim().toUpperCase();
+    return (
+      s === 'MSW APPROVED' ||
+      s === 'APPROVED' ||
+      s === 'ASSESSMENT IN PROGRESS' ||
+      s === 'ASSESSMENT_IN_PROGRESS' ||
+      s === 'SUBMITTED' ||
+      s === 'PENDING_APPROVAL' ||
+      s === 'PENDING INSTITUTIONAL APPROVAL' ||
+      s === 'COMPLETED' ||
+      Boolean(r.charity_case_no) ||
+      Boolean(r.approved_at)
+    );
+  };
+
   const fetchPatientsAndReferrals = async () => {
+    const seq = ++fetchSeqRef.current;
     setIsLoading(true);
     try {
-      const [patientsData, referralsData, assessmentsData] = await Promise.all([
-        fetchApi('/patients').catch(() => []),
-        fetchApi('/referrals').catch(() => ({ referrals: [] })),
-        fetchApi('/assessments', { headers: { 'x-user-role': 'msw', 'x-user-id': 'msw_lead' } }).catch(() => []),
+      const [patientsRes, referralsRes, assessmentsRes] = await Promise.allSettled([
+        fetchApi('/patients'),
+        fetchApi('/referrals'),
+        fetchApi('/assessments'),
       ]);
+
+      if (seq !== fetchSeqRef.current) return;
+
+      const rejectedAuth = [patientsRes, referralsRes, assessmentsRes].find(
+        (r) => r.status === 'rejected' && (r.reason as any)?.status === 401
+      );
+      if (rejectedAuth) {
+        toast.error('Your MSW session has expired or is unauthorized. Please sign in again.');
+        return;
+      }
+
+      const patientsData = patientsRes.status === 'fulfilled' ? patientsRes.value : [];
+      const referralsData = referralsRes.status === 'fulfilled' ? referralsRes.value : { referrals: [] };
+      const assessmentsData = assessmentsRes.status === 'fulfilled' ? assessmentsRes.value : [];
 
       if (Array.isArray(assessmentsData)) {
         setAssessmentsList(assessmentsData);
@@ -134,13 +173,13 @@ export function MSWPatientsContent({
         setAssessmentsByPatient(map);
       }
 
-      let refList: ReferralRecordItem[] = Array.isArray(referralsData?.referrals)
+      const refList: ReferralRecordItem[] = Array.isArray(referralsData?.referrals)
         ? referralsData.referrals
         : [];
 
       const approvedPatientIds = new Set(
         refList
-          .filter((r) => r.status === 'MSW APPROVED' || r.status === 'APPROVED' || Boolean(r.charity_case_no))
+          .filter((r) => isReferralMswApproved(r))
           .map((r) => String(r.patient_id || '').trim().toUpperCase())
       );
 
@@ -155,28 +194,14 @@ export function MSWPatientsContent({
         setPatients(charityOnly);
       }
 
-      // Check localStorage for any newly filed clinical referral slips
-      if (typeof window !== 'undefined') {
-        const stored = localStorage.getItem('ofphil_referrals');
-        if (stored) {
-          try {
-            const parsed = JSON.parse(stored);
-            if (Array.isArray(parsed)) {
-              const ids = new Set(refList.map((r) => r.id));
-              parsed.forEach((item: any) => {
-                if (!ids.has(item.id)) refList.unshift(item);
-              });
-            }
-          } catch { }
-        }
-
-      }
-
       setReferrals(refList);
     } catch (err: any) {
+      if (seq !== fetchSeqRef.current) return;
       toast.error('Failed to load registered patients and referral records.');
     } finally {
-      setIsLoading(false);
+      if (seq === fetchSeqRef.current) {
+        setIsLoading(false);
+      }
     }
   };
 
@@ -249,14 +274,14 @@ export function MSWPatientsContent({
     });
   }, [patients, activeTab, sexFilter, statusFilter, searchQuery]);
 
-  // Pending Referrals (Awaiting MSW Approval)
+  // Pending Referrals (Awaiting MSW Approval) — strictly mutually exclusive with MSW-Approved Charity Cases
   const pendingReferrals = useMemo(() => {
-    return referrals.filter((r) => r.status !== 'MSW APPROVED' && r.status !== 'MSW REJECTED');
+    return referrals.filter((r) => !isReferralMswApproved(r) && !isReferralRejected(r));
   }, [referrals]);
 
-  // MSW-Approved Charity Cases
+  // MSW-Approved Charity Cases — strictly mutually exclusive with Pending Referrals
   const approvedCharityCases = useMemo(() => {
-    return referrals.filter((r) => r.status === 'MSW APPROVED' || (r.charity_case_no && r.status !== 'MSW REJECTED'));
+    return referrals.filter((r) => isReferralMswApproved(r));
   }, [referrals]);
 
   // Filter Pending Referrals
@@ -920,8 +945,20 @@ export function MSWPatientsContent({
                   </thead>
                   <tbody className="divide-y divide-[#EEF2EF]">
                     {paginatedApprovedCases.map((ref) => {
-                      const asmt = assessmentsList.find((a: any) => a.referral_id === ref.id || a.patient_id === ref.patient_id);
-                      const asmtStatus = asmt ? (asmt.workflow_status || 'DRAFT') : 'NOT STARTED';
+                      const asmt =
+                        assessmentsList.find((a: any) => a.referral_id && a.referral_id === ref.id) ||
+                        assessmentsList.find((a: any) => !a.referral_id && a.patient_id === ref.patient_id);
+                      const asmtId = asmt?.assessment_id || asmt?.id || '';
+                      const rawStatus = asmt
+                        ? String(asmt.workflow_status || asmt.status || 'DRAFT').toUpperCase()
+                        : 'NOT STARTED';
+                      const asmtStatus = rawStatus;
+                      const isTerminalOrReview =
+                        rawStatus === 'APPROVED' ||
+                        rawStatus === 'SUBMITTED' ||
+                        rawStatus === 'PENDING_APPROVAL' ||
+                        rawStatus === 'COMPLETED';
+                      const isEditableDraft = Boolean(asmt) && !isTerminalOrReview;
                       return (
                         <tr
                           key={ref.id}
@@ -972,14 +1009,36 @@ export function MSWPatientsContent({
                             </span>
                           </td>
                           <td className="py-4 px-6 text-center whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
-                            <Link
-                              href={`/patients/${encodeURIComponent(ref.patient_id)}?tab=assessment`}
-                              className="px-3.5 py-1.5 rounded-lg bg-[#0B6B3A] hover:bg-[#064826] text-white font-semibold text-xs transition inline-flex items-center gap-1.5 shadow-2xs no-underline cursor-pointer"
-                              title="Open Unified Patient Dossier Assessment & Charity Status Tab"
-                            >
-                              <i className="fa-solid fa-folder-open text-xs" />
-                              <span>View Details</span>
-                            </Link>
+                            <div className="flex items-center justify-center gap-2">
+                              {isEditableDraft ? (
+                                <Link
+                                  href={`/assessment?patient_id=${encodeURIComponent(ref.patient_id)}&referral_id=${encodeURIComponent(ref.id)}${asmtId ? `&assessment_id=${encodeURIComponent(asmtId)}` : ''}`}
+                                  className="px-3.5 py-1.5 rounded-lg bg-[#0B6B3A] hover:bg-[#064826] text-white font-semibold text-xs transition inline-flex items-center gap-1.5 shadow-2xs no-underline cursor-pointer"
+                                  title="Resume previously saved assessment draft"
+                                >
+                                  <i className="fa-solid fa-pen-to-square text-xs" />
+                                  <span>Resume Assessment</span>
+                                </Link>
+                              ) : isTerminalOrReview ? (
+                                <Link
+                                  href={`/patients/${encodeURIComponent(ref.patient_id)}?tab=assessment`}
+                                  className="px-3.5 py-1.5 rounded-lg bg-[#0B6B3A] hover:bg-[#064826] text-white font-semibold text-xs transition inline-flex items-center gap-1.5 shadow-2xs no-underline cursor-pointer"
+                                  title="View submitted or approved assessment"
+                                >
+                                  <i className="fa-solid fa-folder-open text-xs" />
+                                  <span>View Assessment</span>
+                                </Link>
+                              ) : (
+                                <Link
+                                  href={`/assessment?patient_id=${encodeURIComponent(ref.patient_id)}&referral_id=${encodeURIComponent(ref.id)}`}
+                                  className="px-3.5 py-1.5 rounded-lg bg-[#0B6B3A] hover:bg-[#064826] text-white font-semibold text-xs transition inline-flex items-center gap-1.5 shadow-2xs no-underline cursor-pointer"
+                                  title="Start new MSW assessment for this approved charity case"
+                                >
+                                  <i className="fa-solid fa-play text-xs" />
+                                  <span>Start Assessment</span>
+                                </Link>
+                              )}
+                            </div>
                           </td>
                         </tr>
                       );

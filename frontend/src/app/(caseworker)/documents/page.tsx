@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/DashboardLayout';
+import { fetchApi } from '@/lib/api';
 import {
   FileText,
   UploadCloud,
@@ -118,39 +119,34 @@ export default function DocumentManagementPage() {
 
   const fetchDocuments = async () => {
     try {
-      const res = await fetch(`${API_BASE}/documents`, {
-        headers: { 'x-user-role': 'msw', 'x-user-id': 'msw_lead' },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          const mapped: ClinicalDocument[] = data.map((d: any) => ({
-            id: d.id || `doc-${Date.now()}`,
-            patient_id: d.patient_id || 'M26-11-00001',
-            patient_name: d.patient_name || 'Juan Dela Cruz',
-            doc_type: d.document_type || 'Barangay Indigency Certificate',
-            filename: d.filename || 'uploaded_document.pdf',
-            uploaded_at: d.uploaded_at ? String(d.uploaded_at).split(' ')[0] : '2026-11-28',
-            verification_status: d.screening_status || d.verification_status || 'NEEDS_VERIFICATION',
-            seal_detected: d.seal_detected ?? false,
-            tamper_risk: d.tamper_risk || 'UNDETERMINED',
-            signature_status: d.signature_status || 'NOT_EVALUATED',
-            stamp_status: d.stamp_status || 'NOT_EVALUATED',
-            sha256_hash: d.sha256_hash,
-            extracted_text: d.extracted_text,
-            ocr_result: d.ocr_result,
-            classification_result: d.classification_result,
-            forensics_result: d.forensics_result,
-            signature_result: d.signature_result,
-            stamp_result: d.stamp_result,
-            authenticity_result: d.authenticity_result,
-          }));
-          setDocs(mapped);
-          return;
-        }
+      const data = await fetchApi('/documents');
+      if (Array.isArray(data) && data.length > 0) {
+        const mapped: ClinicalDocument[] = data.map((d: any) => ({
+          id: d.id || `doc-${Date.now()}`,
+          patient_id: d.patient_id || 'M26-11-00001',
+          patient_name: d.patient_name || 'Juan Dela Cruz',
+          doc_type: d.document_type || 'Barangay Indigency Certificate',
+          filename: d.filename || 'uploaded_document.pdf',
+          uploaded_at: d.uploaded_at ? String(d.uploaded_at).split(' ')[0] : '2026-11-28',
+          verification_status: d.screening_status || d.verification_status || 'NEEDS_VERIFICATION',
+          seal_detected: d.seal_detected ?? false,
+          tamper_risk: d.tamper_risk || 'UNDETERMINED',
+          signature_status: d.signature_status || 'NOT_EVALUATED',
+          stamp_status: d.stamp_status || 'NOT_EVALUATED',
+          sha256_hash: d.sha256_hash,
+          extracted_text: d.extracted_text,
+          ocr_result: d.ocr_result,
+          classification_result: d.classification_result,
+          forensics_result: d.forensics_result,
+          signature_result: d.signature_result,
+          stamp_result: d.stamp_result,
+          authenticity_result: d.authenticity_result,
+        }));
+        setDocs(mapped);
+        return;
       }
     } catch {
-      // Keep initial docs if backend offline
+      // Keep initial docs if backend offline or unauthorized
     }
   };
 
@@ -169,37 +165,26 @@ export default function DocumentManagementPage() {
       formData.append('patient_id', uploadPatientId);
       formData.append('patient_name', uploadPatientName);
 
-      const res = await fetch(`${API_BASE}/documents/upload`, {
+      const uploadedDoc = await fetchApi('/documents/upload', {
         method: 'POST',
-        headers: { 'x-user-role': 'msw', 'x-user-id': 'msw_lead' },
         body: formData,
       });
 
-      if (res.ok) {
-        const uploadedDoc = await res.json();
-        toast.success(`"${uploadFile.name}" uploaded. Initiating screening pipeline...`);
-        setUploadModalOpen(false);
-        setUploadFile(null);
+      toast.success(`"${uploadFile.name}" uploaded. Initiating screening pipeline...`);
+      setUploadModalOpen(false);
+      setUploadFile(null);
 
-        // Run full screening workflow
-        await fetch(`${API_BASE}/documents/${uploadedDoc.id}/process`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-user-role': 'msw',
-            'x-user-id': 'msw_lead',
-          },
-          body: JSON.stringify({
-            ocr_engine: 'auto',
-            run_forensics: true,
-            run_signature_detection: true,
-          }),
-        });
+      // Run full screening workflow
+      await fetchApi(`/documents/${uploadedDoc.id}/process`, {
+        method: 'POST',
+        body: JSON.stringify({
+          ocr_engine: 'auto',
+          run_forensics: true,
+          run_signature_detection: true,
+        }),
+      });
 
-        fetchDocuments();
-      } else {
-        throw new Error('Upload failed');
-      }
+      fetchDocuments();
     } catch (err: any) {
       toast.error(err?.message || 'Upload failed.');
     } finally {
@@ -209,11 +194,9 @@ export default function DocumentManagementPage() {
 
   const handleDeleteDoc = async (doc: ClinicalDocument) => {
     try {
-      const res = await fetch(`${API_BASE}/documents/${doc.id}`, {
+      await fetchApi(`/documents/${doc.id}`, {
         method: 'DELETE',
-        headers: { 'x-user-role': 'msw', 'x-user-id': 'msw_lead' },
       });
-      if (!res.ok) throw new Error('Deletion failed');
       setDocs((prev) => prev.filter((d) => d.id !== doc.id));
       setDeleteTargetDoc(null);
       if (selectedDoc?.id === doc.id) {
@@ -227,9 +210,8 @@ export default function DocumentManagementPage() {
 
   const handleClearAll = async () => {
     try {
-      await fetch(`${API_BASE}/documents`, {
+      await fetchApi('/documents', {
         method: 'DELETE',
-        headers: { 'x-user-role': 'admin', 'x-user-id': 'admin_sys' },
       });
     } catch {
       // ignore
@@ -244,20 +226,15 @@ export default function DocumentManagementPage() {
     if (!selectedDoc) return;
     setIsSubmittingReview(true);
     try {
-      const res = await fetch(`${API_BASE}/documents/${selectedDoc.id}/review`, {
+      const updated = await fetchApi(`/documents/${selectedDoc.id}/review`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-user-role': 'msw',
-          'x-user-id': 'msw_lead',
-        },
         body: JSON.stringify({
           decision: reviewDecision,
           review_notes: reviewNotes || 'MSW visual examination verified against clinical records.',
           reviewer_name: 'Maria Santos, RSW (Lead MSW)',
         }),
       });
-      if (res.ok) {
+      if (updated) {
         toast.success(`MSW Review recorded: Document marked as ${reviewDecision}`);
         fetchDocuments();
       } else {

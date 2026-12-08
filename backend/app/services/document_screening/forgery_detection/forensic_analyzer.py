@@ -306,12 +306,12 @@ class DocumentForensicAnalyzer:
         max_var = float(np.max(block_variances))
         noise_disparity = round(max_var / max(0.05, median_var), 2)
 
-        # Flag if a patch exhibits drastically different high-frequency noise
+        # Flag extreme localized noise inconsistency; treat ordinary photo/text vs background disparity as a quality/forensic warning
         if noise_disparity > self.noise_inconsistency_thresh and max_var > 15.0:
-            status = "SUSPICIOUS"
+            status = "QUALITY_WARNING"
             details = (
-                f"Pronounced noise variance discrepancy across image blocks (disparity ratio {noise_disparity}x). "
-                "Inconsistent sensor or rendering noise levels detected."
+                f"Regional noise variance disparity observed across image blocks (disparity ratio {noise_disparity}x). "
+                "May reflect natural photo, printed text, lighting, or compression variation; not standalone proof of manipulation."
             )
         else:
             status = "PASSED"
@@ -372,10 +372,13 @@ class DocumentForensicAnalyzer:
         edges = cv2.Canny(gray, 50, 150)
         edge_density = float(np.count_nonzero(edges)) / float(h * w)
 
-        # Evaluate edge sharpness extremes
+        # Evaluate edge sharpness extremes (blur is an image quality limitation, not a manipulation indicator)
         if lap_var < self.min_laplacian_sharpness:
-            status = "SUSPICIOUS"
-            details = f"Severe image blur detected (Laplacian variance {round(lap_var, 1)} < {self.min_laplacian_sharpness}). Fine security text or stamp details may be degraded."
+            status = "QUALITY_WARNING"
+            details = (
+                f"Image blur / low sharpness detected (Laplacian variance {round(lap_var, 1)} < {self.min_laplacian_sharpness}). "
+                "Image quality limitation; fine text or signature details may be degraded."
+            )
         elif lap_var > self.max_laplacian_sharpness and edge_density > 0.05:
             # Synthetic / direct vector rendering often produces extremely crisp artificial edges
             status = "SUSPICIOUS"

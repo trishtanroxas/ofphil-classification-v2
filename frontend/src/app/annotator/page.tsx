@@ -6,6 +6,7 @@ import { PolygonCropPreviewPanel, SplitLinePreview } from '@/components/annotato
 import { AnnotatorV3SignaturePanel } from '@/components/annotator/AnnotatorV3SignaturePanel';
 import { FullDocumentReviewWorkspace } from '@/components/annotator/FullDocumentReviewWorkspace';
 import { CorrectionQueuePanel, QueueItem } from '@/components/annotator/CorrectionQueuePanel';
+import { AutoFitPanel, AutoFitPreviewItem } from '@/components/annotator/AutoFitPanel';
 
 interface BoxItem {
   x: number;
@@ -240,6 +241,184 @@ export default function DocumentAnnotatorPage() {
 
   const primaryIdx = selectedIndices.length > 0 ? selectedIndices[selectedIndices.length - 1] : null;
   const selectedBox = primaryIdx !== null ? boxes[primaryIdx] ?? null : null;
+
+  // Auto-Fit YOLO Bounding Box (OpenCV) state
+  const [autoFitPadding, setAutoFitPadding] = useState<number>(2);
+  const [autoFitSnapEdges, setAutoFitSnapEdges] = useState<boolean>(true);
+  const [isAutoFitting, setIsAutoFitting] = useState<boolean>(false);
+  const [autoFitPreviews, setAutoFitPreviews] = useState<AutoFitPreviewItem[]>([]);
+  const [preAutoFitSnapshot, setPreAutoFitSnapshot] = useState<BoxItem[] | null>(null);
+  const [magnifierEnabled, setMagnifierEnabled] = useState<boolean>(false);
+  const [magnifierZoom, setMagnifierZoom] = useState<number>(4);
+  const [magnifierPos, setMagnifierPos] = useState<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    setAutoFitPreviews([]);
+    setPreAutoFitSnapshot(null);
+  }, [selectedImage?.relative_path]);
+
+  useEffect(() => {
+    if (magnifierEnabled && selectedBox) {
+      setMagnifierPos({ x: selectedBox.x + selectedBox.w / 2, y: selectedBox.y + selectedBox.h / 2 });
+    }
+  }, [magnifierEnabled, primaryIdx]);
+
+  const handleAutoFitSelected = useCallback(async () => {
+    if (!selectedImage || primaryIdx === null || !boxes[primaryIdx]) {
+      toast.info('Select a bounding box first (Alt+F).');
+      return;
+    }
+    setIsAutoFitting(true);
+    try {
+      const res = await fetch(`${API_BASE}/annotator/autofit_box`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          relative_path: selectedImage.relative_path,
+          box: boxes[primaryIdx],
+          padding_px: autoFitPadding,
+          snap_edges: autoFitSnapEdges,
+        }),
+      });
+      if (!res.ok) throw new Error(await res.text());
+      const data = await res.json();
+      const item: AutoFitPreviewItem = { ...data, index: primaryIdx };
+      setAutoFitPreviews([item]);
+      if (item.status === 'manual_review') {
+        toast.warning(item.warning || 'Ambiguous boundaries — retained original box for manual review.');
+      } else if (!item.retained_original) {
+        if (!preAutoFitSnapshot) {
+          setPreAutoFitSnapshot(boxes.map((b) => ({ ...b })));
+        }
+        const updated = boxes.map((b, i) =>
+          i === primaryIdx
+            ? {
+                ...b,
+                x: item.refined_box.x,
+                y: item.refined_box.y,
+                w: item.refined_box.w,
+                h: item.refined_box.h,
+              }
+            : b
+        );
+        setHistory((h) => [...h.slice(-(MAX_HISTORY - 1)), boxes]);
+        setRedoStack([]);
+        setBoxes(updated);
+        setIsDirty(true);
+        setSaveState('unsaved');
+        setStatusMsg(`Auto-Fit applied to #${primaryIdx + 1} (Ctrl+Z to undo, Save to persist).`);
+        toast.success(`Auto-Fit applied to #${primaryIdx + 1}. Press Ctrl+Z to undo or Save to confirm.`);
+      } else {
+        toast.info(`Box #${primaryIdx + 1} is already tightly fitted.`);
+      }
+    } catch (err) {
+      toast.error(`Auto-Fit failed: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setIsAutoFitting(false);
+    }
+  }, [selectedImage, primaryIdx, boxes, autoFitPadding, autoFitSnapEdges, preAutoFitSnapshot]);
+
+  const handleAutoFitAll = useCallback(async () => {
+    if (!selectedImage || boxes.length === 0) {
+      toast.info('No bounding boxes to auto-fit.');
+      return;
+    }
+    setIsAutoFitting(true);
+    try {
+      const res = await fetch(`${API_BASE}/annotator/autofit_all_boxes`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          relative_path: selectedImage.relative_path,
+          boxes,
+          padding_px: autoFitPadding,
+          snap_edges: autoFitSnapEdges,
+        }),
+      });
+      if (!res.ok) throw new Error(await res.text());
+      const data = await res.json();
+      const results: AutoFitPreviewItem[] = data.results || [];
+      setAutoFitPreviews(results);
+      const refinedCount = data.refined_count ?? 0;
+      if (refinedCount > 0) {
+        if (!preAutoFitSnapshot) {
+          setPreAutoFitSnapshot(boxes.map((b) => ({ ...b })));
+        }
+        const previewByIdx = new Map(results.map((p) => [p.index, p]));
+        const updated = boxes.map((b, i) => {
+          const p = previewByIdx.get(i);
+          if (!p || p.retained_original) return b;
+          return {
+            ...b,
+            x: p.refined_box.x,
+            y: p.refined_box.y,
+            w: p.refined_box.w,
+            h: p.refined_box.h,
+          };
+        });
+        setHistory((h) => [...h.slice(-(MAX_HISTORY - 1)), boxes]);
+        setRedoStack([]);
+        setBoxes(updated);
+        setIsDirty(true);
+        setSaveState('unsaved');
+        setStatusMsg(`Fit All applied (${refinedCount} refined, ${data.manual_review_count ?? 0} manual review).`);
+        toast.success(
+          `Fit All applied: ${refinedCount} refined, ${data.manual_review_count ?? 0} manual review. Save to confirm.`
+        );
+      } else {
+        toast.info(`No boxes changed (${data.manual_review_count ?? 0} manual review).`);
+      }
+    } catch (err) {
+      toast.error(`Fit All failed: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setIsAutoFitting(false);
+    }
+  }, [selectedImage, boxes, autoFitPadding, autoFitSnapEdges, preAutoFitSnapshot]);
+
+  const handleApplyAutoFit = useCallback(() => {
+    if (autoFitPreviews.length === 0) return;
+    if (!preAutoFitSnapshot) {
+      setPreAutoFitSnapshot(boxes.map((b) => ({ ...b })));
+    }
+    const previewByIdx = new Map(autoFitPreviews.map((p) => [p.index, p]));
+    const updated = boxes.map((b, i) => {
+      const p = previewByIdx.get(i);
+      if (!p || p.retained_original) return b;
+      return {
+        ...b,
+        x: p.refined_box.x,
+        y: p.refined_box.y,
+        w: p.refined_box.w,
+        h: p.refined_box.h,
+      };
+    });
+    setHistory((h) => [...h.slice(-(MAX_HISTORY - 1)), boxes]);
+    setRedoStack([]);
+    setBoxes(updated);
+    setIsDirty(true);
+    setSaveState('unsaved');
+    setAutoFitPreviews([]);
+    setStatusMsg('Applied Auto-Fit bounding box refinement (Ctrl+Z to undo, Save to persist).');
+    toast.success('Refined bounding box(es) applied. Remember to Save when ready.');
+  }, [autoFitPreviews, boxes, preAutoFitSnapshot]);
+
+  const handleDiscardAutoFit = useCallback(() => {
+    setAutoFitPreviews([]);
+    setStatusMsg('Auto-Fit preview discarded.');
+  }, []);
+
+  const handleResetPreAutoFit = useCallback(() => {
+    if (!preAutoFitSnapshot) return;
+    setHistory((h) => [...h.slice(-(MAX_HISTORY - 1)), boxes]);
+    setRedoStack([]);
+    setBoxes(preAutoFitSnapshot.map((b) => ({ ...b })));
+    setIsDirty(true);
+    setSaveState('unsaved');
+    setAutoFitPreviews([]);
+    setPreAutoFitSnapshot(null);
+    setStatusMsg('Reset bounding boxes to pre-Auto-Fit coordinates.');
+    toast.info('Bounding boxes reset to pre-Auto-Fit state.');
+  }, [preAutoFitSnapshot, boxes]);
 
   const uploadInputRef = useRef<HTMLInputElement | null>(null);
   const [isUploadingImage, setIsUploadingImage] = useState(false);
@@ -557,6 +736,34 @@ export default function DocumentAnnotatorPage() {
         });
       }
 
+      // Auto-Fit Before (dashed amber) / After (solid emerald) preview overlay
+      if (autoFitPreviews.length > 0) {
+        autoFitPreviews.forEach((p) => {
+          const ox = p.original_box.x * zoom;
+          const oy = p.original_box.y * zoom;
+          const ow = p.original_box.w * zoom;
+          const oh = p.original_box.h * zoom;
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(ox, oy, ow, oh);
+          ctx.setLineDash([]);
+          if (!p.retained_original) {
+            const rx = p.refined_box.x * zoom;
+            const ry = p.refined_box.y * zoom;
+            const rw = p.refined_box.w * zoom;
+            const rh = p.refined_box.h * zoom;
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(rx, ry, rw, rh);
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+            ctx.fillRect(rx, ry, rw, rh);
+          }
+          ctx.restore();
+        });
+      }
+
       if (marqueeRef.current) {
         const m = marqueeRef.current;
         const mx = Math.min(m.startX, m.curX) * zoom;
@@ -745,16 +952,32 @@ export default function DocumentAnnotatorPage() {
           setSelectedIndices([]);
           return;
         }
+        if (e.altKey && e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          handleAutoFitSelected();
+          return;
+        }
         if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key) && selectedIndices.length > 0) {
           e.preventDefault();
           const step = e.shiftKey ? 10 : 1;
           const dx = e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0;
           const dy = e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0;
-          pushHistory(
-            boxes.map((b, i) =>
-              selectedIndices.includes(i) ? { ...b, x: Math.max(0, b.x + dx), y: Math.max(0, b.y + dy) } : b
-            )
-          );
+          if (e.altKey) {
+            // Pixel-level width/height resize in original-resolution pixels
+            pushHistory(
+              boxes.map((b, i) =>
+                selectedIndices.includes(i)
+                  ? { ...b, w: Math.max(4, b.w + dx), h: Math.max(4, b.h + dy) }
+                  : b
+              )
+            );
+          } else {
+            pushHistory(
+              boxes.map((b, i) =>
+                selectedIndices.includes(i) ? { ...b, x: Math.max(0, b.x + dx), y: Math.max(0, b.y + dy) } : b
+              )
+            );
+          }
         }
       };
       const onKeyUp = (e: KeyboardEvent) => {
@@ -784,7 +1007,7 @@ export default function DocumentAnnotatorPage() {
           mainEl.removeEventListener('wheel', onWheelNative);
         }
       };
-    }, [boxes, selectedIndices, handleUndo, handleRedo, handleCopy, handlePaste, pushHistory, handleAutoSplitLines]);
+    }, [boxes, selectedIndices, handleUndo, handleRedo, handleCopy, handlePaste, pushHistory, handleAutoSplitLines, handleAutoFitSelected]);
 
     const toLocalBoxCoords = (b: BoxItem, cx: number, cy: number): [number, number] => {
       const rotDeg = b.rotation_angle ?? 0;
@@ -854,6 +1077,9 @@ export default function DocumentAnnotatorPage() {
       if ((e.ctrlKey || e.metaKey) && e.button === 2) {
         e.preventDefault();
         const { cx, cy } = getCanvasCoords(e);
+      if (magnifierEnabled) {
+        setMagnifierPos({ x: cx, y: cy });
+      }
         if (!e.shiftKey) setSelectedIndices([]);
         marqueeRef.current = { startX: cx, startY: cy, curX: cx, curY: cy };
         setCanvasCursor('crosshair');
@@ -872,6 +1098,9 @@ export default function DocumentAnnotatorPage() {
         return;
       }
       const { cx, cy } = getCanvasCoords(e);
+      if (magnifierEnabled) {
+        setMagnifierPos({ x: cx, y: cy });
+      }
 
       // 1. Direct rotation handle, 4-pt polygon corner drag (or Shift + corner drag), or 8-handle resize
       if (primaryIdx !== null && boxes[primaryIdx]) {
@@ -953,6 +1182,9 @@ export default function DocumentAnnotatorPage() {
         return;
       }
       const { cx, cy } = getCanvasCoords(e);
+      if (magnifierEnabled) {
+        setMagnifierPos({ x: cx, y: cy });
+      }
 
       if (rotDragRef.current) {
         const { idx, centerX, centerY } = rotDragRef.current;
@@ -2068,6 +2300,29 @@ export default function DocumentAnnotatorPage() {
                   onQueueLoaded={(items) => {
                     queueItemsRef.current = items;
                   }}
+                />
+                <AutoFitPanel
+                  hasSelectedBox={primaryIdx !== null && Boolean(selectedBox)}
+                  hasAnyBoxes={boxes.length > 0}
+                  isFitting={isAutoFitting}
+                  paddingPx={autoFitPadding}
+                  onPaddingChange={setAutoFitPadding}
+                  snapEdges={autoFitSnapEdges}
+                  onSnapEdgesChange={setAutoFitSnapEdges}
+                  magnifierEnabled={magnifierEnabled}
+                  onMagnifierToggle={setMagnifierEnabled}
+                  magnifierZoom={magnifierZoom}
+                  onMagnifierZoomChange={setMagnifierZoom}
+                  magnifierPos={magnifierPos}
+                  imgRef={imgRef}
+                  pendingPreviews={autoFitPreviews}
+                  canReset={preAutoFitSnapshot !== null}
+                  onAutoFitSelected={handleAutoFitSelected}
+                  onAutoFitAll={handleAutoFitAll}
+                  onApplyPreviews={handleApplyAutoFit}
+                  onDiscardPreviews={handleDiscardAutoFit}
+                  onResetOriginal={handleResetPreAutoFit}
+                  onUndo={handleUndo}
                 />
                 {selectedBox && (() => {
                   const lbl = `${selectedBox.label} ${selectedBox.box_type}`.toLowerCase();

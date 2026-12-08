@@ -1685,9 +1685,15 @@ function MSWDossierContent() {
                     </div>
                     <div className="flex items-center gap-2">
                       {(ref.status === 'MSW APPROVED' || ref.status === 'APPROVED' || Boolean(ref.charity_case_no)) && role === 'msw' ? (() => {
-                        const asmt = assessments.find((a) => a.referral_id === ref.id || a.patient_id === ref.patient_id);
-                        const isCompleted = asmt && (asmt.workflow_status === 'APPROVED' || asmt.workflow_status === 'SUBMITTED' || asmt.workflow_status === 'PENDING_APPROVAL');
-                        const isDraft = asmt && (asmt.workflow_status === 'DRAFT' || asmt.workflow_status === 'ASSESSMENT_IN_PROGRESS');
+                        const norm = (v: any) => String(v || '').trim().toUpperCase();
+                        const refIds = new Set([norm(ref.id), norm(ref.referral_number), norm(ref.charity_case_no)].filter(Boolean));
+                        const asmt =
+                          assessments.find((a) => norm(a.id) && norm(a.id) === norm(ref.assessment_id)) ||
+                          assessments.find((a) => refIds.has(norm(a.referral_id)) || refIds.has(norm(a.encounter_no))) ||
+                          assessments.find((a) => norm(a.patient_id) && norm(a.patient_id) === norm(ref.patient_id));
+                        const asmtStatus = norm(asmt?.workflow_status);
+                        const isCompleted = Boolean(asmt) && ['APPROVED', 'REJECTED', 'COMPLETED', 'SUBMITTED', 'PENDING_APPROVAL'].includes(asmtStatus);
+                        const isResumable = Boolean(asmt) && !isCompleted;
 
                         if (isCompleted) {
                           return (
@@ -1701,7 +1707,7 @@ function MSWDossierContent() {
                             </button>
                           );
                         }
-                        if (isDraft) {
+                        if (isResumable && asmt) {
                           return (
                             <Link
                               href={`/assessment?patient_id=${encodeURIComponent(ref.patient_id)}&assessment_id=${encodeURIComponent(asmt.id)}&referral_id=${encodeURIComponent(ref.id)}`}
@@ -1709,7 +1715,7 @@ function MSWDossierContent() {
                               className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-2xs no-underline"
                             >
                               <i className="fa-solid fa-pen-to-square text-xs" />
-                              <span>Continue Assessment</span>
+                              <span>Resume Assessment</span>
                             </Link>
                           );
                         }

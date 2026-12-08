@@ -76,6 +76,21 @@ def _load_sibling_threshold(ckpt_path: Path) -> Optional[float]:
     return None
 
 
+def _load_sibling_temperature(ckpt_path: Path) -> float:
+    """Read validation-derived temperature scaling factor from sibling evaluation_metrics.json (defaults to 1.0)."""
+    metrics_file = ckpt_path.parent / "evaluation_metrics.json"
+    if not metrics_file.is_file():
+        return 1.0
+    try:
+        data = json.loads(metrics_file.read_text(encoding="utf-8"))
+        temp = data.get("optimal_temperature_val")
+        if isinstance(temp, (int, float)) and 0.01 <= float(temp) <= 10.0:
+            return float(temp)
+    except Exception:
+        pass
+    return 1.0
+
+
 class Stage4ForgeryService:
     """Lazy-loading runtime wrapper for Stage 4A (ID) and Stage 4B (Documents) EfficientNetV2-S."""
 
@@ -96,6 +111,7 @@ class Stage4ForgeryService:
             "4A": STAGE4A_THRESHOLD,
             "4B": STAGE4B_THRESHOLD,
         }
+        self._temperatures: Dict[str, float] = {"4A": 1.0, "4B": 1.0}
         self._device: str = "cpu"
         self._transform = None
 
@@ -183,10 +199,11 @@ class Stage4ForgeryService:
                 opt_thr = _load_sibling_threshold(resolved)
             if isinstance(opt_thr, (int, float)) and 0.05 <= float(opt_thr) <= 0.99:
                 self._thresholds[stage] = float(opt_thr)
+            self._temperatures[stage] = _load_sibling_temperature(resolved)
 
             logger.info(
                 f"Stage {stage} EfficientNetV2-S loaded (num_outputs={self._num_outputs[stage]}, "
-                f"threshold={self._thresholds[stage]:.2f}, device={self._device})."
+                f"threshold={self._thresholds[stage]:.2f}, temperature={self._temperatures[stage]:.2f}, device={self._device})."
             )
             return "LOADED"
         except Exception as exc:
@@ -312,16 +329,22 @@ class Stage4ForgeryService:
                 pil_img = ImageOps.exif_transpose(Image.open(io.BytesIO(raw_bytes))).convert("RGB")
 
             x = self._transform(pil_img).unsqueeze(0).to(self._device)
+            temperature = self._temperatures.get(stage, 1.0)
+            raw_logit: Optional[float] = None
+            uncalibrated_prob: Optional[float] = None
             with torch.no_grad():
                 logits = self._models[stage](x)
                 if self._num_outputs.get(stage, 1) == 1:
-                    logit_val = float(logits.squeeze().item())
-                    p_manip = float(torch.sigmoid(torch.tensor(logit_val)).item())
+                    raw_logit = float(logits.squeeze().item())
+                    uncalibrated_prob = float(torch.sigmoid(torch.tensor(raw_logit)).item())
+                    calibrated_logit = raw_logit / temperature
+                    p_manip = float(torch.sigmoid(torch.tensor(calibrated_logit)).item())
                     p_auth = 1.0 - p_manip
                 else:
-                    probs = torch.softmax(logits, dim=1)[0].detach().cpu().numpy()
+                    probs = torch.softmax(logits / temperature, dim=1)[0].detach().cpu().numpy()
                     p_auth = float(probs[0])
                     p_manip = float(probs[1])
+                    uncalibrated_prob = float(torch.softmax(logits, dim=1)[0][1].item())
 
             threshold = self._thresholds[stage]
             is_suspicious = p_manip >= threshold
@@ -336,6 +359,9 @@ class Stage4ForgeryService:
                 "routing_basis": routing_basis,
                 "weights_path": expected_path,
                 "threshold": round(threshold, 4),
+                "temperature": round(temperature, 4),
+                "raw_logit": round(raw_logit, 6) if raw_logit is not None else None,
+                "uncalibrated_probability": round(uncalibrated_prob, 6) if uncalibrated_prob is not None else None,
                 "forgery_score": round(p_manip, 4),
                 "manipulation_probability": round(p_manip, 4),
                 "authentic_probability": round(p_auth, 4),

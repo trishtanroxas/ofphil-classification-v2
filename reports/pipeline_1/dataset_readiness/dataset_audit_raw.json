@@ -1,0 +1,68 @@
+{
+  "audit_date": "2026-12-08",
+  "mode": "cpu_only_read_only_verified",
+  "efficientnetv2s": {
+    "name": "EfficientNetV2-S",
+    "manifest": "data/processed/authenticity/efficientnetv2s_stage4a_jpeg95_v1/manifest_locked.csv",
+    "total_images": 1322,
+    "splits": {"train": 675, "val": 267, "test": 380},
+    "formats": {"JPEG": 1322},
+    "exts": {".jpg": 1322},
+    "missing_or_corrupt": 0,
+    "prior_holdout_in_test": 196,
+    "leakage": {"orig_sha256": 0, "std_sha256": 0, "group_id": 0, "gov_dhash_le_10": 0, "supp_dhash_le_4": 0},
+    "status": "READY WITH LIMITATIONS"
+  },
+  "resnet50": {
+    "name": "ResNet-50",
+    "manifest": "data/processed/pipeline1_final_v2/stage1_resnet50/manifest_final_v2_balanced_locked.csv",
+    "backend_checkpoint": "models/pipeline_1/stage_01_document_classification/resnet50/final_v3/best_model.pt",
+    "total_images": 1254,
+    "direct_ok": 1254,
+    "missing": 0,
+    "corrupt": 0,
+    "splits": {"train": 878, "val": 171, "test": 205},
+    "formats": {"JPEG": 889, "PNG": 365},
+    "exts": {".jpg": 806, ".jpeg": 83, ".png": 365},
+    "leakage": {"cross_sha256": 0, "cross_group": 0, "cross_dhash_le_4": 13},
+    "status": "READY WITH LIMITATIONS"
+  },
+  "yolo11n": {
+    "name": "YOLO11n",
+    "path": "data/processed/pipeline1_final_v2/stage3_yolo11n/images",
+    "total_images": 689,
+    "splits": {"train": 478, "val": 107, "test": 104},
+    "formats": {"JPEG": 689},
+    "exts": {".jpg": 689},
+    "missing_or_corrupt": 0,
+    "label_files": 689,
+    "empty_labels": 0,
+    "bad_bbox_lines": 0,
+    "leakage": {"cross_sha256": 0, "cross_stem": 0, "cross_dhash_le_4": 2},
+    "status": "READY WITH LIMITATIONS"
+  },
+  "paddleocr": {
+    "PaddleOCR_Printed": {
+      "path": "data/processed/pipeline_1_paddleocr_printed",
+      "disk_png_count": 10930,
+      "labeled_lines": 9885,
+      "splits": {"train": 6948, "val": 1456, "test": 1481},
+      "formats": {"PNG": 9885},
+      "missing": 0,
+      "empty_labels": 0,
+      "leakage": {"cross_sha256": 0, "cross_source_group": 0},
+      "status": "READY"
+    },
+    "PaddleOCR_Handwritten": {
+      "path": "data/processed/pipeline_1_paddleocr_handwritten_v1",
+      "disk_png_count": 734,
+      "labeled_lines": 680,
+      "splits": {"train": 498, "val": 99, "test": 83},
+      "formats": {"PNG": 680},
+      "missing": 0,
+      "empty_labels": 0,
+      "leakage": {"cross_sha256": 0, "cross_source_group": 0},
+      "status": "READY"
+    }
+  }
+}

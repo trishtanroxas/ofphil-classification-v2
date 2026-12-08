@@ -162,3 +162,33 @@ def test_stage4c_distinguishes_localized_vs_evaluated():
     assert res["elements_unsupported"] == 1
     assert res["status"] == "EVALUATED"
     assert len(res["element_assessments"]) == 2
+
+
+def test_stage4b_calibrated_temperature_scaling_on_ind_a_001():
+    """Stage 4B v4 applies T=0.1 once to raw logit; Stage 4A v3 keeps T=1.0."""
+    ind_path = ROOT / "data/raw/supporting document/physical/authentic/certificate_of_indigency/ind_a_001.jpeg"
+    assert ind_path.is_file()
+    res = stage4_forgery_service.analyze_document(
+        raw_bytes=ind_path.read_bytes(),
+        claimed_document_type="certificate_of_indigency",
+        predicted_category="certificate_of_indigency",
+    )
+    assert res["model_stage"] == "STAGE_4B_DOCUMENT_MANIPULATION"
+    assert res["temperature"] == pytest.approx(0.1, abs=1e-4)
+    assert res["threshold"] == pytest.approx(0.15, abs=1e-4)
+    assert res["raw_logit"] < 0.0
+    assert res["uncalibrated_probability"] == pytest.approx(0.3067, abs=0.01)
+    assert res["manipulation_probability"] < 0.01
+    assert res["predicted_label"] == "AUTHENTIC"
+    assert res["status"] == "PASSED"
+
+    # Verify Stage 4A did NOT inherit Stage 4B's temperature
+    lic_path = GOV_ID_SAMPLES[0][3]
+    res4a = stage4_forgery_service.analyze_document(
+        raw_bytes=lic_path.read_bytes(),
+        claimed_document_type="Driver's License",
+        predicted_category="government_id",
+    )
+    assert res4a["model_stage"] == "STAGE_4A_ID_FORGERY"
+    assert res4a["temperature"] == pytest.approx(1.0, abs=1e-4)
+    assert res4a["threshold"] == pytest.approx(0.55, abs=1e-4)

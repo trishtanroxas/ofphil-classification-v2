@@ -964,9 +964,9 @@ function MSWAssessmentContent() {
     otherMedicalExpensesSubtotal +
     Math.max(0, Number(eyeMaintenanceExpense || 0));
 
-  // Auto-evaluate interview percentage scoring when caseworker opens Stage 2 if no assessment exists yet
+  // Auto-evaluate interview percentage scoring when caseworker opens Stage 3 (MSW Assessment) if no assessment exists yet
   useEffect(() => {
-    if (activeStage === 2 && !interviewAssessment && !isEvaluatingInterview && patientLoadStatus === 'ready') {
+    if (activeStage === 3 && !interviewAssessment && !isEvaluatingInterview && patientLoadStatus === 'ready') {
       triggerEvaluateInterview();
     }
   }, [activeStage, interviewAssessment, patientLoadStatus]);
@@ -1645,6 +1645,7 @@ function MSWAssessmentContent() {
 
   const buildStagePayload = (stageOverride?: number) => ({
     active_stage: stageOverride ?? activeStage,
+    stage_order_version: 'v2_docs_before_interview',
     interview_date: interviewDate,
     source_of_referral: sourceOfReferral,
     stage1_data: {
@@ -1864,16 +1865,10 @@ function MSWAssessmentContent() {
       formData.append('patient_name', `${patFirstName} ${patLastName}`.trim() || 'Patient Applicant');
       if (assessmentId) formData.append('assessment_id', assessmentId);
 
-      const res = await fetch(`${API_BASE}/documents/upload`, {
+      const doc = await fetchApi('/documents/upload', {
         method: 'POST',
-        headers: MSW_HDRS,
         body: formData,
       });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.detail || 'Upload failed');
-      }
-      const doc = await res.json();
       toast.success(`Uploaded ${doc.filename}. Running automated Document Authenticity verification...`);
 
       await fetchApi(`/documents/${doc.id}/process`, {
@@ -1946,7 +1941,7 @@ function MSWAssessmentContent() {
         body: JSON.stringify({
           decision: docReviewDecision,
           review_notes:
-            docReviewNotes.trim() || 'MSW manual visual verification recorded during Stage 3 assessment.',
+            docReviewNotes.trim() || 'MSW manual visual verification recorded during Stage 2 supporting documents review.',
           reviewer_name: 'Maria Santos, RSW (Lead MSW)',
         }),
       });
@@ -2139,7 +2134,7 @@ function MSWAssessmentContent() {
             </span>
           </div>
 
-          {/* Stage 2 Tab */}
+          {/* Stage 2 Tab — Supporting Documents */}
           <div
             onClick={() => setActiveStage(2)}
             className={`p-3 rounded-2xl border transition cursor-pointer flex items-center justify-between shadow-2xs ${
@@ -2158,19 +2153,19 @@ function MSWAssessmentContent() {
               </span>
               <div>
                 <div className="text-[10px] font-bold uppercase opacity-80">STAGE 2</div>
-                <div className="font-bold text-xs">MSW Assessment</div>
+                <div className="font-bold text-xs">Supporting Documents</div>
               </div>
             </div>
             <span
               className={`text-[9.5px] px-2 py-0.5 rounded-md font-bold uppercase ${
-                activeStage === 2 ? 'bg-white/20 text-white' : 'bg-[#F1F5F9] text-[#64748B]'
+                activeStage === 2 ? 'bg-white/20 text-white' : 'bg-[#FEF3C7] text-[#92400E]'
               }`}
             >
-              Intake Review
+              {patientDocs.length > 0 ? `${patientDocs.length} Uploaded` : 'Ready'}
             </span>
           </div>
 
-          {/* Stage 3 Tab */}
+          {/* Stage 3 Tab — MSW Assessment */}
           <div
             onClick={() => setActiveStage(3)}
             className={`p-3 rounded-2xl border transition cursor-pointer flex items-center justify-between shadow-2xs ${
@@ -2189,15 +2184,15 @@ function MSWAssessmentContent() {
               </span>
               <div>
                 <div className="text-[10px] font-bold uppercase opacity-80">STAGE 3</div>
-                <div className="font-bold text-xs">Supporting Documents</div>
+                <div className="font-bold text-xs">MSW Assessment</div>
               </div>
             </div>
             <span
               className={`text-[9.5px] px-2 py-0.5 rounded-md font-bold uppercase ${
-                activeStage === 3 ? 'bg-white/20 text-white' : 'bg-[#FEF3C7] text-[#92400E]'
+                activeStage === 3 ? 'bg-white/20 text-white' : 'bg-[#F1F5F9] text-[#64748B]'
               }`}
             >
-              Ready
+              Intake Review
             </span>
           </div>
 
@@ -3830,15 +3825,36 @@ function MSWAssessmentContent() {
           {/* ========================================================
               STAGE 2: MSW ASSESSMENT & CLINICAL DATA
              ======================================================== */}
-          {activeStage === 2 && (
+          {activeStage === 3 && (
             <div className="space-y-6">
+              {/* Supplementary Evidence Banner from Stage 2 Supporting Documents */}
+              <div className="bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="flex items-start gap-2.5 text-[#1E293B]">
+                  <i className="fa-solid fa-file-shield text-[#0B6B3A] text-base mt-0.5 shrink-0" />
+                  <div>
+                    <strong>Stage 2 Supporting Documents — Supplementary Evidence ({patientDocs.length} on file)</strong>
+                    <div className="text-[11px] text-[#475569] mt-0.5">
+                      {patientDocs.length > 0
+                        ? 'Document processing and authenticity findings from Stage 2 are available as supplementary evidence during this MSW interview. Final eligibility decisions remain with authorized institutional personnel.'
+                        : 'No supporting documents uploaded yet in Stage 2. You may return to Stage 2 at any time to upload and scan documents.'}
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveStage(2)}
+                  className="px-3 py-1.5 rounded-lg bg-white border border-[#CBD5E1] hover:bg-[#F1F5F9] text-[#334155] text-xs font-semibold shrink-0 transition cursor-pointer"
+                >
+                  &larr; Back to Stage 2 (Documents)
+                </button>
+              </div>
               {/* STAGE 2 ACTION, PROMINENT DUAL-MODE SWITCHER & STATUS TOOLBAR */}
               <div className="p-4 rounded-xl border border-[#0B6B3A]/30 bg-[#F0FDF4] space-y-3 shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-['Outfit'] font-bold text-sm text-[#14532D]">
-                        Stage 2: Structured MSW Clinical Intake Interview &amp; Assessment
+                        Stage 3: Structured MSW Clinical Intake Interview &amp; Assessment
                       </span>
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
@@ -3991,7 +4007,7 @@ function MSWAssessmentContent() {
                         </div>
                         <div>
                           <h4 className="font-['Outfit'] font-bold text-sm text-[#10241A] m-0">
-                            Stage 2 Qualitative Interview Q&amp;A &amp; Clinical Casework Summary
+                            Stage 3 Qualitative Interview Q&amp;A &amp; Clinical Casework Summary
                           </h4>
                           <p className="text-[11px] text-[#5A7466] m-0">
                             MSW No: <strong>{mswNumber}</strong> &bull; Assigned MSW: <strong>{assignedMsw}</strong> &bull; Date: <strong>{interviewDate}</strong> ({interviewStartTime} – {interviewEndTime}) &bull; Method: <strong>{interviewMethod.replace(/_/g, ' ')}</strong>
@@ -4110,10 +4126,10 @@ function MSWAssessmentContent() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setActiveStage(3)}
+                    onClick={() => setActiveStage(4)}
                     className="px-4 py-2 rounded-xl bg-[#0B6B3A] text-white text-xs font-bold hover:bg-[#064826] cursor-pointer"
                   >
-                    Proceed to Supporting Documents (Stage 3) &rarr;
+                    Proceed to Eligibility Grant Tier (Stage 4) &rarr;
                   </button>
                 </div>
               )}
@@ -4929,27 +4945,26 @@ function MSWAssessmentContent() {
           {/* ========================================================
               STAGE 3: SUPPORTING DOCUMENTS (Image 4)
              ======================================================== */}
-          {activeStage === 3 && (
+          {activeStage === 2 && (
             <div className="space-y-6">
               {/* Notice Banner */}
               <div className="bg-[#F0FDF4] border border-[#86EFAC] rounded-xl p-3.5 flex items-center justify-between gap-3 text-xs">
                 <div className="flex items-start gap-2.5 text-[#14532D]">
                   <i className="fa-solid fa-file-shield text-[#16A34A] text-base mt-0.5 shrink-0" />
                   <div>
-                    <strong>Stage 3: Evidential Supporting Documents &amp; Intake Cross-Check Scanner</strong>
+                    <strong>Stage 2: Evidential Supporting Documents &amp; Intake Cross-Check Scanner</strong>
                     <div className="text-[11.5px] text-[#166534] mt-0.5 leading-relaxed">
-                      Scan or upload patient documents (Barangay Indigency, Quotation, Utility Bills) directly for New Patient Applicant (M26-11-00001). Real-time OCR cross-checks extracted details against Stage 1 General Intake &amp; Monthly Expenses.
+                      Scan or upload patient documents (Barangay Indigency, Quotation, Utility Bills) directly for {`${patFirstName} ${patLastName}`.trim() || 'Patient Applicant'} ({patientIdParam}). Real-time OCR cross-checks extracted details against Stage 1 General Intake &amp; Monthly Expenses so findings are available during Stage 3 MSW Assessment.
                     </div>
                   </div>
                 </div>
 
                 <button
                   type="button"
-                  onClick={() => setActiveStage(4)}
-                  className="px-3.5 py-2 rounded-xl bg-white border border-[#CBD5E1] hover:bg-[#F8FAFC] text-xs font-semibold text-[#334155] shrink-0 transition flex items-center gap-1.5"
+                  onClick={() => setActiveStage(3)}
+                  className="px-3.5 py-2 rounded-xl bg-white border border-[#CBD5E1] hover:bg-[#F8FAFC] text-xs font-semibold text-[#334155] shrink-0 transition flex items-center gap-1.5 cursor-pointer"
                 >
-                  <i className="fa-solid fa-lock text-[10px]" />
-                  <span>Proceed to Stage 4 &rarr;</span>
+                  <span>Proceed to Stage 3 &rarr;</span>
                 </button>
               </div>
 
@@ -5191,7 +5206,7 @@ function MSWAssessmentContent() {
                   </h3>
                   <p className="text-xs text-[#5A7466] max-w-2xl mx-auto mt-1 mb-0 leading-relaxed">
                     Medical Assistance subsidizes the clinic procedure quotation only — no cash is given to patients.
-                    Stage 1 provides the household Financial Per Capita reference, and the assigned MSW makes the final eligibility decision based on the Stage 2 qualitative interview and Stage 3 documents.
+                    Stage 1 provides the household Financial Per Capita reference, and the assigned MSW makes the final eligibility decision based on the Stage 2 supporting documents and Stage 3 qualitative interview.
                   </p>
                 </div>
 
@@ -5252,7 +5267,7 @@ function MSWAssessmentContent() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl border border-[#E2E8F0] bg-white space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <div className="font-bold text-xs text-[#10241A]">Stage 2 Qualitative Interview Q&amp;A Summary</div>
+                    <div className="font-bold text-xs text-[#10241A]">Stage 3 Qualitative Interview Q&amp;A Summary</div>
                     <span className="text-[10.5px] text-[#64748B]">
                       {buildInterviewAnswersList().filter((q) => (q.patient_answer || '').trim() || (q.msw_observation || '').trim()).length} / {buildInterviewAnswersList().length} answered
                     </span>
@@ -5509,14 +5524,14 @@ function MSWAssessmentContent() {
             <button
               type="button"
               onClick={() => {
-                if (confirm('Are you sure you want to disapprove Step 1?')) {
-                  toast.error('Step 1 Disapproved');
+                if (confirm(`Are you sure you want to disapprove Step ${activeStage}?`)) {
+                  toast.error(`Step ${activeStage} Disapproved`);
                 }
               }}
               className="px-4 py-2.5 rounded-xl border border-rose-200 bg-white hover:bg-rose-50 text-rose-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
             >
               <i className="fa-solid fa-xmark text-xs" />
-              <span>Disapprove Step 1</span>
+              <span>Disapprove Step {activeStage}</span>
             </button>
 
             <button
@@ -5543,7 +5558,7 @@ function MSWAssessmentContent() {
                     setIsSubmitting(false);
                     return;
                   }
-                  if (activeStage >= 2) {
+                  if (activeStage >= 3) {
                     const classified = await fetchApi(`/assessments/${savedId}/submit`, {
                       method: 'POST',
                       headers: MSW_HDRS,

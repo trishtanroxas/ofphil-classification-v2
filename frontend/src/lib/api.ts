@@ -47,7 +47,9 @@ export async function fetchApi(endpoint: string, options: RequestInit = {}) {
 
     if (!res.ok) {
       const errorData = await res.json().catch(() => ({}));
-      throw new Error(errorData.detail || `Request failed with status ${res.status}`);
+      const err: any = new Error(errorData.detail || `Request failed with status ${res.status}`);
+      err.status = res.status;
+      throw err;
     }
 
     return await res.json();

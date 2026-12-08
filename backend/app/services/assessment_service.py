@@ -93,9 +93,15 @@ class AssessmentService:
     ) -> List[Dict[str, Any]]:
         items = list(self._assessments.values())
         if patient_id:
-            items = [a for a in items if a.get("patient_id") == patient_id]
+            pid_norm = str(patient_id).strip().upper()
+            items = [a for a in items if str(a.get("patient_id") or "").strip().upper() == pid_norm]
         if referral_id:
-            items = [a for a in items if a.get("referral_id") == referral_id]
+            ref_norm = str(referral_id).strip().upper()
+            items = [
+                a for a in items
+                if str(a.get("referral_id") or "").strip().upper() == ref_norm
+                or str(a.get("encounter_no") or "").strip().upper() == ref_norm
+            ]
         items.sort(key=lambda a: a.get("updated_at", ""), reverse=True)
         return items
 
@@ -117,12 +123,27 @@ class AssessmentService:
         actor_id: str,
         role: str,
     ) -> Dict[str, Any]:
-        # If referral_id is provided, check for active draft on that exact referral first
+        # If referral_id is provided, check for active/in-progress assessment on that referral first (no duplicates)
         target_ref_id = payload.referral_id.strip() if payload.referral_id else None
+        target_ref_norm = target_ref_id.upper() if target_ref_id else None
+        resumable_statuses = {
+            "DRAFT",
+            "ASSESSMENT_IN_PROGRESS",
+            "IN_PROGRESS",
+            "RETURNED_FOR_REVISION",
+            "PENDING_DOCUMENT_REVIEW",
+            "PENDING_MSW_REVIEW",
+        }
         for existing in self.list_assessments(patient_id=payload.patient_id):
-            if existing.get("workflow_status") in {"DRAFT", "ASSESSMENT_IN_PROGRESS", "RETURNED_FOR_REVISION"}:
-                if target_ref_id:
-                    if existing.get("referral_id") == target_ref_id:
+            ex_status = str(existing.get("workflow_status") or "").strip().upper()
+            if ex_status in resumable_statuses:
+                ex_ref_norm = str(existing.get("referral_id") or "").strip().upper()
+                ex_enc_norm = str(existing.get("encounter_no") or "").strip().upper()
+                if target_ref_norm:
+                    if ex_ref_norm == target_ref_norm or ex_enc_norm == target_ref_norm or not ex_ref_norm:
+                        if not ex_ref_norm:
+                            existing["referral_id"] = target_ref_id
+                            self._save()
                         try:
                             from app.services.referral_service import referral_service
                             referral_service.link_assessment(

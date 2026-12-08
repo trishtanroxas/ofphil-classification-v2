@@ -25,9 +25,12 @@ import datetime
 import hashlib
 import io
 import json
+import logging
 import time
 import uuid
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 from typing import Any, Dict, List, Optional, Tuple
 
 import cv2
@@ -100,9 +103,15 @@ class DocumentAuthenticityService:
     def _init_paddle_ocr(self) -> None:
         if self._paddle_ocr is None:
             try:
+                import os
+                os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")
                 from paddleocr import PaddleOCR
-                self._paddle_ocr = PaddleOCR(use_angle_cls=True, lang="en", show_log=False)
-            except Exception:
+                try:
+                    self._paddle_ocr = PaddleOCR(use_textline_orientation=True, lang="en")
+                except TypeError:
+                    self._paddle_ocr = PaddleOCR(use_angle_cls=True, lang="en")
+            except Exception as exc:
+                logger.warning(f"[OCR] PaddleOCR initialization failed ({type(exc).__name__}): {exc}")
                 self._paddle_ocr = None
 
     def _load_registry(self) -> None:
@@ -1122,24 +1131,22 @@ class DocumentAuthenticityService:
         return doc
 
     def _run_paddle_ocr(self, img_bgr: np.ndarray) -> Tuple[Optional[str], Optional[float], str, Optional[str], Optional[str]]:
+        # Primary: isolated venv_paddle PaddleOCR subprocess bridge (avoids venv312 PyTorch/cuDNN DLL conflict)
         try:
-            self._init_paddle_ocr()
-            if self._paddle_ocr is not None:
-                res = self._paddle_ocr.ocr(img_bgr, cls=True)
-                detections = []
-                confs = []
-                if res and res[0]:
-                    for line in res[0]:
-                        poly, (txt, conf) = line
-                        if txt and txt.strip():
-                            detections.append((poly, txt, float(conf)))
-                            confs.append(float(conf))
+            from app.services.paddleocr_bridge import run_paddleocr_full_document
+            bridge_res = run_paddleocr_full_document(img_bgr, timeout_sec=90)
+            if bridge_res.get("status") == "ok":
+                raw_dets = bridge_res.get("detections") or []
+                detections = [(d["poly"], d["text"], float(d["conf"])) for d in raw_dets if d.get("text")]
+                confs = [d[2] for d in detections]
                 avg_conf = round(sum(confs) / len(confs), 4) if confs else 0.0
-                full_text = reconstruct_reading_order(detections)
+                from app.services.ocr_reading_order import reconstruct_layout_aware_reading_order
+                full_text = reconstruct_layout_aware_reading_order(detections)
                 status = "COMPLETED" if full_text else "INSUFFICIENT_EVIDENCE"
                 return full_text, avg_conf, status, None, "PaddleOCR"
+            logger.warning(f"[OCR] Primary venv_paddle PaddleOCR bridge failed: {bridge_res.get('error')}; attempting EasyOCR fallback.")
         except Exception as exc:
-            logger.warning(f"[OCR] Primary PaddleOCR execution failed ({type(exc).__name__}); attempting EasyOCR fallback.")
+            logger.warning(f"[OCR] Primary venv_paddle PaddleOCR bridge error ({type(exc).__name__}); attempting EasyOCR fallback.")
 
         try:
             import easyocr
@@ -1149,7 +1156,8 @@ class DocumentAuthenticityService:
                 detections = [(r[0], r[1], float(r[2])) for r in results if r[1] and r[1].strip()]
                 confs = [d[2] for d in detections]
                 avg_conf = round(sum(confs) / len(confs), 4) if confs else 0.0
-                full_text = reconstruct_reading_order(detections)
+                from app.services.ocr_reading_order import reconstruct_layout_aware_reading_order
+                full_text = reconstruct_layout_aware_reading_order(detections)
                 logger.info(f"[OCR] EasyOCR fallback succeeded ({len(detections)} regions, avg_conf={avg_conf}).")
                 return full_text, avg_conf, "COMPLETED", None, "EasyOCR"
         except Exception as exc:
