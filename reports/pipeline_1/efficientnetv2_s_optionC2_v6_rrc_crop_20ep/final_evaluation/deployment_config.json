@@ -1,0 +1,25 @@
+{
+  "model_architecture": "EfficientNetV2-S",
+  "checkpoint_path": "models/pipeline_1/stage_04_authenticity/efficientnetv2_s_optionC2_v6_rrc_crop_20ep/best_model.pt",
+  "input_size": [
+    384,
+    384
+  ],
+  "output_mode": "single_logit_sigmoid",
+  "dropout_p": 0.4,
+  "temperature": 1.35,
+  "decision_threshold": 0.28,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "known_limitations": "Authentic samples are physical camera/photocopied documents while manipulated samples are digitally edited documents; not validated for unrestricted real-world forgery detection."
+}

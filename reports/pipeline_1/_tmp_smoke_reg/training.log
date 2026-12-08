@@ -1,0 +1,5 @@
+
+[Epoch 01/10] LR=1.00e-04 | Time=9.5s | ETA=0.2m | VRAM=710MB | *NEW BEST*
+  TRAIN -> Loss: 1.4160 | Acc:  89.06%
+  VAL   -> Loss: 0.9614 | Acc: 100.00% | Macro P: 100.00% | Macro R: 100.00% | Macro F1: 100.00% | Macro AUC: nan
+  GAP   -> Train-Val Accuracy Gap: -10.94 pp

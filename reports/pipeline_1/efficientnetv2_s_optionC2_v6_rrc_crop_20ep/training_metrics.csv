@@ -1,0 +1,3 @@
+epoch,lr,train_loss,train_acc,train_prec,train_rec,train_f1,train_macro_f1,val_loss,val_acc,val_prec,val_rec,val_f1,val_macro_f1,val_roc_auc,val_specificity,gpu_mem_mb,epoch_time_s,is_best,early_stop_counter
+1,1.00e-04,0.68994,0.7124,0.6449,0.807,0.7169,0.7123,0.2527,0.8861,1.0,0.7632,0.8657,0.8834,0.9979,1.0,736.2,138.1,True,0/10
+2,9.94e-05,0.48909,0.8285,0.7819,0.8596,0.8189,0.828,0.11684,0.9747,1.0,0.9474,0.973,0.9746,0.9973,1.0,736.2,140.2,True,0/10
