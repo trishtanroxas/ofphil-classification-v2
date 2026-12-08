@@ -144,3 +144,7 @@ storage/*_registry.json
 storage/backups/
 OFPHIL_TRAINED_MODELS_BUNDLE.zip
 reports/security/OFPHIL_SECURITY_FINAL_VALIDATION_PACKAGE.zip
+
+# Colab dataset & model export ZIP archives
+colab_exports/**/*.zip
+exports/**/*.zip
