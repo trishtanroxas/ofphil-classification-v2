@@ -72,10 +72,10 @@ DEFAULT_YOLO11N_CKPT = resolve_yolo11n_checkpoint()[0] or resolve_yolo11n_checkp
 DEFAULT_STAGE4A_CKPT = resolve_stage4a_checkpoint()[0] or resolve_stage4a_checkpoint()[1][0]
 DEFAULT_STAGE4B_CKPT = resolve_stage4b_checkpoint()[0] or resolve_stage4b_checkpoint()[1][0]
 
-# Validated decision thresholds & evidence weights (Stage 4 V3 Defense-Lock)
+# Validated decision thresholds & evidence weights (Stage 4 V3/V4 Verified)
 DEFAULT_THRESHOLDS: Dict[str, float] = {
-    "stage4a_threshold": 0.81,
-    "stage4b_threshold": 0.50,
+    "stage4a_threshold": 0.55,
+    "stage4b_threshold": 0.15,
     "uncertainty_margin": 0.08,
     "min_applicable_weight": 0.40,
     "min_image_side_px": 120.0,
@@ -836,10 +836,13 @@ class AutomatedDocumentAuthenticityPipeline:
         if any(k.startswith("features.") for k in sd.keys()):
             model = models.efficientnet_v2_s(weights=None)
             in_features = model.classifier[1].in_features
-            model.classifier[1] = nn.Linear(in_features, 2)
-            model.load_state_dict(sd)
+            num_out = int(sd["classifier.1.weight"].shape[0])
+            model.classifier[1] = nn.Linear(in_features, num_out)
+            model.load_state_dict(sd, strict=True)
+            model._num_outputs = num_out  # type: ignore[attr-defined]
             return model.to(self.device).eval()
         model, _ = load_stage4_checkpoint(str(ckpt_path), stage=stage, device=self.device)
+        model._num_outputs = 2  # type: ignore[attr-defined]
         return model.eval()
 
     def _load_stage4a(self) -> None:
@@ -962,15 +965,24 @@ class AutomatedDocumentAuthenticityPipeline:
         x = self._stage4_tf(pil_img).unsqueeze(0).to(self.device)
         with torch.no_grad():
             logits = model(x)
-            probs = torch.softmax(logits, dim=1)[0].cpu().numpy()
-        p_auth = float(probs[0])
-        p_manip = float(probs[1])
+            num_out = getattr(model, "_num_outputs", logits.shape[-1] if logits.ndim >= 2 else 1)
+            if num_out == 1:
+                p_manip = float(torch.sigmoid(logits.squeeze()).item())
+                p_auth = 1.0 - p_manip
+            else:
+                probs = torch.softmax(logits, dim=1)[0].cpu().numpy()
+                p_auth = float(probs[0])
+                p_manip = float(probs[1])
+        stage_threshold = (
+            DEFAULT_THRESHOLDS["stage4a_threshold"] if is_id else DEFAULT_THRESHOLDS["stage4b_threshold"]
+        )
         return {
             "status": "OK",
             "model_stage": stage,
             "authentic_probability": round(p_auth, 6),
             "manipulation_probability": round(p_manip, 6),
-            "predicted_label": "SYNTHETIC_MANIPULATED" if p_manip >= 0.5 else "AUTHENTIC",
+            "threshold": stage_threshold,
+            "predicted_label": "SYNTHETIC_MANIPULATED" if p_manip >= stage_threshold else "AUTHENTIC",
         }
 
     def forward_to_centralized_consolidation(self, report: Dict[str, Any]) -> Dict[str, Any]:

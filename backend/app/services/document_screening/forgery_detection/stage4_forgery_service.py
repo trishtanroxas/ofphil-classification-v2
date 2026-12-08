@@ -12,12 +12,14 @@ returns `MODEL_NOT_CONFIGURED` with exact expected checkpoint paths and zero fab
 from __future__ import annotations
 
 import io
+import json
 import time
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 from PIL import Image, ImageOps
 
+from app.core.paths import PROJECT_ROOT
 from app.services.document_screening.checkpoints import (
     resolve_stage4a_checkpoint,
     resolve_stage4b_checkpoint,
@@ -31,8 +33,47 @@ from app.shared.logging.logger import get_logger
 logger = get_logger("Stage4ForgeryService")
 
 STAGE4_CLASS_LABELS = ("AUTHENTIC", "SYNTHETIC_MANIPULATED")
-STAGE4A_THRESHOLD = 0.81
-STAGE4B_THRESHOLD = 0.50
+STAGE4A_THRESHOLD = 0.55
+STAGE4B_THRESHOLD = 0.15
+
+OCR_SUPPORTED_ID_MARKERS = (
+    "land transportation office",
+    "driver's license",
+    "drivers license",
+    "philippine identification",
+    "philsys",
+    "ephilid",
+    "philid",
+    "unified multi-purpose",
+    "umid",
+    "passport",
+    "republika ng pilipinas",
+)
+
+
+def _safe_rel_path(path: Optional[Path]) -> str:
+    """Return a workspace-relative path string without exposing absolute local directories."""
+    if path is None:
+        return ""
+    try:
+        return str(path.resolve().relative_to(PROJECT_ROOT.resolve())).replace("\\", "/")
+    except Exception:
+        return path.name
+
+
+def _load_sibling_threshold(ckpt_path: Path) -> Optional[float]:
+    """Read validated operating threshold from sibling evaluation_metrics.json if present."""
+    metrics_file = ckpt_path.parent / "evaluation_metrics.json"
+    if not metrics_file.is_file():
+        return None
+    try:
+        data = json.loads(metrics_file.read_text(encoding="utf-8"))
+        thr = data.get("threshold")
+        if isinstance(thr, (int, float)) and 0.05 <= float(thr) <= 0.99:
+            return float(thr)
+    except Exception:
+        pass
+    return None
 
 
 class Stage4ForgeryService:
@@ -48,6 +89,7 @@ class Stage4ForgeryService:
             "4B": Path(stage4b_path) if stage4b_path else None,
         }
         self._models: Dict[str, Any] = {"4A": None, "4B": None}
+        self._num_outputs: Dict[str, int] = {"4A": 1, "4B": 1}
         self._loaded_paths: Dict[str, Optional[Path]] = {"4A": None, "4B": None}
         self._load_errors: Dict[str, Optional[str]] = {"4A": None, "4B": None}
         self._thresholds: Dict[str, float] = {
@@ -95,13 +137,14 @@ class Stage4ForgeryService:
             if isinstance(sd, dict) and any(k.startswith("features.") for k in sd.keys()):
                 model = tv_models.efficientnet_v2_s(weights=None)
                 if "classifier.1.weight" in sd:
-                    model.classifier[1] = nn.Linear(model.classifier[1].in_features, 2)
+                    num_out = int(sd["classifier.1.weight"].shape[0])
+                    if num_out not in (1, 2):
+                        raise ValueError(f"Unsupported Stage {stage} classifier output dimension: {num_out}")
+                    model.classifier[1] = nn.Linear(model.classifier[1].in_features, num_out)
                 else:
-                    model.classifier = nn.Sequential(
-                        nn.Dropout(p=0.3, inplace=True),
-                        nn.Linear(model.classifier[1].in_features, 2),
-                    )
+                    raise KeyError(f"Stage {stage} checkpoint missing 'classifier.1.weight'.")
                 model.load_state_dict(sd, strict=True)
+                self._num_outputs[stage] = num_out
             else:
                 # Compatible with checkpoints saved by save_stage4_checkpoint (`net.*` prefix)
                 model = tv_models.efficientnet_v2_s(weights=None)
@@ -115,28 +158,36 @@ class Stage4ForgeryService:
                         padding=first_conv.padding,
                         bias=first_conv.bias is not None,
                     )
-                model.classifier = nn.Sequential(
-                    nn.Dropout(p=0.3, inplace=True),
-                    nn.Linear(model.classifier[1].in_features, 2),
-                )
                 clean_sd = {
                     (k[4:] if isinstance(sd, dict) and k.startswith("net.") else k): v
                     for k, v in sd.items()
                 }
+                num_out = int(clean_sd["classifier.1.weight"].shape[0]) if "classifier.1.weight" in clean_sd else 2
+                model.classifier = nn.Sequential(
+                    nn.Dropout(p=0.3, inplace=True),
+                    nn.Linear(model.classifier[1].in_features, num_out),
+                )
                 model.load_state_dict(clean_sd, strict=True)
+                self._num_outputs[stage] = num_out
 
             model.to(self._device).eval()
             self._models[stage] = model
             self._loaded_paths[stage] = resolved
             self._load_errors[stage] = None
 
-            if isinstance(ckpt, dict):
+            opt_thr = None
+            if isinstance(ckpt, dict) and "model_state_dict" in ckpt:
                 meta = ckpt.get("metadata") or {}
                 opt_thr = ckpt.get("threshold") or ckpt.get("optimal_threshold") or meta.get("optimal_threshold")
-                if isinstance(opt_thr, (int, float)) and 0.05 < float(opt_thr) < 0.99:
-                    self._thresholds[stage] = float(opt_thr)
+            if opt_thr is None:
+                opt_thr = _load_sibling_threshold(resolved)
+            if isinstance(opt_thr, (int, float)) and 0.05 <= float(opt_thr) <= 0.99:
+                self._thresholds[stage] = float(opt_thr)
 
-            logger.info(f"Stage {stage} EfficientNetV2-S weights loaded from '{resolved}' on {self._device}.")
+            logger.info(
+                f"Stage {stage} EfficientNetV2-S loaded (num_outputs={self._num_outputs[stage]}, "
+                f"threshold={self._thresholds[stage]:.2f}, device={self._device})."
+            )
             return "LOADED"
         except Exception as exc:
             self._models[stage] = None
@@ -146,11 +197,20 @@ class Stage4ForgeryService:
             return "MODEL_LOADING_FAILED"
 
     @staticmethod
-    def _is_philhealth_excluded(claimed_document_type: str, predicted_category: str) -> bool:
-        combined = f"{claimed_document_type or ''} {predicted_category or ''}".strip().lower()
+    def _is_philhealth_excluded(claimed_document_type: str, predicted_category: str, extracted_text: str = "") -> bool:
+        combined = f"{claimed_document_type or ''} {predicted_category or ''} {extracted_text or ''}".strip().lower()
         if "philhealth" in combined:
             return True
         return any(cat.lower() in combined for cat in EXCLUDED_ID_CATEGORIES)
+
+    @staticmethod
+    def _ocr_indicates_supported_id(extracted_text: str) -> bool:
+        txt = (extracted_text or "").strip().lower()
+        if not txt or "philhealth" in txt:
+            return False
+        # Require at least one strong ID-specific phrase (avoid matching generic "republika ng pilipinas" alone)
+        strong_markers = [m for m in OCR_SUPPORTED_ID_MARKERS if m != "republika ng pilipinas"]
+        return any(m in txt for m in strong_markers)
 
     def analyze_document(
         self,
@@ -159,11 +219,12 @@ class Stage4ForgeryService:
         predicted_category: str,
         is_pdf: bool = False,
         fallback_bgr: Any = None,
+        extracted_text: str = "",
     ) -> Dict[str, Any]:
         """Run Stage 4A (Government ID) or Stage 4B (Supporting Document) EfficientNetV2-S inference."""
         t0 = time.perf_counter()
 
-        if self._is_philhealth_excluded(claimed_document_type, predicted_category):
+        if self._is_philhealth_excluded(claimed_document_type, predicted_category, extracted_text):
             return {
                 "status": "SKIPPED",
                 "is_applicable": False,
@@ -175,12 +236,21 @@ class Stage4ForgeryService:
                 "inference_time_ms": round((time.perf_counter() - t0) * 1000.0, 2),
             }
 
-        cat_norm = (predicted_category or claimed_document_type or "").strip().lower()
+        pred_norm = (predicted_category or "").strip().lower()
+        claimed_norm = (claimed_document_type or "").strip().lower()
+        cat_norm = (pred_norm or claimed_norm).strip().lower()
         cat_tokens = set(cat_norm.replace("-", "_").replace(" ", "_").split("_"))
-        is_id = (
-            cat_norm == "government_id"
-            or is_supported_id_document(claimed_document_type, predicted_category)
-            or ("id" in cat_tokens and "indigency" not in cat_tokens)
+
+        id_by_pred = pred_norm == "government_id" or is_supported_id_document("", predicted_category)
+        id_by_claimed = claimed_norm == "government_id" or is_supported_id_document(claimed_document_type, "")
+        id_by_ocr = self._ocr_indicates_supported_id(extracted_text)
+        id_by_token = "id" in cat_tokens and "indigency" not in cat_tokens
+
+        is_id = bool(id_by_pred or id_by_claimed or id_by_ocr or id_by_token)
+        routing_basis = (
+            "resnet50_predicted_category"
+            if id_by_pred
+            else ("submitted_document_type" if id_by_claimed else ("ocr_derived_id_type" if id_by_ocr else ("category_token" if id_by_token else "supporting_document_default")))
         )
         stage = "4A" if is_id else "4B"
         stage_code = "STAGE_4A_ID_FORGERY" if is_id else "STAGE_4B_DOCUMENT_MANIPULATION"
@@ -192,7 +262,7 @@ class Stage4ForgeryService:
 
         load_status = self._ensure_model(stage)
         _, candidates = self._resolve_stage_checkpoint(stage)
-        expected_path = str(self._loaded_paths.get(stage) or (candidates[0] if candidates else ""))
+        expected_path = _safe_rel_path(self._loaded_paths.get(stage) or (candidates[0] if candidates else None))
 
         if load_status != "LOADED":
             return {
@@ -201,8 +271,9 @@ class Stage4ForgeryService:
                 "model_stage": stage_code,
                 "model_name": model_label,
                 "model_loading_status": load_status,
+                "routing_basis": routing_basis,
                 "weights_path": expected_path,
-                "checked_paths": [str(c) for c in candidates],
+                "checked_paths": [_safe_rel_path(c) for c in candidates],
                 "threshold": self._thresholds[stage],
                 "forgery_score": None,
                 "manipulation_probability": None,
@@ -211,7 +282,7 @@ class Stage4ForgeryService:
                 "localization_artifact": None,
                 "details": (
                     f"{self._load_errors.get(stage)} "
-                    f"Download/place trained Stage {stage} weights at '{expected_path}' to enable ML forgery inference."
+                    f"Stage {stage} unavailable; no cross-stage fallback substitution performed."
                 ),
                 "disclaimer": "Trained checkpoint required; no synthetic forgery prediction fabricated.",
                 "inference_time_ms": round((time.perf_counter() - t0) * 1000.0, 2),
@@ -243,10 +314,15 @@ class Stage4ForgeryService:
             x = self._transform(pil_img).unsqueeze(0).to(self._device)
             with torch.no_grad():
                 logits = self._models[stage](x)
-                probs = torch.softmax(logits, dim=1)[0].detach().cpu().numpy()
+                if self._num_outputs.get(stage, 1) == 1:
+                    logit_val = float(logits.squeeze().item())
+                    p_manip = float(torch.sigmoid(torch.tensor(logit_val)).item())
+                    p_auth = 1.0 - p_manip
+                else:
+                    probs = torch.softmax(logits, dim=1)[0].detach().cpu().numpy()
+                    p_auth = float(probs[0])
+                    p_manip = float(probs[1])
 
-            p_auth = float(probs[0])
-            p_manip = float(probs[1])
             threshold = self._thresholds[stage]
             is_suspicious = p_manip >= threshold
             predicted_label = "SYNTHETIC_MANIPULATED" if is_suspicious else "AUTHENTIC"
@@ -257,6 +333,7 @@ class Stage4ForgeryService:
                 "model_stage": stage_code,
                 "model_name": model_label,
                 "model_loading_status": "LOADED",
+                "routing_basis": routing_basis,
                 "weights_path": expected_path,
                 "threshold": round(threshold, 4),
                 "forgery_score": round(p_manip, 4),

@@ -2,9 +2,9 @@
 Unified Checkpoint Path Resolver for OFPHIL Pipeline 1 Document Screening.
 
 Resolves environment variable overrides and ordered candidate paths across the
-reorganized `master` layout (`experiments/checkpoints/pipeline_1/...`,
-`reports/pipeline_1/...`, `experiments/stage3_yolo11n/...`, and `models/...`)
-without duplicating path lookups across services.
+reorganized `master` layout (`models/pipeline_1/...`, `experiments/checkpoints/pipeline_1/...`,
+`reports/pipeline_1/...`, and `experiments/stage3_yolo11n/...`) without duplicating
+path lookups across services.
 """
 from __future__ import annotations
 
@@ -56,39 +56,29 @@ def resolve_checkpoint_path(
 
 
 RESNET50_CANDIDATES: Tuple[Path, ...] = (
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_final_v3" / "best_model.pt",
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_final_v3" / "best_model.pth",
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_candidate7" / "best_model.pth",
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_candidate7" / "best_model.pt",
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_candidate5" / "best_model.pth",
     PROJECT_ROOT / "models" / "pipeline_1" / "stage_01_document_classification" / "resnet50" / "final_v3" / "best_model.pt",
-    PROJECT_ROOT / "models" / "phase_04" / "resnet50" / "best_model.pt",
-    PROJECT_ROOT / "models" / "phase_04" / "resnet50" / "best_model.pth",
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_01_document_classification" / "resnet50" / "final_v2" / "best_model.pt",
+    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_final_v3" / "best_model.pt",
+    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage1_resnet50_candidate7" / "best_model.pth",
 )
 
 YOLO11N_CANDIDATES: Tuple[Path, ...] = (
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_03_element_localization" / "yolo" / "yolo11n_final_v3" / "weights" / "best.pt",
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_03_element_localization" / "yolo" / "yolo11n_final_v2" / "weights" / "best.pt",
     PROJECT_ROOT / "experiments" / "stage3_yolo11n" / "runs" / "yolo11n_stage3_30ep" / "weights" / "best.pt",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage3_yolo11n" / "weights" / "best.pt",
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage3_yolo11n" / "best.pt",
-    PROJECT_ROOT / "models" / "pipeline_1" / "stage_03_element_detection" / "yolo11n" / "best.pt",
-    PROJECT_ROOT / "backend" / "models" / "trained" / "yolo" / "ofphil_yolo_detector-2" / "weights" / "best.pt",
-    PROJECT_ROOT / "backend" / "models" / "trained" / "yolo" / "ofphil_yolo_detector" / "weights" / "best.pt",
 )
 
 STAGE4A_CANDIDATES: Tuple[Path, ...] = (
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity_assessment" / "government_id" / "stage4a_efficientnetv2s_v3" / "best_model.pt",
     PROJECT_ROOT / "reports" / "pipeline_1" / "stage_04_authenticity_assessment" / "stage4_v3_final" / "stage4a" / "best_model.pth",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4a_efficientnetv2s_id" / "best_model.pth",
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4a_efficientnetv2s_id" / "best_model.pt",
-    PROJECT_ROOT / "experiments" / "reports" / "pipeline_1_document_processing" / "stage4_v3_final" / "stage4a" / "best_model.pth",
-    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity_assessment" / "stage4a" / "best_model.pth",
 )
 
 STAGE4B_CANDIDATES: Tuple[Path, ...] = (
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity_assessment" / "supporting_documents" / "stage4b_efficientnetv2s_v4" / "best_model.pt",
     PROJECT_ROOT / "reports" / "pipeline_1" / "stage_04_authenticity_assessment" / "stage4_v3_final" / "stage4b" / "best_model.pth",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4b_efficientnetv2s_documents" / "best_model.pth",
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4b_efficientnetv2s_documents" / "best_model.pt",
-    PROJECT_ROOT / "experiments" / "reports" / "pipeline_1_document_processing" / "stage4_v3_final" / "stage4b" / "best_model.pth",
-    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity_assessment" / "stage4b" / "best_model.pth",
 )
 
 EDGEDOC_CANDIDATES: Tuple[Path, ...] = (
@@ -102,10 +92,10 @@ TROCR_HANDWRITTEN_CANDIDATES: Tuple[Path, ...] = (
 )
 
 STAGE4C_RF_CANDIDATES: Tuple[Path, ...] = (
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity_assessment" / "element_level" / "random_forest" / "stage4c_rf_signature_experimental.joblib",
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity_assessment" / "element_level" / "random_forest" / "stage4c_rf_logo_experimental.joblib",
+    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity_assessment" / "element_level" / "random_forest" / "stage4c_rf_stamp_experimental.joblib",
     PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4c_random_forest" / "best_model.joblib",
-    PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_1" / "stage4c_random_forest" / "rf_element_classifier.joblib",
-    PROJECT_ROOT / "reports" / "pipeline_1" / "stage_04_authenticity_assessment" / "element_level" / "models" / "rf_element_classifier.joblib",
-    PROJECT_ROOT / "models" / "pipeline_1" / "stage_04_authenticity_assessment" / "stage4c" / "rf_element_classifier.joblib",
 )
 
 

@@ -1,0 +1,6 @@
+run,file,predicted_category,confidence,yolo_detections,stage4b_p_manip,latency_ms
+1,ind_a_001.jpeg,certificate_of_indigency,0.833,5,0.3084,1727.0
+2,ind_a_001.jpeg,certificate_of_indigency,0.833,5,0.3084,538.6
+3,ind_a_001.jpeg,certificate_of_indigency,0.833,5,0.3084,541.0
+4,ind_a_001.jpeg,certificate_of_indigency,0.833,5,0.3084,543.0
+5,ind_a_001.jpeg,certificate_of_indigency,0.833,5,0.3084,542.3

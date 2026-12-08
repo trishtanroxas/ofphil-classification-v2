@@ -1,0 +1,26 @@
+{
+  "stage_4a": {
+    "configured_threshold": 0.55,
+    "checkpoint": "models/pipeline_1/stage_04_authenticity_assessment/government_id/stage4a_efficientnetv2s_v3/best_model.pt",
+    "checkpoint_sha256": "929f511f217652baa27f370990b6e7604efba442e7e5c7dac6ffaa6015a077c8",
+    "positive_class": "MANIPULATED (1)",
+    "provenance_source": "reports/pipeline_1/stage_04_authenticity_assessment/STAGE4AB_V4_FINAL_VERIFICATION_REPORT.md",
+    "selection_split": "validation_split_only",
+    "status": "DOCUMENTED_IN_VERIFICATION_REPORT"
+  },
+  "stage_4b": {
+    "configured_threshold": 0.15,
+    "checkpoint": "models/pipeline_1/stage_04_authenticity_assessment/supporting_documents/stage4b_efficientnetv2s_v4/best_model.pt",
+    "checkpoint_sha256": "efd122dcb980ea945b3fec24ebc108baccd93765427207461b07dc1f023da60c",
+    "positive_class": "MANIPULATED (1)",
+    "provenance_source": "reports/pipeline_1/stage_04_authenticity_assessment/STAGE4AB_V4_FINAL_VERIFICATION_REPORT.md",
+    "selection_split": "validation_split_only",
+    "ind_a_001_investigation": {
+      "ground_truth": "AUTHENTIC",
+      "stage4b_p_manipulated": 0.3084,
+      "binary_prediction_at_0_15": "MANIPULATED (legitimate model false positive)",
+      "consolidated_handling": "Flagged for screening review; does NOT automatically disqualify patient from charity assistance"
+    },
+    "status": "DOCUMENTED_IN_VERIFICATION_REPORT"
+  }
+}

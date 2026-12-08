@@ -793,7 +793,7 @@ export default function DocumentManagementPage() {
                 <div className="space-y-3 text-xs">
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
                     <div className="font-bold text-slate-800 text-xs flex items-center gap-1.5">
-                      <SearchCheck size={14} className="text-[#0B6B3A]" /> PaddleOCR PP-OCRv6 Text Extraction
+                      <SearchCheck size={14} className="text-[#0B6B3A]" /> Document Information Extraction
                     </div>
                     <p className="text-[11px] text-slate-600 m-0">
                       Token extraction and entity recognition for institutional validation.

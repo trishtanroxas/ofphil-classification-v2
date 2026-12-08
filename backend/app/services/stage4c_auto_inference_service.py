@@ -17,6 +17,22 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
 RF_DIR = ROOT / "models/pipeline_1/stage_04_authenticity_assessment/element_level/random_forest"
 SUPPORTED_CATEGORIES = {"signature", "logo", "stamp"}
+_RF_BUNDLE_CACHE: dict[str, dict] = {}
+
+
+def _get_rf_bundle(cat: str) -> dict | None:
+    if cat in _RF_BUNDLE_CACHE:
+        return _RF_BUNDLE_CACHE[cat]
+    ckpt_path = RF_DIR / f"stage4c_rf_{cat}_experimental.joblib"
+    if not ckpt_path.is_file():
+        return None
+    bundle = joblib.load(ckpt_path)
+    _RF_BUNDLE_CACHE[cat] = bundle
+    return bundle
+
+
+def get_available_rf_categories() -> list[str]:
+    return [cat for cat in sorted(SUPPORTED_CATEGORIES) if (RF_DIR / f"stage4c_rf_{cat}_experimental.joblib").is_file()]
 
 FEATURE_ORDER_12 = [
     "width", "height", "aspect_ratio", "fg_pixels", "fg_ratio",
@@ -61,9 +77,16 @@ def assess_element_crop(crop_bgr: np.ndarray, element_category: str) -> dict:
             "experimental_only": True,
         }
     t0 = time.perf_counter()
+    bundle = _get_rf_bundle(cat)
+    if bundle is None:
+        return {
+            "element_category": cat,
+            "status": "MODEL_NOT_CONFIGURED",
+            "reason": f"Stage 4C RF checkpoint for '{cat}' not found.",
+            "experimental_only": True,
+        }
     mask = generate_auto_mask(crop_bgr)
     feats = extract_12_morphological_features(mask)
-    bundle = joblib.load(RF_DIR / f"stage4c_rf_{cat}_experimental.joblib")
     probs = bundle["model"].predict_proba(feats)[0]
     return {
         "element_category": cat,
@@ -73,4 +96,99 @@ def assess_element_crop(crop_bgr: np.ndarray, element_category: str) -> dict:
         "p_authentic": round(float(probs[0]), 4),
         "p_manipulated": round(float(probs[1]), 4),
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+
+
+def evaluate_document_elements(
+    img_bgr: np.ndarray | None,
+    sig_regions: list[dict],
+    logo_regions: list[dict],
+    stamp_regions: list[dict],
+) -> dict:
+    """Run actual Stage 4C RF inference on localized element crops and distinguish localized vs evaluated counts."""
+    available_cats = get_available_rf_categories()
+    total_localized = len(sig_regions) + len(logo_regions) + len(stamp_regions)
+
+    if not available_cats:
+        return {
+            "status": "MODEL_NOT_CONFIGURED",
+            "model_stage": "STAGE_4C_ELEMENT_LEVEL_RF",
+            "model_name": "Random Forest (Stage 4C — Element-Level Assessment)",
+            "model_loading_status": "MODEL_NOT_CONFIGURED",
+            "available_categories": [],
+            "elements_localized": total_localized,
+            "elements_evaluated": 0,
+            "elements_unsupported": 0,
+            "elements_inspected": 0,
+            "element_assessments": [],
+            "details": "Stage 4C Random Forest checkpoints are not configured.",
+        }
+
+    if img_bgr is None or total_localized == 0:
+        return {
+            "status": "LOADED_NO_ELEMENTS",
+            "model_stage": "STAGE_4C_ELEMENT_LEVEL_RF",
+            "model_name": "Random Forest (Stage 4C — Element-Level Assessment)",
+            "model_loading_status": "LOADED",
+            "available_categories": available_cats,
+            "elements_localized": total_localized,
+            "elements_evaluated": 0,
+            "elements_unsupported": 0,
+            "elements_inspected": 0,
+            "element_assessments": [],
+            "details": (
+                f"Stage 4C RF loaded ({', '.join(available_cats)}), "
+                "but no localized elements were available for element-level RF evaluation."
+            ),
+        }
+
+    h, w = img_bgr.shape[:2]
+    assessments: list[dict] = []
+    evaluated_count = 0
+    unsupported_count = 0
+
+    def _run_group(regions: list[dict], default_cat: str) -> None:
+        nonlocal evaluated_count, unsupported_count
+        for reg in regions:
+            box = reg.get("box") or reg.get("bbox_xyxy")
+            if not box or len(box) != 4:
+                continue
+            x1, y1, x2, y2 = [int(v) for v in box]
+            x1, y1 = max(0, x1), max(0, y1)
+            x2, y2 = min(w, x2), min(h, y2)
+            if x2 - x1 < 8 or y2 - y1 < 8:
+                continue
+            crop = img_bgr[y1:y2, x1:x2]
+            cat = default_cat
+            if default_cat == "stamp" and "seal" in str(reg.get("label", "")).lower():
+                cat = "seal_or_stamp"
+            res = assess_element_crop(crop, cat)
+            res["bbox_xyxy"] = [x1, y1, x2, y2]
+            res["localization_confidence"] = reg.get("confidence")
+            assessments.append(res)
+            if res.get("status") == "EXPERIMENTAL_PREDICTION_OK":
+                evaluated_count += 1
+            elif res.get("status") == "UNSUPPORTED_CATEGORY":
+                unsupported_count += 1
+
+    _run_group(sig_regions, "signature")
+    _run_group(logo_regions, "logo")
+    _run_group(stamp_regions, "stamp")
+
+    status = "EVALUATED" if evaluated_count > 0 else "LOADED_NO_ELIGIBLE_ELEMENTS"
+    return {
+        "status": status,
+        "model_stage": "STAGE_4C_ELEMENT_LEVEL_RF",
+        "model_name": "Random Forest (Stage 4C — Element-Level Assessment)",
+        "model_loading_status": "LOADED",
+        "available_categories": available_cats,
+        "elements_localized": total_localized,
+        "elements_evaluated": evaluated_count,
+        "elements_unsupported": unsupported_count,
+        "elements_inspected": evaluated_count,
+        "element_assessments": assessments,
+        "details": (
+            f"Stage 4C RF evaluated {evaluated_count} of {total_localized} localized element(s) "
+            f"({unsupported_count} unsupported/ambiguous)."
+        ),
     }

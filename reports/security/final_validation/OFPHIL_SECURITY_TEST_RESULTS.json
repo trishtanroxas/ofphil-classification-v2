@@ -1,0 +1,222 @@
+{
+  "total_planned": 15,
+  "total_executed": 15,
+  "passed": 13,
+  "failed": 2,
+  "blocked": 0,
+  "not_executed": 0,
+  "pass_rate_pct": 86.67,
+  "execution_coverage_pct": 100.0,
+  "summary_by_mechanism": [
+    {
+      "security_mechanism": "Authentication & Authorization",
+      "planned_tests": 4,
+      "executed_tests": 4,
+      "passed": 3,
+      "failed": 1,
+      "blocked": 0,
+      "not_executed": 0,
+      "pass_rate_pct": 75.0,
+      "execution_coverage_pct": 100.0
+    },
+    {
+      "security_mechanism": "Role-Based Access Control (RBAC)",
+      "planned_tests": 2,
+      "executed_tests": 2,
+      "passed": 1,
+      "failed": 1,
+      "blocked": 0,
+      "not_executed": 0,
+      "pass_rate_pct": 50.0,
+      "execution_coverage_pct": 100.0
+    },
+    {
+      "security_mechanism": "Data Encryption",
+      "planned_tests": 3,
+      "executed_tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "blocked": 0,
+      "not_executed": 0,
+      "pass_rate_pct": 100.0,
+      "execution_coverage_pct": 100.0
+    },
+    {
+      "security_mechanism": "Data Integrity Verification",
+      "planned_tests": 1,
+      "executed_tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "blocked": 0,
+      "not_executed": 0,
+      "pass_rate_pct": 100.0,
+      "execution_coverage_pct": 100.0
+    },
+    {
+      "security_mechanism": "Data Masking & Anonymization",
+      "planned_tests": 2,
+      "executed_tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "blocked": 0,
+      "not_executed": 0,
+      "pass_rate_pct": 100.0,
+      "execution_coverage_pct": 100.0
+    },
+    {
+      "security_mechanism": "Secure Temporary File Handling",
+      "planned_tests": 2,
+      "executed_tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "blocked": 0,
+      "not_executed": 0,
+      "pass_rate_pct": 100.0,
+      "execution_coverage_pct": 100.0
+    },
+    {
+      "security_mechanism": "Audit Logging",
+      "planned_tests": 1,
+      "executed_tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "blocked": 0,
+      "not_executed": 0,
+      "pass_rate_pct": 100.0,
+      "execution_coverage_pct": 100.0
+    },
+    {
+      "security_mechanism": "TOTAL",
+      "planned_tests": 15,
+      "executed_tests": 15,
+      "passed": 13,
+      "failed": 2,
+      "blocked": 0,
+      "not_executed": 0,
+      "pass_rate_pct": 86.67,
+      "execution_coverage_pct": 100.0
+    }
+  ],
+  "cases": [
+    {
+      "test_case_id": "SEC-01",
+      "test_name": "test_auth_01_password_hashing_not_plaintext",
+      "security_mechanism": "Authentication & Authorization",
+      "status": "PASS",
+      "duration_sec": 0.23,
+      "details": "Assertion passed against actual backend implementation"
+    },
+    {
+      "test_case_id": "SEC-02",
+      "test_name": "test_auth_02_token_create_and_verify",
+      "security_mechanism": "Authentication & Authorization",
+      "status": "PASS",
+      "duration_sec": 0.001,
+      "details": "Assertion passed against actual backend implementation"
+    },
+    {
+      "test_case_id": "SEC-03",
+      "test_name": "test_auth_03_tampered_token_rejected",
+      "security_mechanism": "Authentication & Authorization",
+      "status": "PASS",
+      "duration_sec": 0.001,
+      "details": "Assertion passed against actual backend implementation"
+    },
+    {
+      "test_case_id": "SEC-04",
+      "test_name": "test_auth_04_protected_api_rejects_unauthenticated",
+      "security_mechanism": "Authentication & Authorization",
+      "status": "FAIL",
+      "duration_sec": 0.078,
+      "details": "assert 200 in (401, 403, 404)"
+    },
+    {
+      "test_case_id": "SEC-05",
+      "test_name": "test_rbac_01_role_claims_preserved",
+      "security_mechanism": "Role-Based Access Control (RBAC)",
+      "status": "PASS",
+      "duration_sec": 0.001,
+      "details": "Assertion passed against actual backend implementation"
+    },
+    {
+      "test_case_id": "SEC-06",
+      "test_name": "test_rbac_02_invalid_bearer_denied_on_protected_route",
+      "security_mechanism": "Role-Based Access Control (RBAC)",
+      "status": "FAIL",
+      "duration_sec": 0.021,
+      "details": "assert 200 in (401, 403, 404)"
+    },
+    {
+      "test_case_id": "SEC-07",
+      "test_name": "test_enc_01_encrypt_decrypt_roundtrip_and_no_plaintext",
+      "security_mechanism": "Data Encryption",
+      "status": "PASS",
+      "duration_sec": 0.002,
+      "details": "Assertion passed against actual backend implementation"
+    },
+    {
+      "test_case_id": "SEC-08",
+      "test_name": "test_enc_02_wrong_key_and_tampered_ciphertext_rejected",
+      "security_mechanism": "Data Encryption",
+      "status": "PASS",
+      "duration_sec": 0.0,
+      "details": "Assertion passed against actual backend implementation"
+    },
+    {
+      "test_case_id": "SEC-09",
+      "test_name": "test_enc_03_unique_nonces_per_encryption",
+      "security_mechanism": "Data Encryption",
+      "status": "PASS",
+      "duration_sec": 0.0,
+      "details": "Assertion passed against actual backend implementation"
+    },
+    {
+      "test_case_id": "SEC-10",
+      "test_name": "test_int_01_sha256_consistent_and_detects_modification",
+      "security_mechanism": "Data Integrity Verification",
+      "status": "PASS",
+      "duration_sec": 0.006,
+      "details": "Assertion passed against actual backend implementation"
+    },
+    {
+      "test_case_id": "SEC-11",
+      "test_name": "test_priv_01_masking_helpers_redact_pii",
+      "security_mechanism": "Data Masking & Anonymization",
+      "status": "PASS",
+      "duration_sec": 0.0,
+      "details": "Assertion passed against actual backend implementation"
+    },
+    {
+      "test_case_id": "SEC-12",
+      "test_name": "test_priv_02_pii_masked_interview_corpus_and_reports_clean",
+      "security_mechanism": "Data Masking & Anonymization",
+      "status": "PASS",
+      "duration_sec": 0.001,
+      "details": "Assertion passed against actual backend implementation"
+    },
+    {
+      "test_case_id": "SEC-13",
+      "test_name": "test_file_01_temp_file_created_and_cleaned",
+      "security_mechanism": "Secure Temporary File Handling",
+      "status": "PASS",
+      "duration_sec": 0.002,
+      "details": "Assertion passed against actual backend implementation"
+    },
+    {
+      "test_case_id": "SEC-14",
+      "test_name": "test_file_02_path_traversal_blocked_403",
+      "security_mechanism": "Secure Temporary File Handling",
+      "status": "PASS",
+      "duration_sec": 0.443,
+      "details": "Assertion passed against actual backend implementation"
+    },
+    {
+      "test_case_id": "SEC-15",
+      "test_name": "test_log_01_structured_logger_available_and_no_secret_leak",
+      "security_mechanism": "Audit Logging",
+      "status": "PASS",
+      "duration_sec": 0.003,
+      "details": "Assertion passed against actual backend implementation"
+    }
+  ]
+}

@@ -398,7 +398,7 @@ class DocumentAuthenticityService:
         stage_defs = [
             ("preprocessing", "Preprocessing — Quality Assessment, Cleaning, Standardization & Security"),
             ("classification", "Stage 1 — Document Classification (ResNet-50)"),
-            ("ocr", "Stage 2 — Text Recognition (PaddleOCR PP-OCRv6 & TrOCR)"),
+            ("ocr", "Stage 2 — Document Information Extraction"),
             ("element_localization", "Stage 3 — Element Localization (YOLO11n: Signature, Logo, Seal/Stamp)"),
             ("authenticity_analysis", "Stage 4 — Authenticity & Manipulation Analysis (4A, 4B, 4C & Forensics)"),
             ("information_validation", "Stage 5 — Information Validation & Consolidated Output"),
@@ -596,14 +596,15 @@ class DocumentAuthenticityService:
             duration_ms=cls_ms,
         )
 
-        # Stage 2: PaddleOCR PP-OCRv6 Text Extraction
+        # Stage 2: Document Information Extraction (PaddleOCR primary, EasyOCR fallback)
         s_t0 = time.perf_counter()
-        self._update_stage(doc, "ocr", "PROCESSING", details="Running PaddleOCR PP-OCRv6 text detection, recognition, and field extraction.")
+        self._update_stage(doc, "ocr", "PROCESSING", details="Extracting document text and structured fields.")
         extracted_text: Optional[str] = None
         ocr_confidence: Optional[float] = None
         ocr_status = "NOT_EVALUATED"
         ocr_unavailable_reason = None
-        engine_used = "PaddleOCR PP-OCRv6"
+        engine_used = "UNAVAILABLE"
+        fallback_used = False
 
         if is_pdf:
             try:
@@ -633,6 +634,7 @@ class DocumentAuthenticityService:
                 extracted_text, ocr_confidence, ocr_status, ocr_unavailable_reason, detected_engine = self._run_paddle_ocr(img_bgr)
                 if detected_engine:
                     engine_used = detected_engine
+                    fallback_used = detected_engine != "PaddleOCR"
             else:
                 ocr_status = "INSUFFICIENT_EVIDENCE"
                 ocr_unavailable_reason = "Failed to decode image bytes."
@@ -654,8 +656,8 @@ class DocumentAuthenticityService:
         doc["ocr_result"] = {
             "status": ocr_status,
             "engine_used": engine_used,
-            "engine_version": "ppocr-v6",
-            "trocr_status": "LOADED" if trocr_ckpt else "MODEL_NOT_CONFIGURED",
+            "fallback_used": fallback_used,
+            "trocr_status": "REGISTERED_LEGACY" if trocr_ckpt else "MODEL_NOT_CONFIGURED",
             "extracted_text": extracted_text,
             "confidence_score": ocr_confidence,
             "fields_detected": fields_detected,
@@ -663,11 +665,19 @@ class DocumentAuthenticityService:
             "unavailable_reason": ocr_unavailable_reason,
         }
         ocr_ms = (time.perf_counter() - s_t0) * 1000.0
+        logger.info(
+            f"[OCR] doc_id={doc['id']} engine={engine_used} fallback={fallback_used} "
+            f"status={ocr_status} conf={ocr_confidence} latency_ms={ocr_ms:.1f}"
+        )
         self._update_stage(
             doc,
             "ocr",
-            "COMPLETED",
-            details=f"Printed OCR: {engine_used} ({ocr_status}); TrOCR: {'LOADED' if trocr_ckpt else 'MODEL_NOT_CONFIGURED'}.",
+            "COMPLETED" if ocr_status == "COMPLETED" else "FAILED",
+            details=(
+                "Document text and structured fields extracted."
+                if ocr_status == "COMPLETED"
+                else (ocr_unavailable_reason or "Incomplete document text extraction.")
+            ),
             error=ocr_unavailable_reason,
             duration_ms=ocr_ms,
         )
@@ -812,28 +822,18 @@ class DocumentAuthenticityService:
             predicted_category=doc_category,
             is_pdf=is_pdf,
             fallback_bgr=img_bgr,
+            extracted_text=extracted_text or "",
         )
         doc["edgedoc_result"] = stage4_result
         doc["forgery_result"] = stage4_result
 
-        stage4c_ckpt, stage4c_cands = resolve_stage4c_checkpoint()
-        doc["stage4c_result"] = {
-            "status": "NOT_EVALUATED" if stage4c_ckpt is None else "LOADED",
-            "model_stage": "STAGE_4C_ELEMENT_LEVEL_RF",
-            "model_name": "Random Forest (Stage 4C — Element-Level Assessment)",
-            "model_loading_status": "MODEL_NOT_CONFIGURED" if stage4c_ckpt is None else "LOADED",
-            "weights_path": str(stage4c_ckpt or stage4c_cands[0]),
-            "elements_inspected": (
-                sig_result.get("signatures_detected_count", 0)
-                + logo_result.get("logos_detected_count", 0)
-                + stamp_result.get("stamps_detected_count", 0)
-            ),
-            "details": (
-                "Stage 4C Random Forest checkpoint configured."
-                if stage4c_ckpt
-                else f"Stage 4C Random Forest checkpoint not found (expected: '{stage4c_cands[0]}')."
-            ),
-        }
+        from app.services.stage4c_auto_inference_service import evaluate_document_elements
+        doc["stage4c_result"] = evaluate_document_elements(
+            img_bgr=img_bgr if not is_pdf else None,
+            sig_regions=sig_result.get("regions") or [],
+            logo_regions=logo_result.get("regions") or [],
+            stamp_regions=stamp_result.get("regions") or [],
+        )
 
         forensic_artifacts_meta: Dict[str, Any] = {"available": False, "artifacts": {}, "spatial_sources": [], "note": "Not generated."}
         if run_forensics and not is_pdf:
@@ -978,9 +978,9 @@ class DocumentAuthenticityService:
                 avg_conf = round(sum(confs) / len(confs), 4) if confs else 0.0
                 full_text = reconstruct_reading_order(detections)
                 status = "COMPLETED" if full_text else "INSUFFICIENT_EVIDENCE"
-                return full_text, avg_conf, status, None, "PaddleOCR PP-OCRv6"
-        except Exception:
-            pass
+                return full_text, avg_conf, status, None, "PaddleOCR"
+        except Exception as exc:
+            logger.warning(f"[OCR] Primary PaddleOCR execution failed ({type(exc).__name__}); attempting EasyOCR fallback.")
 
         try:
             import easyocr
@@ -991,11 +991,12 @@ class DocumentAuthenticityService:
                 confs = [d[2] for d in detections]
                 avg_conf = round(sum(confs) / len(confs), 4) if confs else 0.0
                 full_text = reconstruct_reading_order(detections)
+                logger.info(f"[OCR] EasyOCR fallback succeeded ({len(detections)} regions, avg_conf={avg_conf}).")
                 return full_text, avg_conf, "COMPLETED", None, "EasyOCR"
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.error(f"[OCR] EasyOCR fallback failed ({type(exc).__name__}): {exc}")
 
-        return None, None, "INSUFFICIENT_EVIDENCE", "PaddleOCR text extraction engine unavailable or failed.", None
+        return None, None, "INSUFFICIENT_EVIDENCE", "Document text extraction engine unavailable or failed.", None
 
     def _screen_signatures_and_stamps(
         self, img_bgr: Optional[np.ndarray], is_pdf: bool
@@ -1143,10 +1144,13 @@ class DocumentAuthenticityService:
         expected_kw = keyword_hints.get(cat_norm, ())
         ocr_text_match = bool(text_lower) and (not expected_kw or any(kw in text_lower for kw in expected_kw))
 
+        from app.services.document_screening.forgery_detection.edgedoc_service import is_supported_id_document
+        is_gov_id = cat_norm == "government_id" or is_supported_id_document(claimed_type, doc_category)
         doc_type_consistent = (
             not claimed_norm
             or cat_norm in claimed_norm
             or claimed_norm in cat_norm
+            or (cat_norm == "government_id" and is_supported_id_document(claimed_type, ""))
             or any(tok in claimed_norm for tok in cat_norm.split("_") if len(tok) > 2)
         )
 
@@ -1156,7 +1160,11 @@ class DocumentAuthenticityService:
         elements_localized = sig_present or stamp_present or logo_present
 
         needs_signature = any(k in cat_norm for k in ("indigency", "certificate"))
-        elements_consistent = elements_localized and (sig_present if needs_signature else True)
+        # Government IDs do not require wet stamps/seals; do not flag absence of non-applicable elements.
+        if is_gov_id:
+            elements_consistent = True
+        else:
+            elements_consistent = elements_localized and (sig_present if needs_signature else True)
 
         if ocr_text_match and doc_type_consistent and elements_consistent:
             status = "VALIDATED"

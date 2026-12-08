@@ -229,16 +229,21 @@ export function DocumentAuthenticityModal({
 
                 <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2">
                   <div className="font-bold text-slate-800 uppercase text-[11px]">
-                    OCR Extraction ({ocr?.engine_used || 'PaddleOCR'})
+                    Document Information Extraction
                   </div>
                   <div className="text-[11px] text-slate-600">
                     Status: <span className="font-semibold">{ocr?.status || 'NOT_EVALUATED'}</span>
                     {typeof ocr?.confidence_score === 'number' && (
-                      <> · OCR Confidence: <span className="font-semibold">{(ocr.confidence_score <= 1 ? ocr.confidence_score * 100 : ocr.confidence_score).toFixed(1)}%</span></>
+                      <> · Extraction Confidence: <span className="font-semibold">{(ocr.confidence_score <= 1 ? ocr.confidence_score * 100 : ocr.confidence_score).toFixed(1)}%</span></>
                     )}
                   </div>
+                  {ocr?.unavailable_reason && (
+                    <div className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-2.5 py-1.5">
+                      {ocr.unavailable_reason}
+                    </div>
+                  )}
                   <pre className="p-3 rounded-lg bg-slate-950 text-slate-100 text-[11px] whitespace-pre-wrap max-h-60 overflow-y-auto font-mono">
-                    {ocr?.extracted_text || fullDoc?.extracted_text || 'No OCR text extracted.'}
+                    {ocr?.extracted_text || fullDoc?.extracted_text || 'No text extracted.'}
                   </pre>
                 </div>
               </div>
@@ -264,7 +269,7 @@ export function DocumentAuthenticityModal({
                 {(progressData?.stages || [
                   { label: 'Preprocessing — Quality Assessment, Cleaning, Standardization & Security', status: 'COMPLETED' },
                   { label: 'Stage 1 — Document Classification (ResNet-50)', status: cls?.model_loading_status || 'NOT_EVALUATED' },
-                  { label: 'Stage 2 — Text Recognition (PaddleOCR PP-OCRv6 & TrOCR)', status: ocr?.status || 'NOT_EVALUATED' },
+                  { label: 'Stage 2 — Document Information Extraction', status: ocr?.status || 'NOT_EVALUATED' },
                   { label: 'Stage 3 — Element Localization (YOLO11n: Signature, Logo, Seal/Stamp)', status: sig?.signature_status || 'NOT_EVALUATED' },
                   { label: 'Stage 4 — Authenticity & Manipulation Analysis (4A, 4B, 4C & Forensics)', status: edgedoc?.status || forensics?.ela_analysis?.status || 'NOT_EVALUATED' },
                   { label: 'Stage 5 — Information Validation & Consolidated Output', status: auth?.assessment_result || 'INCONCLUSIVE' },

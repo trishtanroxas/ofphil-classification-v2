@@ -346,7 +346,7 @@ export default function PrototypeDemoPage() {
                     <span>Pipeline 1: Document Processing & Authenticity Screening</span>
                   </h3>
                   <p className="text-xs text-[#5A7466] m-0 mt-0.5">
-                    ResNet-50 (CNN) document classification, PaddleOCR PP-OCRv6 text extraction, EdgeDoc ID forgery localization (proposed), signature/stamp screening, digital image forensics (ELA, Laplacian, ORB Copy-Move, Edge Gradient, Metadata, Heatmap), and deterministic rule-based aggregation.
+                    ResNet-50 (CNN) document classification, PaddleOCR text extraction, EdgeDoc ID forgery localization (proposed), signature/stamp screening, digital image forensics (ELA, Laplacian, ORB Copy-Move, Edge Gradient, Metadata, Heatmap), and deterministic rule-based aggregation.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -390,10 +390,10 @@ export default function PrototypeDemoPage() {
                     </div>
                   </div>
 
-                  {/* PaddleOCR Card */}
+                  {/* Document Information Extraction Card */}
                   <div className="border border-[#D5E2D9] rounded-lg p-3 bg-slate-50/50 space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-[#10241A]">PaddleOCR Text Extraction</span>
+                      <span className="font-bold text-[#10241A]">Document Information Extraction</span>
                       <span className="text-[10px] font-mono bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">
                         {ocrResult?.execution_mode}
                       </span>

@@ -1,0 +1,7 @@
+source_fixture,gt_category,detected_category,selected_model,checkpoint_sha256,feature_count,positive_class,p_authentic,p_manipulated,status
+data/interim/document_processing/element_masks/signature/med_f_001_sig10_mask.png,signature,signature,stage4c_rf_signature_experimental.joblib,c70efe998d70a4fd6b7665e19bba0802b899931d3ce154b34fda73b5a72b1d94,12,MANIPULATED (1),0.4751,0.5249,EXPERIMENTAL_PREDICTION_OK
+data/interim/document_processing/element_masks/logo/elec_a_001_logo08_crop.png,logo,logo,stage4c_rf_logo_experimental.joblib,c3ef1d36388c521e0edac2b3504e960a316405d62b5002761a7a0086e43eb3c7,12,MANIPULATED (1),0.8363,0.1637,EXPERIMENTAL_PREDICTION_OK
+data/interim/document_processing/element_masks/stamp/ind_a_001_stamp03_mask.png,stamp,stamp,stage4c_rf_stamp_experimental.joblib,c5a47083df14f2c58ad3678894ab5221c9a696573fbfd5635641cd632f86d29f,12,MANIPULATED (1),0.99,0.01,EXPERIMENTAL_PREDICTION_OK
+data/interim/document_processing/element_masks/seal/photo_a_002_seal16_mask.png,ink_seal,ink_seal,NONE,N/A,0,N/A,,,UNSUPPORTED_CATEGORY
+N/A (0 masks),dry_seal,dry_seal,NONE,N/A,0,N/A,,,UNSUPPORTED_CATEGORY
+ambiguous_detection,SEAL_OR_STAMP,SEAL_OR_STAMP,NONE,N/A,0,N/A,,,UNSUPPORTED_CATEGORY

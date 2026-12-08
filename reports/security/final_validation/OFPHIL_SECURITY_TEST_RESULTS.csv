@@ -1,0 +1,16 @@
+test_case_id,test_name,security_mechanism,status,duration_sec,details
+SEC-01,test_auth_01_password_hashing_not_plaintext,Authentication & Authorization,PASS,0.23,Assertion passed against actual backend implementation
+SEC-02,test_auth_02_token_create_and_verify,Authentication & Authorization,PASS,0.001,Assertion passed against actual backend implementation
+SEC-03,test_auth_03_tampered_token_rejected,Authentication & Authorization,PASS,0.001,Assertion passed against actual backend implementation
+SEC-04,test_auth_04_protected_api_rejects_unauthenticated,Authentication & Authorization,FAIL,0.078,"assert 200 in (401, 403, 404)"
+SEC-05,test_rbac_01_role_claims_preserved,Role-Based Access Control (RBAC),PASS,0.001,Assertion passed against actual backend implementation
+SEC-06,test_rbac_02_invalid_bearer_denied_on_protected_route,Role-Based Access Control (RBAC),FAIL,0.021,"assert 200 in (401, 403, 404)"
+SEC-07,test_enc_01_encrypt_decrypt_roundtrip_and_no_plaintext,Data Encryption,PASS,0.002,Assertion passed against actual backend implementation
+SEC-08,test_enc_02_wrong_key_and_tampered_ciphertext_rejected,Data Encryption,PASS,0.0,Assertion passed against actual backend implementation
+SEC-09,test_enc_03_unique_nonces_per_encryption,Data Encryption,PASS,0.0,Assertion passed against actual backend implementation
+SEC-10,test_int_01_sha256_consistent_and_detects_modification,Data Integrity Verification,PASS,0.006,Assertion passed against actual backend implementation
+SEC-11,test_priv_01_masking_helpers_redact_pii,Data Masking & Anonymization,PASS,0.0,Assertion passed against actual backend implementation
+SEC-12,test_priv_02_pii_masked_interview_corpus_and_reports_clean,Data Masking & Anonymization,PASS,0.001,Assertion passed against actual backend implementation
+SEC-13,test_file_01_temp_file_created_and_cleaned,Secure Temporary File Handling,PASS,0.002,Assertion passed against actual backend implementation
+SEC-14,test_file_02_path_traversal_blocked_403,Secure Temporary File Handling,PASS,0.443,Assertion passed against actual backend implementation
+SEC-15,test_log_01_structured_logger_available_and_no_secret_leak,Audit Logging,PASS,0.003,Assertion passed against actual backend implementation

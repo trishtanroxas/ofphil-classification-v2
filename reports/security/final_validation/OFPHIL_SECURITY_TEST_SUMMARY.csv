@@ -1,0 +1,9 @@
+security_mechanism,planned_tests,executed_tests,passed,failed,blocked,not_executed,pass_rate_pct,execution_coverage_pct
+Authentication & Authorization,4,4,3,1,0,0,75.0,100.0
+Role-Based Access Control (RBAC),2,2,1,1,0,0,50.0,100.0
+Data Encryption,3,3,3,0,0,0,100.0,100.0
+Data Integrity Verification,1,1,1,0,0,0,100.0,100.0
+Data Masking & Anonymization,2,2,2,0,0,0,100.0,100.0
+Secure Temporary File Handling,2,2,2,0,0,0,100.0,100.0
+Audit Logging,1,1,1,0,0,0,100.0,100.0
+TOTAL,15,15,13,2,0,0,86.67,100.0

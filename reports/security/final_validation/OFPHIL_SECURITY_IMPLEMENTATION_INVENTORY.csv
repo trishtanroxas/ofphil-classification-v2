@@ -1,0 +1,8 @@
+mechanism,source_module,verified_implementation
+Authentication & Authorization,backend/app/core/security.py,URLSafeTimedSerializer tokens + password hashing (discrepancy vs JWT noted)
+Role-Based Access Control (RBAC),backend/app/core/security.py,Role claims embedded in token; /api/v1/patients unauthenticated defect flagged
+Data Encryption,backend/app/core/security.py,Symmetric authenticated encryption (encrypt_data / decrypt_data)
+Data Integrity Verification,backend/app/services/,SHA-256 file hashing verified
+Data Masking & Anonymization,backend/app/core/security.py,mask_patient_identifier & mask_sensitive_string verified
+Secure Temporary File Handling,backend/app/services/annotator_service.py,safe_resolve_under 403 path-traversal protection + temp cleanup
+Audit Logging,backend/app/shared/logging/logger.py,Structured application logger

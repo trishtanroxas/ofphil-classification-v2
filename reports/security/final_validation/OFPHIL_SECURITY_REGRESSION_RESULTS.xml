@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="15" time="1.282" timestamp="2026-12-08T10:55:07.491113+08:00" hostname="TristanPogiPC"><testcase classname="tests.test_table422_security_validation" name="test_auth_01_password_hashing_not_plaintext" time="0.230" /><testcase classname="tests.test_table422_security_validation" name="test_auth_02_token_create_and_verify" time="0.001" /><testcase classname="tests.test_table422_security_validation" name="test_auth_03_tampered_token_rejected" time="0.001" /><testcase classname="tests.test_table422_security_validation" name="test_auth_04_protected_api_rejects_unauthenticated" time="0.078"><failure message="assert 200 in (401, 403, 404)&#10; +  where 200 = &lt;http.client.HTTPResponse object at 0x00000139152C79D0&gt;.status">def test_auth_04_protected_api_rejects_unauthenticated():
+        req = urllib.request.Request("http://127.0.0.1:8000/api/v1/patients")
+        try:
+            resp = urllib.request.urlopen(req, timeout=3)
+&gt;           assert resp.status in (401, 403, 404)
+E           assert 200 in (401, 403, 404)
+E            +  where 200 = &lt;http.client.HTTPResponse object at 0x00000139152C79D0&gt;.status
+
+tests\test_table422_security_validation.py:52: AssertionError</failure></testcase><testcase classname="tests.test_table422_security_validation" name="test_rbac_01_role_claims_preserved" time="0.001" /><testcase classname="tests.test_table422_security_validation" name="test_rbac_02_invalid_bearer_denied_on_protected_route" time="0.021"><failure message="assert 200 in (401, 403, 404)&#10; +  where 200 = &lt;http.client.HTTPResponse object at 0x00000139152A18D0&gt;.status">def test_rbac_02_invalid_bearer_denied_on_protected_route():
+        req = urllib.request.Request(
+            "http://127.0.0.1:8000/api/v1/patients",
+            headers={"Authorization": "Bearer invalid.token.value"},
+        )
+        try:
+            resp = urllib.request.urlopen(req, timeout=3)
+&gt;           assert resp.status in (401, 403, 404)
+E           assert 200 in (401, 403, 404)
+E            +  where 200 = &lt;http.client.HTTPResponse object at 0x00000139152A18D0&gt;.status
+
+tests\test_table422_security_validation.py:73: AssertionError</failure></testcase><testcase classname="tests.test_table422_security_validation" name="test_enc_01_encrypt_decrypt_roundtrip_and_no_plaintext" time="0.002" /><testcase classname="tests.test_table422_security_validation" name="test_enc_02_wrong_key_and_tampered_ciphertext_rejected" time="0.000" /><testcase classname="tests.test_table422_security_validation" name="test_enc_03_unique_nonces_per_encryption" time="0.000" /><testcase classname="tests.test_table422_security_validation" name="test_int_01_sha256_consistent_and_detects_modification" time="0.006" /><testcase classname="tests.test_table422_security_validation" name="test_priv_01_masking_helpers_redact_pii" time="0.000" /><testcase classname="tests.test_table422_security_validation" name="test_priv_02_pii_masked_interview_corpus_and_reports_clean" time="0.001" /><testcase classname="tests.test_table422_security_validation" name="test_file_01_temp_file_created_and_cleaned" time="0.002" /><testcase classname="tests.test_table422_security_validation" name="test_file_02_path_traversal_blocked_403" time="0.443" /><testcase classname="tests.test_table422_security_validation" name="test_log_01_structured_logger_available_and_no_secret_leak" time="0.003" /></testsuite></testsuites>
