@@ -1,0 +1,14 @@
+test_component,status,details
+EfficientNetV2-S Stage 4A (Gov ID),PASS,"strict=True; auth=0.2196, fake=0.8192"
+EfficientNetV2-S Stage 4B (Supporting Docs),PASS,"strict=True; auth=0.3084, fake=0.9498"
+PaddleOCR Bridge (Printed),PASS,test_00000.png -> 'BAYVIEW EYE CARE'
+PaddleOCR Bridge (Handwritten),PASS,hw_test_00000.png -> '1u/vs'
+Stage 4C Routing (signature),PASS,EXPERIMENTAL_PREDICTION_OK
+Stage 4C Routing (logo),PASS,EXPERIMENTAL_PREDICTION_OK
+Stage 4C Routing (stamp),PASS,EXPERIMENTAL_PREDICTION_OK
+Stage 4C Routing (ink_seal),PASS,UNSUPPORTED_CATEGORY
+Stage 4C Routing (dry_seal),PASS,UNSUPPORTED_CATEGORY
+Stage 4C Routing (SEAL_OR_STAMP),PASS,UNSUPPORTED_CATEGORY
+Interview 5-Indicator Analysis (Complete + Blank),PASS,"complete=IRRELEVANT, blank=INSUFFICIENT_INFORMATION"
+Multimodal Consolidation (Eligible Scenario),PASS,"rec=ELIGIBLE, p=0.9973"
+Multimodal Consolidation (Ineligible + Missing),PASS,"rec=INELIGIBLE, p=0.0007"

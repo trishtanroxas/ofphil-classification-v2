@@ -1,0 +1,6 @@
+element_category,unique_valid_masks,verified_authentic,verified_manipulated,unverified_elements,independent_source_groups,training_readiness
+signature,373,273,41,59,172,GO
+logo,530,335,85,110,366,GO
+seal,61,61,0,0,56,NO-GO (Insufficient verified element-level labels)
+dry_seal,0,0,0,0,0,NO-GO (Insufficient verified element-level labels)
+stamp,223,134,44,45,177,GO

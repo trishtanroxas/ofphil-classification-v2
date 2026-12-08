@@ -87,3 +87,22 @@ cp .env.example .env
 uvicorn app.main:app --reload --port 8000
 ```
 Backend API will be accessible at: `http://localhost:8000/docs`
+
+
+---
+
+## Final Canonical Two-Pipeline Repository Structure
+
+- **Pipeline 1 — Document Processing & Authenticity Assessment:**
+  - Scripts: `experiments/scripts/pipeline_1_document_processing/stage_01_document_classification/` through `stage_05_information_validation/`
+  - Models: `models/pipeline_1/` (ResNet-50 `final_v3`, PaddleOCR Printed/Handwritten, YOLO11n `final_v3`, EfficientNetV2-S 4A `v3` & 4B `v4`, experimental Stage 4C Element-Level RF)
+  - Reports: `reports/pipeline_1/`
+- **Pipeline 2 — Interview Semantic Analysis & Patient Eligibility Classification:**
+  - Scripts: `experiments/scripts/pipeline_2_interview_and_eligibility/stage_01_interview_semantic_analysis/` through `stage_05_model_explainability/`
+  - Models: `models/pipeline_2/` (Selected SBERT `v2_generalized` & Interview RF, 23-predictor CatBoost, EBM, Soft-Voting Ensemble)
+  - Reports: `reports/pipeline_2/`
+- **Authoritative Model Registry & Cleanup Audit:**
+  - `reports/audits/repository_cleanup/CURRENT_MODEL_REGISTRY.csv`
+  - `reports/audits/repository_cleanup/REPOSITORY_CLEANUP_REPORT.md`
+- **Historical Archives (Preserved, Zero Deletion):**
+  - `experiments/archive/`, `models/archive/`, `reports/archive/`

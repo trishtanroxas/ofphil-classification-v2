@@ -2086,11 +2086,11 @@ export default function DocumentAnnotatorPage() {
                       relativePath={selectedImage?.relative_path || ''}
                       boxIndex={primaryIdx}
                       selectedBox={selectedBox}
-                      onMaskSaved={() => setMaskRefreshKey((k) => k + 1)}
                       printedBoxes={boxes
                         .filter((b, i) => i !== primaryIdx && !/signature|stamp|seal|logo/i.test(`${b.label} ${b.box_type}`))
                         .map((b) => ({ x: b.x, y: b.y, w: b.w, h: b.h }))}
                       onMaskSaved={() => {
+                        setMaskRefreshKey((k) => k + 1);
                         setQueueRefreshToken((t) => t + 1);
                         if (autoAdvanceQueue && queueItemsRef.current.length > 0) {
                           const list = queueItemsRef.current;

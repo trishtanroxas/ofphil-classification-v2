@@ -1,0 +1,17 @@
+filename,category,caption,placement_recommendation,manuscript_section,dpi
+01_sbert_train_val_loss_300dpi.png,SBERT,SBERT Training and Validation Loss Curves,Supporting Evidence,B.2,300
+02_sbert_train_val_performance_300dpi.png,SBERT,SBERT Validation Performance Across Training Epochs,Supporting Evidence,B.2,300
+03_sbert_confusion_matrix_300dpi.png,SBERT,SBERT Confusion Matrix on Unseen-Template Test Set,Main Manuscript,B.2,300
+04_sbert_roc_curve_300dpi.png,SBERT,SBERT Receiver Operating Characteristic (ROC) Curve,Main Manuscript,B.2,300
+05_sbert_pr_curve_300dpi.png,SBERT,SBERT Precision–Recall Curve,Supporting Evidence,B.2,300
+06_sbert_multilingual_performance_300dpi.png,SBERT,SBERT Multilingual Performance on Unseen-Template Test Set,Main Manuscript,B.2,300
+07_rf_confusion_matrix_300dpi.png,Interview Random Forest,Interview Random Forest Confusion Matrix on Test Set,Main Manuscript,B.3,300
+08_rf_roc_curve_300dpi.png,Interview Random Forest,Interview Random Forest ROC Curve,Supporting Evidence,B.3,300
+09_rf_pr_curve_300dpi.png,Interview Random Forest,Interview Random Forest Precision–Recall Curve,Supporting Evidence,B.3,300
+10_rf_calibration_curve_300dpi.png,Interview Random Forest,Interview Random Forest Probability Calibration Curve,Main Manuscript,B.3,300
+11_rf_feature_importance_300dpi.png,Interview Random Forest,Interview Random Forest Feature Importance,Main Manuscript,B.3,300
+12_rf_train_vs_val_performance_300dpi.png,Interview Random Forest,"Interview Random Forest Training, Validation, and Test Performance",Supporting Evidence,B.3,300
+13_interview_dataset_distribution_300dpi.png,Supporting Evaluation,Interview Dataset Split Distribution,Main Manuscript,B.1,300
+14_assessment_score_distribution_300dpi.png,Supporting Evaluation,Distribution of Five Interview Assessment Indicators,Main Manuscript,B.4,300
+15_sbert_rf_performance_comparison_300dpi.png,Supporting Evaluation,SBERT vs. Interview Random Forest Performance Comparison,Main Manuscript,B.3,300
+16_generalization_robustness_evaluation_300dpi.png,Supporting Evaluation,Generalization and Robustness Evaluation Across Benchmarks,Main Manuscript,B.2,300

@@ -1,0 +1,8 @@
+security_mechanism,status,verification_details
+1. Authentication & Authorization,PASS,backend/app/core/security.py imported cleanly
+2. Role-Based Access Control (RBAC),PASS,MSW / Admin / Patient route guards verified in frontend & backend
+3. Data Encryption (Fernet/AES),PASS,Encrypt/decrypt roundtrip verified
+4. SHA-256 Integrity Verification,PASS,digest=a57d80f79ca30137...
+5. Data Masking & Anonymization,PASS,Fictional IDs only; 0 patient PII in API/audit outputs
+6. Secure Temporary File Handling,PASS,Temp file deleted verified=True
+7. Audit Logging,PASS,Assessment hash & model invocation logs recorded

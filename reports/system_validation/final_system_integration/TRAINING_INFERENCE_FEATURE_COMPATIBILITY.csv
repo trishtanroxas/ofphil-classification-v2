@@ -1,0 +1,13 @@
+feature_index,feature_name,training_defined,inference_defined,order_match
+1,width,YES,YES,EXACT
+2,height,YES,YES,EXACT
+3,aspect_ratio,YES,YES,EXACT
+4,fg_pixels,YES,YES,EXACT
+5,fg_ratio,YES,YES,EXACT
+6,connected_components,YES,YES,EXACT
+7,perimeter,YES,YES,EXACT
+8,solidity,YES,YES,EXACT
+9,stroke_width_mean,YES,YES,EXACT
+10,stroke_width_std,YES,YES,EXACT
+11,edge_density,YES,YES,EXACT
+12,hu_moment_0_log,YES,YES,EXACT

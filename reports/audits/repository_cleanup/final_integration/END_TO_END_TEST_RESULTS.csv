@@ -1,0 +1,13 @@
+test_component,status,details
+Stage 4A EfficientNetV2-S (Gov ID),PASS,strict=True | auth p_manip=0.2196 | fake p_manip=0.8192
+Stage 4B EfficientNetV2-S (Supporting Docs),PASS,strict=True | auth p_manip=0.3084 | fake p_manip=0.9498
+PaddleOCR Backend Bridge (Printed),PASS,pred='BAYVIEW EYE CARE'
+PaddleOCR Backend Bridge (Handwritten),PASS,pred='BAYVIEW EYE CARE'
+Stage 4C Auto-Inference (signature),PASS,EXPERIMENTAL_PREDICTION_OK
+Stage 4C Auto-Inference (logo),PASS,EXPERIMENTAL_PREDICTION_OK
+Stage 4C Auto-Inference (stamp),PASS,EXPERIMENTAL_PREDICTION_OK
+Stage 4C Auto-Inference (ink_seal),PASS,UNSUPPORTED_CATEGORY
+Stage 4C Auto-Inference (dry_seal),PASS,UNSUPPORTED_CATEGORY
+Stage 4C Auto-Inference (SEAL_OR_STAMP),PASS,UNSUPPORTED_CATEGORY
+SBERT V2 Regularized (Multilingual + Blank),PASS,5/5 cases scored; blank handled safely
+Multimodal Eligibility (23-Pred Soft Voting),PASS,"CB=0.9946, EBM=1.0000, Ens=0.9973 (separate from doc/interview)"

@@ -1,0 +1,168 @@
+{
+  "eligible_case": {
+    "assessment_id": "FICTIONAL_ASSESS_001",
+    "assessment_hash_sha256": "78e6e3bd6ca78df1",
+    "visual_evidence": {
+      "stage4a": {
+        "image": "umid_a_001.jpg",
+        "logit": -1.268,
+        "p_manipulated": 0.2196,
+        "p_authentic": 0.7804,
+        "predicted_label": "AUTHENTIC",
+        "threshold": 0.5,
+        "latency_ms": 205.97
+      },
+      "stage4b": {
+        "image": "ind_a_001.jpeg",
+        "logit": -0.8075,
+        "p_manipulated": 0.3084,
+        "p_authentic": 0.6916,
+        "predicted_label": "AUTHENTIC",
+        "threshold": 0.5,
+        "latency_ms": 239.2
+      },
+      "stage4c_logo": {
+        "element_category": "logo",
+        "status": "EXPERIMENTAL_PREDICTION_OK",
+        "experimental_only": true,
+        "advisory_note": "Experimental Stage 4C indicator only; not definitive proof of forgery.",
+        "p_authentic": 0.8363,
+        "p_manipulated": 0.1637,
+        "latency_ms": 119.36
+      }
+    },
+    "textual_evidence": {
+      "ocr_printed": {
+        "status": "ok",
+        "mode": "printed",
+        "checkpoint": "experiments/checkpoints/pipeline_1/paddleocr_printed/finetuned_final/best_model.pdparams",
+        "prediction": "BAYVIEW EYE CARE",
+        "latency_ms": 641.81,
+        "total_bridge_ms": 5697.37
+      },
+      "interview_indicators": {
+        "response_relevance": "IRRELEVANT",
+        "information_completeness": "COMPLETE",
+        "information_consistency": "CONSISTENT",
+        "cross_field_consistency": "NOT_APPLICABLE",
+        "clarification_resolution": "UNRESOLVED"
+      },
+      "sbert_similarity": 0.1439
+    },
+    "eligibility_classification": {
+      "model_config": "final_23_predictors (CatBoost + EBM Soft-Voting Ensemble)",
+      "catboost_probability": 0.9946,
+      "ebm_probability": 1.0,
+      "soft_voting_probability": 0.9973,
+      "recommended_class": "ELIGIBLE",
+      "msw_final_authority_required": true,
+      "note": "Eligibility probabilities use exclusively the 23 structured predictors and are kept strictly separate from document authenticity and interview relevance scores."
+    },
+    "consolidation_latency_ms": 388.8
+  },
+  "ineligible_case": {
+    "assessment_id": "FICTIONAL_ASSESS_002",
+    "assessment_hash_sha256": "5ea15e8301da5c1e",
+    "visual_evidence": {
+      "stage4a": {
+        "image": "umid_f_002.jpg",
+        "logit": 1.5107,
+        "p_manipulated": 0.8192,
+        "p_authentic": 0.1808,
+        "predicted_label": "SYNTHETIC_MANIPULATED",
+        "threshold": 0.5,
+        "latency_ms": 171.43
+      },
+      "stage4b": {
+        "image": "med_f_031.png",
+        "logit": 2.9393,
+        "p_manipulated": 0.9498,
+        "p_authentic": 0.0502,
+        "predicted_label": "SYNTHETIC_MANIPULATED",
+        "threshold": 0.5,
+        "latency_ms": 156.06
+      },
+      "stage4c_seal": {
+        "element_category": "ink_seal",
+        "status": "UNSUPPORTED_CATEGORY",
+        "reason": "Ink seals, dry seals, and ambiguous SEAL_OR_STAMP detections are not supported for binary Stage 4C RF classification.",
+        "experimental_only": true
+      }
+    },
+    "textual_evidence": {
+      "ocr_handwritten": {
+        "status": "ok",
+        "mode": "handwritten",
+        "checkpoint": "experiments/checkpoints/pipeline_1/paddleocr_handwritten_v1/best_model.pdparams",
+        "prediction": "1u/vs",
+        "latency_ms": 634.09,
+        "total_bridge_ms": 5432.7
+      },
+      "interview_indicators": {
+        "response_relevance": "INSUFFICIENT_INFORMATION",
+        "information_completeness": "INSUFFICIENT_INFORMATION",
+        "information_consistency": "NOT_APPLICABLE",
+        "cross_field_consistency": "NOT_APPLICABLE",
+        "clarification_resolution": "NOT_APPLICABLE"
+      },
+      "sbert_similarity": null
+    },
+    "eligibility_classification": {
+      "model_config": "final_23_predictors (CatBoost + EBM Soft-Voting Ensemble)",
+      "catboost_probability": 0.0014,
+      "ebm_probability": 0.0,
+      "soft_voting_probability": 0.0007,
+      "recommended_class": "INELIGIBLE",
+      "msw_final_authority_required": true,
+      "note": "Eligibility probabilities use exclusively the 23 structured predictors and are kept strictly separate from document authenticity and interview relevance scores."
+    },
+    "consolidation_latency_ms": 17.53
+  },
+  "stage4c_routing": {
+    "signature": {
+      "element_category": "signature",
+      "status": "EXPERIMENTAL_PREDICTION_OK",
+      "experimental_only": true,
+      "advisory_note": "Experimental Stage 4C indicator only; not definitive proof of forgery.",
+      "p_authentic": 0.9361,
+      "p_manipulated": 0.0639,
+      "latency_ms": 1448.53
+    },
+    "logo": {
+      "element_category": "logo",
+      "status": "EXPERIMENTAL_PREDICTION_OK",
+      "experimental_only": true,
+      "advisory_note": "Experimental Stage 4C indicator only; not definitive proof of forgery.",
+      "p_authentic": 0.8363,
+      "p_manipulated": 0.1637,
+      "latency_ms": 119.36
+    },
+    "stamp": {
+      "element_category": "stamp",
+      "status": "EXPERIMENTAL_PREDICTION_OK",
+      "experimental_only": true,
+      "advisory_note": "Experimental Stage 4C indicator only; not definitive proof of forgery.",
+      "p_authentic": 0.644,
+      "p_manipulated": 0.356,
+      "latency_ms": 115.12
+    },
+    "ink_seal": {
+      "element_category": "ink_seal",
+      "status": "UNSUPPORTED_CATEGORY",
+      "reason": "Ink seals, dry seals, and ambiguous SEAL_OR_STAMP detections are not supported for binary Stage 4C RF classification.",
+      "experimental_only": true
+    },
+    "dry_seal": {
+      "element_category": "dry_seal",
+      "status": "UNSUPPORTED_CATEGORY",
+      "reason": "Ink seals, dry seals, and ambiguous SEAL_OR_STAMP detections are not supported for binary Stage 4C RF classification.",
+      "experimental_only": true
+    },
+    "SEAL_OR_STAMP": {
+      "element_category": "SEAL_OR_STAMP",
+      "status": "UNSUPPORTED_CATEGORY",
+      "reason": "Ink seals, dry seals, and ambiguous SEAL_OR_STAMP detections are not supported for binary Stage 4C RF classification.",
+      "experimental_only": true
+    }
+  }
+}
