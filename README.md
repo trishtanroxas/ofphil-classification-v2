@@ -73,20 +73,15 @@ npm run dev
 ```
 Frontend will be accessible at: `http://localhost:3000`
 
-### 3. Configure Backend
-```bash
-cd ofphil-classification-v2/backend
-# Create virtual environment if not already present:
-python -m venv ../venv
-# Activate:
-..\venv\Scripts\activate       # Windows
-# or: source ../venv/bin/activate  # Linux/macOS
+### 3. Start Backend (from project root)
+```powershell
+# Development (reload restricted strictly to backend/)
+.\venv312\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload --reload-dir backend
 
-pip install -r requirements.txt
-cp .env.example .env
-uvicorn app.main:app --reload --port 8000
+# Stable / Demo mode (no auto-reload)
+.\venv312\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
-Backend API will be accessible at: `http://localhost:8000/docs`
+Backend API will be accessible at: `http://127.0.0.1:8000/docs`
 
 
 ---

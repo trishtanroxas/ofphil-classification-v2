@@ -26,14 +26,15 @@ Verify GPU availability, PyTorch CUDA tensor computation, PaddlePaddle GPU detec
 
 Ensure you are in the project root (`ofphil-classification-v2`):
 
-### Option A: Using the Activated `venv312` (Recommended)
+### Option A: Development Mode with Reload Restricted to `backend/` (Recommended)
+Restricting `--reload-dir backend` prevents Uvicorn from reloading when files under `scripts/`, `reports/`, `models/`, or `storage/` change:
 ```powershell
-.\venv312\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
+.\venv312\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload --reload-dir backend
 ```
 
-### Option B: Direct Python Execution
+### Option B: Stable Mode (No Auto-Reload, Recommended for Demos & Long Runs)
 ```powershell
-.\venv312\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
+.\venv312\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
 ### Backend URLs:
