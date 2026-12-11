@@ -386,6 +386,11 @@ def _save_patients_registry() -> None:
 
 REGISTERED_PATIENTS_REGISTRY: List[Dict[str, Any]] = _load_patients_registry()
 
+def _ensure_patients_registry_loaded() -> None:
+    """Idempotently hydrate in-memory registry from persistent disk storage if empty."""
+    if not REGISTERED_PATIENTS_REGISTRY and PATIENTS_REGISTRY_FILE.exists():
+        REGISTERED_PATIENTS_REGISTRY[:] = _load_patients_registry()
+
 @router.get("/patients/next-patient-id")
 def get_next_patient_id():
     """
@@ -562,6 +567,7 @@ def get_patient_dossier(
     if role not in ("admin", "msw", "nurse", "patient"):
         raise HTTPException(status_code=403, detail="Access forbidden: unauthorized role.")
     clean_target = (patient_id or "").strip()
+    _ensure_patients_registry_loaded()
     found_patient = None
     for item in REGISTERED_PATIENTS_REGISTRY:
         if (
@@ -619,6 +625,7 @@ def get_msw_patient_dossier(
     if not target_id:
         raise HTTPException(status_code=400, detail="Patient ID is required.")
 
+    _ensure_patients_registry_loaded()
     found_patient = None
     for item in REGISTERED_PATIENTS_REGISTRY:
         if (

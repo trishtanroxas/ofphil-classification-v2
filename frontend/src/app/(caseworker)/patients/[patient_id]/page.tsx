@@ -134,12 +134,17 @@ function MSWDossierContent() {
     setLoading(true);
     setErrorMsg(null);
     try {
+      const token =
+        typeof window !== 'undefined'
+          ? localStorage.getItem('ofphil_token') || sessionStorage.getItem('ofphil_token')
+          : null;
       const headers: Record<string, string> = {
         'x-user-role': role || 'msw',
         'x-user-id': String(mswUserId),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       };
 
-      // Safely fetch individual endpoints so one failure (e.g. 401/403/500) doesn't break the entire dossier
+      // Safely fetch individual endpoints so one failure doesn't crash the entire dossier
       const safeFetch = async (url: string) => {
         try {
           return await fetch(url, { headers });
@@ -180,59 +185,18 @@ function MSWDossierContent() {
         baseEncs = Array.isArray(dossierJson.encounters) ? dossierJson.encounters : [];
         baseDocs = Array.isArray(dossierJson.documents) ? dossierJson.documents : [];
         fetchedHistory = dossierJson.assistance_history || null;
-      } else {
-        // Fallback: check localStorage for registered patients (same robust pattern as Admin Patient Dossier)
-        try {
-          const localList = JSON.parse(localStorage.getItem('ofphil_registered_patients') || '[]');
-          const foundLocal = Array.isArray(localList)
-            ? localList.find((p: any) => String(p.patient_id || p.id).toUpperCase() === patientId.toUpperCase())
-            : null;
-          if (foundLocal) {
-            patObj = foundLocal;
-          }
-        } catch { }
-
-        // Default fallback for Juan Dela Cruz (M26-11-00001 / P26-11-00001)
-        if (!patObj && (patientId.toUpperCase() === 'M26-11-00001' || patientId.toUpperCase() === 'P26-11-00001')) {
-          patObj = {
-            id: 'rec-1',
-            patient_id: patientId,
-            first_name: 'Juan',
-            middle_name: 'Santos',
-            last_name: 'Dela Cruz',
-            suffix: '',
-            age: 48,
-            sex: 'M',
-            birthdate: '1978-05-15',
-            civil_status: 'Married',
-            num_dependents: '2',
-            perm_province: 'Metro Manila (NCR)',
-            perm_city: 'City of Manila',
-            perm_barangay: 'Barangay 659 (Intramuros)',
-            perm_street: 'Block 4 Lot 12, St. Jude Street',
-            same_address: true,
-            alt_province: 'Metro Manila (NCR)',
-            alt_city: 'City of Manila',
-            alt_barangay: 'Barangay 659 (Intramuros)',
-            alt_street: 'Block 4 Lot 12, St. Jude Street',
-            educational_attainment: 'High School Graduate / Level',
-            employment_status: 'Employed (Full-time / Part-time)',
-            occupation: 'Public Utility Driver',
-            contact: '0917 888 1678',
-            email: 'tan1925alex@gmail.com',
-            phone_verified: true,
-            email_verified: true,
-            category: 'REGULAR',
-            status: 'AWAITING MSW REVIEW',
-            has_account: true,
-            registration_date: '2026-11-22',
-            diagnosis: 'Bilateral Cataract, Senile Mature (OD > OS)',
-            eye_condition: 'Senile Mature Cataract (OD > OS)',
-            clinical_findings: 'Visual acuity 20/200 OD, 20/70 OS; dense nuclear sclerosis OD.',
-            medical_history: 'Controlled Type 2 Diabetes Mellitus (3 years), No known drug allergies.',
-            surgical_history: 'None prior to current ophthalmic referral.',
-          };
-        }
+      } else if (dossierRes && dossierRes.status === 401) {
+        setErrorMsg('Authentication required or session expired. Please sign in again to access this patient dossier.');
+        setLoading(false);
+        return;
+      } else if (dossierRes && dossierRes.status === 403) {
+        setErrorMsg('Access denied: You do not have permission to view this patient dossier.');
+        setLoading(false);
+        return;
+      } else if (!dossierRes) {
+        setErrorMsg('Unable to connect to the backend server. Please verify the backend is running and try again.');
+        setLoading(false);
+        return;
       }
 
       if (!patObj) {

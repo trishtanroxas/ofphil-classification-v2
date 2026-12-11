@@ -23,8 +23,11 @@ EVAL_TRANSFORM = transforms.Compose([
 
 def load_stage4_efficientnet(ckpt_path: Path, device: str = "cpu") -> nn.Module:
     sd = torch.load(str(ckpt_path), map_location=device, weights_only=False)
-    if isinstance(sd, dict) and "model_state_dict" in sd:
-        sd = sd["model_state_dict"]
+    if isinstance(sd, dict):
+        if "model_state_dict" in sd:
+            sd = sd["model_state_dict"]
+        elif "state_dict" in sd:
+            sd = sd["state_dict"]
     model = models.efficientnet_v2_s(weights=None)
     model.classifier[1] = nn.Linear(model.classifier[1].in_features, 1)
     model.load_state_dict(sd, strict=True)

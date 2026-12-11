@@ -1,0 +1,90 @@
+{
+  "dev_n": 332,
+  "top_5_target_associations": [
+    {
+      "feature": "certificate_of_indigency",
+      "type": "categorical",
+      "measure": "Cramer's V",
+      "association": 0.8716,
+      "signed_stat": 0.8716,
+      "p_value": 0.0,
+      "point_biserial_r": NaN
+    },
+    {
+      "feature": "monthly_family_income",
+      "type": "numerical",
+      "measure": "|Spearman rho|",
+      "association": 0.8077,
+      "signed_stat": -0.8077,
+      "p_value": 0.0,
+      "point_biserial_r": -0.7479
+    },
+    {
+      "feature": "employment_status",
+      "type": "categorical",
+      "measure": "Cramer's V",
+      "association": 0.7076,
+      "signed_stat": 0.7076,
+      "p_value": 0.0,
+      "point_biserial_r": NaN
+    },
+    {
+      "feature": "housing_condition",
+      "type": "categorical",
+      "measure": "Cramer's V",
+      "association": 0.6622,
+      "signed_stat": 0.6622,
+      "p_value": 0.0,
+      "point_biserial_r": NaN
+    },
+    {
+      "feature": "monthly_utility_expenses",
+      "type": "numerical",
+      "measure": "|Spearman rho|",
+      "association": 0.6608,
+      "signed_stat": -0.6608,
+      "p_value": 0.0,
+      "point_biserial_r": -0.5544
+    }
+  ],
+  "redundant_pairs_ge_070": [
+    {
+      "feature_1": "household_size",
+      "feature_2": "number_of_dependents",
+      "association": 0.8522,
+      "pair_type": "num-num"
+    }
+  ],
+  "top_5_missing_features": [
+    {
+      "feature": "sectoral_membership",
+      "type": "categorical",
+      "missing_count_dev": 140,
+      "missing_pct_dev": 42.17
+    },
+    {
+      "feature": "utility_bill_document",
+      "type": "categorical",
+      "missing_count_dev": 63,
+      "missing_pct_dev": 18.98
+    },
+    {
+      "feature": "disability_status",
+      "type": "categorical",
+      "missing_count_dev": 62,
+      "missing_pct_dev": 18.67
+    },
+    {
+      "feature": "housing_condition",
+      "type": "categorical",
+      "missing_count_dev": 58,
+      "missing_pct_dev": 17.47
+    },
+    {
+      "feature": "referral_letter",
+      "type": "categorical",
+      "missing_count_dev": 58,
+      "missing_pct_dev": 17.47
+    }
+  ]
+}

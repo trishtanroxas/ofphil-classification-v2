@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { resolveDocumentAssessment } from '@/lib/documentAssessment';
 import {
   X,
   ZoomIn,
@@ -377,6 +378,11 @@ export function DocumentAuthenticityModal({
     !submittedCategory.toLowerCase().includes(detectedCategory.toLowerCase()) &&
     !detectedCategory.toLowerCase().includes(submittedCategory.toLowerCase());
 
+  const stage4aEvaluated =
+    typeof stage4a?.manipulation_probability === 'number' ||
+    String(stage4a?.predicted_label || '').toUpperCase().includes('AUTHENTIC') ||
+    String(stage4a?.predicted_label || '').toUpperCase().includes('MANIPULATED');
+
   const isManipFlagged =
     String(stage4a?.predicted_label || '').toUpperCase().includes('MANIPULATED') ||
     String(stage4a?.status || '').toUpperCase().includes('MANIPULATED') ||
@@ -384,24 +390,9 @@ export function DocumentAuthenticityModal({
       typeof stage4a?.threshold === 'number' &&
       stage4a.manipulation_probability >= stage4a.threshold);
 
-  const assessmentResult = auth?.assessment_result || 'INCONCLUSIVE';
-  const headerStatusLabel =
-    fullDoc?.verification_status_label ||
-    (reliability?.overall_assessment_label === 'Potential Manipulation Indicators'
-      ? 'Needs Verification'
-      : reliability?.overall_assessment_label) ||
-    (assessmentResult === 'AUTHENTIC'
-      ? 'No Indicators Flagged'
-      : assessmentResult === 'COUNTERFEIT' || isManipFlagged
-        ? 'Needs Verification'
-        : assessmentResult === 'NEEDS_VERIFICATION'
-          ? 'Needs Verification'
-          : 'Insufficient Evidence');
-
-  const badgeColor =
-    assessmentResult === 'AUTHENTIC' && !isManipFlagged
-      ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-      : 'bg-amber-100 text-amber-900 border-amber-300';
+  const canonicalAssessment = resolveDocumentAssessment(fullDoc);
+  const headerStatusLabel = canonicalAssessment.label;
+  const badgeColor = canonicalAssessment.badgeCls;
 
   const rawOcrText = ocr?.extracted_text || fullDoc?.extracted_text || '';
   const structuredFields = useMemo<{ label: string; value: string }[]>(() => {
@@ -958,13 +949,24 @@ export function DocumentAuthenticityModal({
                     <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
                       <div className="text-slate-500">Extracted Text Check</div>
                       <div className="font-semibold text-slate-800">
-                        {humanizeLabel(validation?.cross_checks?.extract_text_check || 'Not evaluated')}
+                        {(() => {
+                          const totalF = structuredFields.length;
+                          const extractedF = structuredFields.filter((f) => f.value && f.value !== 'Not Extracted').length;
+                          if (totalF === 0) return 'Not Evaluated';
+                          if (extractedF === 0) return 'Not Extracted';
+                          if (extractedF < totalF) return `Incomplete (${extractedF}/${totalF} fields)`;
+                          return `Extracted (${extractedF}/${totalF} fields)`;
+                        })()}
                       </div>
                     </div>
                     <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
                       <div className="text-slate-500">Document Category Check</div>
-                      <div className="font-semibold text-slate-800">
-                        {humanizeLabel(validation?.cross_checks?.document_type_check || 'Not evaluated')}
+                      <div className={`font-semibold ${categoryMismatch ? 'text-amber-700' : 'text-slate-800'}`}>
+                        {categoryMismatch
+                          ? 'Category Mismatch'
+                          : cls?.category_name
+                            ? 'Matched'
+                            : humanizeLabel(validation?.cross_checks?.document_type_check || 'Not evaluated')}
                       </div>
                     </div>
                     <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">

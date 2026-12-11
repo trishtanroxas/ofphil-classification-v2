@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { resolveEssentialOcrFields } from '@/lib/ocrFields';
+import { resolveDocumentAssessment } from '@/lib/documentAssessment';
 import { DocumentAuthenticityModal } from '@/components/DocumentAuthenticityModal';
 
 interface ClinicalDocument {
@@ -328,11 +329,11 @@ export default function DocumentManagementPage() {
             onChange={(e) => setStatusFilter(e.target.value)}
             className="px-3 py-2 text-xs rounded-lg border border-[#CBD5E1] bg-white focus:outline-none focus:ring-1 focus:ring-[#0B6B3A] w-full sm:w-auto"
           >
-            <option value="ALL">All Screening Statuses</option>
-            <option value="NO_SUSPICIOUS_INDICATORS">No Suspicious Indicators</option>
-            <option value="NEEDS_VERIFICATION">Needs Verification</option>
-            <option value="FLAGGED_FOR_MANUAL_REVIEW">Needs Verification (Indicators Flagged)</option>
-            <option value="INSUFFICIENT_IMAGE_QUALITY">Insufficient Image Quality</option>
+            <option value="ALL">All Document Assessments</option>
+            <option value="Authentic">Authentic</option>
+            <option value="Tampered">Tampered</option>
+            <option value="Pending Evaluation">Pending Evaluation</option>
+            <option value="Evaluation Failed">Evaluation Failed</option>
           </select>
         </div>
 
@@ -348,7 +349,7 @@ export default function DocumentManagementPage() {
                   <th className="p-3.5">Uploaded Date</th>
                   <th className="p-3.5">Signature Presence</th>
                   <th className="p-3.5">Seal / Stamp Presence</th>
-                  <th className="p-3.5">Screening Status</th>
+                  <th className="p-3.5">Document Assessment</th>
                   <th className="p-3.5 text-right">Actions</th>
                 </tr>
               </thead>
@@ -400,24 +401,16 @@ export default function DocumentManagementPage() {
                         </span>
                       </td>
                       <td className="p-3.5">
-                        <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide border ${
-                            doc.verification_status === 'NO_SUSPICIOUS_INDICATORS'
-                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                              : doc.verification_status === 'FLAGGED_FOR_MANUAL_REVIEW'
-                              ? 'bg-rose-50 text-rose-800 border-rose-200'
-                              : doc.verification_status === 'INSUFFICIENT_IMAGE_QUALITY'
-                              ? 'bg-red-50 text-red-800 border-red-200'
-                              : 'bg-amber-50 text-amber-800 border-amber-200'
-                          }`}
-                        >
-                          {doc.verification_status === 'FLAGGED_FOR_MANUAL_REVIEW' ||
-                          doc.verification_status === 'SUSPICIOUS_ANOMALIES'
-                            ? 'Needs Verification'
-                            : doc.verification_status === 'NO_SUSPICIOUS_INDICATORS'
-                              ? 'No Indicators Flagged'
-                              : doc.verification_status.replace(/_/g, ' ')}
-                        </span>
+                        {(() => {
+                          const assessment = resolveDocumentAssessment(doc);
+                          return (
+                            <span
+                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide ${assessment.badgeCls}`}
+                            >
+                              {assessment.label}
+                            </span>
+                          );
+                        })()}
                       </td>
                       <td className="p-3.5 text-right">
                         <div className="inline-flex items-center gap-1.5">

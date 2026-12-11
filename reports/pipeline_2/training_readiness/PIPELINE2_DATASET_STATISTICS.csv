@@ -1,0 +1,3 @@
+part,source_dataset,raw_records,excluded_records,supervised_records,authentic_records,synthetic_records,unique_groups,dev_records,locked_test_records,cross_split_group_overlap,positive_class_count,negative_class_count
+Part A — Interview Relevance (SBERT + RF),data/raw/tabular/samples/interview-qna-dataset.csv,1500,112,1388,0,1388,150,1196,192,0,750,638
+Part B — Patient Eligibility (CatBoost + EBM + Ensemble),data/raw/tabular/samples/charity-patient.csv,503,88,415,415,0,389,332,83,0,228,187

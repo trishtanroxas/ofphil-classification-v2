@@ -1,0 +1,17 @@
+index,feature_name,data_type,available_pre_decision,missing_count_dev,missing_pct_dev,unique_values_dev
+0,household_size,numerical,True,11,3.31,11
+1,number_of_dependents,numerical,True,42,12.65,9
+2,monthly_family_income,numerical,True,15,4.52,149
+3,monthly_household_obligations_expenses,numerical,True,25,7.53,200
+4,monthly_utility_expenses,numerical,True,18,5.42,213
+5,cost_of_treatment,numerical,True,0,0.0,64
+6,employment_status,categorical,True,9,2.71,7
+7,residence_status,categorical,True,21,6.33,17
+8,housing_condition,categorical,True,58,17.47,20
+9,sectoral_membership,categorical,True,140,42.17,15
+10,disability_status,categorical,True,62,18.67,8
+11,diagnosis_severity,categorical,True,43,12.95,6
+12,type_of_treatment_surgery,categorical,True,13,3.92,4
+13,laterality,categorical,True,7,2.11,4
+14,patient_clinical_type,categorical,True,14,4.22,3
+15,assistance_type,categorical,True,1,0.3,4

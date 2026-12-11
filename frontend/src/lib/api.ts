@@ -39,37 +39,45 @@ export async function fetchApi(endpoint: string, options: RequestInit = {}) {
     ...((options.headers as Record<string, string>) || {}),
   };
 
-  try {
-    const res = await fetch(url, {
-      ...options,
-      headers,
-    });
+  const maxAttempts = (!options.method || options.method.toUpperCase() === 'GET') ? 2 : 1;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const res = await fetch(url, {
+        ...options,
+        headers,
+      });
 
-    if (!res.ok) {
-      const errorData = await res.json().catch(() => ({}));
-      const err: any = new Error(errorData.detail || `Request failed with status ${res.status}`);
-      err.status = res.status;
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        const err: any = new Error(errorData.detail || `Request failed with status ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+
+      return await res.json();
+    } catch (err: any) {
+      // If browser network layer throws (ERR_CONNECTION_REFUSED, transient reload, or offline)
+      const isNetworkError =
+        err instanceof TypeError &&
+        (err.message.includes('fetch') ||
+          err.message.includes('NetworkError') ||
+          err.message.includes('Failed to fetch'));
+
+      if (isNetworkError && attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 600));
+        continue;
+      }
+
+      if (isNetworkError) {
+        const enrichedMsg = `Network connection error: Unable to reach backend service at ${url}. Please ensure the FastAPI backend is running (e.g. 'uvicorn app.main:app --port 8000') and CORS allows this origin. (${err.message})`;
+        console.warn(enrichedMsg);
+        const networkErr = new Error(enrichedMsg);
+        (networkErr as any).cause = err;
+        throw networkErr;
+      }
+
+      console.warn(`API call error for ${url}:`, err.message);
       throw err;
     }
-
-    return await res.json();
-  } catch (err: any) {
-    // If browser network layer throws (ERR_CONNECTION_REFUSED, CORS failure, or offline)
-    const isNetworkError =
-      err instanceof TypeError &&
-      (err.message.includes('fetch') ||
-        err.message.includes('NetworkError') ||
-        err.message.includes('Failed to fetch'));
-
-    if (isNetworkError) {
-      const enrichedMsg = `Network connection error: Unable to reach backend service at ${url}. Please ensure the FastAPI backend is running (e.g. 'uvicorn app.main:app --port 8000') and CORS allows this origin. (${err.message})`;
-      console.error(enrichedMsg);
-      const networkErr = new Error(enrichedMsg);
-      (networkErr as any).cause = err;
-      throw networkErr;
-    }
-
-    console.warn(`API call error for ${url}:`, err.message);
-    throw err;
   }
 }

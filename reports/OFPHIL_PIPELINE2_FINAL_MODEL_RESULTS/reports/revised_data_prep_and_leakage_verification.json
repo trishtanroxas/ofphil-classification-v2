@@ -1,0 +1,64 @@
+{
+  "part_b_16feat": {
+    "total_supervised": 415,
+    "dev_records": 332,
+    "locked_test_records": 83,
+    "class_dist_total": {
+      "1": 228,
+      "0": 187
+    },
+    "class_dist_dev": {
+      "1": 183,
+      "0": 149
+    },
+    "class_dist_test": {
+      "1": 45,
+      "0": 38
+    },
+    "num_features": 6,
+    "cat_features": 10,
+    "removed_doc_features": [
+      "certificate_of_indigency",
+      "proof_of_income_employment",
+      "government_id",
+      "utility_bill_document",
+      "referral_letter",
+      "philhealth_document",
+      "medical_record_diagnosis_treatment_plan"
+    ],
+    "status_in_features": false,
+    "patient_group_overlap_dev_test": 0,
+    "exact_16feat_duplicates_total": 12,
+    "conflicting_target_duplicates": 0,
+    "test_rows_exact_16feat_in_dev": 2
+  },
+  "part_a_v2_dedup": {
+    "original_records": 1388,
+    "exact_qa_duplicates_removed": 122,
+    "revised_dedup_records": 1266,
+    "unique_template_families": 265,
+    "dev_records": 1013,
+    "locked_test_records": 253,
+    "cv_folds": 10,
+    "class_dist_dedup": {
+      "1": 694,
+      "0": 572
+    },
+    "class_dist_dev": {
+      "1": 555,
+      "0": 458
+    },
+    "class_dist_test": {
+      "1": 139,
+      "0": 114
+    },
+    "test_exact_qa_in_dev": 0,
+    "test_exact_resp_in_dev": 0,
+    "test_norm_template_in_dev": 0,
+    "test_template_family_in_dev": 0,
+    "test_tfidf_near_dup_ge_085": 0,
+    "revised_response_only_tfidf_auc_test": 0.9967,
+    "revised_response_only_tfidf_acc_test": 0.8972,
+    "revised_length_only_auc_test": 0.7499
+  }
+}

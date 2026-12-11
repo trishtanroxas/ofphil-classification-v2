@@ -106,8 +106,34 @@ def decrypt_data(encrypted_payload: bytes, key: bytes, associated_data: Optional
 _RUNTIME_FALLBACK_SECRET = secrets.token_urlsafe(32)
 
 
+def _load_secret_from_dotenv() -> Optional[str]:
+    """Load AUTH_SECRET_KEY or SECRET_KEY from project root .env if not exported to os.environ."""
+    from pathlib import Path
+    env_path = Path(__file__).resolve().parents[3] / ".env"
+    if not env_path.is_file():
+        return None
+    try:
+        found: Dict[str, str] = {}
+        for line in env_path.read_text(encoding="utf-8").splitlines():
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#") or "=" not in stripped:
+                continue
+            k, v = stripped.split("=", 1)
+            k = k.strip()
+            if k in ("AUTH_SECRET_KEY", "SECRET_KEY"):
+                found[k] = v.strip().strip('"').strip("'")
+        return found.get("AUTH_SECRET_KEY") or found.get("SECRET_KEY")
+    except Exception:
+        return None
+
+
 def _get_token_serializer() -> URLSafeTimedSerializer:
-    secret = os.environ.get("AUTH_SECRET_KEY") or os.environ.get("SECRET_KEY") or _RUNTIME_FALLBACK_SECRET
+    secret = (
+        os.environ.get("AUTH_SECRET_KEY")
+        or os.environ.get("SECRET_KEY")
+        or _load_secret_from_dotenv()
+        or _RUNTIME_FALLBACK_SECRET
+    )
     return URLSafeTimedSerializer(secret_key=secret, salt="ofphil-auth-token-v1")
 
 

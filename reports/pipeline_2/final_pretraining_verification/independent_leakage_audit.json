@@ -1,0 +1,369 @@
+{
+  "part_a_audit": {
+    "counts": {
+      "total_cleaned": 1388,
+      "dev_records": 1196,
+      "locked_test_records": 192,
+      "class_dist_cleaned": {
+        "1": 750,
+        "0": 638
+      },
+      "class_dist_dev": {
+        "1": 629,
+        "0": 567
+      },
+      "class_dist_test": {
+        "1": 121,
+        "0": 71
+      },
+      "columns": [
+        "case_id",
+        "patient_group_id",
+        "question_id",
+        "question_category",
+        "question_clean",
+        "response_clean",
+        "language",
+        "interview_phase",
+        "label_binary",
+        "label_name",
+        "source_provenance",
+        "partition",
+        "cv_fold",
+        "response_char_len",
+        "response_word_len"
+      ]
+    },
+    "group_overlap_dev_test": 0,
+    "fold_group_overlaps": 0,
+    "exact_qa_duplicates_total": 122,
+    "exact_response_duplicates_total": 843,
+    "exact_qa_unique_overlap_dev_test": 26,
+    "test_rows_exact_qa_in_dev": 26,
+    "exact_resp_unique_overlap_dev_test": 83,
+    "test_rows_exact_resp_in_dev": 125,
+    "dev_cv_val_rows_exact_qa_in_train": 167,
+    "dev_cv_val_rows_exact_resp_in_train": 854,
+    "test_rows_normalized_template_in_dev": 166,
+    "test_rows_tfidf_near_dup_ge_085": 144,
+    "test_rows_tfidf_near_dup_ge_095": 139,
+    "shortcut_length_only_auc_dev": 0.7258,
+    "shortcut_length_only_acc_dev": 0.6714,
+    "shortcut_length_only_auc_test": 0.7838,
+    "shortcut_response_only_tfidf_auc_test": 1.0,
+    "shortcut_response_only_tfidf_acc_test": 1.0,
+    "category_counts": {},
+    "unmapped_categories": [],
+    "missing_expected_categories": [
+      "cost_of_treatment",
+      "employment_status",
+      "household_size",
+      "housing_status",
+      "laterality",
+      "medical_procedure",
+      "monthly_family_income",
+      "monthly_household_expenses",
+      "monthly_utility_expenses",
+      "number_of_dependents"
+    ]
+  },
+  "part_b_audit": {
+    "counts": {
+      "raw_records": 503,
+      "cleaned_supervised": 415,
+      "dev_records": 332,
+      "locked_test_records": 83,
+      "class_dist_cleaned": {
+        "1": 228,
+        "0": 187
+      },
+      "class_dist_dev": {
+        "1": 183,
+        "0": 149
+      },
+      "class_dist_test": {
+        "1": 45,
+        "0": 38
+      },
+      "predictors_present": true,
+      "status_in_predictors": false
+    },
+    "group_overlap_dev_test": 0,
+    "fold_group_overlaps": 0,
+    "exact_feature_duplicates_total": 12,
+    "exact_feature_duplicate_rows_involved": 23,
+    "test_rows_exact_feature_in_dev": 2,
+    "conflicting_target_duplicate_groups": 0,
+    "purity_analysis_dev": {
+      "certificate_of_indigency": {
+        "Absent": {
+          "0": 122,
+          "1": 9,
+          "total": 131,
+          "elig_rate": 0.0687,
+          "max_purity": 0.9313
+        },
+        "MISSING": {
+          "0": 21,
+          "1": 7,
+          "total": 28,
+          "elig_rate": 0.25,
+          "max_purity": 0.75
+        },
+        "Present": {
+          "0": 6,
+          "1": 167,
+          "total": 173,
+          "elig_rate": 0.9653,
+          "max_purity": 0.9653
+        }
+      },
+      "employment_status": {
+        "Employed": {
+          "0": 78,
+          "1": 23,
+          "total": 101,
+          "elig_rate": 0.2277,
+          "max_purity": 0.7723
+        },
+        "MISSING": {
+          "0": 5,
+          "1": 4,
+          "total": 9,
+          "elig_rate": 0.4444,
+          "max_purity": 0.5556
+        },
+        "Pensioner": {
+          "0": 9,
+          "1": 7,
+          "total": 16,
+          "elig_rate": 0.4375,
+          "max_purity": 0.5625
+        },
+        "Retired": {
+          "0": 0,
+          "1": 11,
+          "total": 11,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        },
+        "Self-Employed": {
+          "0": 53,
+          "1": 16,
+          "total": 69,
+          "elig_rate": 0.2319,
+          "max_purity": 0.7681
+        },
+        "Student": {
+          "0": 1,
+          "1": 1,
+          "total": 2,
+          "elig_rate": 0.5,
+          "max_purity": 0.5
+        },
+        "Unemployed": {
+          "0": 3,
+          "1": 121,
+          "total": 124,
+          "elig_rate": 0.9758,
+          "max_purity": 0.9758
+        }
+      },
+      "housing_condition": {
+        "Apartment unit": {
+          "0": 1,
+          "1": 0,
+          "total": 1,
+          "elig_rate": 0.0,
+          "max_purity": 1.0
+        },
+        "Concrete": {
+          "0": 110,
+          "1": 20,
+          "total": 130,
+          "elig_rate": 0.1538,
+          "max_purity": 0.8462
+        },
+        "Informal Settlement / Resides with friend": {
+          "0": 0,
+          "1": 1,
+          "total": 1,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        },
+        "Inherited / Owned by mother": {
+          "0": 0,
+          "1": 1,
+          "total": 1,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        },
+        "Living with parents": {
+          "0": 2,
+          "1": 0,
+          "total": 2,
+          "elig_rate": 0.0,
+          "max_purity": 1.0
+        },
+        "MISSING": {
+          "0": 12,
+          "1": 46,
+          "total": 58,
+          "elig_rate": 0.7931,
+          "max_purity": 0.7931
+        },
+        "Mortgaged - Relocation Pabahay": {
+          "0": 0,
+          "1": 3,
+          "total": 3,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        },
+        "Owned": {
+          "0": 0,
+          "1": 4,
+          "total": 4,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        },
+        "Owned House": {
+          "0": 0,
+          "1": 1,
+          "total": 1,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        },
+        "Owned by great-grandmother": {
+          "0": 0,
+          "1": 1,
+          "total": 1,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        },
+        "Owned by mother-in-law": {
+          "0": 0,
+          "1": 1,
+          "total": 1,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        },
+        "Rented": {
+          "0": 1,
+          "1": 3,
+          "total": 4,
+          "elig_rate": 0.75,
+          "max_purity": 0.75
+        },
+        "Rented (3000.00/mo)": {
+          "0": 0,
+          "1": 2,
+          "total": 2,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        },
+        "Rented permanent residence": {
+          "0": 0,
+          "1": 1,
+          "total": 1,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        },
+        "Semi-Concrete": {
+          "0": 2,
+          "1": 0,
+          "total": 2,
+          "elig_rate": 0.0,
+          "max_purity": 1.0
+        },
+        "Semi-concrete": {
+          "0": 21,
+          "1": 45,
+          "total": 66,
+          "elig_rate": 0.6818,
+          "max_purity": 0.6818
+        },
+        "Shared House": {
+          "0": 0,
+          "1": 1,
+          "total": 1,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        },
+        "Temporary Dwelling": {
+          "0": 0,
+          "1": 1,
+          "total": 1,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        },
+        "Wood / Light Materials": {
+          "0": 0,
+          "1": 49,
+          "total": 49,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        },
+        "Wooden / Cramped": {
+          "0": 0,
+          "1": 3,
+          "total": 3,
+          "elig_rate": 1.0,
+          "max_purity": 1.0
+        }
+      }
+    },
+    "doc_missingness_vs_target_dev": {
+      "certificate_of_indigency": {
+        "missing_count_dev": 0,
+        "missing_elig_rate": null,
+        "present_elig_rate": 0.5512,
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      "proof_of_income_employment": {
+        "missing_count_dev": 0,
+        "missing_elig_rate": null,
+        "present_elig_rate": 0.5512,
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      "government_id": {
+        "missing_count_dev": 0,
+        "missing_elig_rate": null,
+        "present_elig_rate": 0.5512,
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      "utility_bill_document": {
+        "missing_count_dev": 0,
+        "missing_elig_rate": null,
+        "present_elig_rate": 0.5512,
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      "referral_letter": {
+        "missing_count_dev": 0,
+        "missing_elig_rate": null,
+        "present_elig_rate": 0.5512,
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      "philhealth_document": {
+        "missing_count_dev": 0,
+        "missing_elig_rate": null,
+        "present_elig_rate": 0.5512,
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      "medical_record_diagnosis_treatment_plan": {
+        "missing_count_dev": 0,
+        "missing_elig_rate": null,
+        "present_elig_rate": 0.5512,
+        "chi2": 0.0,
+        "p_value": 1.0
+      }
+    },
+    "missingness_only_auc_dev": 0.5758,
+    "missingness_only_auc_test": 0.6
+  }
+}

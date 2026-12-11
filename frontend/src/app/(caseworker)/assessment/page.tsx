@@ -13,6 +13,7 @@ import {
   InterviewAssessmentSummaryData,
 } from '@/components/InterviewAssessmentDashboard';
 import { DocumentAuthenticityModal } from '@/components/DocumentAuthenticityModal';
+import { resolveDocumentAssessment, type DocumentAssessmentLabel } from '@/lib/documentAssessment';
 
 const EDUCATION_LEVELS = [
   'No Formal Education',
@@ -51,141 +52,8 @@ function extractIsoDate(val: any): string | null {
   return match ? match[1] : null;
 }
 
-export type DocAuthenticityLabel =
-  | 'Processing'
-  | 'No Suspicious Indicators'
-  | 'Needs Verification'
-  | 'Suspicious Anomalies'
-  | 'Insufficient Image Quality'
-  | 'Processing Failed';
-
-function resolveDocAuthenticity(docOrAuth: any): {
-  label: DocAuthenticityLabel;
-  summary: string;
-  badgeCls: string;
-  bannerCls: string;
-  iconCls: string;
-  isPending: boolean;
-  isFailed: boolean;
-} {
-  const procStatus = String(
-    docOrAuth?.processing_state?.processing_status ||
-      docOrAuth?.processing_status ||
-      ''
-  )
-    .trim()
-    .toUpperCase();
-
-  if (procStatus === 'UPLOADED' || procStatus === 'QUEUED' || procStatus === 'PROCESSING') {
-    return {
-      label: 'Processing',
-      summary: 'Automated classification, OCR, signature, stamp, and forensic screening in progress...',
-      badgeCls: 'bg-blue-50 text-blue-800 border border-blue-300',
-      bannerCls: 'bg-blue-50/80 border-blue-300 text-blue-950',
-      iconCls: 'fa-circle-notch fa-spin text-blue-600',
-      isPending: true,
-      isFailed: false,
-    };
-  }
-
-  if (procStatus === 'FAILED') {
-    return {
-      label: 'Processing Failed',
-      summary:
-        docOrAuth?.processing_state?.error_message ||
-        docOrAuth?.authenticity_summary ||
-        'Automated screening encountered an error. Retry processing or perform manual MSW review.',
-      badgeCls: 'bg-rose-50 text-rose-800 border border-rose-300',
-      bannerCls: 'bg-rose-50/80 border-rose-300 text-rose-950',
-      iconCls: 'fa-triangle-exclamation text-rose-600',
-      isPending: false,
-      isFailed: true,
-    };
-  }
-
-  const rawStatus = String(
-    docOrAuth?.screening_status ||
-      docOrAuth?.authenticity_result?.screening_status ||
-      docOrAuth?.authenticity_classification ||
-      docOrAuth?.authenticity_result?.authenticity_classification ||
-      docOrAuth?.status ||
-      docOrAuth?.verification_status ||
-      ''
-  )
-    .trim()
-    .toUpperCase();
-
-  const rawRisk = String(
-    docOrAuth?.tamper_risk_level ||
-      docOrAuth?.authenticity_result?.tamper_risk_level ||
-      docOrAuth?.tamper_risk ||
-      ''
-  )
-    .trim()
-    .toUpperCase();
-
-  const customSummary =
-    docOrAuth?.authenticity_summary || docOrAuth?.authenticity_result?.authenticity_summary || '';
-
-  if (
-    rawStatus === 'FLAGGED_FOR_MANUAL_REVIEW' ||
-    rawStatus === 'VERIFICATION_FAILED' ||
-    rawStatus === 'COUNTERFEIT' ||
-    rawRisk === 'HIGH'
-  ) {
-    return {
-      label: 'Suspicious Anomalies',
-      summary:
-        customSummary ||
-        'Automated forensic or manipulation anomalies detected across document screening stages.',
-      badgeCls: 'bg-rose-50 text-rose-800 border border-rose-300',
-      bannerCls: 'bg-rose-50/80 border-rose-300 text-rose-950',
-      iconCls: 'fa-triangle-exclamation text-rose-600',
-      isPending: false,
-      isFailed: false,
-    };
-  }
-
-  if (rawStatus === 'INSUFFICIENT_IMAGE_QUALITY') {
-    return {
-      label: 'Insufficient Image Quality',
-      summary:
-        customSummary ||
-        'Document resolution or clarity is insufficient for reliable automated forensic screening.',
-      badgeCls: 'bg-amber-50 text-amber-800 border border-amber-300',
-      bannerCls: 'bg-amber-50/80 border-amber-300 text-amber-950',
-      iconCls: 'fa-image text-amber-600',
-      isPending: false,
-      isFailed: false,
-    };
-  }
-
-  if (rawStatus === 'NO_SUSPICIOUS_INDICATORS') {
-    return {
-      label: 'No Suspicious Indicators',
-      summary:
-        customSummary ||
-        'No suspicious forensic indicators detected across evaluated screening modules. MSW review remains authoritative.',
-      badgeCls: 'bg-emerald-50 text-emerald-800 border border-emerald-300',
-      bannerCls: 'bg-emerald-50/80 border-emerald-300 text-emerald-950',
-      iconCls: 'fa-shield-halved text-emerald-600',
-      isPending: false,
-      isFailed: false,
-    };
-  }
-
-  return {
-    label: 'Needs Verification',
-    summary:
-      customSummary ||
-      'Partial forensic evidence, missing metadata, or pending checks requiring MSW verification.',
-    badgeCls: 'bg-amber-50 text-amber-800 border border-amber-300',
-    bannerCls: 'bg-amber-50/80 border-amber-300 text-amber-950',
-    iconCls: 'fa-circle-exclamation text-amber-600',
-    isPending: false,
-    isFailed: false,
-  };
-}
+export type DocAuthenticityLabel = DocumentAssessmentLabel;
+const resolveDocAuthenticity = resolveDocumentAssessment;
 
 // ---------------------------------------------------------------------------
 // Household income helpers (Stage 1)
@@ -4798,7 +4666,7 @@ function MSWAssessmentContent() {
                           <th className="py-2.5 px-3">Document &amp; Category</th>
                           <th className="py-2.5 px-3">Processing</th>
                           <th className="py-2.5 px-3">Signature Indicator</th>
-                          <th className="py-2.5 px-3">Authenticity</th>
+                          <th className="py-2.5 px-3">Document Assessment</th>
                           <th className="py-2.5 px-3">Automated Verification Summary</th>
                           <th className="py-2.5 px-3 text-right">Actions</th>
                         </tr>
@@ -4921,9 +4789,9 @@ function MSWAssessmentContent() {
                   </div>
 
                   {(() => {
-                    const docCleanCount = patientDocs.filter((d) => resolveDocAuthenticity(d).label === 'No Suspicious Indicators').length;
-                    const docPendingCount = patientDocs.filter((d) => ['Needs Verification', 'Insufficient Image Quality', 'Processing'].includes(resolveDocAuthenticity(d).label)).length;
-                    const docAnomalyCount = patientDocs.filter((d) => ['Suspicious Anomalies', 'Processing Failed'].includes(resolveDocAuthenticity(d).label)).length;
+                    const docCleanCount = patientDocs.filter((d) => resolveDocAuthenticity(d).label === 'Authentic').length;
+                    const docPendingCount = patientDocs.filter((d) => resolveDocAuthenticity(d).label === 'Pending Evaluation').length;
+                    const docAnomalyCount = patientDocs.filter((d) => ['Tampered', 'Evaluation Failed'].includes(resolveDocAuthenticity(d).label)).length;
                     const s2Score = typeof interviewAssessment?.overall_consistency_score === 'number' ? interviewAssessment.overall_consistency_score : null;
                     const s2Label = s2Score !== null ? `${s2Score.toFixed(1)}% (${interviewAssessment?.interpretation_label || interviewAssessment?.provisional_interpretation || 'Evaluated'})` : 'Pending Evaluation';
 
@@ -5022,15 +4890,15 @@ function MSWAssessmentContent() {
                     <div>
                       <strong>Uploaded Credentials:</strong> {patientDocs.length} file(s) &bull;{' '}
                       <strong className="text-emerald-700">
-                        No Suspicious Indicators: {patientDocs.filter((d) => resolveDocAuthenticity(d).label === 'No Suspicious Indicators').length}
+                        Authentic: {patientDocs.filter((d) => resolveDocAuthenticity(d).label === 'Authentic').length}
                       </strong>{' '}
                       &bull;{' '}
                       <strong className="text-amber-700">
-                        Needs Verification: {patientDocs.filter((d) => ['Needs Verification', 'Insufficient Image Quality', 'Processing'].includes(resolveDocAuthenticity(d).label)).length}
+                        Pending Evaluation: {patientDocs.filter((d) => resolveDocAuthenticity(d).label === 'Pending Evaluation').length}
                       </strong>{' '}
                       &bull;{' '}
                       <strong className="text-rose-700">
-                        Anomalies: {patientDocs.filter((d) => ['Suspicious Anomalies', 'Processing Failed'].includes(resolveDocAuthenticity(d).label)).length}
+                        Tampered / Failed: {patientDocs.filter((d) => ['Tampered', 'Evaluation Failed'].includes(resolveDocAuthenticity(d).label)).length}
                       </strong>
                     </div>
                     <div>

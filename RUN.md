@@ -73,29 +73,7 @@ npm run dev
 
 ---
 
-## 5. Terminal 3 — Start Local Ollama / Qwen3 Server (Port 11434)
-
-Required only when running **Pipeline 2 (LLM-Assisted Patient Interview)** with `qwen3:4b-instruct-2507-q4_K_M`. Stop it when not needed to save RAM/VRAM (~3.5 GB footprint, 34% CPU / 66% GPU on RTX 3050 4 GB VRAM).
-
-```powershell
-# Start local Ollama server (127.0.0.1:11434)
-ollama serve
-```
-
-If `ollama` is not yet in your current terminal PATH, run directly:
-```powershell
-& "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe" serve
-```
-
-Verify the model is installed:
-```powershell
-ollama list
-# Expected: qwen3:4b-instruct-2507-q4_K_M (2.5 GB)
-```
-
----
-
-## 6. System Verification
+## 5. System Verification
 
 When both servers are active, visit [http://localhost:3000](http://localhost:3000). The top status badge will indicate:
 > **FastAPI: Connected (Port 8000)**

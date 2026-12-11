@@ -1,0 +1,142 @@
+{
+  "part_a": {
+    "source_path": "data/raw/tabular/samples/interview-qna-dataset.csv",
+    "total_raw": 1500,
+    "excluded_unanswered": 112,
+    "eligible_records": 1388,
+    "authentic_records": 0,
+    "synthetic_records": 1388,
+    "unique_groups": 150,
+    "dev_records": 1196,
+    "dev_groups": 129,
+    "locked_test_records": 192,
+    "locked_test_groups": 21,
+    "cross_split_group_overlap": 0,
+    "class_distribution": {
+      "Relevant": 750,
+      "Irrelevant": 638
+    },
+    "exact_qa_duplicates": 122,
+    "exact_response_duplicates": 843,
+    "max_word_len": 20,
+    "p95_word_len": 18.0,
+    "language_by_class": {
+      "Irrelevant": {
+        "English": 214,
+        "Filipino": 210,
+        "Taglish": 214
+      },
+      "Relevant": {
+        "English": 250,
+        "Filipino": 250,
+        "Taglish": 250
+      }
+    },
+    "length_by_class": {
+      "Irrelevant": {
+        "mean": 13.81,
+        "median": 14.0,
+        "min": 10,
+        "max": 19
+      },
+      "Relevant": {
+        "mean": 10.66,
+        "median": 11.0,
+        "min": 3,
+        "max": 20
+      }
+    },
+    "categories": {
+      "laterality": 157,
+      "monthly_utility_expenses": 155,
+      "household_size": 154,
+      "medical_procedure": 148,
+      "housing_status": 137,
+      "cost_of_treatment": 137,
+      "monthly_family_income": 132,
+      "employment_status": 132,
+      "number_of_dependents": 121,
+      "monthly_household_expenses": 115
+    }
+  },
+  "part_b": {
+    "source_path": "data/raw/tabular/samples/charity-patient.csv",
+    "total_raw": 503,
+    "unique_patients_raw": 477,
+    "repeated_encounters_raw": 26,
+    "excluded_pending": 88,
+    "eligible_records": 415,
+    "authentic_records": 415,
+    "synthetic_records": 0,
+    "unique_patients_supervised": 389,
+    "dev_records": 332,
+    "dev_groups": 312,
+    "locked_test_records": 83,
+    "locked_test_groups": 77,
+    "cross_split_group_overlap": 0,
+    "class_distribution": {
+      "Eligible": 228,
+      "Ineligible": 187
+    },
+    "exact_feature_duplicates": 12,
+    "missing_counts": {
+      "household_size": 13,
+      "number_of_dependents": 54,
+      "monthly_family_income": 22,
+      "monthly_household_obligations_expenses": 34,
+      "monthly_utility_expenses": 21,
+      "cost_of_treatment": 0,
+      "employment_status": 11,
+      "residence_status": 30,
+      "housing_condition": 70,
+      "sectoral_membership": 168,
+      "disability_status": 77,
+      "diagnosis_severity": 57,
+      "type_of_treatment_surgery": 15,
+      "laterality": 7,
+      "patient_clinical_type": 17,
+      "assistance_type": 1,
+      "certificate_of_indigency": 33,
+      "proof_of_income_employment": 43,
+      "government_id": 53,
+      "utility_bill_document": 78,
+      "referral_letter": 70,
+      "philhealth_document": 67,
+      "medical_record_diagnosis_treatment_plan": 29
+    },
+    "zero_counts": {
+      "household_size": 0,
+      "number_of_dependents": 30,
+      "monthly_family_income": 13,
+      "monthly_household_obligations_expenses": 1,
+      "monthly_utility_expenses": 3,
+      "cost_of_treatment": 0
+    },
+    "status_vs_target_leakage_check": {
+      "Eligible": {
+        "APPROVED": 10,
+        "DISAPPROVED": 0,
+        "FIRST-TIME": 147,
+        "MAX": 71,
+        "PROMISSORY": 0
+      },
+      "Ineligible": {
+        "APPROVED": 0,
+        "DISAPPROVED": 87,
+        "FIRST-TIME": 0,
+        "MAX": 0,
+        "PROMISSORY": 100
+      }
+    },
+    "sex_by_class": {
+      "Eligible": {
+        "F": 127,
+        "M": 101
+      },
+      "Ineligible": {
+        "F": 98,
+        "M": 89
+      }
+    }
+  }
+}

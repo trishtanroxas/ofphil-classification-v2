@@ -198,15 +198,43 @@ def extract_structured_fields(
         ]
 
     elif cat == "medical_certificate" or "medical" in cat:
-        m_pat = re.search(r"(?:patient\s*name|name)\s*[:\-]\s*([^\n]{3,60})", cleaned, re.I)
-        m_diag = re.search(r"(?:diagnosis|impression)\s*[:\-]\s*([^\n]{3,120})", cleaned, re.I)
+        # Patient Name: labeled or narrative ("have examined <NAME>, and he/she was found...")
+        m_pat = re.search(
+            r"(?:patient\s*name|name)\s*[:\-]\s*([^\n]{3,60})"
+            r"|have\s+examined\s+([A-Z][A-Za-z.,'\-\s]{3,60}?)(?:\s*_*\s*,?\s*(?:and\s+)?(?:he/she|he\s*/\s*she|she|he)\s+was\s+found|\s+aged|\n|$)",
+            cleaned,
+            re.I,
+        )
+        pat_val = (m_pat.group(1) or m_pat.group(2)).strip(" _.,") if m_pat else None
+
+        # Diagnosis: labeled or narrative ("found to have <DIAGNOSIS>")
+        m_diag = re.search(
+            r"(?:diagnosis|impression)\s*[:\-]\s*([^\n]{3,120})"
+            r"|found\s+to\s+have\s+([A-Za-z0-9][A-Za-z0-9.,/()\-\s]{2,120}?)(?:\s*(?:He\s*/\s*She|He/She|She|He)\s+is\s+therefore|\n|$)",
+            cleaned,
+            re.I,
+        )
+        diag_val = (m_diag.group(1) or m_diag.group(2)).strip(" _.,") if m_diag else None
+
+        # Date Issued: standard date or OCR-noisy date after Date:
         m_dt = re.search(r"(?:date\s+issued|date)\s*[:\-]?\s*" + _DATE_RE.pattern, cleaned, re.I)
-        m_doc = re.search(r"(?:attending\s+physician|physician|doctor)\s*[:\-]\s*([^\n]{3,60})|(Dr\.?\s+[A-Z][A-Za-z.\s'-]{3,50})", cleaned, re.I)
-        doc_name = (m_doc.group(1) or m_doc.group(2)) if m_doc else None
+        if not m_dt:
+            m_dt = re.search(r"(?:date\s+issued|date)\s*[:\-]?\s*([A-Za-z0-9.,/\-]{4,24}20\d{2})", cleaned, re.I)
+        dt_val = m_dt.group(1).strip(" .") if m_dt else None
+
+        # Attending Physician: labeled, Dr. prefix, or M.D. suffix
+        m_doc = re.search(
+            r"(?:attending\s+physician|physician|doctor)\s*[:\-]\s*([^\n]{3,60})"
+            r"|(Dr\.?\s+[A-Z][A-Za-z.\s'-]{3,50})"
+            r"|([A-Z][A-Za-z.\s'-]{3,50},?\s*M\.?D\.?)",
+            cleaned,
+            re.I,
+        )
+        doc_name = (m_doc.group(1) or m_doc.group(2) or m_doc.group(3)).strip(" _.,") if m_doc else None
         fields = [
-            _field("Patient Name", m_pat.group(1) if m_pat else None, source_engine),
-            _field("Diagnosis", m_diag.group(1) if m_diag else None, source_engine),
-            _field("Date Issued", m_dt.group(1) if m_dt else None, source_engine),
+            _field("Patient Name", pat_val, source_engine),
+            _field("Diagnosis", diag_val, source_engine),
+            _field("Date Issued", dt_val, source_engine),
             _field("Attending Physician", doc_name, source_engine),
         ]
 
@@ -237,13 +265,50 @@ def run_targeted_easyocr_fallback(
     canonical_category: Optional[str],
     primary_post: Dict[str, Any],
 ) -> Dict[str, Any]:
-    """Execute targeted EasyOCR secondary recognition when required fields are missing.
+    """Execute hybrid secondary recognition when required fields are missing.
 
+    Routing order:
+      1. Optional Google Cloud Vision API (DOCUMENT_TEXT_DETECTION) ONLY when explicitly
+         enabled and configured via backend environment variables.
+      2. Offline EasyOCR fallback when cloud OCR is disabled, unavailable, or leaves fields missing.
     Preserves primary PaddleOCR values and only fills missing/uncertain fields when
-    EasyOCR produces a format-validated candidate. Never invents values.
+    secondary OCR produces a format-validated candidate. Never invents values.
     """
     if not primary_post.get("fallback_recommended") or img_bgr is None:
         return primary_post
+
+    # Optional Cloud OCR (disabled by default until institutional authorization & credentials are configured)
+    try:
+        from app.services.document_screening.ocr.google_vision_adapter import google_vision_adapter
+        if google_vision_adapter.is_configured():
+            gcv = google_vision_adapter.recognize_region(img_bgr)
+            if gcv.get("status") == "ok" and gcv.get("text"):
+                gcv_post = extract_structured_fields(gcv["text"], canonical_category, source_engine="GoogleCloudVision")
+                gcv_map = {f["label"]: f for f in gcv_post.get("fields", [])}
+                merged = []
+                recovered = []
+                for f in primary_post.get("fields", []):
+                    if f.get("extraction_status") != "Extracted":
+                        cand = gcv_map.get(f["label"])
+                        if cand and cand.get("extraction_status") == "Extracted":
+                            merged.append(cand)
+                            recovered.append(f["label"])
+                            continue
+                    merged.append(f)
+                missing = [f["label"] for f in merged if f.get("extraction_status") != "Extracted"]
+                primary_post = {
+                    **primary_post,
+                    "fields": merged,
+                    "missing_fields": missing,
+                    "fallback_recommended": len(missing) > 0,
+                    "fallback_executed": True,
+                    "fallback_status": "cloud_ocr_recovered" if recovered else "cloud_ocr_no_recovery",
+                    "fallback_recovered_fields": recovered,
+                }
+                if not missing:
+                    return primary_post
+    except Exception:
+        pass
 
     try:
         import cv2

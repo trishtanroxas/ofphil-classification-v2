@@ -1,0 +1,24 @@
+feature,type,measure,association,signed_stat,p_value,point_biserial_r
+certificate_of_indigency,categorical,Cramer's V,0.8716,0.8716,0.0,
+monthly_family_income,numerical,|Spearman rho|,0.8077,-0.8077,0.0,-0.7479
+employment_status,categorical,Cramer's V,0.7076,0.7076,0.0,
+housing_condition,categorical,Cramer's V,0.6622,0.6622,0.0,
+monthly_utility_expenses,numerical,|Spearman rho|,0.6608,-0.6608,0.0,-0.5544
+referral_letter,categorical,Cramer's V,0.5658,0.5658,0.0,
+government_id,categorical,Cramer's V,0.5647,0.5647,0.0,
+residence_status,categorical,Cramer's V,0.5179,0.5179,0.0,
+disability_status,categorical,Cramer's V,0.5087,0.5087,0.0,
+philhealth_document,categorical,Cramer's V,0.3334,0.3334,0.0,
+proof_of_income_employment,categorical,Cramer's V,0.2831,0.2831,1e-06,
+utility_bill_document,categorical,Cramer's V,0.2718,0.2718,2e-06,
+sectoral_membership,categorical,Cramer's V,0.2547,0.2547,0.001236,
+medical_record_diagnosis_treatment_plan,categorical,Cramer's V,0.2316,0.2316,5.1e-05,
+diagnosis_severity,categorical,Cramer's V,0.2274,0.2274,0.000494,
+monthly_household_obligations_expenses,numerical,|Spearman rho|,0.1888,-0.1888,0.000885,-0.14
+household_size,numerical,|Spearman rho|,0.1655,0.1655,0.002943,0.207
+number_of_dependents,numerical,|Spearman rho|,0.1412,0.1412,0.016125,0.1696
+cost_of_treatment,numerical,|Spearman rho|,0.131,-0.131,0.016936,-0.0114
+type_of_treatment_surgery,categorical,Cramer's V,0.0989,0.0989,0.100263,
+patient_clinical_type,categorical,Cramer's V,0.0842,0.0842,0.113517,
+laterality,categorical,Cramer's V,0.0659,0.0659,0.216944,
+assistance_type,categorical,Cramer's V,0.0527,0.0527,0.269379,
