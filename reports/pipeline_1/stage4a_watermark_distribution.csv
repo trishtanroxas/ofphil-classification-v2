@@ -1,0 +1,11 @@
+document_category,class,total_images,png_count,png_pct,portrait_count,portrait_pct,high_sat_red_overlay_count,high_sat_red_overlay_pct,center_red_marking_count,center_red_marking_pct
+government_id,Authentic,267,0,0.0,222,83.1,119,44.6,105,39.3
+government_id,Manipulated,290,282,97.2,86,29.7,110,37.9,112,38.6
+certificate_of_indigency,Authentic,100,0,0.0,100,100.0,3,3.0,1,1.0
+certificate_of_indigency,Manipulated,100,0,0.0,100,100.0,9,9.0,0,0.0
+medical_certificate,Authentic,100,0,0.0,96,96.0,0,0.0,0,0.0
+medical_certificate,Manipulated,100,70,70.0,100,100.0,78,78.0,1,1.0
+electricity_bill,Authentic,100,0,0.0,99,99.0,8,8.0,2,2.0
+electricity_bill,Manipulated,100,40,40.0,100,100.0,13,13.0,0,0.0
+water_bill,Authentic,100,0,0.0,100,100.0,28,28.0,6,6.0
+water_bill,Manipulated,100,0,0.0,100,100.0,24,24.0,0,0.0

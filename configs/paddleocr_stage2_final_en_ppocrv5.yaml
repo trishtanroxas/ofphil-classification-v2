@@ -1,0 +1,51 @@
+# OFPHIL Pipeline 1 Stage 2 — Final Optimized PaddleOCR Recognition Configuration
+# Architecture: en_PP-OCRv5_mobile_rec (preserved; compatible with staged v7_clean & hw_v2_clean)
+# Hardware target: NVIDIA GeForce RTX 3050 Laptop GPU (4 GB VRAM safe)
+# Output staging dir preserves existing production models/pipeline_1/stage_02_ocr/en_ppocrv5_unified_local/
+
+model_name: en_PP-OCRv5_mobile_rec
+pretrained_checkpoint: models/pipeline_1/stage_02_ocr/staging_en_ppocrv5_v7_clean_handoff/printed/best_model.pdparams
+character_dict_path: models/pipeline_1/stage_02_ocr/staging_en_ppocrv5_v7_clean_handoff/printed/ppocrv5_en_dict.txt
+use_space_char: true
+
+# Cleaned, leak-free unified dataset (locked test set strictly excluded from training)
+dataset:
+  root_dir: data/processed/pipeline_1_paddleocr_unified_v1
+  train_manifest: data/processed/pipeline_1_paddleocr_unified_v1/train_list_cleaned_v2.txt
+  val_manifest: data/processed/pipeline_1_paddleocr_unified_v1/val_list.txt
+  locked_test_manifest: data/processed/pipeline_1_paddleocr_unified_v1/test_list.txt
+
+# Staging output directory (never overwrites production)
+output_dir: models/pipeline_1/stage_02_ocr/staging_en_ppocrv5_stage2_final
+
+# Input & CTC sequence settings
+img_height: 48
+img_width: 640
+max_text_length: 75
+ctc_time_steps: 80
+
+# Optimization (RTX 3050 4 GB VRAM safe)
+epochs: 15
+early_stopping_patience: 4
+batch_size: 8
+eval_batch_size: 16
+optimizer: AdamW
+learning_rate: 5.0e-05
+min_learning_rate: 1.0e-06
+lr_scheduler: cosine
+warmup_epochs: 1
+weight_decay: 0.0001
+grad_clip_norm: 5.0
+use_amp: true
+num_workers: 0
+seed: 42
+device: gpu:0
+
+# Document-safe recognition augmentations (no destructive flips or stroke erasure)
+augmentation:
+  random_rotation_deg: 2.0
+  mild_blur_prob: 0.15
+  mild_contrast_jitter: 0.15
+  mild_gaussian_noise_prob: 0.10
+  horizontal_flip: false
+  vertical_flip: false

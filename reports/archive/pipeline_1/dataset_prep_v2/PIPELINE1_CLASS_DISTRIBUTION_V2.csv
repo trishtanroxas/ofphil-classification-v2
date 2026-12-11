@@ -1,6 +1,0 @@
-document_category,backend_class_idx,total_raw_imgs,usable_dedup_imgs,authentic_usable,synthetic_usable,unique_source_groups,s1_train_all,s1_train_balanced,s1_val,s1_test
-government_id,0,512,504,221,283,469,358,199,71,75
-certificate_of_indigency,1,200,197,100,97,113,133,133,31,33
-electricity_bill,2,200,180,100,80,134,139,139,21,20
-water_bill,3,175,174,74,100,102,107,107,19,48
-medical_certificate,4,200,199,100,99,191,141,141,29,29

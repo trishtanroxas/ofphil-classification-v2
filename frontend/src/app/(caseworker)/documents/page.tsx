@@ -23,12 +23,14 @@ import {
   SearchCheck,
   Layers,
   Sparkles,
-  UserCheck
+  UserCheck,
+  Camera
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { resolveEssentialOcrFields } from '@/lib/ocrFields';
 import { resolveDocumentAssessment } from '@/lib/documentAssessment';
 import { DocumentAuthenticityModal } from '@/components/DocumentAuthenticityModal';
+import LiveDocumentScannerModal from '@/components/LiveDocumentScannerModal';
 
 interface ClinicalDocument {
   id: string;
@@ -108,6 +110,7 @@ export default function DocumentManagementPage() {
   const [deleteTargetDoc, setDeleteTargetDoc] = useState<ClinicalDocument | null>(null);
 
   // MSW Review form state inside audit modal
+  const [scanModalOpen, setScanModalOpen] = useState(false);
   const [reviewDecision, setReviewDecision] = useState<'ACCEPTED' | 'REJECTED' | 'RESUBMISSION_REQUIRED'>('ACCEPTED');
   const [reviewNotes, setReviewNotes] = useState('');
   const [isSubmittingReview, setIsSubmittingReview] = useState(false);
@@ -303,6 +306,14 @@ export default function DocumentManagementPage() {
 
             <button
               type="button"
+              onClick={() => setScanModalOpen(true)}
+              className="px-4 py-2 text-xs font-semibold text-[#0B6B3A] bg-emerald-50 hover:bg-emerald-100 border border-[#0B6B3A]/30 rounded-lg transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+            >
+              <Camera size={14} /> Scan Document
+            </button>
+
+            <button
+              type="button"
               onClick={() => setUploadModalOpen(true)}
               className="px-4 py-2 text-xs font-semibold text-white bg-[#0B6B3A] hover:bg-[#064826] rounded-lg transition shadow-xs flex items-center gap-1.5 cursor-pointer"
             >
@@ -441,6 +452,16 @@ export default function DocumentManagementPage() {
             </table>
           </div>
         </div>
+
+        {/* Live Document Scanner Modal */}
+        <LiveDocumentScannerModal
+          isOpen={scanModalOpen}
+          onClose={() => setScanModalOpen(false)}
+          onScanSubmitted={() => {
+            toast.success('Scanned document encrypted and submitted to Pipeline 1.');
+            fetchDocuments();
+          }}
+        />
 
         {/* Upload Document Modal */}
         {uploadModalOpen && (

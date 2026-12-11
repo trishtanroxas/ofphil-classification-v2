@@ -1,9 +1,0 @@
-model,latency_ms
-EfficientNetV2-S (Stage 4A),232.2
-EfficientNetV2-S (Stage 4B),239.43
-PaddleOCR Printed (Bridge),6869.21
-PaddleOCR Handwritten (Bridge),5720.47
-Stage 4C Signature RF,1408.81
-Stage 4C Logo RF,116.84
-Stage 4C Stamp RF,114.48
-Eligibility 23-Pred Ensemble,31.11

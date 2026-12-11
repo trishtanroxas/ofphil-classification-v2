@@ -1,0 +1,190 @@
+OFPHIL-CLASSIFICATION-V2 FINAL STRUCTURE (Depth 2)
+==================================================
+.git/ [preserved env/cache]
+.pytest_cache/ [preserved env/cache]
+.vscode/
+  ├── settings.json
+archive/
+  ├── colab_exports/
+  ├── previews/
+  ├── runs/
+  ├── scripts_backup/
+backend/
+  ├── app/
+  ├── config/
+  ├── models/
+  ├── scratch/
+  ├── scripts/
+  ├── security/
+  ├── shared/
+  ├── storage/
+  ├── tests/
+  ├── .env
+  ├── README.md
+  ├── requirements.txt
+catboost_info/
+  ├── learn/
+  ├── test/
+  ├── tmp/
+  ├── catboost_training.json
+  ├── learn_error.tsv
+  ├── test_error.tsv
+  ├── time_left.tsv
+configs/
+  ├── paddleocr/
+  ├── en_ppocrv5_mobile_rec_ofphil.yaml
+  ├── paddleocr_stage2_final_en_ppocrv5.yaml
+  ├── paddleocr_stage2_line_v3_en_ppocrv5.yaml
+  ├── yolo11s_seg_stage3_final.yaml
+  ├── yolo11s_seg_stage3_v3_corrected.yaml
+  ├── yolo11s_seg_v4_sam_expanded.yaml
+data/
+  ├── archieve/
+  ├── external/
+  ├── interim/
+  ├── processed/
+  ├── raw/
+  ├── DATA_PIPELINE_POLICY.md
+docs/
+  ├── architecture_and_status/
+  ├── environment-audit/
+  ├── ADDED_ANNOTATIONS.md
+  ├── ADDED_ANNOTATIONS_MEDCERT.md
+  ├── DATA_ARCHITECTURE_REPORT.md
+  ├── DATABASE_ARCHITECTURE.md
+  ├── DATABASE_SCHEMA.md
+  ├── DATABASE_SETUP.md
+  ├── DEVELOPMENT_POLICY.md
+  ├── FINAL_ELEMENT_SEGMENTATION_READINESS_REPORT.md
+  ├── FINAL_MANUAL_CORRECTION_QUEUE.csv
+  ├── FIX_REPORT_AUTHENTIC_INDIGENCY.md
+  ├── FIX_REPORT_AUTHENTIC_MEDCERT.md
+  ├── FIX_REPORT_MEDCERT_LINE_LEVEL.md
+  ├── FULL_ML_DATA_LEAKAGE_AUDIT_AND_TRAINING_READINESS_REPORT.md
+  ├── MODEL_MANIFEST.md
+  ├── OFPHIL_DEPLOYMENT_AND_INSTALLATION_GUIDE.md
+  ├── OFPHIL_FINAL_CONSOLIDATED_SYSTEM_AUDIT.md
+  ├── OFPHIL_FINAL_MODEL_STATUS_MATRIX.md
+  ├── OFPHIL_NOTEBOOK_AND_PYTHON_EXECUTION_GUIDE.md
+  ├── OFPHIL_VERCEL_DEPLOYMENT_FIX_REPORT.md
+  ├── overall_pipeline.md
+  ├── PROJECT_CLEANUP_REPORT.md
+  ├── REPOSITORY_STRUCTURE.md
+  ├── SECURITY_IMPLEMENTATION_REPORT.md
+experiments/
+  ├── archive/
+  ├── checkpoints/
+  ├── configs/
+  ├── models/
+  ├── notebooks/
+  ├── reports/
+  ├── scripts/
+  ├── stage3_yolo11n/
+  ├── validation/
+  ├── __init__.py
+  ├── README.md
+  ├── yolo11n.pt
+frontend/
+  ├── .vscode/
+  ├── public/
+  ├── src/
+  ├── .env.example
+  ├── .env.local
+  ├── next-env.d.ts
+  ├── next.config.js
+  ├── package-lock.json
+  ├── package.json
+  ├── postcss.config.mjs
+  ├── tsconfig.json
+  ├── tsconfig.tsbuildinfo
+  ├── vercel.json
+models/
+  ├── archive/
+  ├── pipeline_1/
+  ├── pipeline_2/
+  ├── pretrained/
+  ├── registry/
+notebooks/
+  ├── colab/
+output/
+  ├── en_rec_ppocr_v5/
+reports/
+  ├── archive/
+  ├── audits/
+  ├── chapter_4/
+  ├── defense/
+  ├── implementation/
+  ├── OFPHIL_FINAL_RESEARCH_RESULTS/
+  ├── OFPHIL_PIPELINE2_FINAL_MODEL_RESULTS/
+  ├── pipeline_1/
+  ├── pipeline_2/
+  ├── research_limitations/
+  ├── security/
+  ├── system_audit/
+  ├── system_verification/
+  ├── OFPHIL_REPOSITORY_ORGANIZATION_REPORT.md
+requirements/
+  ├── backend.txt
+  ├── base.txt
+  ├── ml-ocr-gpu.txt
+  ├── notebooks.txt
+runs/
+  ├── segment/
+scripts/
+  ├── data_preparation/
+  ├── diagnostics/
+  ├── evaluation/
+  ├── exports/
+  ├── maintenance/
+  ├── training/
+  ├── evaluate_inceptionv3_stage4b_signature.py
+  ├── prepare_sigcomp2011_dataset.py
+  ├── prepare_yolo11s_seg_dataset.py
+  ├── train_inceptionv3_stage4b_signature.py
+  ├── train_yolo11s_seg_stage3.py
+security/
+  ├── audit_logs/
+src/
+  ├── document_processing/
+  ├── tabular_evaluation.py
+storage/
+  ├── backups/
+  ├── prototype/
+  ├── uploads/
+  ├── assessments_store.json
+  ├── documents_registry.json
+  ├── inquiries.db
+  ├── inquiries.db.bak
+  ├── ml_predictions_history.json
+  ├── otp_sessions.json
+  ├── patient_credentials.json
+  ├── patients_registry.json
+tests/
+  ├── test_auth_referral_sync_fix.py
+  ├── test_forensic_reliability_optimization.py
+  ├── test_ocr_field_extractor_v2.py
+  ├── test_ocr_postprocessing.py
+  ├── test_pipeline1_automated_assessment.py
+  ├── test_pipeline1_category_routing.py
+  ├── test_pipeline1_final_architecture.py
+  ├── test_pipeline1_gov_id_regression.py
+  ├── test_pipeline1_phase4_integration.py
+  ├── test_revised_pipeline1_forensics.py
+  ├── test_security_critical_remediation.py
+  ├── test_stage5_rule_based_validation.py
+  ├── test_table422_security_validation.py
+  ├── test_trocr_scheduler_fix.py
+tools/
+  ├── PaddleOCR/
+  ├── finalize_eligibility_models.py
+  ├── optimize_pipeline2_eligibility.py
+  ├── restore_element_masks_after_rename.py
+  ├── run_ablation_24_vs_23_and_sop1.py
+  ├── run_ablation_27_vs_24.py
+  ├── run_repository_cleanup.py
+venv312/ [preserved env/cache]
+venv_paddle/ [preserved env/cache]
+.env
+.gitignore
+README.md
+RUN.md

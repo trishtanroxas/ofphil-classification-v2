@@ -1,0 +1,47 @@
+# OFPHIL Stage 3 — YOLO11s-Seg V4 (MobileSAM Expanded, 961 Images)
+# Document-specific training configuration (4 GB RTX 3050 safe, no flips/mosaic/mixup)
+# Staging checkpoint directory preserves existing production YOLO11s weights untouched.
+
+task: segment
+mode: train
+model: models/pretrained/yolo11s-seg.pt
+data: data/processed/yolo11s_seg_stage3_v4_sam_expanded/dataset.yaml
+
+# Output staging directory (separate from production)
+project: models/pipeline_1/stage_03_element_localization/staging
+name: yolo11s_seg_v4_sam_expanded
+exist_ok: false
+
+# Optimization & compute (4 GB VRAM safe)
+epochs: 30
+patience: 10
+imgsz: 960
+batch: 2
+workers: 0
+device: 0
+amp: true
+optimizer: AdamW
+lr0: 0.001
+lrf: 0.01
+weight_decay: 0.0005
+warmup_epochs: 3
+cos_lr: true
+nbs: 16
+mask_ratio: 2
+seed: 42
+deterministic: true
+
+# Document-safe augmentations (NO horizontal/vertical flip, NO mosaic, NO mixup)
+fliplr: 0.0
+flipud: 0.0
+mosaic: 0.0
+mixup: 0.0
+copy_paste: 0.0
+degrees: 2.0
+translate: 0.03
+scale: 0.10
+shear: 0.0
+perspective: 0.0
+hsv_h: 0.01
+hsv_s: 0.15
+hsv_v: 0.15

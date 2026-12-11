@@ -1,0 +1,35 @@
+# OFPHIL Pipeline 1 Stage 3 — Final Optimized YOLO11s-Seg Training Configuration
+# Hardware: NVIDIA RTX 3050 Laptop GPU (4 GB VRAM) — Manual launch only
+model: models/pretrained/yolo11s-seg.pt
+data: data/processed/yolo11s_seg_stage3_v2_final/dataset.yaml
+epochs: 30
+imgsz: 960
+batch: 2
+nbs: 16
+device: 0
+amp: true
+workers: 0
+patience: 10
+seed: 42
+pretrained: true
+optimizer: AdamW
+lr0: 0.001
+weight_decay: 0.0005
+warmup_epochs: 3.0
+cos_lr: true
+mask_ratio: 2
+overlap_mask: true
+# Document-safe augmentations (no flips, no mosaic/mixup)
+degrees: 3.0
+translate: 0.05
+scale: 0.15
+hsv_h: 0.01
+hsv_s: 0.15
+hsv_v: 0.15
+fliplr: 0.0
+flipud: 0.0
+mosaic: 0.0
+mixup: 0.0
+project: models/pipeline_1/stage_03_element_localization/staging_yolo11s_seg_v2_final
+name: yolo11s_seg_960_final
+exist_ok: true

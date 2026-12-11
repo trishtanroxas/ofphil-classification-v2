@@ -1,0 +1,26 @@
+{
+  "all_passed": true,
+  "relocations_executed": 4,
+  "scripts_updated": [
+    "scripts/data_preparation/download_yolo_supplementary.py",
+    "scripts/data_preparation/prepare_yolo11s_seg_v5_supp.py",
+    "scripts/data_preparation/add_staver_masks_to_v5.py",
+    "scripts/data_preparation/ingest_auth_gated_stamps_logos.py"
+  ],
+  "rollback_script": "scripts/maintenance/rollback_repo_cleanup_20261211.ps1",
+  "checks": {
+    "mobile_sam_pretrained": true,
+    "yolo11s_seg_pretrained": true,
+    "yolo11s_seg_v4_best": true,
+    "yolo11s_seg_v4_yaml": true,
+    "yolo11s_seg_v5_public_yaml": true,
+    "colab_notebook": true,
+    "paddleocr_printed_ckpt": true,
+    "paddleocr_handwritten_ckpt": true,
+    "paddleocr_printed_v4_manifest": true,
+    "paddleocr_handwritten_v4_manifest": true,
+    "paddleocr_launcher": true,
+    "backend_main": true,
+    "frontend_pkg": true
+  }
+}

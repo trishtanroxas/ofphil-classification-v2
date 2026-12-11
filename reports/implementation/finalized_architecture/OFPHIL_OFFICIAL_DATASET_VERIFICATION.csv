@@ -1,9 +1,0 @@
-model_task,table_3_7_expected,verified_repo_manifest,actual_counts,alignment_status
-ResNet-50 Classification,1095 (719/171/205),data/processed/pipeline1_final_v2/stage1_resnet50,Verified in stage1_resnet50 manifests,ALIGNED
-PaddleOCR Printed,9885 (6948/1456/1481),data/processed/ocr_printed,Verified in printed OCR manifests,ALIGNED
-PaddleOCR Handwritten,680 (498/99/83),data/processed/ocr_handwritten,Verified in handwritten OCR manifests,ALIGNED
-YOLO11n Localization,689 (478/107/104),data/processed/pipeline1_final_v2/stage3_yolo11n,Verified in YOLO11n split dirs,ALIGNED
-EfficientNetV2-S Stage 4A (ID),493 (297/98/98),data/processed/authenticity/stage4a_v3/manifest_v3_locked.csv,"493 (train=297, val=98, test=98)",EXACT_MATCH
-EfficientNetV2-S Stage 4B (Doc),650 (448/101/101),data/processed/authenticity/stage4b_v4/manifest_v4_locked.csv,"650 (train=448, val=101, test=101)",EXACT_MATCH
-SBERT Interview Semantic,440 (284/48/108),data/processed/pipeline_2_sbert_v2/ & pipeline_2_interview_llm/,Multiple versions present (110/440/1000/1500); verify canonical 440 split before retraining,REQUIRES_CANONICAL_LOCK
-Patient Eligibility (23-feat),"916 (733 dev / 183 test; 119 unique, 133 encounters, 783 synth; 459 Elig / 457 Inelig)",data/processed/tabular/ofphil_unified_cleaned.csv,"916 rows, 31 cols (23 selected predictors)",EXACT_MATCH

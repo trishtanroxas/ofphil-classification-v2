@@ -1,0 +1,47 @@
+# OFPHIL Pipeline 1 Stage 2 — Line-Level Corrected PaddleOCR V3 Configuration
+# Architecture: en_PP-OCRv5_mobile_rec (strictly single-line 3 x 48 x 640 CTC)
+# Dataset: data/processed/pipeline_1_paddleocr_line_v3 (multi-line crops separated; locked test preserved)
+# Hardware: RTX 3050 4 GB VRAM safe; staging output preserves existing production checkpoint.
+
+model_name: en_PP-OCRv5_mobile_rec
+pretrained_checkpoint: models/pipeline_1/stage_02_ocr/staging_en_ppocrv5_v7_clean_handoff/printed/best_model.pdparams
+character_dict_path: models/pipeline_1/stage_02_ocr/staging_en_ppocrv5_v7_clean_handoff/printed/ppocrv5_en_dict.txt
+use_space_char: true
+
+dataset:
+  root_dir: data/processed/pipeline_1_paddleocr_line_v3
+  train_manifest: data/processed/pipeline_1_paddleocr_line_v3/train_line_v3_recovered.txt
+  val_manifest: data/processed/pipeline_1_paddleocr_line_v3/val_line_v3_recovered.txt
+  locked_test_manifest: data/processed/pipeline_1_paddleocr_line_v3/test_locked_unchanged.txt
+  parent_child_manifest: data/processed/pipeline_1_paddleocr_line_v3/parent_child_line_manifest.csv
+
+output_dir: models/pipeline_1/stage_02_ocr/staging_en_ppocrv5_line_v3
+
+img_height: 48
+img_width: 640
+max_text_length: 75
+ctc_time_steps: 80
+
+epochs: 15
+early_stopping_patience: 4
+batch_size: 8
+eval_batch_size: 16
+optimizer: AdamW
+learning_rate: 5.0e-05
+min_learning_rate: 1.0e-06
+lr_scheduler: cosine
+warmup_epochs: 1
+weight_decay: 0.0001
+grad_clip_norm: 5.0
+use_amp: true
+num_workers: 0
+seed: 42
+device: gpu:0
+
+augmentation:
+  random_rotation_deg: 2.0
+  mild_blur_prob: 0.15
+  mild_contrast_jitter: 0.15
+  mild_gaussian_noise_prob: 0.10
+  horizontal_flip: false
+  vertical_flip: false

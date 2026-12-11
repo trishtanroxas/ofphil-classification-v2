@@ -1,5 +1,0 @@
-version_label,source_file,rows,cols,exact_dups,recommendation
-110-record PII-masked base,data/processed/pipeline_2_interview_llm/ofphil_interview_pii_masked.csv,110,3,0,Authentic base reference only
-440-record Table 3.7 thesis split,Documented in thesis Table 3.7 (284/48/108),440,N/A,0,Canonical thesis baseline split; lock exact manifest
-1000-record grouped benchmark,data/processed/pipeline_2_interview_llm/interview_qna_benchmark_grouped.csv,1000,13,0,Grouped benchmark; check paraphrase lineage
-1500-record v2 generalized,data/processed/pipeline_2_sbert_v2/interview-qna-dataset-v2-generalized.csv,1500,63,0,Recommended candidate for SBERT+RF retraining after verifying paraphrase/patient-group separation

@@ -1,0 +1,5 @@
+old_path,new_path,type,sha256_verified,reason
+mobile_sam.pt,models/pretrained/mobile_sam.pt,file,6dbb90523a35330f,Pretrained MobileSAM weights moved from root to canonical models/pretrained/
+notebooks/ofphil_yolo11s_seg_v5_colab.ipynb,notebooks/colab/ofphil_yolo11s_seg_v5_colab.ipynb,file,f2c69696eedd9b8d,Cloud training notebook moved to canonical notebooks/colab/
+runs/segment/runs/segment/cpu_val_check_v4,reports/pipeline_1/stage_03_element_localization/cpu_val_check_v4,directory,dir_preserved,Flattened nested CPU val check output into reports/pipeline_1/
+data/raw/yolo_supplementary,data/raw/supplementary/yolo,directory,dir_preserved,Raw supplementary YOLO archives moved to canonical data/raw/supplementary/

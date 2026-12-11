@@ -18,6 +18,11 @@ from app.schemas.document_schemas import (
 )
 from app.schemas.schemas import DocumentItem
 from app.services.document_authenticity_service import document_authenticity_service
+from app.services.document_scan_service import (
+    ALLOWED_SCAN_MIME_TYPES,
+    MAX_SCAN_FILE_BYTES,
+    process_scan_frame,
+)
 from app.services.document_screening.ocr.field_extractor import extract_essential_fields
 from app.services.inquiry_service import inquiry_service
 from app.services.mock_store import db_store
@@ -86,6 +91,114 @@ async def upload_document(
         )
     except Exception:
         pass
+    return doc_item
+
+
+@router.post("/scan/process-preview")
+async def process_live_scan_preview(
+    file: UploadFile = File(...),
+    role: UserRole = Depends(require_roles([UserRole.ADMIN, UserRole.MSW])),
+):
+    """CPU-only OpenCV quality assessment and non-destructive perspective preview (retains no frames on disk)."""
+    content_type = (file.content_type or "").lower().strip()
+    if content_type and content_type not in ALLOWED_SCAN_MIME_TYPES:
+        raise HTTPException(status_code=400, detail=f"Unsupported image type: {content_type}")
+    content = await file.read()
+    if len(content) > MAX_SCAN_FILE_BYTES:
+        raise HTTPException(status_code=413, detail="Captured image exceeds 15 MB limit.")
+    try:
+        result = process_scan_frame(content)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    return {
+        "quality": result["quality"],
+        "provenance": result["provenance"],
+        "quad_normalized": result["quad_normalized"],
+        "derivative_preview_data_url": f"data:image/jpeg;base64,{result['derivative_preview_b64']}",
+    }
+
+
+@router.post("/scan/submit", response_model=DocumentItem, status_code=201)
+async def submit_live_scanned_document(
+    file: UploadFile = File(...),
+    document_type: str = Form("Government ID"),
+    patient_id: str = Form("M26-11-00001"),
+    patient_name: str = Form("Juan Dela Cruz"),
+    assessment_id: Optional[str] = Form(None),
+    document_side: str = Form("single"),
+    capture_mode: str = Form("manual"),
+    linked_front_document_id: Optional[str] = Form(None),
+    role: UserRole = Depends(require_roles([UserRole.ADMIN, UserRole.MSW])),
+    x_user_id: str = Header(default="msw_lead"),
+):
+    """Persist unmodified original live-scanned capture (AES-256-GCM + SHA-256) with scan provenance."""
+    content_type = (file.content_type or "image/jpeg").lower().strip()
+    if content_type not in ALLOWED_SCAN_MIME_TYPES:
+        raise HTTPException(status_code=400, detail=f"Unsupported image type: {content_type}")
+    content = await file.read()
+    if not content:
+        raise HTTPException(status_code=400, detail="Empty scanned image.")
+    if len(content) > MAX_SCAN_FILE_BYTES:
+        raise HTTPException(status_code=413, detail="Captured image exceeds 15 MB limit.")
+
+    try:
+        scan_result = process_scan_frame(content)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+    side_norm = (document_side or "single").strip().lower()
+    if side_norm not in {"single", "front", "back"}:
+        side_norm = "single"
+    safe_filename = file.filename or f"scan_{side_norm}.jpg"
+
+    # Save UNMODIFIED original capture through existing AES-256-GCM + SHA-256 pipeline
+    doc_item = document_authenticity_service.save_uploaded_document(
+        filename=safe_filename,
+        content=content,
+        content_type=content_type,
+        document_type=document_type,
+        patient_id=patient_id,
+        patient_name=patient_name,
+        assessment_id=assessment_id,
+        uploaded_by=x_user_id,
+    )
+
+    # Record scan provenance & side linkage without modifying original capture
+    provenance = {
+        **scan_result["provenance"],
+        "document_side": side_norm,
+        "capture_mode": (capture_mode or "manual").strip().lower(),
+        "linked_front_document_id": linked_front_document_id,
+        "quality_at_capture": scan_result["quality"],
+    }
+    try:
+        stored_doc = document_authenticity_service.get_document(doc_item["id"])
+        if stored_doc is not None:
+            stored_doc["scan_provenance"] = provenance
+            stored_doc["document_side"] = side_norm
+            if linked_front_document_id:
+                stored_doc["linked_front_document_id"] = linked_front_document_id
+            if hasattr(document_authenticity_service, "_save_registry"):
+                document_authenticity_service._save_registry()
+    except Exception:
+        pass
+
+    log_audit_event(
+        action="DOCUMENT_LIVE_SCAN_SUBMIT",
+        actor_id=x_user_id,
+        role=role.value,
+        resource=f"patient_document:{doc_item['id']}",
+        status="SUCCESS",
+        details={
+            "document_id": doc_item["id"],
+            "document_type": document_type,
+            "document_side": side_norm,
+            "capture_mode": provenance["capture_mode"],
+            "perspective_corrected": provenance["perspective_corrected"],
+            "original_sha256": doc_item["sha256_hash"],
+            "file_size": doc_item["file_size_bytes"],
+        },
+    )
     return doc_item
 
 

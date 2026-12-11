@@ -1,6 +1,0 @@
-document_category,verified_authentic_docs,synthetic_manipulated_docs,signature_boxes,stamp_or_seal_boxes,form_section_boxes,handwritten_entry_boxes,template_status
-certificate_of_indigency,60,90,183,90,2351,45,MULTI_TEMPLATE_REQUIRED
-electricity_bill,38,100,0,0,1066,5,MULTI_TEMPLATE_REQUIRED
-government_id,82,290,419,0,3569,14,MULTI_TEMPLATE_REQUIRED
-medical_certificate,27,70,65,118,920,220,MULTI_TEMPLATE_REQUIRED
-water_bill,28,100,1,0,1420,33,MULTI_TEMPLATE_REQUIRED
