@@ -1,5 +1,6 @@
 'use client';
 
+import { API_BASE_URL } from '@/lib/api';
 import React, { useEffect, useMemo, useState } from 'react';
 import { resolveDocumentAssessment } from '@/lib/documentAssessment';
 import {
@@ -219,7 +220,7 @@ function extractStructuredFields(categoryRaw: string, text: string): { label: st
 
 export function DocumentAuthenticityModal({
   doc,
-  apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1',
+  apiBase = API_BASE_URL,
   onClose,
 }: DocumentAuthenticityModalProps) {
   const [activeTab, setActiveTab] = useState<ModalTab>('overview');

@@ -1,4 +1,5 @@
 'use client';
+import { API_BASE_URL } from '@/lib/api';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useLoadingScreen } from '@/context/LoadingScreenContext';
@@ -158,7 +159,7 @@ export default function RootLandingPage() {
 
     let emailDispatched = false;
     try {
-      const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
+      const apiBase = API_BASE_URL;
       const res = await fetch(`${apiBase}/inquiries/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

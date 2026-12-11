@@ -13,6 +13,15 @@ Configure in `.env` (backend) and `frontend/.env.local` (frontend):
 - `RESNET50_WEIGHTS_PATH=models/phase_04/resnet50/best_model.pt`
 - `EDGEDOC_WEIGHTS_PATH=models/phase_04/edgedoc/edgedoc_weights.pth` *(optional; requires official EdgeDoc weights)*
 
+### Vercel deployment
+
+Deploy FastAPI to a host reachable from Vercel over HTTPS. In the Vercel frontend
+project, set `BACKEND_INTERNAL_URL` to the FastAPI origin (for example,
+`https://backend.example.com`, without `/api/v1`) for Production and any Preview
+environment that uses a backend. Redeploy the frontend after saving the variable.
+The browser sends requests to the frontend's own `/api/v1` path, and Next.js
+forwards them to FastAPI.
+
 ## 2. Required Services Startup Procedure
 
 ### Terminal 1 — Backend (FastAPI)

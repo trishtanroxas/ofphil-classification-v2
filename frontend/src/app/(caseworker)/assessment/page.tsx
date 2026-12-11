@@ -953,7 +953,6 @@ function MSWAssessmentContent() {
   // Backend-driven Assessment Workflow, Classification, Documents, and ML State
   const MSW_HDRS = { 'x-user-role': 'msw', 'x-user-id': 'msw_lead' };
   const ADMIN_HDRS = { 'x-user-role': 'admin', 'x-user-id': 'admin_officer_01' };
-  const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
 
   // Stage 3 real documents & authenticity state
   const [patientDocs, setPatientDocs] = useState<any[]>([]);

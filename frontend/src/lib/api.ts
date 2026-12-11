@@ -69,7 +69,7 @@ export async function fetchApi(endpoint: string, options: RequestInit = {}) {
       }
 
       if (isNetworkError) {
-        const enrichedMsg = `Network connection error: Unable to reach backend service at ${url}. Please ensure the FastAPI backend is running (e.g. 'uvicorn app.main:app --port 8000') and CORS allows this origin. (${err.message})`;
+        const enrichedMsg = `Unable to connect to the OFPHIL API at ${url}. Please try again shortly.`;
         console.warn(enrichedMsg);
         const networkErr = new Error(enrichedMsg);
         (networkErr as any).cause = err;
