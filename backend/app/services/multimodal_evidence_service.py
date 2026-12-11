@@ -56,7 +56,9 @@ def consolidate_patient_assessment(
     t0 = time.perf_counter()
     from catboost import CatBoostClassifier
 
-    el_dir = ROOT / "models/pipeline_2/eligibility_classification/final_23_predictors"
+    el_dir = ROOT / "models/pipeline_2/eligibility_classification/final_23_predictors_v3_503_grouped"
+    if not (el_dir / "catboost_23.cbm").is_file():
+        el_dir = ROOT / "models/pipeline_2/eligibility_classification/final_23_predictors"
     prep = joblib.load(el_dir / "preprocessor_23.joblib")
     ebm = joblib.load(el_dir / "ebm_23.joblib")
     cb = CatBoostClassifier()
@@ -74,7 +76,7 @@ def consolidate_patient_assessment(
         "visual_evidence": visual_evidence,
         "textual_evidence": textual_evidence,
         "eligibility_classification": {
-            "model_config": "final_23_predictors (CatBoost + EBM Soft-Voting Ensemble)",
+            "model_config": f"{el_dir.name} (CatBoost + EBM Soft-Voting Ensemble)",
             "catboost_probability": round(p_cb, 4),
             "ebm_probability": round(p_ebm, 4),
             "soft_voting_probability": p_ens,
