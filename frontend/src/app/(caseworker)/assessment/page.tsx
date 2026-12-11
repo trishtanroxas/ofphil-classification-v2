@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { DashboardLayout } from '@/components/DashboardLayout';
 import PsgcCascadingFields from '@/components/PsgcCascadingFields';
 import { toast } from 'sonner';
-import { fetchApi } from '@/lib/api';
+import { fetchApi, API_BASE_URL } from '@/lib/api';
 import { NumericInput } from '@/components/ui/NumericInput';
 import { resolveEssentialOcrFields } from '@/lib/ocrFields';
 import {
@@ -1047,7 +1047,7 @@ function MSWAssessmentContent() {
   // Backend-driven Assessment Workflow, Classification, Documents, and ML State
   const MSW_HDRS = { 'x-user-role': 'msw', 'x-user-id': 'msw_lead' };
   const ADMIN_HDRS = { 'x-user-role': 'admin', 'x-user-id': 'admin_officer_01' };
-  const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
+  const API_BASE = API_BASE_URL;
 
   // Stage 3 real documents & authenticity state
   const [patientDocs, setPatientDocs] = useState<any[]>([]);

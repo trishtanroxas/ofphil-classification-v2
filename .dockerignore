@@ -1,0 +1,14 @@
+.git
+.venv*
+venv*
+node_modules
+frontend/node_modules
+frontend/.next
+**/__pycache__
+**/*.pyc
+data/raw
+data/processed/authenticity/stage4b_v5_testdrive
+models/.torch_cache
+models/phase_04/stage4b_efficientnetv2s_v5_testdrive
+reports
+experiments

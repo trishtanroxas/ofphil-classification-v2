@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { DashboardLayout } from '@/components/DashboardLayout';
 import { useAuth } from '@/context/AuthContext';
-import { fetchApi } from '@/lib/api';
+import { fetchApi, API_BASE_URL } from '@/lib/api';
 import { toast } from 'sonner';
 import PsgcAddressSelector from '@/components/PsgcAddressSelector';
 import { NumericInput } from '@/components/ui/NumericInput';
@@ -3988,7 +3988,7 @@ export default function PatientDossierPage() {
               ? new Date(latestAsmt.updated_at).toLocaleString()
               : latestEnc?.encounter_date || patientData?.registration_date || 'Not Available';
 
-          const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
+          const apiBase = API_BASE_URL;
 
           return (
             <div className="space-y-5" data-testid="admin-charity-status-panel">

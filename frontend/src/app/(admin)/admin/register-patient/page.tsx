@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import PasswordStrengthMeter from '@/components/PasswordStrengthMeter';
 import { getProvinces, getCitiesMunicipalities, getBarangays, GeoItem } from '@/lib/psgc';
 import { NumericInput } from '@/components/ui/NumericInput';
+import { API_BASE_URL } from '@/lib/api';
 
 // Geographic Reference Data for Philippine Provinces, Cities/Municipalities, and Barangays
 const PHILIPPINE_GEO_DATA: Record<
@@ -241,7 +242,7 @@ export default function RegisterPatientPage() {
     async function loadExistingPatientsForSeq() {
       const combined: Array<{ patient_id: string; first_name: string; last_name: string }> = [];
       try {
-        const res = await fetch('http://localhost:8000/api/v1/patients');
+        const res = await fetch(`${API_BASE_URL}/patients`);
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data)) {
@@ -521,7 +522,7 @@ export default function RegisterPatientPage() {
     const toastId = toast.loading('Registering patient and provisioning portal credentials...');
 
     try {
-      const response = await fetch('http://localhost:8000/api/v1/patients/register', {
+      const response = await fetch(`${API_BASE_URL}/patients/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -789,7 +790,7 @@ export default function RegisterPatientPage() {
                         return;
                       }
                       try {
-                        const res = await fetch('http://localhost:8000/api/v1/patients/next-patient-id');
+                        const res = await fetch(`${API_BASE_URL}/patients/next-patient-id`);
                         if (!res.ok) throw new Error(`HTTP ${res.status}`);
                         const data = await res.json();
                         if (data?.next_patient_id) {

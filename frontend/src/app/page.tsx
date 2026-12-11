@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useLoadingScreen } from '@/context/LoadingScreenContext';
 import { useAuth } from '@/context/AuthContext';
+import { API_BASE_URL } from '@/lib/api';
 
 export default function RootLandingPage() {
   const { showLoading } = useLoadingScreen();
@@ -158,7 +159,7 @@ export default function RootLandingPage() {
 
     let emailDispatched = false;
     try {
-      const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
+      const apiBase = API_BASE_URL;
       const res = await fetch(`${apiBase}/inquiries/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

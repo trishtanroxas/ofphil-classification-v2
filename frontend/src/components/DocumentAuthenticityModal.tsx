@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { API_BASE_URL } from '@/lib/api';
 import {
   X,
   ZoomIn,
@@ -48,7 +49,7 @@ const FORENSIC_ARTIFACTS = [
 
 export function DocumentAuthenticityModal({
   doc,
-  apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1',
+  apiBase = API_BASE_URL,
   details,
   onClose,
 }: DocumentAuthenticityModalProps) {

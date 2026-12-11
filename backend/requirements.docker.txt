@@ -1,0 +1,12 @@
+-r requirements.txt
+numpy>=1.26.0
+pandas>=2.2.0
+pillow>=10.4.0
+opencv-python-headless>=4.10.0
+scikit-learn>=1.5.0
+joblib>=1.4.0
+catboost>=1.2.7
+interpret>=0.6.0
+ultralytics>=8.3.0
+sentence-transformers>=3.0.0
+email-validator>=2.2.0

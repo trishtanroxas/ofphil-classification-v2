@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
+import { API_BASE_URL } from '@/lib/api';
 
 export type FontSizeOption = '100%' | '110%' | '120%' | '130%';
 export type ThemeModeOption = 'Light' | 'Dark' | 'High Contrast';
@@ -39,7 +40,7 @@ const AccessibilityContext = createContext<AccessibilityContextType>({
   resetAccessibility: () => {},
 });
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
+const API_BASE = API_BASE_URL;
 
 function applyAccessibilityToDocument(prefs: AccessibilityPreferences) {
   if (typeof document === 'undefined') return;
