@@ -1,3 +1,0 @@
-dataset,path,train,val,test,total_labeled,missing_imgs,empty_labels,format,status
-PaddleOCR Printed,data/processed/pipeline_1_paddleocr_printed,6948,1456,1481,9885,0,0,100% PNG (lossless crops),VERIFIED_EXACT_MATCH
-PaddleOCR Handwritten,data/processed/pipeline_1_paddleocr_handwritten_v1,498,99,83,680,0,0,100% PNG (lossless crops),VERIFIED_EXACT_MATCH

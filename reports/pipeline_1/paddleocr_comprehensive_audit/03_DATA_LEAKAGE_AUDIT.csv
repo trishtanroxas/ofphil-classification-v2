@@ -1,5 +1,0 @@
-dataset,check_type,tr_va,tr_te,va_te,status
-PaddleOCR Printed,SHA-256 exact duplicate,0,0,0,VERIFIED
-PaddleOCR Printed,Parent-document prefix overlap,0,0,0,VERIFIED
-PaddleOCR Handwritten,SHA-256 exact duplicate,0,0,0,VERIFIED
-PaddleOCR Handwritten,Parent-document prefix overlap,0,0,0,VERIFIED

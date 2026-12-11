@@ -1,6 +1,0 @@
-document_category,total_images,unique_source_document_id,unverified_repeated_id_count,status
-certificate_of_indigency,197,113,0,VERIFIED_BY_HASH_AND_PROVENANCE
-electricity_bill,180,134,0,VERIFIED_BY_HASH_AND_PROVENANCE
-government_id,504,469,221,UNKNOWN_MULTI_ANGLE
-medical_certificate,199,191,0,VERIFIED_BY_HASH_AND_PROVENANCE
-water_bill,174,102,0,VERIFIED_BY_HASH_AND_PROVENANCE

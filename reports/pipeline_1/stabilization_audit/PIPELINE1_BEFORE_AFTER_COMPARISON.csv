@@ -1,6 +1,0 @@
-component,before,after,status
-ResNet-50 Checkpoint Resolution,Loaded legacy stage1_resnet50_candidate7/best_model.pth (alphabetical class mismatch),Loads models/pipeline_1/stage_01_document_classification/resnet50/final_v3/best_model.pt first,FIXED
-ind_a_001.jpeg Classification,Predicted Government-Issued ID (99.7%) -> misrouted to Stage 4A,Predicted certificate_of_indigency (83.3%) -> routed to Stage 4B,FIXED
-YOLO11n Checkpoint Resolution,Missing canonical final_v3 path in checkpoints.py,Resolves models/pipeline_1/stage_03_element_localization/yolo/yolo11n_final_v3/weights/best.pt,FIXED
-Stage 4A & 4B Checkpoint Resolution,Missing canonical v3/v4 .pt paths in checkpoints.py,Resolves stage4a_efficientnetv2s_v3 & stage4b_efficientnetv2s_v4 with strict=True 1-logit loader,FIXED
-Stage 4C RF Checkpoint Resolution,Looked for nonexistent stage4c_random_forest/best_model.joblib,"Resolves experimental stage4c_rf_{signature,logo,stamp}_experimental.joblib",FIXED

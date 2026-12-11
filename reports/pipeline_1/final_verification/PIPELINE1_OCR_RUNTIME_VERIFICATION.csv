@@ -1,3 +1,0 @@
-mode,sample,executed_engine,checkpoint,status,prediction,latency_ms
-printed,test_00000.png,PaddleOCR (venv_paddle bridge),experiments/checkpoints/pipeline_1/paddleocr_printed/finetuned_final/best_model.pdparams,ok,BAYVIEW EYE CARE,9830.49
-handwritten,hw_test_00000.png,PaddleOCR (venv_paddle bridge),experiments/checkpoints/pipeline_1/paddleocr_handwritten_v1/best_model.pdparams,ok,1u/vs,4183.35

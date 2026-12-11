@@ -1,3 +1,0 @@
-dataset,format,count,acquisition_notes,reencode_recommended
-PaddleOCR Printed,PNG,9885,Line-level document crops (98-char dict); lossless PNG preserves small character edges,NO (preserve lossless PNG)
-PaddleOCR Handwritten,PNG,680,Cursive/handwritten line crops; high handwriting variability,NO (preserve lossless PNG)

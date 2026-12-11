@@ -1190,6 +1190,7 @@ class DocumentAuthenticityService:
             sig_result=sig_result,
             logo_result=logo_result,
             stamp_result=stamp_result,
+            patient_profile={"full_name": doc.get("patient_name")},
         )
         assessment: ScreeningAssessment = self.aggregation_engine.aggregate(
             forensic_results=forensics_data,
@@ -1433,61 +1434,63 @@ class DocumentAuthenticityService:
         sig_result: Dict[str, Any],
         logo_result: Dict[str, Any],
         stamp_result: Dict[str, Any],
+        patient_profile: Optional[Dict[str, Optional[str]]] = None,
     ) -> Dict[str, Any]:
-        """Stage 5 — Cross-check extracted text, document type, and localized elements."""
-        text_lower = (ocr_result.get("extracted_text") or "").lower()
-        cat_norm = (doc_category or claimed_type or "").lower()
-        claimed_norm = (claimed_type or "").lower()
-
-        keyword_hints = {
-            "government_id": ("republic", "philippines", "id", "license", "passport", "umid", "philid"),
-            "certificate_of_indigency": ("indigency", "barangay", "certify", "resident", "punong"),
-            "electricity_bill": ("electric", "meralco", "kwh", "meter", "bill"),
-            "water_bill": ("water", "maynilad", "manila water", "cubic", "meter", "bill"),
-            "medical_certificate": ("medical", "hospital", "clinic", "physician", "diagnosis", "patient", "doctor"),
-        }
-        expected_kw = keyword_hints.get(cat_norm, ())
-        ocr_text_match = bool(text_lower) and (not expected_kw or any(kw in text_lower for kw in expected_kw))
-
-        from app.services.document_screening.forgery_detection.edgedoc_service import is_supported_id_document
-        is_gov_id = cat_norm == "government_id" or is_supported_id_document(claimed_type, doc_category)
-        doc_type_consistent = (
-            not claimed_norm
-            or cat_norm in claimed_norm
-            or claimed_norm in cat_norm
-            or (cat_norm == "government_id" and is_supported_id_document(claimed_type, ""))
-            or any(tok in claimed_norm for tok in cat_norm.split("_") if len(tok) > 2)
+        """Stage 5 — Rule-based cross-check via DocumentValidator.validate_structured()."""
+        from app.services.document_screening.validation.document_validator import (
+            DocumentValidator,
+            STATUS_MISMATCHED,
         )
+
+        extracted_fields: Dict[str, Optional[str]] = {}
+        for f in (ocr_result.get("structured_fields") or []):
+            if isinstance(f, dict) and f.get("label"):
+                extracted_fields[str(f["label"])] = f.get("value")
+        if not extracted_fields and isinstance(ocr_result.get("fields_detected"), dict):
+            for k, v in ocr_result["fields_detected"].items():
+                extracted_fields[str(k)] = str(v) if v is not None else None
 
         sig_present = bool(sig_result.get("presence"))
         stamp_present = bool(stamp_result.get("presence"))
         logo_present = bool(logo_result.get("presence"))
-        elements_localized = sig_present or stamp_present or logo_present
+        detected_elements: List[str] = []
+        if sig_present:
+            detected_elements.append("SIGNATURE")
+        if stamp_present:
+            detected_elements.append("SEAL_OR_STAMP")
+        if logo_present:
+            detected_elements.append("LOGO")
 
-        needs_signature = any(k in cat_norm for k in ("indigency", "certificate"))
-        # Government IDs do not require wet stamps/seals; do not flag absence of non-applicable elements.
-        if is_gov_id:
-            elements_consistent = True
-        else:
-            elements_consistent = elements_localized and (sig_present if needs_signature else True)
+        structured = DocumentValidator.validate_structured(
+            submitted_category=claimed_type,
+            detected_category=doc_category,
+            extracted_fields=extracted_fields,
+            patient_profile=patient_profile or {},
+            detected_elements=detected_elements,
+        )
 
-        if ocr_text_match and doc_type_consistent and elements_consistent:
-            status = "VALIDATED"
-            details = "Extracted text, classified document type, and localized elements are cross-consistent."
-        elif not doc_type_consistent:
+        cat_check = structured["cross_checks"]["document_type_check"]
+        if cat_check == STATUS_MISMATCHED:
             status = "DISCREPANCY"
-            details = f"Claimed category '{claimed_type}' differs from predicted category '{doc_category}'."
-        else:
+            details = f"Submitted category '{claimed_type}' differs from detected category '{doc_category}'."
+        elif structured["discrepancy_count"] > 0:
+            status = "DISCREPANCY"
+            details = f"{structured['discrepancy_count']} field discrepancy(ies) detected against registered patient information."
+        elif structured["incomplete_count"] > 0:
             status = "PARTIAL"
-            details = "Partial cross-check validation (OCR text or expected visual elements incomplete)."
+            details = f"Partial validation ({structured['incomplete_count']} required field(s) or element(s) not extracted/missing)."
+        else:
+            status = "VALIDATED"
+            details = "Extracted fields, document category, and expected visual elements are consistent."
 
         return {
             "status": status,
-            "cross_checks": {
-                "extract_text_check": "MATCHED" if ocr_text_match else ("NO_TEXT" if not text_lower else "UNCONFIRMED"),
-                "document_type_check": "MATCHED" if doc_type_consistent else "MISMATCH",
-                "localized_elements_check": "COMPLETE" if elements_consistent else ("PARTIAL" if elements_localized else "NONE_LOCALIZED"),
-            },
+            "active_category": structured["active_category"],
+            "cross_checks": structured["cross_checks"],
+            "field_comparisons": structured["field_comparisons"],
+            "discrepancy_count": structured["discrepancy_count"],
+            "incomplete_count": structured["incomplete_count"],
+            "disclaimer": structured["disclaimer"],
             "validated_information": {
                 "document_category": doc_category,
                 "fields_detected": ocr_result.get("fields_detected") or {},

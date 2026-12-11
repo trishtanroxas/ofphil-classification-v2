@@ -1,4 +1,0 @@
-# Pipeline 1 — Critical Root Cause Audit
-
-1. **ResNet-50 `ind_a_001.jpeg` Misclassification (99.7% Gov ID):** `backend/app/services/document_screening/checkpoints.py` listed legacy `stage1_resnet50_candidate7/best_model.pth` (which used an alphabetical class mapping) *before* `models/pipeline_1/stage_01_document_classification/resnet50/final_v3/best_model.pt`. Reordering `RESNET50_CANDIDATES` immediately restored exact classification (`certificate_of_indigency`, 100% deterministic across 5 runs) and correct Stage 4B routing.
-2. **YOLO11n, Stage 4A, Stage 4B, and Stage 4C Missing Checkpoints:** `checkpoints.py` did not include the canonical `models/pipeline_1/...` paths (`yolo11n_final_v3`, `stage4a_efficientnetv2s_v3`, `stage4b_efficientnetv2s_v4`, `stage4c_rf_*_experimental.joblib`). All 6 Pipeline 1 checkpoints now resolve (`available = True`).

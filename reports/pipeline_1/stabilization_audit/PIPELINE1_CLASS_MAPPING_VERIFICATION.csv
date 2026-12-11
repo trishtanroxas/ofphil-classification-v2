@@ -1,6 +1,0 @@
-class_index,checkpoint_class_name,display_name,forgery_routing
-0,government_id,Government-Issued ID,Stage 4A (Gov ID)
-1,certificate_of_indigency,Certificate of Indigency,Stage 4B (Supporting Docs)
-2,electricity_bill,Electricity Utility Bill,Stage 4B (Supporting Docs)
-3,water_bill,Water Utility Bill,Stage 4B (Supporting Docs)
-4,medical_certificate,Medical Certificate,Stage 4B (Supporting Docs)

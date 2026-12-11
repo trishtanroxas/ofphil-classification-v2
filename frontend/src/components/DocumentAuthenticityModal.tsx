@@ -977,6 +977,42 @@ export function DocumentAuthenticityModal({
                     </div>
                   </div>
                   {validation?.details && <p className="text-[11px] text-slate-600 m-0">{validation.details}</p>}
+                  {Array.isArray(validation?.field_comparisons) && validation.field_comparisons.length > 0 && (
+                    <div className="overflow-x-auto pt-2">
+                      <table className="w-full text-left text-[11px] border-collapse">
+                        <thead>
+                          <tr className="border-b border-slate-200 text-slate-500">
+                            <th className="py-1.5 pr-2 font-semibold">Field</th>
+                            <th className="py-1.5 pr-2 font-semibold">Reference</th>
+                            <th className="py-1.5 pr-2 font-semibold">Extracted</th>
+                            <th className="py-1.5 pr-2 font-semibold">Status</th>
+                            <th className="py-1.5 font-semibold">Explanation</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {validation.field_comparisons.map((fc: any, idx: number) => (
+                            <tr key={idx}>
+                              <td className="py-1.5 pr-2 font-medium text-slate-800">{fc.field}</td>
+                              <td className="py-1.5 pr-2 text-slate-600">{fc.reference_value}</td>
+                              <td className="py-1.5 pr-2 text-slate-800">{fc.extracted_value}</td>
+                              <td className="py-1.5 pr-2">
+                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                                  fc.status === 'Matched'
+                                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                    : fc.status === 'Mismatched'
+                                      ? 'bg-rose-50 text-rose-800 border-rose-200'
+                                      : 'bg-amber-50 text-amber-800 border-amber-200'
+                                }`}>
+                                  {fc.status}
+                                </span>
+                              </td>
+                              <td className="py-1.5 text-slate-600">{fc.explanation}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
                 </div>
               )}
 

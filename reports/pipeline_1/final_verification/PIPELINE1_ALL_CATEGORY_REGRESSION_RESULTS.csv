@@ -1,8 +1,0 @@
-file,gt_category,pred_category,cls_match,cls_conf,routed_stage,routing_ok,gt_authenticity,p_manipulated,threshold,pred_authenticity,auth_match,yolo_det_count,yolo_classes,latency_ms
-umid_a_001.jpg,government_id,government_id,True,0.8181,stage4a,True,AUTHENTIC,0.2196,0.55,AUTHENTIC,True,3,LOGO|LOGO|SIGNATURE,3280.3
-ind_a_001.jpeg,certificate_of_indigency,certificate_of_indigency,True,0.833,stage4b,True,AUTHENTIC,0.3084,0.15,MANIPULATED,False,5,SEAL_OR_STAMP|LOGO|LOGO|SEAL_OR_STAMP|SIGNATURE,863.2
-ind_f_001.jpg,certificate_of_indigency,certificate_of_indigency,True,0.8891,stage4b,True,MANIPULATED,0.9999,0.15,MANIPULATED,True,4,SEAL_OR_STAMP|LOGO|SIGNATURE|SIGNATURE,473.5
-med_a_001.jpg,medical_certificate,medical_certificate,True,0.8826,stage4b,True,AUTHENTIC,0.0,0.15,AUTHENTIC,True,1,SIGNATURE,550.0
-med_f_001.jpg,medical_certificate,medical_certificate,True,0.7011,stage4b,True,MANIPULATED,0.98,0.15,MANIPULATED,True,2,SEAL_OR_STAMP|SIGNATURE,539.6
-elec_a_001.jpg,electricity_bill,electricity_bill,True,0.9056,stage4b,True,AUTHENTIC,0.0005,0.15,AUTHENTIC,True,1,LOGO,638.8
-water_a_001.jpg,water_bill,water_bill,True,0.5483,stage4b,True,AUTHENTIC,0.0002,0.15,AUTHENTIC,True,1,LOGO,657.3

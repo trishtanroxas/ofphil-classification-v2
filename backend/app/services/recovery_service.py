@@ -69,6 +69,7 @@ RATE_MAX_REQUESTS = 5
 MAX_OTP_ATTEMPTS = 5
 
 PATIENT_CREDENTIALS_FILE = STORAGE_DIR / "patient_credentials.json"
+OTP_SESSIONS_FILE = STORAGE_DIR / "otp_sessions.json"
 
 GENERIC_MISMATCH_ERROR = (
     "We could not verify your identity with the provided account details and registered contact information. "
@@ -82,6 +83,53 @@ class PasswordRecoveryService:
         self._rate_history: Dict[str, List[float]] = {}
         self._patient_creds: Dict[str, Dict[str, Any]] = {}
         self._load_patient_creds()
+        self._load_sessions()
+
+    def _load_sessions(self) -> None:
+        if OTP_SESSIONS_FILE.exists():
+            try:
+                data = json.loads(OTP_SESSIONS_FILE.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    now = time.time()
+                    self._sessions = {
+                        k: v for k, v in data.items()
+                        if isinstance(v, dict) and not self._is_session_stale(v, now)
+                    }
+            except Exception:
+                pass
+
+    @staticmethod
+    def _is_session_stale(sess: Dict[str, Any], now: float) -> bool:
+        max_exp = max(
+            float(sess.get("pre_auth_expires_at") or 0),
+            float(sess.get("otp_expires_at") or 0),
+            float(sess.get("expires_at") or 0),
+            float(sess.get("reset_expires_at") or 0),
+        )
+        # Keep sessions for 5 minutes past expiry so proper "expired" messages are returned
+        return max_exp > 0 and now > (max_exp + 300)
+
+    def _save_sessions(self) -> None:
+        try:
+            now = time.time()
+            active = {
+                k: v for k, v in self._sessions.items()
+                if isinstance(v, dict) and not self._is_session_stale(v, now)
+            }
+            self._sessions = active
+            OTP_SESSIONS_FILE.parent.mkdir(parents=True, exist_ok=True)
+            tmp_file = OTP_SESSIONS_FILE.with_suffix(".json.tmp")
+            tmp_file.write_text(json.dumps(active), encoding="utf-8")
+            tmp_file.replace(OTP_SESSIONS_FILE)
+        except Exception:
+            pass
+
+    def _get_session(self, session_id: str) -> Optional[Dict[str, Any]]:
+        sess = self._sessions.get(session_id)
+        if sess is None:
+            self._load_sessions()
+            sess = self._sessions.get(session_id)
+        return sess
 
     def _load_patient_creds(self) -> None:
         if PATIENT_CREDENTIALS_FILE.exists():
@@ -653,6 +701,7 @@ class PasswordRecoveryService:
             "pre_auth_expires_at": now + PRE_AUTH_TTL_SECONDS,
             "verified": False,
         }
+        self._save_sessions()
 
         log_audit_event(
             action="LOGIN_CREDENTIALS_VERIFIED",
@@ -678,7 +727,7 @@ class PasswordRecoveryService:
         )
 
     def send_2fa_otp(self, payload: Send2FAOTPRequest) -> Send2FAOTPResponse:
-        sess = self._sessions.get(payload.session_id)
+        sess = self._get_session(payload.session_id)
         if not sess or sess.get("session_type") != "login_2fa" or sess.get("verified"):
             raise HTTPException(
                 status_code=400,
@@ -779,15 +828,17 @@ class PasswordRecoveryService:
                 msg = "Enter the 6-digit one-time PIN sent to your verified mobile number."
 
         # Invalidate any previous OTP for this session and store hashed OTP only after confirmed dispatch
+        sent_at = time.time()
         sess["delivery_method"] = payload.delivery_method
         sess["masked_destination"] = masked_dest
         sess["otp_hash"] = self._hash_secret(payload.session_id, otp)
         sess["otp_active"] = True
-        sess["otp_expires_at"] = now + OTP_TTL_SECONDS
+        sess["otp_expires_at"] = sent_at + OTP_TTL_SECONDS
         expires_at_iso = datetime.datetime.fromtimestamp(sess["otp_expires_at"], tz=datetime.timezone.utc).isoformat()
-        sess["last_sent_at"] = now
+        sess["last_sent_at"] = sent_at
         sess["attempts"] = 0
-        self._rate_history.setdefault(rate_key, []).append(now)
+        self._rate_history.setdefault(rate_key, []).append(sent_at)
+        self._save_sessions()
 
         log_audit_event(
             action="LOGIN_2FA_DISPATCH",
@@ -811,7 +862,7 @@ class PasswordRecoveryService:
         )
 
     def get_2fa_status(self, session_id: str) -> TwoFactorStatusResponse:
-        sess = self._sessions.get(session_id)
+        sess = self._get_session(session_id)
         if not sess or sess.get("session_type") != "login_2fa":
             raise HTTPException(
                 status_code=400,
@@ -846,7 +897,7 @@ class PasswordRecoveryService:
         )
 
     def verify_2fa(self, payload: Verify2FARequest) -> Verify2FAResponse:
-        sess = self._sessions.get(payload.session_id)
+        sess = self._get_session(payload.session_id)
         if not sess or sess.get("session_type") != "login_2fa" or sess.get("verified"):
             raise HTTPException(
                 status_code=400,
@@ -903,6 +954,7 @@ class PasswordRecoveryService:
         sess["verified"] = True
         sess["otp_active"] = False
         sess["otp_hash"] = None
+        self._save_sessions()
         role = sess["role"]
 
         if role in ("admin", "nurse"):
