@@ -11,12 +11,19 @@ Stage 2 Frozen Dual-Branch Architecture:
 from __future__ import annotations
 
 import json
+import os
 import subprocess
+import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-VENV_PADDLE_PY = ROOT / "venv_paddle/Scripts/python.exe"
+_DEFAULT_PADDLE_PY = (
+    ROOT / "venv_paddle/Scripts/python.exe"
+    if os.name == "nt"
+    else ROOT / "venv_paddle/bin/python"
+)
+VENV_PADDLE_PY = Path(os.environ.get("PADDLE_PYTHON_BIN", str(_DEFAULT_PADDLE_PY)))
 
 FROZEN_PRINTED_CKPT = "models/pipeline_1/stage_02_ocr/staging_v4_printed_final/best_accuracy.pdparams"
 FROZEN_HANDWRITTEN_CKPT = "models/pipeline_1/stage_02_ocr/pretrained/en_PP-OCRv5_mobile_rec_pretrained.pdparams"

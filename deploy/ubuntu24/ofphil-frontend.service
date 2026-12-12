@@ -1,0 +1,18 @@
+[Unit]
+Description=OFPHIL Next.js 15 Frontend
+After=network.target ofphil-backend.service
+
+[Service]
+Type=simple
+User=ofphil
+WorkingDirectory=/opt/ofphil/frontend
+EnvironmentFile=/opt/ofphil/.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=5
+MemoryMax=1500M
+
+[Install]
+WantedBy=multi-user.target

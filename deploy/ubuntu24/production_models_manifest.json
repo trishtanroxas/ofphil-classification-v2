@@ -1,0 +1,49 @@
+{
+  "target_platform": "Ubuntu 24.04 LTS x64 (CPU-only, 2 vCPU, 8 GB RAM)",
+  "notes": "Production-only relative paths. Exclude experimental checkpoints, datasets, and raw patient files.",
+  "verified_runtime_versions": {
+    "torch_cpu": "2.5.1",
+    "ultralytics": "8.4.216",
+    "scikit_learn": "1.9.1",
+    "catboost": "1.2.10",
+    "interpret": "0.7.8",
+    "sentence_transformers": "5.7.0",
+    "paddlepaddle_cpu": "3.0.0"
+  },
+  "models": {
+    "pipeline_1_stage_01_doc_classifier_resnet50": {
+      "status": "READY",
+      "path": "models/pipeline_1/stage_01_document_classification/"
+    },
+    "pipeline_1_stage_02a_ocr_printed_v4": {
+      "status": "READY",
+      "path": "models/pipeline_1/stage_02_ocr/staging_v4_printed_final/best_accuracy.pdparams"
+    },
+    "pipeline_1_stage_02b_ocr_handwritten": {
+      "status": "READY",
+      "path": "models/pipeline_1/stage_02_ocr/pretrained/en_PP-OCRv5_mobile_rec_pretrained.pdparams"
+    },
+    "pipeline_1_stage_02_rec_config": {
+      "status": "READY",
+      "path": "configs/paddleocr_handwritten_v4_optimized.yaml"
+    },
+    "pipeline_1_stage_03_yolo11s_seg_v5": {
+      "status": "READY",
+      "path": "models/pipeline_1/stage_03_element_localization/staging/yolo11s_seg_v5_best.pt"
+    },
+    "pipeline_1_stage_04_authenticity_effnetv2s": {
+      "status": "READY",
+      "path": "models/pipeline_1/stage_04_authenticity/"
+    },
+    "pipeline_2_part_a_sbert_rf": {
+      "status": "PENDING",
+      "path": "models/pipeline_2/",
+      "note": "V4 retained as benchmark; V7 human-validated test pending before final freeze."
+    },
+    "pipeline_2_part_b_eligibility_5models": {
+      "status": "PENDING",
+      "path": "models/pipeline_2/part_b_fresh_5models/",
+      "note": "Awaiting one-time locked-test evaluation and final model export."
+    }
+  }
+}

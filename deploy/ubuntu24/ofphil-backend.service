@@ -1,0 +1,16 @@
+[Unit]
+Description=OFPHIL FastAPI Backend (CPU-only)
+After=network.target
+
+[Service]
+Type=simple
+User=ofphil
+WorkingDirectory=/opt/ofphil/backend
+EnvironmentFile=/opt/ofphil/.env
+ExecStart=/opt/ofphil/venv312/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --timeout-keep-alive 120
+Restart=always
+RestartSec=5
+MemoryMax=5G
+
+[Install]
+WantedBy=multi-user.target
