@@ -1,5 +1,6 @@
 'use client';
 
+import { API_BASE_URL } from '@/lib/api';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { PolygonCropPreviewPanel, SplitLinePreview } from '@/components/annotator/PolygonCropPreviewPanel';
@@ -89,7 +90,7 @@ interface BatchSummary {
   already_annotated_targets: number;
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api/v1';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || API_BASE_URL;
 const MAX_HISTORY = 50;
 
 const NON_RECOGNITION_BOX_TYPES = new Set([

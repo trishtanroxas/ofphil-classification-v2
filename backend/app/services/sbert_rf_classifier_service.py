@@ -25,13 +25,21 @@ import pandas as pd
 logger = logging.getLogger("SbertRfClassifierService")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
+_ST1 = PROJECT_ROOT / "models" / "pipeline_2" / "stage_01_interview_semantic_analysis"
+# V5 = trained on interview-qna-dataset-final-2040.csv (deployed); V4 and legacy V1 remain as fallbacks.
+V5_RF_CKPT = _ST1 / "rf_v5_2040" / "interview_rf_v5_2040.joblib"
+V5_SBERT_CKPT = _ST1 / "sbert_v5_2040"
 V4_RF_CKPT = PROJECT_ROOT / "models" / "pipeline_2" / "stage_01_interview_semantic_analysis" / "rf_v4_contrastive" / "interview_rf_v4_contrastive.joblib"
 V4_SBERT_CKPT = PROJECT_ROOT / "models" / "pipeline_2" / "stage_01_interview_semantic_analysis" / "sbert_v4_contrastive"
 LEGACY_RF_CKPT = PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_2" / "sbert_rf_v1" / "sbert_rf_classifier.joblib"
 LEGACY_SBERT_CKPT = PROJECT_ROOT / "experiments" / "checkpoints" / "pipeline_2" / "sbert_multilingual_minilm_v3" / "best_model"
 
-DEFAULT_RF_CKPT = V4_RF_CKPT if V4_RF_CKPT.exists() else LEGACY_RF_CKPT
-DEFAULT_SBERT_CKPT = V4_SBERT_CKPT if V4_SBERT_CKPT.exists() else LEGACY_SBERT_CKPT
+if V5_RF_CKPT.exists() and V5_SBERT_CKPT.exists():
+    DEFAULT_RF_CKPT, DEFAULT_SBERT_CKPT = V5_RF_CKPT, V5_SBERT_CKPT
+elif V4_RF_CKPT.exists() and V4_SBERT_CKPT.exists():
+    DEFAULT_RF_CKPT, DEFAULT_SBERT_CKPT = V4_RF_CKPT, V4_SBERT_CKPT
+else:
+    DEFAULT_RF_CKPT, DEFAULT_SBERT_CKPT = LEGACY_RF_CKPT, LEGACY_SBERT_CKPT
 
 CURRENCY_RE = re.compile(r"(php|peso|pesos|₱|\b\d{3,6}\b|kita|sahod|sweldo|income|salary|budget|gastos|bayad|expense)", re.I)
 HOUSEHOLD_RE = re.compile(r"(pamilya|family|anak|children|asawa|spouse|kasama|members|katao|dependents|magulang|parents|bahay|house|room|rent|upa)", re.I)
@@ -162,6 +170,8 @@ class SbertRfClassifierService:
         if "model_version" in self._bundle:
             return str(self._bundle["model_version"])
         if "rf_model" in self._bundle:
+            if self.sbert_checkpoint.name == "sbert_v5_2040":
+                return "sbert_v5_2040+rf_v5_2040"
             return "sbert_v4_contrastive+rf_v4"
         return "sbert_rf_v1.0.0"
 

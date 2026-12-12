@@ -13,6 +13,7 @@ Does not replace MSW authority; all predictions require MSW review.
 """
 import datetime
 import json
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 import numpy as np
@@ -27,7 +28,10 @@ logger = get_logger("MLPredictionService")
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
 MODELS_DIR = ROOT_DIR / "models"
-FINAL_23_DIR = MODELS_DIR / "pipeline_2" / "eligibility_classification" / "final_23_predictors"
+_ELIG_DIR = MODELS_DIR / "pipeline_2" / "eligibility_classification"
+# v3 = group-aware retrain on charity-patient-final-503.csv (authentic records only); falls back to the original bundle.
+FINAL_23_V3_DIR = _ELIG_DIR / "final_23_predictors_v3_503_grouped"
+FINAL_23_DIR = FINAL_23_V3_DIR if (FINAL_23_V3_DIR / "catboost_23.cbm").is_file() else _ELIG_DIR / "final_23_predictors"
 UNIFIED_V2_DIR = MODELS_DIR / "pipeline_2" / "eligibility_classification" / "unified_v2_optimized"
 PHASE05_DIR = MODELS_DIR / "pipeline_2" / "eligibility_classification" / "phase_05_oof"
 TRAINED_DIR = MODELS_DIR / "trained"
@@ -49,6 +53,46 @@ ML_HISTORY_FILE = STORAGE_DIR / "ml_predictions_history.json"
 
 _DOC_STATUS_YES = {"YES", "Y", "TRUE", "1", "PRESENT", "VERIFIED", "SUBMITTED"}
 _DOC_STATUS_NO = {"NO", "N", "FALSE", "0", "ABSENT", "MISSING", "NONE", "NOT_SUBMITTED"}
+
+
+_MISSING_STRINGS = {"", "nan", "none", "null", "n/a", "na", "-", "unknown"}
+# Training-script document rule (train_eval_final_23_predictors_503*.py): these mean "not submitted"
+_DOC_NEGATIVE = {"none", "no", "n", "absent", "missing", "n/a", "na", "0", "false", "not submitted", "not provided",
+                 "pending", "not_submitted"}
+
+
+def _is_missing(val: Any) -> bool:
+    if val is None:
+        return True
+    try:
+        if isinstance(val, float) and np.isnan(val):
+            return True
+    except TypeError:
+        pass
+    return str(val).strip().lower() in _MISSING_STRINGS
+
+
+def _parse_num(val: Any) -> float:
+    """Mirror of parse_numeric_col() in the training script."""
+    if _is_missing(val):
+        return float("nan")
+    if isinstance(val, (int, float, np.number)):
+        return float(val)
+    s = str(val).strip().replace(",", "").replace("₱", "").replace("PHP", "").replace("php", "").strip()
+    nums = re.findall(r"\d+(?:\.\d+)?", s)
+    if not nums:
+        return float("nan")
+    if len(nums) >= 2 and ("-" in s or "to" in s.lower()):
+        return (float(nums[0]) + float(nums[1])) / 2.0
+    return float(nums[0])
+
+
+def _doc_presence(val: Any) -> bool:
+    """Mirror of normalize_doc_presence() in the training script: blank or a negative word -> Absent."""
+    if val is None or (isinstance(val, float) and np.isnan(val)):
+        return False
+    s = str(val).strip().lower()
+    return bool(s) and s not in _DOC_NEGATIVE
 
 
 def _utc_now() -> str:
@@ -141,13 +185,19 @@ class MLPredictionService:
             platt = joblib.load(PLATT23_PATH) if PLATT23_PATH.is_file() else None
 
             cat_lookup: Dict[str, Dict[str, str]] = {}
+            cat_exact: Dict[str, set] = {}
             try:
                 enc = prep.named_transformers_["cat"].named_steps["encoder"]
                 cat_cols = prep.transformers_[1][2]
                 for col, cats in zip(cat_cols, enc.categories_):
-                    cat_lookup[col] = {str(c).strip().upper(): str(c) for c in cats}
+                    lk: Dict[str, str] = {}
+                    for c in cats:  # keep the first spelling when two categories differ only by case
+                        lk.setdefault(str(c).strip().upper(), str(c))
+                    cat_lookup[col] = lk
+                    cat_exact[col] = {str(c) for c in cats}
             except Exception:
                 pass
+            self._cat_exact = cat_exact
 
             self._cb23_model = cb
             self._ebm23_model = ebm
@@ -168,18 +218,21 @@ class MLPredictionService:
         logit = np.array([[float(np.log(clipped / (1.0 - clipped)))]], dtype=float)
         return float(calibrator.predict_proba(logit)[0, 1])
 
-    def _normalize_cat_for_23(self, col: str, raw_val: Any) -> str:
-        s = str(raw_val or "").strip()
-        up = s.upper()
+    def _normalize_cat_for_23(self, col: str, raw_val: Any) -> Any:
         lookup = self._cat_lookup.get(col, {})
+        # Document-presence columns: same rule as the training script (blank / negative -> Absent, else Present)
+        if "PRESENT" in lookup or "ABSENT" in lookup:
+            return lookup.get("PRESENT", "Present") if _doc_presence(raw_val) else lookup.get("ABSENT", "Absent")
+        exact = getattr(self, "_cat_exact", {}).get(col, set())
+        if raw_val is not None and str(raw_val).strip() in exact and str(raw_val).strip() != "MISSING":
+            return str(raw_val).strip()  # a real training category, even if it reads like "None"
+        # Missing values go to the preprocessor's imputer ("MISSING"), exactly as in training
+        if _is_missing(raw_val):
+            return np.nan
+        s = str(raw_val).strip()
+        up = s.upper()
         if up in lookup:
             return lookup[up]
-        # Handle Present/Absent binary document columns cleanly
-        if "PRESENT" in lookup or "ABSENT" in lookup:
-            if up in _DOC_STATUS_YES:
-                return lookup.get("PRESENT", "Present")
-            if up in _DOC_STATUS_NO:
-                return lookup.get("ABSENT", "Absent")
         if col == "patient_clinical_type":
             if "NEW" in up and "NEW" in lookup:
                 return lookup["NEW"]
@@ -188,7 +241,7 @@ class MLPredictionService:
         if col == "assistance_type":
             if "SECOND" in up and "SECOND ASSISTANCE" in lookup:
                 return lookup["SECOND ASSISTANCE"]
-            if "FIRST ASSISTANCE" in lookup:
+            if "FIRST" in up and "FIRST ASSISTANCE" in lookup:  # unknown values (e.g. THIRD) stay unknown, as in training
                 return lookup["FIRST ASSISTANCE"]
         if up in {"UNKNOWN", "", "NONE", "N/A"} and "MISSING" in lookup:
             return lookup["MISSING"]
@@ -253,6 +306,10 @@ class MLPredictionService:
 
         row = {}
         for c in num_cols:
+            if use_23_schema:
+                # Same parsing as training: "29,500" / "PHP 20,000" -> number; blank -> NaN (median-imputed by the preprocessor)
+                row[c] = _parse_num(feat_dict.get(c))
+                continue
             val = feat_dict.get(c, 0.0)
             try:
                 row[c] = float(val) if val is not None else 0.0
@@ -346,27 +403,29 @@ class MLPredictionService:
                 X_prep = self._prep23.transform(df23)
                 p_cb_raw = float(self._cb23_model.predict_proba(X_prep)[0, 1])
                 p_ebm_raw = float(self._ebm23_model.predict_proba(X_prep)[0, 1])
-                cal_cb = (self._platt23 or {}).get("CatBoost")
-                cal_ebm = (self._platt23 or {}).get("EBM")
+                platt = self._platt23 or {}
+                cal_cb = platt.get("CatBoost", platt.get("catboost"))  # v1 bundle uses "CatBoost", v2/v3 use "catboost"
+                cal_ebm = platt.get("EBM", platt.get("ebm"))
                 p_cb_cal = self._apply_platt(cal_cb, p_cb_raw)
                 p_ebm_cal = self._apply_platt(cal_ebm, p_ebm_raw)
 
-                weights = self._feature_schema.get("voting_weights") or {"CatBoost": 0.5, "EBM": 0.5}
-                w_cb = float(weights.get("CatBoost", 0.5))
-                w_ebm = float(weights.get("EBM", 0.5))
+                weights = self._feature_schema.get("voting_weights") or self._feature_schema.get("weights") or {"CatBoost": 0.5, "EBM": 0.5}
+                w_cb = float(weights.get("CatBoost", weights.get("catboost", 0.5)))
+                w_ebm = float(weights.get("EBM", weights.get("ebm", 0.5)))
                 w_sum = max(1e-6, w_cb + w_ebm)
                 p_ens_cal = (w_cb * p_cb_cal + w_ebm * p_ebm_cal) / w_sum
 
                 thr = float(self._feature_schema.get("threshold", 0.5))
+                bundle_tag = "v3_503_grouped" if FINAL_23_DIR == FINAL_23_V3_DIR else "v1"
                 if candidate == "catboost":
                     p_pos = p_cb_cal
-                    version = "catboost_23_predictors_v1"
+                    version = f"catboost_23_predictors_{bundle_tag}"
                 elif candidate == "ebm":
                     p_pos = p_ebm_cal
-                    version = "ebm_23_predictors_v1"
+                    version = f"ebm_23_predictors_{bundle_tag}"
                 else:
                     p_pos = p_ens_cal
-                    version = "soft_voting_ensemble_23_predictors_v1"
+                    version = f"soft_voting_ensemble_23_predictors_{bundle_tag}"
 
                 prob_arr = np.array([1.0 - p_pos, p_pos], dtype=float)
                 pred_class = int(p_pos >= thr)
