@@ -137,10 +137,13 @@ def _get_token_serializer() -> URLSafeTimedSerializer:
     return URLSafeTimedSerializer(secret_key=secret, salt="ofphil-auth-token-v1")
 
 
-def create_access_token(sub: str, role: str) -> str:
+def create_access_token(sub: str, role: str, *, auth_version: int | None = None) -> str:
     """Create a cryptographically signed access token with subject and role."""
     serializer = _get_token_serializer()
-    return serializer.dumps({"sub": sub, "role": role.strip().lower()})
+    claims = {"sub": sub, "role": role.strip().lower()}
+    if auth_version is not None:
+        claims["auth_version"] = auth_version
+    return serializer.dumps(claims)
 
 
 def verify_access_token(token: str, max_age: int = 86400) -> Dict[str, Any]:
@@ -149,4 +152,9 @@ def verify_access_token(token: str, max_age: int = 86400) -> Dict[str, Any]:
     Raises SignatureExpired or BadSignature on failure.
     """
     serializer = _get_token_serializer()
-    return serializer.loads(token, max_age=max_age)
+    claims = serializer.loads(token, max_age=max_age)
+    from app.services.staff_service import staff_session_current
+
+    if not staff_session_current(str(claims.get("sub", "")), claims.get("role"), claims.get("auth_version")):
+        raise BadSignature("Staff authorization is no longer current.")
+    return claims

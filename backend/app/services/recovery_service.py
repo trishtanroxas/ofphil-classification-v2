@@ -56,6 +56,7 @@ from app.services.email_service import (
     send_profile_password_otp_email,
 )
 from app.services.settings_service import settings_service
+from app.services.staff_service import staff_by_username, staff_session_current
 from app.services.sms_service import mask_email, mask_mobile, normalize_ph_mobile, send_sms_otp
 
 settings = get_settings()
@@ -536,6 +537,8 @@ class PasswordRecoveryService:
 
     def authenticate_credentials(self, payload: LoginRequestPayload) -> LoginResponse:
         role = (payload.role or "patient").lower().strip()
+        username = (payload.username or "").strip().lower()
+        auth_version = None
 
         if role == "patient":
             patient_id = (payload.patient_id or "").strip()
@@ -606,6 +609,19 @@ class PasswordRecoveryService:
             raw_mobile = str(matched_patient.get("contact") or "").strip()
             phone_verified = bool(matched_patient.get("phone_verified", True))
             verified_mobile = raw_mobile if (len(normalize_ph_mobile(raw_mobile)) >= 10 and phone_verified) else ""
+
+        elif role in ("admin", "nurse", "msw") and (staff := staff_by_username(username)) is not None:
+            allowed_roles = {"msw"} if role == "msw" else {"admin", "nurse"}
+            if staff["status"] != "Active" or staff["role"] not in allowed_roles or not verify_password(
+                payload.password, staff["password_hash"]
+            ):
+                raise HTTPException(status_code=401, detail="Invalid staff credentials or inactive staff account.")
+            role = staff["role"]
+            user_id = staff["id"]
+            user_name = staff["name"]
+            verified_email = staff["email"]
+            verified_mobile = staff["contactNumber"]
+            auth_version = staff["auth_version"]
 
         elif role == "msw":
             uname = (payload.username or "").strip().lower()
@@ -689,6 +705,7 @@ class PasswordRecoveryService:
             "role": role,
             "user_id": user_id,
             "user_name": user_name,
+            "auth_version": auth_version,
             "verified_email": verified_email,
             "verified_mobile": verified_mobile,
             "delivery_method": None,
@@ -735,6 +752,8 @@ class PasswordRecoveryService:
             )
 
         now = time.time()
+        if not staff_session_current(sess["user_id"], sess["role"], sess.get("auth_version")):
+            raise HTTPException(401, "Staff access has changed. Please sign in again.")
         if now > float(sess.get("pre_auth_expires_at", 0)):
             sess["otp_active"] = False
             sess["otp_hash"] = None
@@ -904,6 +923,9 @@ class PasswordRecoveryService:
                 detail="Invalid or expired Two-Factor Authentication session. Please sign in again.",
             )
 
+        if not staff_session_current(sess["user_id"], sess["role"], sess.get("auth_version")):
+            raise HTTPException(401, "Staff access has changed. Please sign in again.")
+
         if payload.role and payload.role.lower().strip() != sess["role"]:
             raise HTTPException(
                 status_code=403,
@@ -974,7 +996,7 @@ class PasswordRecoveryService:
         )
 
         from app.core.security import create_access_token
-        access_token = create_access_token(sub=sess["user_id"], role=role)
+        access_token = create_access_token(sub=sess["user_id"], role=role, auth_version=sess.get("auth_version"))
 
         return Verify2FAResponse(
             status="authenticated",

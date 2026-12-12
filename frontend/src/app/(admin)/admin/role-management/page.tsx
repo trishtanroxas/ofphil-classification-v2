@@ -1,95 +1,41 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { DashboardLayout } from '@/components/DashboardLayout';
 import { toast } from 'sonner';
 import PasswordStrengthMeter from '@/components/PasswordStrengthMeter';
 import { NumericInput } from '@/components/ui/NumericInput';
+import { fetchApi } from '@/lib/api';
 
-export interface StaffUser {
+const STAFF_ROLES = {
+  admin: 'Administrator',
+  msw: 'Medical Social Worker',
+  nurse: 'Intake Nurse',
+} as const;
+
+interface StaffUser {
   id: string;
   name: string;
   username: string;
   email: string;
-  role: 'Administrator' | 'Medical Social Worker' | 'Intake Nurse' | 'Ophthalmologist';
+  role: keyof typeof STAFF_ROLES;
   status: 'Active' | 'Suspended';
   department: string;
-  contactNumber?: string;
-  initialPassword?: string;
-  licenseNo?: string;
-  permissions: {
-    canRegisterPatients: boolean;
-    canEvaluateAssessments: boolean;
-    canManageRoles: boolean;
-    canAuditLogs: boolean;
-    canExportReports: boolean;
-  };
+  contactNumber: string;
+  builtIn: boolean;
 }
 
-const INITIAL_STAFF_LIST: StaffUser[] = [
-  {
-    id: '1',
-    name: 'Dr. Roberto Reyes',
-    username: 'admin_sys',
-    email: 'roxas.t.bscs@gmail.com',
-    contactNumber: '0917 000 0001',
-    role: 'Administrator',
-    status: 'Active',
-    department: 'Clinic Operations & Governance',
-    permissions: {
-      canRegisterPatients: true,
-      canEvaluateAssessments: true,
-      canManageRoles: true,
-      canAuditLogs: true,
-      canExportReports: true,
-    },
-  },
-  {
-    id: '2',
-    name: 'Maria Santos, RSW',
-    username: 'msw_lead',
-    email: 'roxastal.cbpa@gmail.com',
-    contactNumber: '0918 555 1234',
-    role: 'Medical Social Worker',
-    status: 'Active',
-    department: 'Medical Social Services & Charity Admissions',
-    licenseNo: 'RSW-0048291',
-    permissions: {
-      canRegisterPatients: true,
-      canEvaluateAssessments: true,
-      canManageRoles: false,
-      canAuditLogs: false,
-      canExportReports: true,
-    },
-  },
-  {
-    id: '3',
-    name: 'Nurse Clara Garcia',
-    username: 'nurse_desk',
-    email: 'clara.garcia@ofphil.org.ph',
-    contactNumber: '0917 000 0890',
-    role: 'Intake Nurse',
-    status: 'Active',
-    department: 'Outpatient Triage & Vitals Station',
-    permissions: {
-      canRegisterPatients: true,
-      canEvaluateAssessments: false,
-      canManageRoles: false,
-      canAuditLogs: false,
-      canExportReports: false,
-    },
-  },
-];
-
 export default function AdminRoleManagementPage() {
-  const [staffList, setStaffList] = useState<StaffUser[]>(INITIAL_STAFF_LIST);
+  const [staffList, setStaffList] = useState<StaffUser[]>([]);
+  const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [isSaving, setIsSaving] = useState(false);
+  const saving = useRef(false);
   const [editingStaff, setEditingStaff] = useState<StaffUser | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
-  // New staff form state
   const [newName, setNewName] = useState('');
   const [newUsername, setNewUsername] = useState('');
   const [newEmail, setNewEmail] = useState('');
-  const [newRole, setNewRole] = useState<StaffUser['role']>('Intake Nurse');
+  const [newRole, setNewRole] = useState<StaffUser['role']>('nurse');
   const [newDepartment, setNewDepartment] = useState('Patient Admissions');
   const [newLicenseNo, setNewLicenseNo] = useState('');
   const [newContactNumber, setNewContactNumber] = useState('');
@@ -98,98 +44,97 @@ export default function AdminRoleManagementPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
+  const loadStaff = useCallback(async () => {
+    setLoadState('loading');
+    try {
+      setStaffList(await fetchApi('/admin/staff'));
+      setLoadState('ready');
+    } catch {
+      setLoadState('error');
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadStaff();
+  }, [loadStaff]);
+
   const handleGenerateStaffPassword = () => {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';
-    let pwd = '';
-    for (let i = 0; i < 10; i++) {
-      pwd += chars.charAt(Math.floor(Math.random() * chars.length));
+    const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+    const password = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+    setNewPassword(password);
+    setConfirmPassword(password);
+    toast.success('Generated staff password');
+  };
+
+  const saveStaff = async (endpoint: string, options: RequestInit, onSaved: (staff: StaffUser) => void) => {
+    if (saving.current) return;
+    saving.current = true;
+    setIsSaving(true);
+    try {
+      const staff: StaffUser = await fetchApi(endpoint, options);
+      onSaved(staff);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Unable to save the staff account.');
+    } finally {
+      saving.current = false;
+      setIsSaving(false);
     }
-    setNewPassword(pwd);
-    setConfirmPassword(pwd);
-    toast.success('Generated secure staff temporary password');
   };
 
-  // Handle Edit Access Modal opening
-  const handleOpenEdit = (staff: StaffUser) => {
-    setEditingStaff({ ...staff, permissions: { ...staff.permissions } });
-  };
-
-  // Save changes to existing staff
-  const handleSaveStaffChanges = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSaveStaffChanges = (event: React.FormEvent) => {
+    event.preventDefault();
     if (!editingStaff) return;
-
-    setStaffList((prev) =>
-      prev.map((s) => (s.id === editingStaff.id ? editingStaff : s))
-    );
-    toast.success(`Access permissions updated for ${editingStaff.name}`);
-    setEditingStaff(null);
+    const { id, name, email, role, status, department } = editingStaff;
+    void saveStaff(`/admin/staff/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify({ name, email, role, status, department }),
+    }, (staff) => {
+      setStaffList((previous) => previous.map((entry) => entry.id === staff.id ? staff : entry));
+      setEditingStaff(null);
+      toast.success(`Access updated for ${staff.name}.`);
+    });
   };
 
-  // Add new staff account
-  const handleCreateStaff = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newName.trim() || !newUsername.trim() || !newEmail.trim()) {
-      toast.error('Please fill in required fields (Name, Username, Email).');
-      return;
-    }
-    if (newPassword && newPassword.length < 6) {
-      toast.error('Password must be at least 6 characters.');
-      return;
-    }
-    if (newPassword && newPassword !== confirmPassword) {
+  const closeAddModal = () => {
+    setIsAddModalOpen(false);
+    setNewPassword('');
+    setConfirmPassword('');
+    setShowPassword(false);
+    setShowConfirmPassword(false);
+  };
+
+  const handleCreateStaff = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (newPassword !== confirmPassword) {
       toast.error('Passwords do not match.');
       return;
     }
 
-    const newStaff: StaffUser = {
-      id: `${Date.now()}`,
-      name: newName.trim(),
-      username: newUsername.trim().replace(/^@/, ''),
-      email: newEmail.trim(),
-      role: newRole,
-      status: 'Active',
-      department: newDepartment,
-      contactNumber: newContactNumber.trim() || undefined,
-      initialPassword: newPassword || undefined,
-      licenseNo: newLicenseNo.trim() || undefined,
-      permissions: {
-        canRegisterPatients: newRole === 'Administrator' || newRole === 'Intake Nurse' || newRole === 'Medical Social Worker',
-        canEvaluateAssessments: newRole === 'Administrator' || newRole === 'Medical Social Worker' || newRole === 'Ophthalmologist',
-        canManageRoles: newRole === 'Administrator',
-        canAuditLogs: newRole === 'Administrator',
-        canExportReports: true,
-      },
-    };
-
-    setStaffList((prev) => [...prev, newStaff]);
-    toast.success(`Staff user ${newStaff.name} (@${newStaff.username}) successfully added!`);
-    setIsAddModalOpen(false);
-
-    // Reset inputs
-    setNewName('');
-    setNewUsername('');
-    setNewEmail('');
-    setNewRole('Intake Nurse');
-    setNewDepartment('Patient Admissions');
-    setNewLicenseNo('');
-    setNewContactNumber('');
-    setNewPassword('');
-    setConfirmPassword('');
-  };
-
-  // Toggle user active/suspended status
-  const handleToggleStatus = (staffId: string) => {
-    setStaffList((prev) =>
-      prev.map((s) => {
-        if (s.id === staffId) {
-          const nextStatus = s.status === 'Active' ? 'Suspended' : 'Active';
-          toast.info(`${s.name} status updated to ${nextStatus}`);
-          return { ...s, status: nextStatus };
-        }
-        return s;
-      })
-    );
+    void saveStaff('/admin/staff', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: newName.trim(),
+        username: newUsername.trim().replace(/^@/, ''),
+        email: newEmail.trim(),
+        role: newRole,
+        department: newDepartment.trim(),
+        contactNumber: newContactNumber.trim(),
+        licenseNo: newLicenseNo.trim(),
+        password: newPassword,
+      }),
+    }, (staff) => {
+      setStaffList((previous) => [...previous, staff]);
+      closeAddModal();
+      setNewName('');
+      setNewUsername('');
+      setNewEmail('');
+      setNewRole('nurse');
+      setNewDepartment('Patient Admissions');
+      setNewLicenseNo('');
+      setNewContactNumber('');
+      const login = staff.role === 'msw' ? 'MSW Login' : 'Admin / Staff Login';
+      toast.success(`Created @${staff.username}. Use ${login} to sign in.`);
+    });
   };
 
   return (
@@ -208,7 +153,7 @@ export default function AdminRoleManagementPage() {
               <h2 className="font-['Outfit'] text-base font-bold text-[#10241A] flex items-center gap-2.5 m-0">
                 <span>Staff Roles &amp; Permissions</span>
                 <span className="text-[11px] text-[#0B6B3A] bg-[#E8F5EC] border border-[#A7F3D0] px-2.5 py-0.5 rounded-full font-bold">
-                  {staffList.filter((s) => s.status === 'Active').length} Active Staff Accounts
+                  {loadState === 'ready' ? `${staffList.filter((s) => s.status === 'Active').length} Active Staff Accounts` : 'Staff Accounts'}
                 </span>
               </h2>
               <p className="text-[11.5px] text-[#5A7466] m-0 mt-0.5">
@@ -220,6 +165,7 @@ export default function AdminRoleManagementPage() {
           <button
             type="button"
             onClick={() => setIsAddModalOpen(true)}
+            disabled={loadState !== 'ready' || isSaving}
             className="px-4 py-2 rounded-xl bg-[#0B6B3A] hover:bg-[#064826] text-white font-semibold flex items-center gap-2 transition cursor-pointer shadow-xs border-0 text-xs"
           >
             <i className="fa-solid fa-user-plus text-xs" />
@@ -227,6 +173,13 @@ export default function AdminRoleManagementPage() {
           </button>
         </div>
 
+        {loadState === 'loading' && <p role="status">Loading staff accounts?</p>}
+        {loadState === 'error' && (
+          <p role="alert">
+            Staff accounts could not be loaded.{' '}
+            <button type="button" onClick={loadStaff} className="underline">Retry</button>
+          </p>
+        )}
         {/* Staff Table matching screenshot */}
         <div className="bg-white border border-[#D5E2D9] rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
@@ -267,30 +220,25 @@ export default function AdminRoleManagementPage() {
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-bold bg-[#E8F5EC] text-[#0B6B3A] border border-[#A7F3D0]/60">
                         <i
                           className={`fa-solid text-[10px] ${
-                            staff.role === 'Administrator'
+                            staff.role === 'admin'
                               ? 'fa-shield-halved'
-                              : staff.role === 'Medical Social Worker'
+                              : staff.role === 'msw'
                               ? 'fa-user-doctor'
-                              : staff.role === 'Intake Nurse'
-                              ? 'fa-user-nurse'
-                              : 'fa-eye'
+                              : 'fa-user-nurse'
                           }`}
                         />
-                        <span>{staff.role}</span>
+                        <span>{STAFF_ROLES[staff.role]}</span>
                       </span>
                     </td>
 
-                    {/* Status Toggle Badge */}
+                    {/* Account status */}
                     <td className="py-4 px-6">
-                      <button
-                        type="button"
-                        onClick={() => handleToggleStatus(staff.id)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10.5px] font-bold border transition cursor-pointer ${
+                      <span
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10.5px] font-bold border ${
                           staff.status === 'Active'
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                            : 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100'
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            : 'bg-red-50 text-red-700 border-red-200'
                         }`}
-                        title="Click to toggle status"
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
@@ -298,18 +246,19 @@ export default function AdminRoleManagementPage() {
                           }`}
                         />
                         <span>{staff.status}</span>
-                      </button>
+                      </span>
                     </td>
 
                     {/* Action Button */}
                     <td className="py-4 px-6 text-center">
-                      <button
+                      {staff.builtIn ? <span className="text-[#64748B]">Built-in account</span> : <button
                         type="button"
-                        onClick={() => handleOpenEdit(staff)}
+                        disabled={isSaving}
+                        onClick={() => setEditingStaff(staff)}
                         className="px-3.5 py-1.5 rounded-lg border border-[#D5E2D9] hover:bg-[#FAFBF8] text-[#10241A] font-semibold text-xs transition cursor-pointer hover:border-[#0B6B3A] shadow-2xs"
                       >
                         Edit Access
-                      </button>
+                      </button>}
                     </td>
                   </tr>
                 ))}
@@ -332,7 +281,7 @@ export default function AdminRoleManagementPage() {
                 </div>
                 <div>
                   <h3 className="font-['Outfit'] text-base font-bold text-[#10241A] m-0">
-                    Edit Staff Access &amp; Permissions
+                    Edit Staff Access
                   </h3>
                   <div className="text-[11px] text-[#64748B]">
                     {editingStaff.name} (@{editingStaff.username})
@@ -343,6 +292,7 @@ export default function AdminRoleManagementPage() {
               <button
                 type="button"
                 onClick={() => setEditingStaff(null)}
+                  disabled={isSaving}
                 className="w-7 h-7 rounded-lg hover:bg-slate-100 text-[#64748B] flex items-center justify-center cursor-pointer border-0 bg-transparent text-sm"
               >
                 <i className="fa-solid fa-xmark" />
@@ -376,10 +326,9 @@ export default function AdminRoleManagementPage() {
                     }
                     className="w-full h-9 px-2.5 border border-[#D5E2D9] rounded-lg text-xs bg-white text-[#10241A] focus:outline-none focus:border-[#0B6B3A]"
                   >
-                    <option value="Administrator">Administrator</option>
-                    <option value="Medical Social Worker">Medical Social Worker</option>
-                    <option value="Intake Nurse">Intake Nurse</option>
-                    <option value="Ophthalmologist">Ophthalmologist</option>
+                    <option value="admin">Administrator</option>
+                    <option value="msw">Medical Social Worker</option>
+                    <option value="nurse">Intake Nurse</option>
                   </select>
                 </div>
               </div>
@@ -429,104 +378,24 @@ export default function AdminRoleManagementPage() {
                 />
               </div>
 
-              {/* Granular Permission Toggles */}
-              <div className="pt-2">
-                <label className="block text-[11px] font-bold text-[#334155] mb-2 uppercase tracking-wider">
-                  Assigned Operational Permissions
-                </label>
-                <div className="bg-[#FAFBF8] border border-[#E2E8F0] rounded-xl p-3 space-y-2.5">
-                  <label className="flex items-center justify-between text-xs cursor-pointer">
-                    <span className="text-[#10241A] font-medium">Can Register New Patients &amp; Masterlist</span>
-                    <input
-                      type="checkbox"
-                      checked={editingStaff.permissions.canRegisterPatients}
-                      onChange={(e) =>
-                        setEditingStaff({
-                          ...editingStaff,
-                          permissions: { ...editingStaff.permissions, canRegisterPatients: e.target.checked },
-                        })
-                      }
-                      className="accent-[#0B6B3A] w-4 h-4 rounded"
-                    />
-                  </label>
+              <p className="text-[#64748B]">Access follows the assigned system role.</p>
 
-                  <label className="flex items-center justify-between text-xs cursor-pointer">
-                    <span className="text-[#10241A] font-medium">Can Score MSW Clinical Assessments &amp; Grant Tiers</span>
-                    <input
-                      type="checkbox"
-                      checked={editingStaff.permissions.canEvaluateAssessments}
-                      onChange={(e) =>
-                        setEditingStaff({
-                          ...editingStaff,
-                          permissions: { ...editingStaff.permissions, canEvaluateAssessments: e.target.checked },
-                        })
-                      }
-                      className="accent-[#0B6B3A] w-4 h-4 rounded"
-                    />
-                  </label>
-
-                  <label className="flex items-center justify-between text-xs cursor-pointer">
-                    <span className="text-[#10241A] font-medium">Can Manage Staff Roles &amp; Security Governance</span>
-                    <input
-                      type="checkbox"
-                      checked={editingStaff.permissions.canManageRoles}
-                      onChange={(e) =>
-                        setEditingStaff({
-                          ...editingStaff,
-                          permissions: { ...editingStaff.permissions, canManageRoles: e.target.checked },
-                        })
-                      }
-                      className="accent-[#0B6B3A] w-4 h-4 rounded"
-                    />
-                  </label>
-
-                  <label className="flex items-center justify-between text-xs cursor-pointer">
-                    <span className="text-[#10241A] font-medium">Can View Audit Logs &amp; Session History</span>
-                    <input
-                      type="checkbox"
-                      checked={editingStaff.permissions.canAuditLogs}
-                      onChange={(e) =>
-                        setEditingStaff({
-                          ...editingStaff,
-                          permissions: { ...editingStaff.permissions, canAuditLogs: e.target.checked },
-                        })
-                      }
-                      className="accent-[#0B6B3A] w-4 h-4 rounded"
-                    />
-                  </label>
-
-                  <label className="flex items-center justify-between text-xs cursor-pointer">
-                    <span className="text-[#10241A] font-medium">Can Export Patient Masterlist &amp; Analytics Reports</span>
-                    <input
-                      type="checkbox"
-                      checked={editingStaff.permissions.canExportReports}
-                      onChange={(e) =>
-                        setEditingStaff({
-                          ...editingStaff,
-                          permissions: { ...editingStaff.permissions, canExportReports: e.target.checked },
-                        })
-                      }
-                      className="accent-[#0B6B3A] w-4 h-4 rounded"
-                    />
-                  </label>
-                </div>
-              </div>
-
-              {/* Modal Actions */}
               <div className="pt-3 flex items-center justify-end gap-2 border-t border-[#EEF2EF]">
                 <button
                   type="button"
                   onClick={() => setEditingStaff(null)}
+                  disabled={isSaving}
                   className="px-4 py-2 rounded-lg border border-[#D5E2D9] text-[#64748B] font-semibold hover:bg-slate-50 cursor-pointer bg-transparent"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
+                  disabled={isSaving}
                   className="px-5 py-2 rounded-lg bg-[#0B6B3A] hover:bg-[#064826] text-white font-bold cursor-pointer border-0 shadow-xs flex items-center gap-1.5"
                 >
                   <i className="fa-solid fa-floppy-disk text-xs" />
-                  <span>Save Permissions</span>
+                  <span>Save Access</span>
                 </button>
               </div>
             </form>
@@ -550,14 +419,15 @@ export default function AdminRoleManagementPage() {
                     Add Authorized Staff User
                   </h3>
                   <div className="text-[11px] text-[#64748B]">
-                    Provision clinical access for triage nurses, caseworkers, or doctors
+                    Provision clinical access for administrators, social workers, and intake nurses
                   </div>
                 </div>
               </div>
 
               <button
                 type="button"
-                onClick={() => setIsAddModalOpen(false)}
+                onClick={closeAddModal}
+                  disabled={isSaving}
                 className="w-7 h-7 rounded-lg hover:bg-slate-100 text-[#64748B] flex items-center justify-center cursor-pointer border-0 bg-transparent text-sm"
               >
                 <i className="fa-solid fa-xmark" />
@@ -621,10 +491,9 @@ export default function AdminRoleManagementPage() {
                     onChange={(e) => setNewRole(e.target.value as StaffUser['role'])}
                     className="w-full h-9 px-2.5 border border-[#D5E2D9] rounded-lg text-xs bg-white text-[#10241A] focus:outline-none focus:border-[#0B6B3A]"
                   >
-                    <option value="Intake Nurse">Intake Nurse</option>
-                    <option value="Medical Social Worker">Medical Social Worker</option>
-                    <option value="Ophthalmologist">Ophthalmologist</option>
-                    <option value="Administrator">Administrator</option>
+                    <option value="nurse">Intake Nurse</option>
+                    <option value="msw">Medical Social Worker</option>
+                    <option value="admin">Administrator</option>
                   </select>
                 </div>
               </div>
@@ -704,7 +573,10 @@ export default function AdminRoleManagementPage() {
                     <div className="relative">
                       <input
                         type={showPassword ? 'text' : 'password'}
-                        placeholder="Min 6 characters"
+                        placeholder="Minimum 8 characters"
+                        minLength={8}
+                        maxLength={128}
+                        autoComplete="new-password"
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
                         className="w-full h-9 pl-3 pr-8 border border-[#D5E2D9] rounded-lg text-xs bg-white text-[#10241A] focus:outline-none focus:border-[#0B6B3A]"
@@ -728,6 +600,7 @@ export default function AdminRoleManagementPage() {
                       <input
                         type={showConfirmPassword ? 'text' : 'password'}
                         placeholder="Repeat password"
+                        autoComplete="new-password"
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         className="w-full h-9 pl-3 pr-8 border border-[#D5E2D9] rounded-lg text-xs bg-white text-[#10241A] focus:outline-none focus:border-[#0B6B3A]"
@@ -752,17 +625,19 @@ export default function AdminRoleManagementPage() {
               <div className="pt-3 flex items-center justify-end gap-2 border-t border-[#EEF2EF]">
                 <button
                   type="button"
-                  onClick={() => setIsAddModalOpen(false)}
+                  onClick={closeAddModal}
+                  disabled={isSaving}
                   className="px-4 py-2 rounded-lg border border-[#D5E2D9] text-[#64748B] font-semibold hover:bg-slate-50 cursor-pointer bg-transparent"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
+                  disabled={isSaving}
                   className="px-5 py-2 rounded-lg bg-[#0B6B3A] hover:bg-[#064826] text-white font-bold cursor-pointer border-0 shadow-xs flex items-center gap-1.5"
                 >
                   <i className="fa-solid fa-user-check text-xs" />
-                  <span>Create Staff Account</span>
+                  <span>{isSaving ? 'Saving?' : 'Create Staff Account'}</span>
                 </button>
               </div>
             </form>
