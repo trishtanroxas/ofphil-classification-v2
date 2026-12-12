@@ -290,6 +290,9 @@ def logout_user_session(
 # -------------------------------------------------------------
 # 14. Patient Registration & Welcome Email Notification
 # -------------------------------------------------------------
+CHARITY_REFERRAL_REQUIRED = "Submit a Medical Assistance Referral Slip for social worker review."
+
+
 class PatientRegisterRequest(BaseModel):
     patient_id: Optional[str] = None
     category: Optional[str] = "REGULAR"
@@ -410,19 +413,15 @@ def get_next_charity_case_no():
 def register_patient_record(payload: PatientRegisterRequest):
     req_first = payload.first_name.strip()
     req_last = payload.last_name.strip()
-    # New applicants always start with REGULAR registration classification.
-    # Charity beneficiary status is granted only after MSW approval of a referral.
-    registration_type = "REGULAR"
-    category = "REGULAR"
+    req_pid = (payload.patient_id or "").strip().upper()
+    if (payload.category or "REGULAR").strip().upper() != "REGULAR" or req_pid.startswith("MSW_FA_"):
+        raise HTTPException(status_code=409, detail=CHARITY_REFERRAL_REQUIRED)
 
     from app.services.patient_id_service import patient_id_service
-    req_pid = (payload.patient_id or "").strip().upper()
     if not req_pid or req_pid in {"AUTO", "GENERATE"} or req_pid.startswith("AUTO"):
         req_pid = patient_id_service.reserve_next_patient_id(registry=REGISTERED_PATIENTS_REGISTRY)
     else:
         patient_id_service.record_assigned_patient_id(req_pid)
-
-    charity_case_no = None
 
     # Check for duplicate Patient Name (First Name + Last Name case-insensitive) or duplicate Patient ID
     for existing in REGISTERED_PATIENTS_REGISTRY:
@@ -448,8 +447,7 @@ def register_patient_record(payload: PatientRegisterRequest):
     email_sent = False
     temp_pass = payload.initial_password or "Ofphil@2026"
 
-    # Send Welcome Email via Brevo if email is provided and not charity
-    if payload.email_address and payload.send_credentials_email and category != "CHARITY":
+    if payload.email_address and payload.send_credentials_email:
         email_sent = send_patient_welcome_email(
             to_email=payload.email_address,
             patient_name=full_name,
@@ -501,13 +499,12 @@ def register_patient_record(payload: PatientRegisterRequest):
         "has_account": True,
         "registration_date": datetime.datetime.now().strftime("%Y-%m-%d"),
         "initial_password": temp_pass,
-        "registration_type": registration_type,
-        "category": category,
+        "registration_type": "REGULAR",
+        "category": "REGULAR",
         "charity_status": "NONE",
-        "charity_case_no": charity_case_no,
+        "charity_case_no": None,
         "is_charity_beneficiary": False,
         "status": "APPROVED",
-        "assigned_msw": "Maria Santos, RSW (msw_lead)",
     }
 
     try:
@@ -526,20 +523,6 @@ def register_patient_record(payload: PatientRegisterRequest):
 
     REGISTERED_PATIENTS_REGISTRY.insert(0, new_record)
     _save_patients_registry()
-
-    try:
-        from app.services.inquiry_service import inquiry_service
-        inquiry_service.create_msw_notification(
-            recipient_user_id="msw_lead",
-            notification_type="PATIENT_ASSIGNED",
-            title=f"New Patient Assigned: {full_name}",
-            message=f"{category.title()} patient {full_name} ({req_pid}) was registered and assigned to your MSW caseload.",
-            target_destination=f"/patients/{req_pid}?tab={'assessment' if category == 'CHARITY' else 'profile'}",
-            related_patient_id=req_pid,
-            dedup_key=f"PATIENT_REGISTERED:{req_pid}:msw_lead",
-        )
-    except Exception:
-        pass
 
     return {
         "status": "success",
@@ -878,135 +861,13 @@ def get_msw_patient_dossier(
 # -------------------------------------------------------------
 # 15. Master Patient Directory & Records API
 # -------------------------------------------------------------
-class PatientClassificationChangeRequest(BaseModel):
-    classification: str  # "REGULAR" or "CHARITY"
-    reason: Optional[str] = None
-
-
 @router.patch("/patients/{patient_id}/classification")
 async def update_patient_classification(
     patient_id: str,
-    payload: PatientClassificationChangeRequest,
     role: UserRole = Depends(require_roles([UserRole.ADMIN])),
-    x_user_role: Optional[str] = Header(default=None),
-    x_user_id: Optional[str] = Header(default="admin_sys"),
 ):
-    """
-    Authorized Admin workflow to change an existing patient's classification between REGULAR and CHARITY.
-    - Enforces Admin authorization.
-    - Updates the existing patient record in-place (never creates a duplicate record or changes Patient ID).
-    - Preserves all existing clinical records, appointments, encounters, and inquiries.
-    - Records the classification transition in the audit log with previous/new classification, actor, and timestamp.
-    """
-    role_norm = (x_user_role or "").strip().lower()
-    if role_norm != "admin":
-        raise HTTPException(
-            status_code=403,
-            detail="Access denied: Only an authorized Clinic Administrator can change a patient's classification.",
-        )
-
-    new_cls = (payload.classification or "").strip().upper()
-    if new_cls not in {"REGULAR", "CHARITY"}:
-        raise HTTPException(
-            status_code=422,
-            detail="Invalid classification. Supported classifications are 'REGULAR' and 'CHARITY'.",
-        )
-
-    target_patient = None
-    for item in REGISTERED_PATIENTS_REGISTRY:
-        if (
-            str(item.get("patient_id") or "").strip().upper() == patient_id.strip().upper()
-            or str(item.get("id") or "").strip().lower() == patient_id.strip().lower()
-        ):
-            target_patient = item
-            break
-
-    if not target_patient:
-        raise HTTPException(status_code=404, detail=f"Patient {patient_id} not found.")
-
-    canonical_pid = str(target_patient.get("patient_id"))
-    previous_cls = str(target_patient.get("category") or "REGULAR").strip().upper()
-    now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    actor_uid = (x_user_id or "admin_sys").strip() or "admin_sys"
-
-    # Update classification in-place while strictly preserving Patient ID and all clinical/encounter/appointment data
-    target_patient["category"] = new_cls
-    target_patient["classification_updated_at"] = now_iso
-    target_patient["classification_updated_by"] = actor_uid
-    if "classification_history" not in target_patient or not isinstance(target_patient["classification_history"], list):
-        target_patient["classification_history"] = []
-
-    change_record = {
-        "patient_id": canonical_pid,
-        "previous_classification": previous_cls,
-        "new_classification": new_cls,
-        "changed_by": actor_uid,
-        "changed_at": now_iso,
-        "reason": (payload.reason or f"Authorized administrative classification change from {previous_cls} to {new_cls}.").strip(),
-    }
-    target_patient["classification_history"].insert(0, change_record)
-    _save_patients_registry()
-
-    # Record in system audit log
-    from app.core.audit import log_audit_event
-    from app.services.settings_service import settings_service
-
-    audit_details = {
-        "patient_id": canonical_pid,
-        "patient_name": f"{target_patient.get('first_name', '')} {target_patient.get('last_name', '')}".strip(),
-        "previous_classification": previous_cls,
-        "new_classification": new_cls,
-        "performed_by": actor_uid,
-        "timestamp": now_iso,
-        "reason": change_record["reason"],
-    }
-    log_audit_event(
-        action="PATIENT_CLASSIFICATION_CHANGED",
-        actor_id=actor_uid,
-        role="admin",
-        resource=f"patient:{canonical_pid}",
-        status="SUCCESS",
-        details=audit_details,
-    )
-    try:
-        await settings_service.record_audit_log(
-            action="PATIENT_CLASSIFICATION_CHANGED",
-            actor_id=actor_uid,
-            role="admin",
-            resource=f"patient:{canonical_pid}",
-            status="SUCCESS",
-            details=audit_details,
-        )
-    except Exception:
-        pass
-
-    # Notify assigned MSW when a patient is converted to CHARITY or reclassified
-    try:
-        from app.services.inquiry_service import inquiry_service
-        target_msw = inquiry_service.resolve_msw_user_id(target_patient.get("assigned_msw") or "msw_lead")
-        full_name = f"{target_patient.get('first_name', '')} {target_patient.get('last_name', '')}".strip() or canonical_pid
-        inquiry_service.create_msw_notification(
-            recipient_user_id=target_msw,
-            notification_type="PATIENT_RECORD_UPDATED" if new_cls == "REGULAR" else "PATIENT_ASSIGNED",
-            title=f"Patient Classification Changed to {new_cls}: {full_name}",
-            message=f"Admin ({actor_uid}) changed {full_name} ({canonical_pid}) from {previous_cls} to {new_cls}.",
-            target_destination=f"/patients/{canonical_pid}?tab={'assessment' if new_cls == 'CHARITY' else 'profile'}",
-            related_patient_id=canonical_pid,
-        )
-    except Exception:
-        pass
-
-    return {
-        "status": "success",
-        "message": f"Patient {canonical_pid} classification updated from {previous_cls} to {new_cls}.",
-        "patient_id": canonical_pid,
-        "previous_classification": previous_cls,
-        "new_classification": new_cls,
-        "changed_by": actor_uid,
-        "changed_at": now_iso,
-        "patient": target_patient,
-        "audit": change_record,
-    }
+    """Direct patient reclassification has been replaced by referral approval."""
+    raise HTTPException(status_code=409, detail=CHARITY_REFERRAL_REQUIRED)
 
 
 @router.get("/patient-portal/charity-assistance-status")
@@ -1545,6 +1406,11 @@ def update_patient_record(
 ):
     for item in REGISTERED_PATIENTS_REGISTRY:
         if item.get("patient_id") == patient_id or item.get("id") == patient_id:
+            if payload.category is not None:
+                category = str(item.get("category") or "REGULAR").strip().upper()
+                if payload.category.strip().upper() != category:
+                    raise HTTPException(status_code=409, detail=CHARITY_REFERRAL_REQUIRED)
+
             protected_non_empty = {
                 "first_name", "last_name", "birthdate", "sex", "civil_status",
                 "contact", "email", "perm_province", "perm_city"
@@ -1557,7 +1423,7 @@ def update_patient_record(
                 "educational_attainment", "employment_status", "occupation",
                 "residence_city", "residence_region", "contact", "email",
                 "email_verified", "phone_verified",
-                "category", "status", "diagnosis", "assigned_msw"
+                "status", "diagnosis", "assigned_msw"
             ]:
                 val = getattr(payload, field_key, None)
                 if val is not None:
@@ -1578,8 +1444,6 @@ def update_patient_record(
                 item["contact"] = payload.contact
             if payload.email is not None:
                 item["email"] = payload.email
-            if payload.category is not None:
-                item["category"] = payload.category
             if payload.status is not None:
                 item["status"] = payload.status
             if payload.diagnosis is not None:
@@ -2028,38 +1892,40 @@ async def get_patient_referral_sb(patient_id: str):
 async def upsert_patient_referral_sb(
     patient_id: str,
     payload: dict,
-    x_user_role: Optional[str] = Header(default=None),
-    x_user_id: Optional[str] = Header(default=None),
+    actor: dict = Depends(get_current_authenticated_user),
 ):
     from app.services.referral_service import referral_service
-    actor_role = (x_user_role or "admin").strip().lower()
+    actor_role = actor["role"]
     if actor_role not in ("admin", "nurse"):
         raise HTTPException(
             status_code=403,
             detail="Only Admin and Clinic Nurse accounts can create medical assistance referrals.",
         )
+    _ensure_patients_registry_loaded()
+    patient_key = patient_id.strip().upper()
+    patient = next((
+        record for record in REGISTERED_PATIENTS_REGISTRY
+        if patient_key in (str(record.get("patient_id") or "").upper(), str(record.get("id") or "").upper())
+    ), None)
+    if not patient:
+        raise HTTPException(status_code=404, detail="Patient record not found.")
+    patient_id = patient["patient_id"]
+    p_name = f"{patient.get('first_name', '')} {patient.get('last_name', '')}".strip() or patient_id
+    slip = {**payload, "patient_id": patient_id, "patient_name": p_name, "status": "PENDING"}
+    slip.pop("id", None)
+    slip.pop("referral_no", None)
     try:
-        created = referral_service.create_referral(
-            {**payload, "patient_id": patient_id},
-            actor_id=(x_user_id or ("nurse_desk" if actor_role == "nurse" else "admin_sys")).strip(),
-            role=actor_role,
-        )
+        created = referral_service.create_referral(slip, actor_id=actor["sub"], role=actor_role)
     except ValueError as ex:
         raise HTTPException(status_code=400, detail=str(ex))
     try:
         from app.services.inquiry_service import inquiry_service
-        target_msw = "msw_lead"
-        p_name = payload.get("patient_name") or patient_id
-        for p in REGISTERED_PATIENTS_REGISTRY:
-            if str(p.get("patient_id") or "").strip().upper() == patient_id.strip().upper():
-                target_msw = inquiry_service.resolve_msw_user_id(p.get("assigned_msw") or "msw_lead")
-                p_name = f"{p.get('first_name', '')} {p.get('last_name', '')}".strip() or patient_id
-                break
+        target_msw = inquiry_service.resolve_msw_user_id(patient.get("assigned_msw") or "ALL_MSW")
         inquiry_service.create_msw_notification(
             recipient_user_id=target_msw,
             notification_type="REFERRAL_UPDATED",
-            title=f"Medical Assistance Referral Updated: {p_name}",
-            message=f"Referral {created['id']} for {p_name} ({patient_id}) is now marked '{created['status']}'.",
+            title=f"Medical Assistance Referral Submitted: {p_name}",
+            message=f"Referral {created['id']} for {p_name} ({patient_id}) is awaiting social worker review.",
             target_destination=f"/patients/{patient_id}?tab=referral",
             related_patient_id=patient_id,
             related_encounter_id=created["id"],
@@ -2104,7 +1970,7 @@ async def upsert_patient_referral_sb(
     return {"status": "ok", "referral": created, "email_sent": email_sent, "email_error": email_error}
 
 
-@router.get("/referrals")
+@router.get("/referrals", dependencies=[Depends(require_roles([UserRole.MSW]))])
 async def get_all_referrals_sb():
     from app.services.referral_service import referral_service
     referrals = referral_service.list_referrals()
@@ -2148,16 +2014,15 @@ async def get_single_referral(referral_id: str):
 async def approve_financial_referral(
     referral_id: str,
     payload: dict = {},
-    x_user_role: str = Header(default="msw"),
-    x_user_id: str = Header(default="msw_lead"),
+    actor: dict = Depends(get_current_authenticated_user),
 ):
     from app.services.referral_service import referral_service
     notes = payload.get("notes", "")
     expected_patient_id = payload.get("patient_id")
     approved = referral_service.approve_referral(
         referral_id=referral_id,
-        actor_id=x_user_id,
-        role=x_user_role,
+        actor_id=actor["sub"],
+        role=actor["role"],
         notes=notes,
         expected_patient_id=expected_patient_id,
     )
@@ -2182,15 +2047,14 @@ async def acknowledge_patient_referral(
 async def reject_financial_referral(
     referral_id: str,
     payload: dict = {},
-    x_user_role: str = Header(default="msw"),
-    x_user_id: str = Header(default="msw_lead"),
+    actor: dict = Depends(get_current_authenticated_user),
 ):
     from app.services.referral_service import referral_service
     reason = payload.get("reason", "Disapproved after MSW clinical review")
     rejected = referral_service.reject_referral(
         referral_id=referral_id,
-        actor_id=x_user_id,
-        role=x_user_role,
+        actor_id=actor["sub"],
+        role=actor["role"],
         reason=reason,
     )
     return {"status": "ok", "referral": rejected}
@@ -2200,22 +2064,19 @@ async def reject_financial_referral(
 async def patch_referral_status(
     referral_id: str,
     payload: dict,
-    x_user_role: str = Header(default="msw"),
-    x_user_id: str = Header(default="msw_lead"),
+    actor: dict = Depends(get_current_authenticated_user),
 ):
     from app.services.referral_service import referral_service
-    new_status = payload.get("status")
-    if not new_status:
-        raise HTTPException(status_code=400, detail="Missing required 'status' field.")
-    reason = payload.get("reason", "")
-    asmt_id = payload.get("assessment_id")
+    if actor["role"] not in ("admin", "nurse"):
+        raise HTTPException(status_code=403, detail="Only clinic intake staff can cancel a referral.")
+    if str(payload.get("status") or "").strip().upper() != "CANCELLED":
+        raise HTTPException(status_code=400, detail="Use the MSW review action to approve or reject the referral.")
     updated = referral_service.update_referral_status(
         referral_id=referral_id,
-        new_status=new_status,
-        actor_id=x_user_id,
-        role=x_user_role,
-        reason=reason,
-        assessment_id=asmt_id,
+        new_status="CANCELLED",
+        actor_id=actor["sub"],
+        role=actor["role"],
+        reason=payload.get("reason", ""),
     )
     return {"status": "ok", "referral": updated}
 

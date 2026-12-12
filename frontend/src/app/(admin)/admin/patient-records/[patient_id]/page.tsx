@@ -70,8 +70,6 @@ export default function PatientDossierPage() {
 
   const [isLoading, setIsLoading] = useState(true);
   const [patientData, setPatientData] = useState<any>(null);
-  const [classificationModalOpen, setClassificationModalOpen] = useState(false);
-  const [isUpdatingClassification, setIsUpdatingClassification] = useState(false);
   const [encounters, setEncounters] = useState<any[]>([]);
 
   useEffect(() => {
@@ -175,7 +173,6 @@ export default function PatientDossierPage() {
     residence_city: '',
     residence_region: '',
     email: '',
-    category: 'REGULAR',
     phone_verified: true,
     email_verified: true,
   });
@@ -207,7 +204,6 @@ export default function PatientDossierPage() {
         occupation: patientData.occupation || prev.occupation,
         contact: patientData.contact ?? prev.contact,
         email: patientData.email ?? prev.email,
-        category: patientData.category ?? prev.category,
         phone_verified: patientData.phone_verified ?? (Boolean(patientData.contact)),
         email_verified: patientData.email_verified ?? (Boolean(patientData.email && patientData.email.includes('@'))),
       }));
@@ -231,59 +227,6 @@ export default function PatientDossierPage() {
 
   // Calculate live total from referral particulars
   const referralTotal = referralData.particulars.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-
-  // Authorized Admin Patient Classification Change Handler (Database-Backed & Audited)
-  const handleConfirmClassificationChange = async () => {
-    if (isUpdatingClassification) return;
-    const currentCls = (patientData?.category || 'REGULAR').toUpperCase() === 'CHARITY' ? 'CHARITY' : 'REGULAR';
-    const nextCls = currentCls === 'CHARITY' ? 'REGULAR' : 'CHARITY';
-    const actorId = (user as any)?.username || user?.id || 'admin_sys';
-
-    setIsUpdatingClassification(true);
-    try {
-      const res = await fetchApi(`/patients/${encodeURIComponent(patientId)}/classification`, {
-        method: 'PATCH',
-        headers: {
-          'x-user-role': role || 'admin',
-          'x-user-id': String(actorId),
-        },
-        body: JSON.stringify({
-          classification: nextCls,
-          reason: `Authorized Admin dossier reclassification from ${currentCls} to ${nextCls}.`,
-        }),
-      });
-
-      const updatedPatient = res?.patient || { ...patientData, category: nextCls };
-      setPatientData(updatedPatient);
-      setEditForm((prev) => ({ ...prev, category: nextCls }));
-
-      try {
-        const list = JSON.parse(localStorage.getItem('ofphil_registered_patients') || '[]');
-        const idx = Array.isArray(list)
-          ? list.findIndex((p: any) => String(p.patient_id).toUpperCase() === String(patientId).toUpperCase())
-          : -1;
-        if (idx >= 0) {
-          list[idx] = { ...list[idx], category: nextCls };
-          localStorage.setItem('ofphil_registered_patients', JSON.stringify(list));
-        }
-        window.dispatchEvent(new Event('ofphil-patient-classification-updated'));
-      } catch {}
-
-      setClassificationModalOpen(false);
-      toast.success(
-        `Patient ${patientId} classification officially updated to ${nextCls === 'CHARITY' ? 'Charity Patient' : 'Regular Patient'}.`
-      );
-    } catch (err: any) {
-      toast.error(err?.message || 'Failed to update patient classification. Original classification preserved.');
-    } finally {
-      setIsUpdatingClassification(false);
-    }
-  };
-
-  // Apply for Charitable Assistance Handler
-  const handleApplyCharitable = () => {
-    setClassificationModalOpen(true);
-  };
 
   // Secure Document Recording & Data Privacy Vault State (Regular Clinic Storage Only — No MSW / No Charity)
   const [docUploadModalOpen, setDocUploadModalOpen] = useState(false);
@@ -1018,7 +961,6 @@ export default function PatientDossierPage() {
             residence_city: mergedPatient.perm_city || mergedPatient.residence_city || 'City of Manila',
             residence_region: mergedPatient.perm_province || mergedPatient.residence_region || 'Metro Manila (NCR)',
             email: mergedPatient.email || '',
-            category: mergedPatient.category || 'REGULAR',
             phone_verified: mergedPatient.phone_verified ?? Boolean(mergedPatient.contact),
             email_verified: mergedPatient.email_verified ?? Boolean(mergedPatient.email && mergedPatient.email.includes('@')),
           });
@@ -1408,7 +1350,6 @@ export default function PatientDossierPage() {
         residence_city: editForm.perm_city || editForm.residence_city,
         residence_region: editForm.perm_province || editForm.residence_region,
         email: editForm.email,
-        category: editForm.category,
         phone_verified: editForm.phone_verified,
         email_verified: editForm.email_verified,
       };
@@ -1684,26 +1625,6 @@ export default function PatientDossierPage() {
 
           {/* Action Buttons */}
           <div className="flex items-center gap-2 flex-wrap">
-            <button
-              type="button"
-              data-testid="change-classification-btn"
-              onClick={() => setClassificationModalOpen(true)}
-              className={`px-3.5 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 transition shadow-2xs cursor-pointer border ${
-                isCharity
-                  ? 'bg-[#FFFBEB] border-[#FDE68A] text-[#B45309] hover:bg-[#FEF3C7]'
-                  : 'bg-[#E8F5EC] border-[#A7F3D0] text-[#0B6B3A] hover:bg-[#D1FAE5]'
-              }`}
-              title={
-                isCharity
-                  ? 'Reclassify this patient as a Regular Patient'
-                  : 'Convert this patient to a Charity Patient'
-              }
-            >
-              <i className={`fa-solid ${isCharity ? 'fa-rotate-left' : 'fa-hand-holding-heart'} text-xs`} />
-              <span>{isCharity ? 'Reclassify as Regular Patient' : 'Convert to Charity Patient'}</span>
-            </button>
-
-
             <button
               type="button"
               onClick={() => {
@@ -6067,7 +5988,6 @@ export default function PatientDossierPage() {
                         attending_signature: referralData.doctor_signature_title,
                         referring_individual: referralData.referring_individual,
                         referring_signature: referralData.referring_signature_title,
-                        status: 'PENDING',
                       }),
                     });
                     const savedRef = data?.referral || {};
@@ -6679,126 +6599,6 @@ export default function PatientDossierPage() {
                     )}
                   </div>
                 </form>
-              </div>
-            </div>
-          )}
-
-          {/* =====================================================================
-              ADMIN CONFIRMATION MODAL: CHANGE PATIENT CLASSIFICATION
-             ===================================================================== */}
-          {classificationModalOpen && (
-            <div className="fixed inset-0 z-50 bg-[#10241A]/60 backdrop-blur-[2px] flex items-center justify-center p-4 animate-in fade-in duration-150">
-              <div
-                data-testid="classification-confirm-modal"
-                className="bg-white rounded-2xl border border-[#D5E2D9] shadow-2xl max-w-lg w-full overflow-hidden"
-              >
-                <div className="px-6 py-4 bg-[#FAFBF8] border-b border-[#EEF2EF] flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm ${
-                        isCharity
-                          ? 'bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A]'
-                          : 'bg-[#E8F5EC] text-[#0B6B3A] border border-[#A7F3D0]'
-                      }`}
-                    >
-                      <i className={`fa-solid ${isCharity ? 'fa-rotate-left' : 'fa-hand-holding-heart'}`} />
-                    </div>
-                    <div>
-                      <h3 className="font-['Outfit'] text-base font-bold text-[#10241A] m-0">
-                        Change Patient Classification?
-                      </h3>
-                      <p className="text-[11px] text-[#5A7466] m-0">
-                        Authorized Administrative Classification Workflow
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    disabled={isUpdatingClassification}
-                    onClick={() => setClassificationModalOpen(false)}
-                    className="w-8 h-8 rounded-lg border border-[#D5E2D9] bg-white text-[#5A7466] hover:text-[#10241A] cursor-pointer flex items-center justify-center"
-                  >
-                    <i className="fa-solid fa-xmark" />
-                  </button>
-                </div>
-
-                <div className="p-6 space-y-4 text-xs">
-                  <p className="text-[#334155] leading-relaxed m-0">
-                    {isCharity
-                      ? "You are about to change this patient's classification from Charity Patient to Regular Patient. This will remove charity-specific sections and navigation from the patient's portal while keeping the existing Patient ID, login credentials, and clinical records unchanged."
-                      : "You are about to change this patient's classification from Regular Patient to Charity Patient. This will enable charity-related information and features in the patient's portal. The existing Patient ID and clinical records will remain unchanged."}
-                  </p>
-
-                  <div className="rounded-xl border border-[#D5E2D9] bg-[#FAFBF8] p-4 space-y-2.5">
-                    <div className="flex items-center justify-between border-b border-[#EEF2EF] pb-2">
-                      <span className="text-[11px] font-bold uppercase text-[#64748B]">Patient Name</span>
-                      <span className="font-bold text-[#10241A]">
-                        {patientData?.first_name} {patientData?.middle_name ? `${patientData.middle_name} ` : ''}
-                        {patientData?.last_name}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between border-b border-[#EEF2EF] pb-2">
-                      <span className="text-[11px] font-bold uppercase text-[#64748B]">Patient ID (Unchanged)</span>
-                      <span className="font-mono font-extrabold text-[#10241A]">
-                        {patientData?.patient_id || patientId}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between border-b border-[#EEF2EF] pb-2">
-                      <span className="text-[11px] font-bold uppercase text-[#64748B]">Current Classification</span>
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-bold border ${
-                          isCharity
-                            ? 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]'
-                            : 'bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]'
-                        }`}
-                      >
-                        {isCharity ? 'Charity Patient (CHARITY)' : 'Regular Patient (REGULAR)'}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold uppercase text-[#64748B]">New Classification</span>
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold border ${
-                          !isCharity
-                            ? 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]'
-                            : 'bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]'
-                        }`}
-                      >
-                        {!isCharity ? 'Charity Patient (CHARITY)' : 'Regular Patient (REGULAR)'}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="px-6 py-4 bg-[#FAFBF8] border-t border-[#EEF2EF] flex items-center justify-end gap-2.5">
-                  <button
-                    type="button"
-                    disabled={isUpdatingClassification}
-                    onClick={() => setClassificationModalOpen(false)}
-                    className="px-4 py-2 rounded-xl border border-[#D5E2D9] bg-white hover:bg-slate-50 text-[#5A7466] font-bold text-xs cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="confirm-classification-change-btn"
-                    disabled={isUpdatingClassification}
-                    onClick={handleConfirmClassificationChange}
-                    className="px-5 py-2 rounded-xl bg-[#0B6B3A] hover:bg-[#064826] disabled:opacity-50 text-white font-bold text-xs flex items-center gap-2 transition shadow-xs cursor-pointer border-0"
-                  >
-                    {isUpdatingClassification ? (
-                      <>
-                        <i className="fa-solid fa-spinner fa-spin text-xs" />
-                        <span>Updating Classification...</span>
-                      </>
-                    ) : (
-                      <>
-                        <i className="fa-solid fa-check text-xs" />
-                        <span>Confirm Classification Change</span>
-                      </>
-                    )}
-                  </button>
-                </div>
               </div>
             </div>
           )}

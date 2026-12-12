@@ -526,6 +526,7 @@ class ReferralService:
         assessment_id: Optional[str] = None,
     ) -> Dict[str, Any]:
         with self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
             row = conn.execute(
                 "SELECT * FROM financial_referrals WHERE id = ? OR referral_no = ?",
                 (referral_id.strip(), referral_id.strip()),
@@ -535,6 +536,8 @@ class ReferralService:
 
             canonical_id = row["id"]
             old_status = row["status"]
+            if new_status == "CANCELLED" and (row["approved_at"] or row["charity_case_no"]):
+                raise HTTPException(status_code=409, detail="An MSW-approved referral cannot be cancelled by intake staff.")
             now = _utc_now()
 
             update_fields = ["status = ?", "updated_at = ?"]
@@ -652,12 +655,11 @@ class ReferralService:
                     detail=f"Patient ID mismatch: referral belongs to '{patient_id}', not '{expected_patient_id}'.",
                 )
 
-            # Check if rejected
-            if current_status == "MSW REJECTED":
+            if str(current_status).strip().upper() in (*self.RELEASED_LINK_STATUSES, "MSW REJECTED"):
                 conn.rollback()
                 raise HTTPException(
                     status_code=400,
-                    detail="Cannot approve a referral that has already been rejected.",
+                    detail="Only active referrals can be approved.",
                 )
 
             # Idempotency / Duplicate Prevention: If already MSW APPROVED, return existing without re-generating

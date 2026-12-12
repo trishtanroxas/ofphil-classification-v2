@@ -95,11 +95,6 @@ function MSWDossierContent() {
     try {
       const res = await fetchApi(`/referrals/${encodeURIComponent(ref.id)}/approve`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-user-role': 'msw',
-          'x-user-id': mswUserId,
-        },
         body: JSON.stringify({
           patient_id: patientId,
           notes: 'Direct approval via Unified Patient Dossier Medical Assistance tab.',
@@ -108,7 +103,12 @@ function MSWDossierContent() {
 
       if (res && res.referral) {
         toast.success(`Referral ${ref.id} approved! Charity Case No: ${res.referral.charity_case_no || 'Assigned'}`);
-        setPatient((prev: any) => (prev ? { ...prev, category: 'CHARITY', status: 'APPROVED' } : prev));
+        setPatient((prev: any) => (prev ? {
+          ...prev,
+          is_charity_beneficiary: true,
+          charity_status: 'APPROVED',
+          charity_case_no: res.referral.charity_case_no,
+        } : prev));
         setReferrals((prev) =>
           prev.map((r) => (r.id === ref.id ? res.referral : r))
         );

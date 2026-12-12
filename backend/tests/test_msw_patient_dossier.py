@@ -1,13 +1,17 @@
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app
+from app.core.security import create_access_token
 from app.api.v1.endpoints import endpoints as ep
 from app.services.assessment_service import assessment_service
 from app.services.document_authenticity_service import document_authenticity_service
 
 client = TestClient(app)
 
-MSW_HDRS = {"x-user-role": "msw", "x-user-id": "msw_lead"}
+MSW_HDRS = {
+    "x-user-role": "msw", "x-user-id": "msw_lead",
+    "Authorization": f"Bearer {create_access_token('msw_lead', 'msw')}",
+}
 PATIENT_HDRS = {"x-user-role": "patient", "x-user-id": "M26-11-00001"}
 
 
@@ -325,11 +329,12 @@ def test_role_based_charity_status_and_admin_read_only_enforcement():
     - Test C & D: Regular Patient (M26-11-00001) — Both Admin and MSW receive
       is_charity_patient=False and show_charity_status_tab=False, and creating an MSW charity
       assessment for a Regular Patient is rejected (403).
-    - Test E: Reclassifying a patient from REGULAR to CHARITY via authorized PATCH
-      /patients/{id}/classification makes show_charity_status_tab=True while preserving history,
-      and reverting back to REGULAR hides the tab again.
+    - Test E: Direct charity conversion is rejected and the regular dossier stays intact.
     """
-    ADMIN_HDRS = {"x-user-role": "admin", "x-user-id": "admin_sys"}
+    ADMIN_HDRS = {
+        "x-user-role": "admin", "x-user-id": "admin_sys",
+        "Authorization": f"Bearer {create_access_token('admin_sys', 'admin')}",
+    }
 
     # --- Test A: Charity Patient (MSW_FA_1126-01) accessed by Admin ---
     r_adm_charity = client.get("/api/v1/msw/patients/M26-11-00002/dossier", headers=ADMIN_HDRS)
@@ -433,30 +438,16 @@ def test_role_based_charity_status_and_admin_read_only_enforcement():
     )
     assert r_reg_asmt.status_code == 403
 
-    # --- Test E: Authorized Classification Change (Regular -> Charity -> Regular) ---
-    try:
-        r_to_charity = client.patch(
-            "/api/v1/patients/M26-11-00001/classification",
-            headers=ADMIN_HDRS,
-            json={"classification": "CHARITY", "reason": "Test E authorized conversion to Charity"},
-        )
-        assert r_to_charity.status_code == 200
-        assert r_to_charity.json()["patient"]["category"] == "CHARITY"
-
-        # Now both Admin and MSW see show_charity_status_tab=True while Patient ID & encounters remain intact
-        d_after_conv = client.get("/api/v1/msw/patients/M26-11-00001/dossier", headers=MSW_HDRS).json()
-        assert d_after_conv["is_charity_patient"] is True
-        assert d_after_conv["show_charity_status_tab"] is True
-        assert d_after_conv["can_access_msw_assessment_tool"] is True
-        assert d_after_conv["patient"]["patient_id"] == "M26-11-00001"
-        assert len(d_after_conv["encounters"]) >= 1
-    finally:
-        # Restore M26-11-00001 back to REGULAR
-        client.patch(
-            "/api/v1/patients/M26-11-00001/classification",
-            headers=ADMIN_HDRS,
-            json={"classification": "REGULAR", "reason": "Restore M26-11-00001 to REGULAR after test"},
-        )
+    conversion = client.patch(
+        "/api/v1/patients/M26-11-00001/classification",
+        headers={"Authorization": f"Bearer {create_access_token('admin_sys', 'admin')}"},
+        json={"classification": "CHARITY"},
+    )
+    assert conversion.status_code == 409
+    dossier = client.get("/api/v1/msw/patients/M26-11-00001/dossier", headers=MSW_HDRS).json()
+    assert dossier["show_charity_status_tab"] is False
+    assert dossier["patient"]["patient_id"] == "M26-11-00001"
+    assert len(dossier["encounters"]) >= 1
 
 
 def test_financial_referral_integration_with_assessment_workflow():

@@ -215,11 +215,6 @@ export function MSWPatientsContent({
     try {
       const res = await fetchApi(`/referrals/${encodeURIComponent(approvalModalReferral.id)}/approve`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-user-role': 'msw',
-          'x-user-id': 'msw_lead',
-        },
         body: JSON.stringify({
           patient_id: approvalModalReferral.patient_id,
           notes: 'MSW confirmed approval via review modal.',

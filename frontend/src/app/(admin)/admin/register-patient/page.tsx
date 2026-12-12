@@ -159,7 +159,6 @@ export default function RegisterPatientPage() {
   const router = useRouter();
 
   // Section 1: Assigned Identifier State (Synchronized with backend MYY-MM-XXXXXX)
-  const [patientCategory, setPatientCategory] = useState<'REGULAR' | 'CHARITY'>('REGULAR');
   const [patientId, setPatientId] = useState(() => {
     const now = new Date();
     const yy = String(now.getFullYear()).slice(-2);
@@ -192,49 +191,6 @@ export default function RegisterPatientPage() {
       candidate = `${prefix}${String(nextSeq).padStart(6, '0')}`;
     }
     return candidate;
-  };
-
-  // Helper to compute next available interactive sequential Charity Case ID (format: MSW_FA_MMYY-XX)
-  const computeNextCharityId = (records: Array<{ patient_id: string }>) => {
-    const now = new Date();
-    const mm = String(now.getMonth() + 1).padStart(2, '0');
-    const yy = String(now.getFullYear()).slice(-2);
-    const prefix = `MSW_FA_${mm}${yy}-`;
-    const usedIds = new Set(records.map((r) => (r.patient_id || '').trim().toUpperCase()));
-    let maxSeq = 0;
-    records.forEach((r) => {
-      const pid = (r.patient_id || '').trim().toUpperCase();
-      if (pid.startsWith(prefix)) {
-        const num = parseInt(pid.slice(prefix.length), 10);
-        if (!isNaN(num) && num > maxSeq) {
-          maxSeq = num;
-        }
-      } else {
-        const m = pid.match(/^MSW_FA_(\d{2})(\d{2})-(\d+)$/);
-        if (m && m[1] === mm && m[2] === yy) {
-          const num = parseInt(m[3], 10);
-          if (!isNaN(num) && num > maxSeq) maxSeq = num;
-        }
-      }
-    });
-    let nextSeq = maxSeq + 1;
-    let candidate = `${prefix}${String(nextSeq).padStart(2, '0')}`;
-    while (usedIds.has(candidate)) {
-      nextSeq++;
-      candidate = `${prefix}${String(nextSeq).padStart(2, '0')}`;
-    }
-    return candidate;
-  };
-
-  const handleCategoryChange = (newCat: 'REGULAR' | 'CHARITY') => {
-    setPatientCategory(newCat);
-    if (newCat === 'CHARITY') {
-      const nextCharity = computeNextCharityId(existingPatients);
-      setPatientId(nextCharity);
-    } else {
-      const nextReg = computeNextPatientId(existingPatients);
-      setPatientId(nextReg);
-    }
   };
 
   // Fetch existing patients from backend + localStorage on mount to auto-assign next sequence ID
@@ -547,7 +503,6 @@ export default function RegisterPatientPage() {
           educational_attainment: educationalAttainment,
           employment_status: employmentStatus,
           occupation: occupation.trim(),
-          category: patientCategory,
           contact_number: mobileNumber,
           email_address: emailAddress.trim() || null,
           phone_verified: phoneVerified,
@@ -569,8 +524,8 @@ export default function RegisterPatientPage() {
         const localSaved = JSON.parse(localStorage.getItem('ofphil_registered_patients') || '[]');
         localSaved.push({
           patient_id: patientId.trim().toUpperCase(),
-          category: patientCategory,
-          has_account: patientCategory !== 'CHARITY',
+          category: 'REGULAR',
+          has_account: true,
           first_name: firstName.trim(),
           middle_name: middleName.trim(),
           last_name: lastName.trim(),
@@ -610,44 +565,7 @@ export default function RegisterPatientPage() {
         router.push('/admin/patient-records');
       }, 1200);
     } catch {
-      // Offline fallback: save state locally
-      try {
-        const localSaved = JSON.parse(localStorage.getItem('ofphil_registered_patients') || '[]');
-        localSaved.push({
-          patient_id: patientId.trim().toUpperCase(),
-          first_name: firstName.trim(),
-          middle_name: middleName.trim(),
-          last_name: lastName.trim(),
-          suffix: suffix,
-          birthdate: birthdate,
-          sex: sex.includes('Female') ? 'F' : 'M',
-          civil_status: civilStatus,
-          num_dependents: numDependents,
-          perm_province: permProvince,
-          perm_city: permCity,
-          perm_barangay: permBarangay,
-          perm_street: permStreet.trim(),
-          same_address: sameAddress,
-          alt_province: sameAddress ? permProvince : altProvince,
-          alt_city: sameAddress ? permCity : altCity,
-          alt_barangay: sameAddress ? permBarangay : altBarangay,
-          alt_street: sameAddress ? permStreet.trim() : altStreet.trim(),
-          educational_attainment: educationalAttainment,
-          employment_status: employmentStatus,
-          occupation: occupation.trim(),
-          contact: mobileNumber,
-          email: emailAddress.trim() || '',
-          phone_verified: phoneVerified,
-          email_verified: emailVerified,
-          residence_city: permCity,
-          residence_region: permProvince,
-        });
-        localStorage.setItem('ofphil_registered_patients', JSON.stringify(localSaved));
-      } catch {}
-      toast.success(`Patient ${firstName} ${lastName} (${patientId}) registered into local masterlist!`, { id: toastId });
-      setTimeout(() => {
-        router.push('/admin/patient-records');
-      }, 1200);
+      toast.error('Registration could not be confirmed. Check Patient Records before retrying.', { id: toastId });
     } finally {
       setIsSubmitting(false);
     }
@@ -698,7 +616,7 @@ export default function RegisterPatientPage() {
               DIRECT REGISTRATION
             </span>
             <span className="text-[#14532D] leading-relaxed">
-              <strong>Direct to Patient Records</strong> — Patients registered here receive an official Patient ID immediately and can log into their portal. When seeking medical assistance (subsidy of the clinic procedure quotation) for eye surgeries, patients or caseworkers can then submit a Step 1 Assessment.
+              Patients registered here receive a regular portal account. For medical assistance, submit a Medical Assistance Referral Slip from the patient record for social worker review.
             </span>
           </div>
 
@@ -718,50 +636,12 @@ export default function RegisterPatientPage() {
               <span>Section A — Patient Account &amp; Assigned Identifier</span>
             </div>
 
-            {/* Category Selector Tabs */}
-            <div className="mb-5 p-3.5 bg-[#FAFBF8] border border-[#CBD5E1] rounded-xl flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <span className="text-xs font-bold text-[#10241A] block">Patient Category &amp; Registration Type</span>
-                <span className="text-[11px] text-[#64748B]">
-                  Select whether registering a Regular patient portal user or a Charity beneficiary case
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleCategoryChange('REGULAR')}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer border ${
-                    patientCategory === 'REGULAR'
-                      ? 'bg-[#0B6B3A] text-white border-[#0B6B3A] shadow-xs'
-                      : 'bg-white text-[#475569] border-[#CBD5E1] hover:bg-[#F8FAFC]'
-                  }`}
-                >
-                  <i className="fa-solid fa-user text-[10px]" />
-                  <span>Regular Patient (MYY-MM-XXXXXX)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleCategoryChange('CHARITY')}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer border ${
-                    patientCategory === 'CHARITY'
-                      ? 'bg-[#0B6B3A] text-white border-[#0B6B3A] shadow-xs'
-                      : 'bg-white text-[#475569] border-[#CBD5E1] hover:bg-[#F8FAFC]'
-                  }`}
-                >
-                  <i className="fa-solid fa-hand-holding-heart text-[10px]" />
-                  <span>Charity Beneficiary (MSW_FA_MMYY-XX)</span>
-                </button>
-              </div>
-            </div>
-
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
               {/* Assigned ID Box */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                    {patientCategory === 'CHARITY'
-                      ? 'ASSIGNED CHARITY CASE NO. (FORMAT: MSW_FA_MMYY-XX)'
-                      : 'ASSIGNED PATIENT ID (FORMAT: M[YY]-[MM]-[SEQ])'}
+                    ASSIGNED PATIENT ID (FORMAT: M[YY]-[MM]-[SEQ])
                   </label>
                   <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold ${duplicateIdRecord ? 'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]' : 'bg-[#ECFDF5] text-[#0B6B3A] border border-[#A7F3D0]'}`}>
                     <i className={`fa-solid ${duplicateIdRecord ? 'fa-triangle-exclamation' : 'fa-circle-check'} text-[10px]`} />
@@ -783,12 +663,6 @@ export default function RegisterPatientPage() {
                   <button
                     type="button"
                     onClick={async () => {
-                      if (patientCategory === 'CHARITY') {
-                        const nextId = computeNextCharityId(existingPatients);
-                        setPatientId(nextId);
-                        toast.success(`Previewing next sequential ID: ${nextId}`);
-                        return;
-                      }
                       try {
                         const res = await fetch(`${API_BASE_URL}/patients/next-patient-id`);
                         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -824,24 +698,17 @@ export default function RegisterPatientPage() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => {
-                        const nextId = patientCategory === 'CHARITY'
-                          ? computeNextCharityId(existingPatients)
-                          : computeNextPatientId(existingPatients);
-                        setPatientId(nextId);
-                      }}
+                      onClick={() => setPatientId(computeNextPatientId(existingPatients))}
                       className="px-2.5 py-1 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-[10.5px] font-bold shrink-0 border-0 cursor-pointer"
                     >
-                      Use {patientCategory === 'CHARITY' ? computeNextCharityId(existingPatients) : computeNextPatientId(existingPatients)}
+                      Use {computeNextPatientId(existingPatients)}
                     </button>
                   </div>
                 ) : (
                   <div className="text-[11.5px] text-[#64748B] flex items-center gap-1.5">
                     <i className="fa-solid fa-shield-halved text-[#0B6B3A] text-[11px]" />
                     <span>
-                      {patientCategory === 'CHARITY'
-                        ? 'Dynamic sequential charity case numbering for current month & year (November 2026: 1126).'
-                        : 'Backend-synchronized sequential Patient ID (MYY-MM-XXXXXX) to prevent ID duplication.'}
+                      Sequential patient ID in MYY-MM-XXXXXX format.
                     </span>
                   </div>
                 )}

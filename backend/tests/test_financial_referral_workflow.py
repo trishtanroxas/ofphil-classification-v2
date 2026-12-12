@@ -1,11 +1,12 @@
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app
+from app.core.security import create_access_token
 from app.api.v1.endpoints import endpoints as ep
 from app.services.referral_service import referral_service
 
 client = TestClient(app)
-MSW_HDRS = {"x-user-role": "msw", "x-user-id": "msw_lead"}
+MSW_HDRS = {"Authorization": f"Bearer {create_access_token('msw_lead', 'msw')}"}
 
 
 @pytest.fixture(autouse=True)
@@ -120,7 +121,7 @@ def test_financial_referral_assistance_history_and_approval():
     # 4. Test approval validation: non-MSW role rejected
     unauth_approve = client.post(
         f"/api/v1/referrals/{juan_ref['id']}/approve",
-        headers={"x-user-role": "nurse", "x-user-id": "nurse_01"},
+        headers={"Authorization": f"Bearer {create_access_token('nurse_01', 'nurse')}"},
         json={"patient_id": "M26-11-00001"}
     )
     assert unauth_approve.status_code == 403
