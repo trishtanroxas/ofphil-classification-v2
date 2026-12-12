@@ -158,3 +158,6 @@ reports/OFPHIL_CHAPTER4_FINAL_MODEL_RESULTS.zip
 reports/chapter_4/OFPHIL_CHAPTER4_FINAL_MODEL_RESULTS/
 reports/chapter_4/OFPHIL_CHAPTER4_FINAL_MODEL_RESULTS.zip
 reports/OFPHIL_FINAL_RESEARCH_RESULTS/
+
+# Ignore large local deployment zip bundles
+deploy/ubuntu24/*.zip

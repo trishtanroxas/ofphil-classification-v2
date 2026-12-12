@@ -1,0 +1,42 @@
+name: Deploy OFPHIL to Azure VM (Self-Hosted)
+
+on:
+  push:
+    branches:
+      - production
+
+concurrency:
+  group: ofphil-azure-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Sync approved code to /opt/ofphil (preserve models, .env, storage, venvs)
+        run: |
+          set -e
+          cd /opt/ofphil
+          git fetch origin production --depth 1
+          git checkout -f production
+          git reset --hard origin/production
+
+      - name: Update Python dependencies (CPU-only)
+        run: |
+          set -e
+          cd /opt/ofphil
+          venv312/bin/pip install -q -r deploy/ubuntu24/requirements-cpu.txt
+
+      - name: Build Next.js Frontend
+        run: |
+          set -e
+          cd /opt/ofphil/frontend
+          npm ci --prefer-offline
+          npm run build
+
+      - name: Restart Services & Verify Health
+        run: |
+          set -e
+          sudo systemctl restart ofphil-backend ofphil-frontend
+          sleep 3
+          curl -sf http://127.0.0.1:8000/api/v1/health

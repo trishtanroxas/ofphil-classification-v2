@@ -1,0 +1,5 @@
+# Replace @OWNER_GITHUB_USERNAME with the actual repository owner's GitHub handle
+* @OWNER_GITHUB_USERNAME
+/.github/ @OWNER_GITHUB_USERNAME
+/deploy/ @OWNER_GITHUB_USERNAME
+/backend/app/core/security.py @OWNER_GITHUB_USERNAME

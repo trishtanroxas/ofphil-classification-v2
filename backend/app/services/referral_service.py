@@ -99,10 +99,8 @@ class ReferralService:
             conn.execute("CREATE INDEX IF NOT EXISTS idx_referrals_encounter_id ON financial_referrals(encounter_id);")
             conn.commit()
 
-            # Seed default official clinical referral if empty
-            cur = conn.execute("SELECT COUNT(*) FROM financial_referrals")
-            count = cur.fetchone()[0]
-            if count == 0:
+            # Synthetic default referral auto-seeding disabled (production dynamic records only)
+            if False:
                 now = _utc_now()
                 default_particulars = json.dumps([
                     {"description": "Operating Room & Surgical Microscope Fee", "amount": 4500},
@@ -110,38 +108,7 @@ class ReferralService:
                     {"description": "Ophthalmic Viscosurgical Device (OVD) & Consumables", "amount": 1800},
                     {"description": "Post-Operative Med Pack (Moxifloxacin + Prednisolone)", "amount": 1800},
                 ])
-                # Referral 1 for Juan Dela Cruz
-                conn.execute(
-                    """
-                    INSERT INTO financial_referrals (
-                        id, referral_no, patient_id, patient_name, diagnosis, eye_laterality,
-                        procedure, clinical_findings, particulars, total, requested_amount,
-                        attending_doctor, doctor_signature_title, referring_individual,
-                        referring_signature_title, status, assessment_id, notes, created_at, updated_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)
-                    """,
-                    (
-                        "OFPHIL-FA-2026-0001",
-                        "REF-2026-0001",
-                        "M26-11-00001",
-                        "Juan Santos Dela Cruz",
-                        "Bilateral Cataract, Senile Mature (OD > OS)",
-                        "OD (Right Eye)",
-                        "Phacoemulsification with Foldable IOL Implant (OD)",
-                        "Grade 4 nuclear sclerotic cataract with significant visual acuity reduction (OD 20/200). Urgent surgery required.",
-                        default_particulars,
-                        11600.0,
-                        11600.0,
-                        "Dr. J. E. Garcia, MD",
-                        "Attending Eye Surgeon • License No. 0089421",
-                        "Dr. Roberto Reyes, MD, DPBO",
-                        "Clinic Medical Administrator & Ophthalmologist",
-                        "Awaiting MSW Review",
-                        "Physician endorsed for immediate charity subsidy casework.",
-                        "2026-11-22T08:30:00Z",
-                        "2026-11-22T08:30:00Z",
-                    ),
-                )
+                # Synthetic M26-11-00001 seed removed (use dynamic patient records only)
                 # Referral for Charity patient Maria Clara Ramos
                 conn.execute(
                     """
