@@ -1,0 +1,48 @@
+name: Deploy OFPHIL to Azure Ubuntu VM
+
+on:
+  push:
+    branches:
+      - master
+      - deploy
+  workflow_dispatch:
+
+concurrency:
+  group: ofphil-azure-vm-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Azure Ubuntu VM
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout deploy script
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Configure SSH key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.AZURE_VM_SSH_KEY }}
+          VM_HOST: ${{ secrets.AZURE_VM_HOST }}
+          VM_PORT: ${{ secrets.AZURE_VM_PORT || '22' }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/azure_deploy_key
+          chmod 600 ~/.ssh/azure_deploy_key
+          ssh-keyscan -p "$VM_PORT" -H "$VM_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+      - name: Run Atomic Deploy with Health Check & Rollback on Azure VM
+        env:
+          VM_HOST: ${{ secrets.AZURE_VM_HOST }}
+          VM_USER: ${{ secrets.AZURE_VM_USER }}
+          VM_PORT: ${{ secrets.AZURE_VM_PORT || '22' }}
+          APP_DIR: ${{ secrets.AZURE_VM_APP_DIR || '/opt/ofphil' }}
+          DEPLOY_BRANCH: ${{ github.ref_name }}
+        run: |
+          ssh -i ~/.ssh/azure_deploy_key -p "$VM_PORT" -o BatchMode=yes -o ConnectTimeout=20 \
+            "${VM_USER}@${VM_HOST}" \
+            "APP_DIR='${APP_DIR}' DEPLOY_BRANCH='${DEPLOY_BRANCH}' bash -s" < scripts/deploy/azure_vm_deploy.sh
