@@ -1,0 +1,17 @@
+feature_name,display_label,data_type,unit_or_scale,categories_or_observed_range,source_document,pre_decision_available,eligibility_relevance
+household_size,Household Size,Numerical (Discrete),Persons,"[1, 9]",Intake / Socioeconomic Form,Yes,Determines per-capita household burden and poverty threshold.
+number_of_dependents,Dependents,Numerical (Discrete),Persons,"[0, 8]",Intake / Socioeconomic Form,Yes,Measures financial dependency ratio within the household.
+monthly_family_income,Monthly Income,Numerical (Continuous),PHP / month,"[0, 124250]",Income Declaration / Payslip,Yes,Primary indicator of household financial capacity.
+monthly_household_obligations_expenses,Household Exp.,Numerical (Continuous),PHP / month,"[1200, 66700]",Socioeconomic Assessment,Yes,Captures recurring non-utility household financial obligations.
+monthly_utility_expenses,Utility Exp.,Numerical (Continuous),PHP / month,"[360, 15160]",Utility Bills / Assessment,Yes,Proxy for household living standard and recurring fixed costs.
+cost_of_treatment,Treatment Cost,Numerical (Continuous),PHP,"[2345, 40000]",Clinical Quotation / Plan,Yes,Measures catastrophic health expenditure relative to income.
+employment_status,Employment,Categorical (Nominal),Category,Unemployed (105); Employed (70); Self-Employed (46); Pensioner (12); Retired (9); Student (2),Intake / Socioeconomic Form,Yes,Indicates income stability and earning capacity.
+residence_status,Residence,Categorical (Nominal),Category,Owned (108); Renter (97); Informal Settler (18); Living with Relatives / Shared (14); Mortgaged (7),Intake / Socioeconomic Form,Yes,Reflects housing security and asset ownership.
+housing_condition,Housing Cond.,Categorical (Nominal),Category,Concrete (91); Semi-concrete (68); Wood / Light Materials (59); Rented (3); Missing (3); Owned (3),Home / Socioeconomic Form,Yes,Material proxy for socioeconomic vulnerability.
+sectoral_membership,Sectoral Memb.,Categorical (Nominal),Category,Senior Citizen (99); Missing (87); PWD (22); Senior Citizen; PWD (15); Informal Economy (7); Indigent (5),ID / Sectoral Registry,Yes,"Identifies vulnerable sectors (Senior, PWD, Indigent, 4Ps)."
+disability_status,Disability,Categorical (Nominal),Category,No (157); Yes (Unspecified) (41); Visual Disability (38); Missing (4); Physical Disability / Visual Disability (1); Physical Disability (1),Clinical / Intake Form,Yes,Captures disability-related vulnerability and earning limits.
+diagnosis_severity,Diag. Severity,Categorical (Ordinal),Severity Level,"Moderate (123); Severe (99); Mild (14); Missing (7); Controlled Type 2 Diabetes, Hypertension, CKD (1)",Ophthalmology Assessment,Yes,Indicates clinical urgency and sight-threatening risk.
+type_of_treatment_surgery,Treatment Type,Categorical (Nominal),Procedure Type,Surgery (182); Outpatient (61); Diagnostic / Consultation (1),Clinical Treatment Plan,Yes,Distinguishes surgical vs non-surgical intervention needs.
+laterality,Laterality,Categorical (Nominal),OD / OS / OU,OD (123); OS (111); OU (10),Ophthalmology Assessment,Yes,Indicates unilateral vs bilateral eye involvement.
+patient_clinical_type,Clinical Type,Categorical (Nominal),New / Follow-up,Old (138); New (106),Clinical Intake Record,Yes,Distinguishes new charity cases from returning clinical cases.
+assistance_type,Assistance Type,Categorical (Nominal),Request Category,FIRST ASSISTANCE (227); SECOND ASSISTANCE (13); THIRD ASSISTANCE (4),Pre-Decision Application,Yes,Captures requested charity assistance tier at application.

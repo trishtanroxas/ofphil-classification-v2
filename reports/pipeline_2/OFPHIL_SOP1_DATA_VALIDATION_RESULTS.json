@@ -1,0 +1,619 @@
+{
+  "dataset_path": "data/raw/tabular/samples/charity-patient.csv",
+  "worksheet_path": "reports/pipeline_2/OFPHIL_MSW_ELIGIBILITY_VALIDATION_WORKSHEET_244.csv",
+  "screening_funnel": {
+    "original_extract": 503,
+    "corroborated_independent_evidence": 313,
+    "final_selected_cohort": 244
+  },
+  "dimensions": {
+    "rows": 244,
+    "total_columns": 70,
+    "selected_predictors": 16,
+    "numerical_predictors": 6,
+    "categorical_predictors": 10
+  },
+  "patient_integrity": {
+    "unique_patients_by_charity_no": 244,
+    "unique_patients_by_name_birthday": 243,
+    "repeated_encounters": 1,
+    "exact_duplicates_all_70_cols": 0,
+    "exact_duplicates_16_predictors": 1,
+    "grouping_key_correction": "Use hashed (surname, first_name, birthday) instead of charity_patient_no alone."
+  },
+  "plausibility_checks": {
+    "household_size_lt_1": 0,
+    "dependents_gt_household_size": 0,
+    "dependents_lt_0": 0,
+    "negative_financial_counts": {
+      "monthly_family_income": 0,
+      "monthly_household_obligations_expenses": 0,
+      "monthly_utility_expenses": 0,
+      "cost_of_treatment": 0
+    }
+  },
+  "numerical_parse_stats": {
+    "household_size": {
+      "raw_dtype": "float64",
+      "raw_non_null": 244,
+      "parsed_non_null": 244,
+      "parse_failures": 0,
+      "negative_count": 0,
+      "zero_count": 0
+    },
+    "number_of_dependents": {
+      "raw_dtype": "float64",
+      "raw_non_null": 244,
+      "parsed_non_null": 244,
+      "parse_failures": 0,
+      "negative_count": 0,
+      "zero_count": 21
+    },
+    "monthly_family_income": {
+      "raw_dtype": "str",
+      "raw_non_null": 244,
+      "parsed_non_null": 244,
+      "parse_failures": 0,
+      "negative_count": 0,
+      "zero_count": 9
+    },
+    "monthly_household_obligations_expenses": {
+      "raw_dtype": "str",
+      "raw_non_null": 244,
+      "parsed_non_null": 244,
+      "parse_failures": 0,
+      "negative_count": 0,
+      "zero_count": 0
+    },
+    "monthly_utility_expenses": {
+      "raw_dtype": "str",
+      "raw_non_null": 244,
+      "parsed_non_null": 244,
+      "parse_failures": 0,
+      "negative_count": 0,
+      "zero_count": 0
+    },
+    "cost_of_treatment": {
+      "raw_dtype": "str",
+      "raw_non_null": 244,
+      "parsed_non_null": 244,
+      "parse_failures": 0,
+      "negative_count": 0,
+      "zero_count": 0
+    }
+  },
+  "categorical_cleaning_stats": {
+    "employment_status": {
+      "raw_missing": 0,
+      "cleaned_missing": 0,
+      "raw_unique": 6,
+      "cleaned_unique": 6
+    },
+    "residence_status": {
+      "raw_missing": 0,
+      "cleaned_missing": 0,
+      "raw_unique": 13,
+      "cleaned_unique": 5
+    },
+    "housing_condition": {
+      "raw_missing": 3,
+      "cleaned_missing": 3,
+      "raw_unique": 19,
+      "cleaned_unique": 19
+    },
+    "sectoral_membership": {
+      "raw_missing": 87,
+      "cleaned_missing": 87,
+      "raw_unique": 11,
+      "cleaned_unique": 11
+    },
+    "disability_status": {
+      "raw_missing": 4,
+      "cleaned_missing": 4,
+      "raw_unique": 7,
+      "cleaned_unique": 7
+    },
+    "diagnosis_severity": {
+      "raw_missing": 7,
+      "cleaned_missing": 7,
+      "raw_unique": 4,
+      "cleaned_unique": 4
+    },
+    "type_of_treatment_surgery": {
+      "raw_missing": 0,
+      "cleaned_missing": 0,
+      "raw_unique": 3,
+      "cleaned_unique": 3
+    },
+    "laterality": {
+      "raw_missing": 0,
+      "cleaned_missing": 0,
+      "raw_unique": 3,
+      "cleaned_unique": 3
+    },
+    "patient_clinical_type": {
+      "raw_missing": 0,
+      "cleaned_missing": 0,
+      "raw_unique": 2,
+      "cleaned_unique": 2
+    },
+    "assistance_type": {
+      "raw_missing": 0,
+      "cleaned_missing": 0,
+      "raw_unique": 3,
+      "cleaned_unique": 3
+    }
+  },
+  "outlier_summary_iqr": {
+    "household_size": {
+      "q1": 3.0,
+      "median": 4.0,
+      "q3": 5.0,
+      "iqr": 2.0,
+      "lower_fence": 0.0,
+      "upper_fence": 8.0,
+      "outlier_count": 1,
+      "outlier_pct": 0.41
+    },
+    "number_of_dependents": {
+      "q1": 1.0,
+      "median": 3.0,
+      "q3": 4.0,
+      "iqr": 3.0,
+      "lower_fence": -3.5,
+      "upper_fence": 8.5,
+      "outlier_count": 0,
+      "outlier_pct": 0.0
+    },
+    "monthly_family_income": {
+      "q1": 8275.0,
+      "median": 15000.0,
+      "q3": 28500.0,
+      "iqr": 20225.0,
+      "lower_fence": -22062.5,
+      "upper_fence": 58837.5,
+      "outlier_count": 5,
+      "outlier_pct": 2.05
+    },
+    "monthly_household_obligations_expenses": {
+      "q1": 12075.0,
+      "median": 18500.0,
+      "q3": 25775.0,
+      "iqr": 13700.0,
+      "lower_fence": -8475.0,
+      "upper_fence": 46325.0,
+      "outlier_count": 5,
+      "outlier_pct": 2.05
+    },
+    "monthly_utility_expenses": {
+      "q1": 1300.0,
+      "median": 2120.0,
+      "q3": 3800.0,
+      "iqr": 2500.0,
+      "lower_fence": -2450.0,
+      "upper_fence": 7550.0,
+      "outlier_count": 3,
+      "outlier_pct": 1.23
+    },
+    "cost_of_treatment": {
+      "q1": 7000.0,
+      "median": 11000.0,
+      "q3": 15000.0,
+      "iqr": 8000.0,
+      "lower_fence": -5000.0,
+      "upper_fence": 27000.0,
+      "outlier_count": 2,
+      "outlier_pct": 0.82
+    }
+  },
+  "provisional_evidence_counts": {
+    "CORROBORATED_BY_DISBURSEMENT": 159,
+    "EXPLICIT_MSW_FINDING": 85
+  },
+  "msw_validated_count": 0,
+  "msw_pending_count": 244,
+  "high_feature_associations_ge_0_40": [
+    {
+      "feature_1": "household_size",
+      "feature_2": "number_of_dependents",
+      "method": "|Spearman r|",
+      "association": 0.887
+    },
+    {
+      "feature_1": "monthly_utility_expenses",
+      "feature_2": "housing_condition",
+      "method": "Eta",
+      "association": 0.7051
+    },
+    {
+      "feature_1": "monthly_family_income",
+      "feature_2": "monthly_household_obligations_expenses",
+      "method": "|Spearman r|",
+      "association": 0.6803
+    },
+    {
+      "feature_1": "housing_condition",
+      "feature_2": "disability_status",
+      "method": "Cramer's V",
+      "association": 0.6276
+    },
+    {
+      "feature_1": "cost_of_treatment",
+      "feature_2": "type_of_treatment_surgery",
+      "method": "Eta",
+      "association": 0.6192
+    },
+    {
+      "feature_1": "housing_condition",
+      "feature_2": "diagnosis_severity",
+      "method": "Cramer's V",
+      "association": 0.6081
+    },
+    {
+      "feature_1": "monthly_family_income",
+      "feature_2": "monthly_utility_expenses",
+      "method": "|Spearman r|",
+      "association": 0.5879
+    },
+    {
+      "feature_1": "monthly_utility_expenses",
+      "feature_2": "sectoral_membership",
+      "method": "Eta",
+      "association": 0.5721
+    },
+    {
+      "feature_1": "disability_status",
+      "feature_2": "diagnosis_severity",
+      "method": "Cramer's V",
+      "association": 0.5684
+    },
+    {
+      "feature_1": "monthly_family_income",
+      "feature_2": "disability_status",
+      "method": "Eta",
+      "association": 0.5407
+    },
+    {
+      "feature_1": "housing_condition",
+      "feature_2": "sectoral_membership",
+      "method": "Cramer's V",
+      "association": 0.4998
+    },
+    {
+      "feature_1": "monthly_family_income",
+      "feature_2": "housing_condition",
+      "method": "Eta",
+      "association": 0.4851
+    },
+    {
+      "feature_1": "monthly_family_income",
+      "feature_2": "employment_status",
+      "method": "Eta",
+      "association": 0.4816
+    },
+    {
+      "feature_1": "housing_condition",
+      "feature_2": "type_of_treatment_surgery",
+      "method": "Cramer's V",
+      "association": 0.4646
+    },
+    {
+      "feature_1": "household_size",
+      "feature_2": "monthly_household_obligations_expenses",
+      "method": "|Spearman r|",
+      "association": 0.461
+    },
+    {
+      "feature_1": "employment_status",
+      "feature_2": "sectoral_membership",
+      "method": "Cramer's V",
+      "association": 0.4581
+    },
+    {
+      "feature_1": "number_of_dependents",
+      "feature_2": "monthly_household_obligations_expenses",
+      "method": "|Spearman r|",
+      "association": 0.4454
+    },
+    {
+      "feature_1": "cost_of_treatment",
+      "feature_2": "housing_condition",
+      "method": "Eta",
+      "association": 0.4426
+    },
+    {
+      "feature_1": "diagnosis_severity",
+      "feature_2": "type_of_treatment_surgery",
+      "method": "Cramer's V",
+      "association": 0.4201
+    },
+    {
+      "feature_1": "monthly_utility_expenses",
+      "feature_2": "residence_status",
+      "method": "Eta",
+      "association": 0.4033
+    }
+  ],
+  "small_categorical_subgroups_lt_10": [
+    {
+      "feature": "employment_status",
+      "category": "Retired",
+      "count": 9,
+      "pct": 3.69
+    },
+    {
+      "feature": "employment_status",
+      "category": "Student",
+      "count": 2,
+      "pct": 0.82
+    },
+    {
+      "feature": "residence_status",
+      "category": "Mortgaged",
+      "count": 7,
+      "pct": 2.87
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Rented",
+      "count": 3,
+      "pct": 1.23
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Owned",
+      "count": 3,
+      "pct": 1.23
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Owned House",
+      "count": 2,
+      "pct": 0.82
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Rented (3000.00/mo)",
+      "count": 2,
+      "pct": 0.82
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Living with parents",
+      "count": 2,
+      "pct": 0.82
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Informal Settlement / Resides with friend",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Shared / Underground garage in mother-in-law's house",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Rented Apartment",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Temporary Dwelling",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Semi-Concrete",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Rented permanent residence",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Owned by great-grandmother",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Mortgaged owned by mother (3035.61/mo)",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Apartment unit",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Informal Settlement / Sibling's residence",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "housing_condition",
+      "category": "Mortgaged - Relocation Pabahay",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "sectoral_membership",
+      "category": "Informal Economy",
+      "count": 7,
+      "pct": 2.87
+    },
+    {
+      "feature": "sectoral_membership",
+      "category": "Indigent",
+      "count": 5,
+      "pct": 2.05
+    },
+    {
+      "feature": "sectoral_membership",
+      "category": "4Ps Beneficiary",
+      "count": 4,
+      "pct": 1.64
+    },
+    {
+      "feature": "sectoral_membership",
+      "category": "Senior Citizen / PWD",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "sectoral_membership",
+      "category": "PWD / PhilHealth Yakap",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "sectoral_membership",
+      "category": "PWD / 4Ps Beneficiary",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "sectoral_membership",
+      "category": "PWD / Senior",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "sectoral_membership",
+      "category": "Category C",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "disability_status",
+      "category": "Physical Disability / Visual Disability",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "disability_status",
+      "category": "Physical Disability",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "disability_status",
+      "category": "Physical / Visual",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "disability_status",
+      "category": "PWD",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "diagnosis_severity",
+      "category": "Controlled Type 2 Diabetes, Hypertension, CKD",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "type_of_treatment_surgery",
+      "category": "Diagnostic / Consultation",
+      "count": 1,
+      "pct": 0.41
+    },
+    {
+      "feature": "assistance_type",
+      "category": "THIRD ASSISTANCE",
+      "count": 4,
+      "pct": 1.64
+    }
+  ],
+  "demographic_proxy_audit": {
+    "household_size": {
+      "age_assoc_spearman_abs": 0.0731,
+      "sex_assoc_eta": 0.0169
+    },
+    "number_of_dependents": {
+      "age_assoc_spearman_abs": 0.1889,
+      "sex_assoc_eta": 0.1096
+    },
+    "monthly_family_income": {
+      "age_assoc_spearman_abs": 0.0763,
+      "sex_assoc_eta": 0.0277
+    },
+    "monthly_household_obligations_expenses": {
+      "age_assoc_spearman_abs": 0.0285,
+      "sex_assoc_eta": 0.0491
+    },
+    "monthly_utility_expenses": {
+      "age_assoc_spearman_abs": 0.1108,
+      "sex_assoc_eta": 0.2154
+    },
+    "cost_of_treatment": {
+      "age_assoc_spearman_abs": 0.0375,
+      "sex_assoc_eta": 0.0466
+    },
+    "employment_status": {
+      "age_assoc_eta": 0.3696,
+      "sex_assoc_cramers_v": 0.0479
+    },
+    "residence_status": {
+      "age_assoc_eta": 0.1359,
+      "sex_assoc_cramers_v": 0.0
+    },
+    "housing_condition": {
+      "age_assoc_eta": 0.4497,
+      "sex_assoc_cramers_v": 0.0799
+    },
+    "sectoral_membership": {
+      "age_assoc_eta": 0.8229,
+      "sex_assoc_cramers_v": 0.1841
+    },
+    "disability_status": {
+      "age_assoc_eta": 0.1622,
+      "sex_assoc_cramers_v": 0.0
+    },
+    "diagnosis_severity": {
+      "age_assoc_eta": 0.1162,
+      "sex_assoc_cramers_v": 0.1161
+    },
+    "type_of_treatment_surgery": {
+      "age_assoc_eta": 0.055,
+      "sex_assoc_cramers_v": 0.0
+    },
+    "laterality": {
+      "age_assoc_eta": 0.1797,
+      "sex_assoc_cramers_v": 0.0
+    },
+    "patient_clinical_type": {
+      "age_assoc_eta": 0.1383,
+      "sex_assoc_cramers_v": 0.0432
+    },
+    "assistance_type": {
+      "age_assoc_eta": 0.0503,
+      "sex_assoc_cramers_v": 0.0902
+    }
+  },
+  "readiness_verdict": {
+    "data_quality": "PASS",
+    "data_preparation": "PASS",
+    "preprocessing_design": "PREPARED",
+    "feature_engineering_16": "PASS",
+    "leakage_prevention": "PREPARED",
+    "bias_and_fairness_audit": "PARTIAL",
+    "msw_label_validity": "PENDING",
+    "model_training_readiness": "PENDING"
+  }
+}

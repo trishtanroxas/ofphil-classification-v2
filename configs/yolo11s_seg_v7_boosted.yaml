@@ -1,0 +1,91 @@
+# OFPHIL Pipeline 1 Stage 3 — YOLO11s-Seg V7 Boosted (P2 + LAB-CLAHE + Class-Balanced Sampling)
+# Reuses existing configs/yolo11s-seg-p2.yaml, V5 Colab checkpoint, and V6 institutional dataset.
+# Preserves all existing V5 and V6 checkpoints and dataset splits untouched.
+
+experiment_name: yolo11s_seg_v7_boosted_p2_clahe
+status: READY_FOR_MANUAL_EXECUTION
+
+architecture:
+  model_yaml: configs/yolo11s-seg-p2.yaml
+  pretrained_checkpoint: models/pipeline_1/stage_03_element_localization/staging/yolo11s_seg_v5_best.pt
+  pretrained_sha256: 4fe636ab2496a72bd545b02bb5b2b1b3854e8d1c7afde5260bbfa5ed5fdc3471
+  num_classes: 3
+  classes:
+    0: SIGNATURE
+    1: SEAL_OR_STAMP
+    2: LOGO
+
+dataset:
+  local_yaml: data/processed/yolo11s_seg_stage3_v6_institutional/dataset_local.yaml
+  colab_yaml: data/processed/yolo11s_seg_stage3_v6_institutional/dataset.yaml
+
+preprocessing:
+  clahe:
+    enabled: true
+    color_space: LAB
+    clip_limit: 2.0
+    tile_grid_size: [8, 8]
+    apply_to_train: true
+    apply_to_val: true
+    apply_to_inference: true
+
+class_balanced_sampling:
+  enabled: true
+  train_only: true
+  # Targets underrepresented SEAL_OR_STAMP (333 inst) and lower-mAP SIGNATURE (694 inst)
+  class_weights:
+    0: 1.35  # SIGNATURE
+    1: 2.00  # SEAL_OR_STAMP
+    2: 1.00  # LOGO
+
+training:
+  # Local RTX 3050 4 GB VRAM safe defaults (use --colab for batch=8, workers=4)
+  imgsz: 960
+  batch: 1
+  nbs: 16
+  epochs: 50
+  patience: 12
+  optimizer: AdamW
+  lr0: 0.0004
+  lrf: 0.01
+  weight_decay: 0.0005
+  cos_lr: true
+  warmup_epochs: 3.0
+  amp: true
+  mask_ratio: 2
+  workers: 2
+  cache: false
+  seed: 42
+  save_period: 5
+  # Document-appropriate augmentations (preserve orientation & full-page context)
+  fliplr: 0.0
+  flipud: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  degrees: 3.0
+  translate: 0.04
+  scale: 0.25
+  hsv_h: 0.012
+  hsv_s: 0.20
+  hsv_v: 0.20
+  # Separate output directory (preserves V5 and V6 runs)
+  project: models/pipeline_1/stage_03_element_localization/staging
+  name: yolo11s_seg_v7_boosted_p2_clahe
+  exist_ok: false
+
+colab_override:
+  batch: 8
+  nbs: 16
+  workers: 4
+  imgsz: 960
+
+validation_threshold_optimization:
+  enabled: true
+  split: val  # Strictly validation-only; test set is never used for tuning
+  conf_grid: [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60]
+  iou: 0.70
+
+tta_notes:
+  native_ultralytics_seg_tta_supported: false
+  reason: "Ultralytics 8.4.216 SegmentationModel does not support augment=True and reverts to single-scale prediction."

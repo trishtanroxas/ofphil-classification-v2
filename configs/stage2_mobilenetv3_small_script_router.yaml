@@ -1,0 +1,58 @@
+# OFPHIL Pipeline 1 Stage 2 — MobileNetV3-Small Binary Script Router Configuration
+# Classes: 0 = PRINTED_TEXT, 1 = HANDWRITTEN_TEXT
+# Preserves all frozen PaddleOCR checkpoints, DBNet, and authentic val/test splits.
+# Do NOT tune thresholds on the locked test set.
+
+experiment_name: stage2_mobilenetv3_small_script_router_v1
+status: READY_FOR_MANUAL_EXECUTION
+
+model:
+  architecture: mobilenet_v3_small
+  pretrained_imagenet: true
+  num_classes: 2
+  classes:
+    0: PRINTED_TEXT
+    1: HANDWRITTEN_TEXT
+  input_size: [64, 256]  # [H, W] aspect-preserving pad/resize for text-line crops
+  dropout: 0.2
+
+datasets:
+  printed_train: data/processed/pipeline_1_paddleocr_printed/train_list.txt
+  printed_val: data/processed/pipeline_1_paddleocr_printed/val_list.txt
+  printed_test_diagnostic: data/processed/pipeline_1_paddleocr_printed/test_list.txt
+  handwritten_train: data/processed/pipeline_1_paddleocr_handwritten_expanded/handwritten_train_expanded.txt
+  handwritten_val: data/processed/paddleocr_supplementary/handwritten_val_ofphil_98_verified.txt
+  handwritten_test_diagnostic: data/processed/pipeline_1_paddleocr_handwritten_expanded/handwritten_test_locked.txt
+
+training:
+  epochs: 25
+  patience: 7
+  batch_size: 32
+  optimizer: AdamW
+  lr: 0.0003
+  weight_decay: 0.0001
+  scheduler: CosineAnnealingLR
+  amp: true
+  num_workers: 2
+  seed: 42
+  # Imbalance handling (6,948 printed vs 510 handwritten = 13.6:1)
+  # Use balanced sampling with standard CrossEntropyLoss (avoid double-weighting)
+  use_balanced_sampler: true
+  class_weighted_loss: false
+  max_class_weight: 6.0
+  # Selection strictly on validation (never test): 0.5 * Macro_F1 + 0.5 * Handwritten_Recall
+  selection_metric: composite_macro_f1_hw_recall
+  # Document-safe crop augmentations (no horizontal/vertical flips)
+  augment:
+    rotation_deg: 3.0
+    brightness_jitter: 0.15
+    contrast_jitter: 0.15
+    gaussian_blur_p: 0.15
+
+uncertainty_band:
+  # Calibrated strictly on validation probabilities; crops inside [low, high] flagged uncertain
+  low_prob_printed_max: 0.35
+  high_prob_handwritten_min: 0.65
+
+output_dir: models/pipeline_1/stage_02_ocr/staging_script_router_mobilenetv3_small
+report_dir: reports/pipeline_1/stage_02_text_recognition/stage2_script_router_mobilenetv3

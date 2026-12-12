@@ -1,0 +1,64 @@
+# OFPHIL Pipeline 1 Stage 2 — Frozen Hybrid PaddleOCR Production-Ready Configuration
+# Status: FROZEN_READY_FOR_INTEGRATION (No further training, test tuning, or checkpoint modification)
+
+stage: pipeline_1_stage_02_text_recognition
+status: FROZEN_READY_FOR_INTEGRATION
+freeze_date: "2026-12-12"
+evaluation_lock:
+  locked_test_total_samples: 1561
+  printed_locked_test_samples: 1478
+  handwritten_locked_test_samples: 83
+  test_set_tuning_performed: false
+  checkpoints_modified_after_freeze: false
+
+models:
+  stage_2a_printed:
+    name: PaddleOCR_V4_Printed_FineTuned
+    architecture: PP-OCRv5_mobile_rec
+    checkpoint_path: models/pipeline_1/stage_02_ocr/staging_v4_printed_final/best_accuracy.pdparams
+    checkpoint_sha256: 5c1dfc3933566c12676958cf1d249005e97dde5bb641f85c5db58de19a1ae2b4
+    selection_basis: "Highest institutional validation Exact Match (76.81% norm EM, n=1,475); beats official pretrained across all locked test metrics (n=1,478)."
+    locked_test_metrics:
+      n: 1478
+      norm_char_acc: 0.8931
+      norm_cer: 0.1069
+      norm_wer: 0.2095
+      norm_exact_match: 0.7558
+      norm_ned: 0.9045
+
+  stage_2b_handwritten:
+    name: Official_Pretrained_en_PP_OCRv5_Mobile
+    architecture: PP-OCRv5_mobile_rec
+    checkpoint_path: models/pipeline_1/stage_02_ocr/pretrained/en_PP-OCRv5_mobile_rec_pretrained.pdparams
+    checkpoint_sha256: e25c9536f39791dfbd2f005f7e0fbbc2652d35b79bae999740059d93fec8e950
+    selection_basis: "Highest institutional validation Exact Match (17.35% norm EM, n=98); verified 100% prediction-identical (83/83) to Handoff V7 baseline with max_abs_diff=0.0 across 968 tensors."
+    locked_test_metrics:
+      n: 83
+      norm_char_acc: 0.4969
+      norm_cer: 0.5031
+      norm_wer: 0.7789
+      norm_exact_match: 0.3253
+      norm_ned: 0.6353
+
+combined_locked_test_summary:
+  n: 1561
+  raw_char_acc: 0.8600
+  raw_cer: 0.1400
+  raw_wer: 0.2674
+  raw_exact_match: 0.7201
+  raw_ned: 0.8843
+  norm_char_acc: 0.8687
+  norm_cer: 0.1313
+  norm_wer: 0.2467
+  norm_exact_match: 0.7329
+  norm_ned: 0.8902
+
+external_fallback_policy:
+  google_cloud_vision_enabled: false
+  external_document_transmission_allowed: false
+  policy_note: "Google Cloud Vision fallback remains strictly disabled to prevent transmitting patient documents to external services unless separately authorized and evaluated."
+
+clinical_safety_policy:
+  ocr_failure_indicates_forgery: false
+  ocr_failure_indicates_ineligibility: false
+  policy_note: "Low-confidence or failed OCR extractions route to human MSW verification and NEVER automatically indicate document forgery or patient ineligibility."

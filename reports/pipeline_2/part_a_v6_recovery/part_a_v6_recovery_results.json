@@ -1,0 +1,217 @@
+{
+  "frozen_standalone_sbert": {
+    "dev_thr": 0.31,
+    "cv10_acc_mean": 0.6519,
+    "cv10_acc_std": 0.0429,
+    "cv10_macro_f1_mean": 0.6454,
+    "cv10_macro_f1_std": 0.0458,
+    "dev_oof": {
+      "accuracy": 0.7409,
+      "balanced_accuracy": 0.7251,
+      "macro_f1": 0.7253,
+      "minority_recall_neg": 0.5531,
+      "roc_auc": 0.788,
+      "pr_auc": 0.7595,
+      "cm": [
+        [
+          255,
+          206
+        ],
+        [
+          57,
+          497
+        ]
+      ]
+    },
+    "diag_test": {
+      "accuracy": 0.6892,
+      "balanced_accuracy": 0.6682,
+      "macro_f1": 0.6669,
+      "minority_recall_neg": 0.4865,
+      "roc_auc": 0.7446,
+      "pr_auc": 0.7203,
+      "cm": [
+        [
+          54,
+          57
+        ],
+        [
+          21,
+          119
+        ]
+      ]
+    }
+  },
+  "standalone_rf_lex": {
+    "dev_thr": 0.63,
+    "cv10_acc_mean": 0.9693,
+    "cv10_acc_std": 0.0118,
+    "cv10_macro_f1_mean": 0.969,
+    "cv10_macro_f1_std": 0.0118,
+    "dev_oof": {
+      "accuracy": 0.9773,
+      "balanced_accuracy": 0.9781,
+      "macro_f1": 0.9772,
+      "minority_recall_neg": 0.987,
+      "roc_auc": 0.9945,
+      "pr_auc": 0.9962,
+      "cm": [
+        [
+          455,
+          6
+        ],
+        [
+          17,
+          537
+        ]
+      ]
+    },
+    "diag_test": {
+      "accuracy": 0.9801,
+      "balanced_accuracy": 0.9812,
+      "macro_f1": 0.9799,
+      "minority_recall_neg": 0.991,
+      "roc_auc": 0.9966,
+      "pr_auc": 0.9976,
+      "cm": [
+        [
+          110,
+          1
+        ],
+        [
+          4,
+          136
+        ]
+      ]
+    }
+  },
+  "frozen_combined_sbert_rf": {
+    "dev_thr": 0.49,
+    "cv10_acc_mean": 0.8255,
+    "cv10_acc_std": 0.0397,
+    "cv10_macro_f1_mean": 0.824,
+    "cv10_macro_f1_std": 0.0403,
+    "dev_oof": {
+      "accuracy": 0.8286,
+      "balanced_accuracy": 0.8273,
+      "macro_f1": 0.8272,
+      "minority_recall_neg": 0.8134,
+      "roc_auc": 0.9135,
+      "pr_auc": 0.9344,
+      "cm": [
+        [
+          375,
+          86
+        ],
+        [
+          88,
+          466
+        ]
+      ]
+    },
+    "diag_test": {
+      "accuracy": 0.8127,
+      "balanced_accuracy": 0.8069,
+      "macro_f1": 0.8088,
+      "minority_recall_neg": 0.7568,
+      "roc_auc": 0.8902,
+      "pr_auc": 0.9224,
+      "cm": [
+        [
+          84,
+          27
+        ],
+        [
+          20,
+          120
+        ]
+      ]
+    }
+  },
+  "light_ft_standalone_sbert": {
+    "dev_thr": 0.52,
+    "cv10_acc_mean": 0.996,
+    "cv10_acc_std": 0.0091,
+    "cv10_macro_f1_mean": 0.996,
+    "cv10_macro_f1_std": 0.0091,
+    "dev_oof": {
+      "accuracy": 0.9961,
+      "balanced_accuracy": 0.9964,
+      "macro_f1": 0.996,
+      "minority_recall_neg": 1.0,
+      "roc_auc": 0.9999,
+      "pr_auc": 0.9999,
+      "cm": [
+        [
+          461,
+          0
+        ],
+        [
+          4,
+          550
+        ]
+      ]
+    },
+    "diag_test": {
+      "accuracy": 0.996,
+      "balanced_accuracy": 0.9964,
+      "macro_f1": 0.996,
+      "minority_recall_neg": 1.0,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "cm": [
+        [
+          111,
+          0
+        ],
+        [
+          1,
+          139
+        ]
+      ]
+    }
+  },
+  "light_ft_combined_sbert_rf": {
+    "dev_thr": 0.63,
+    "cv10_acc_mean": 0.9951,
+    "cv10_acc_std": 0.0091,
+    "cv10_macro_f1_mean": 0.995,
+    "cv10_macro_f1_std": 0.0092,
+    "dev_oof": {
+      "accuracy": 0.997,
+      "balanced_accuracy": 0.9973,
+      "macro_f1": 0.997,
+      "minority_recall_neg": 1.0,
+      "roc_auc": 0.999,
+      "pr_auc": 0.9991,
+      "cm": [
+        [
+          461,
+          0
+        ],
+        [
+          3,
+          551
+        ]
+      ]
+    },
+    "diag_test": {
+      "accuracy": 0.996,
+      "balanced_accuracy": 0.9964,
+      "macro_f1": 0.996,
+      "minority_recall_neg": 1.0,
+      "roc_auc": 0.9964,
+      "pr_auc": 0.9968,
+      "cm": [
+        [
+          111,
+          0
+        ],
+        [
+          1,
+          139
+        ]
+      ]
+    }
+  }
+}

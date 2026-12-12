@@ -1,0 +1,112 @@
+{
+  "inventory": [
+    {
+      "name": "official_pretrained",
+      "path": "models/pipeline_1/stage_02_ocr/pretrained/en_PP-OCRv5_mobile_rec_pretrained.pdparams",
+      "size_mb": 70.07,
+      "last_modified": "2026-12-08 20:56:11"
+    },
+    {
+      "name": "handoff_v7_baseline",
+      "path": "models/pipeline_1/stage_02_ocr/staging_en_ppocrv5_v7_clean_handoff/handwritten/best_model.pdparams",
+      "size_mb": 70.07,
+      "last_modified": "2026-12-11 21:19:32"
+    },
+    {
+      "name": "v4_ofphil_fp32_best",
+      "path": "models/pipeline_1/stage_02_ocr/staging_v4_handwritten_ofphil_only_fp32/best_accuracy.pdparams",
+      "size_mb": 70.07,
+      "last_modified": "2026-12-12 15:10:13"
+    },
+    {
+      "name": "v4_run3_best",
+      "path": "models/pipeline_1/stage_02_ocr/staging_v4_handwritten_optimized_run3/best_accuracy.pdparams",
+      "size_mb": 70.07,
+      "last_modified": "2026-12-12 08:56:24"
+    }
+  ],
+  "selected_by_val_exact_match": "official_pretrained",
+  "selected_checkpoint_path": "models/pipeline_1/stage_02_ocr/pretrained/en_PP-OCRv5_mobile_rec_pretrained.pdparams",
+  "validation_98": {
+    "official_pretrained": {
+      "n": 98,
+      "raw_char_acc": 0.3944,
+      "raw_cer": 0.6056,
+      "raw_wer": 0.8123,
+      "raw_exact_match": 0.1735,
+      "raw_ned": 0.4534,
+      "norm_char_acc": 0.4011,
+      "norm_cer": 0.5989,
+      "norm_wer": 0.8123,
+      "norm_exact_match": 0.1735,
+      "norm_ned": 0.4581
+    },
+    "handoff_v7_baseline": {
+      "n": 98,
+      "raw_char_acc": 0.3944,
+      "raw_cer": 0.6056,
+      "raw_wer": 0.8123,
+      "raw_exact_match": 0.1735,
+      "raw_ned": 0.4534,
+      "norm_char_acc": 0.4011,
+      "norm_cer": 0.5989,
+      "norm_wer": 0.8123,
+      "norm_exact_match": 0.1735,
+      "norm_ned": 0.4581
+    },
+    "v4_ofphil_fp32_best": {
+      "n": 98,
+      "raw_char_acc": 0.3274,
+      "raw_cer": 0.6726,
+      "raw_wer": 0.9004,
+      "raw_exact_match": 0.1224,
+      "raw_ned": 0.3737,
+      "norm_char_acc": 0.336,
+      "norm_cer": 0.664,
+      "norm_wer": 0.9004,
+      "norm_exact_match": 0.1224,
+      "norm_ned": 0.3802
+    },
+    "v4_run3_best": {
+      "n": 98,
+      "raw_char_acc": 0.3559,
+      "raw_cer": 0.6441,
+      "raw_wer": 0.8697,
+      "raw_exact_match": 0.1429,
+      "raw_ned": 0.4333,
+      "norm_char_acc": 0.3838,
+      "norm_cer": 0.6162,
+      "norm_wer": 0.8659,
+      "norm_exact_match": 0.1429,
+      "norm_ned": 0.4527
+    }
+  },
+  "locked_test_83": {
+    "official_pretrained": {
+      "n": 83,
+      "raw_char_acc": 0.4899,
+      "raw_cer": 0.5101,
+      "raw_wer": 0.7895,
+      "raw_exact_match": 0.3133,
+      "raw_ned": 0.6178,
+      "norm_char_acc": 0.4969,
+      "norm_cer": 0.5031,
+      "norm_wer": 0.7789,
+      "norm_exact_match": 0.3253,
+      "norm_ned": 0.6353
+    },
+    "handoff_v7_baseline": {
+      "n": 83,
+      "raw_char_acc": 0.4899,
+      "raw_cer": 0.5101,
+      "raw_wer": 0.7895,
+      "raw_exact_match": 0.3133,
+      "raw_ned": 0.6178,
+      "norm_char_acc": 0.4969,
+      "norm_cer": 0.5031,
+      "norm_wer": 0.7789,
+      "norm_exact_match": 0.3253,
+      "norm_ned": 0.6353
+    }
+  }
+}

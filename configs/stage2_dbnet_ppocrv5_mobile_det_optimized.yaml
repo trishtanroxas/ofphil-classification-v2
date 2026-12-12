@@ -1,0 +1,78 @@
+# OFPHIL Pipeline 1 Stage 2 — Optimized DBNet (PP-OCRv5_mobile_det) Detection Configuration
+# Preserves original baseline DBNet parameters; adds 960px & 1280px faint-handwriting profiles.
+# IMPORTANT: All threshold tuning MUST be performed strictly on independently human-annotated
+# validation documents (never on locked test documents, never using detector boxes as GT).
+
+stage: pipeline_1_stage_02_text_detection
+detector_model: PP-OCRv5_mobile_det
+architecture:
+  algorithm: DB
+  backbone: PPLCNetV3_x0_75
+  neck: RSEFPN_96
+  head: DBHead_k50
+  pretrained_only: true
+  fine_tuning_supported_currently: false
+  fine_tuning_blocker: "No independent human-annotated full-document text polygon GT exists in data/."
+
+profiles:
+  baseline_960:
+    description: "Preserved original PP-OCRv5_mobile_det runtime baseline."
+    text_det_limit_side_len: 960
+    text_det_limit_type: max
+    text_det_thresh: 0.30
+    text_det_box_thresh: 0.60
+    text_det_unclip_ratio: 1.5
+    conditional_clahe:
+      enabled: true
+      color_space: LAB
+      clip_limit: 1.8
+      tile_grid_size: [8, 8]
+      trigger_l_std_below: 42.0
+
+  optimized_960_faint_hw:
+    description: "Higher sensitivity for faint handwriting, small text, and incomplete strokes at 960px."
+    text_det_limit_side_len: 960
+    text_det_limit_type: max
+    text_det_thresh: 0.22
+    text_det_box_thresh: 0.45
+    text_det_unclip_ratio: 1.8
+    conditional_clahe:
+      enabled: true
+      color_space: LAB
+      clip_limit: 2.0
+      tile_grid_size: [8, 8]
+      trigger_l_std_below: 48.0
+
+  optimized_1280_highres_faint_hw:
+    description: "High-resolution 1280px profile for small printed fields and faint multiline handwriting."
+    text_det_limit_side_len: 1280
+    text_det_limit_type: max
+    text_det_thresh: 0.22
+    text_det_box_thresh: 0.45
+    text_det_unclip_ratio: 1.8
+    conditional_clahe:
+      enabled: true
+      color_space: LAB
+      clip_limit: 2.0
+      tile_grid_size: [8, 8]
+      trigger_l_std_below: 48.0
+
+validation_only_sweep_grid:
+  split: val_human_annotated_only
+  limit_side_len: [960, 1280]
+  thresh: [0.20, 0.22, 0.25, 0.30]
+  box_thresh: [0.40, 0.45, 0.50, 0.60]
+  unclip_ratio: [1.5, 1.7, 1.8, 2.0]
+  metrics_required:
+    - precision
+    - recall
+    - hmean
+    - mean_matched_polygon_iou
+    - mean_latency_ms
+    - downstream_frozen_rec_cer_delta
+
+safeguards:
+  frozen_recognizers_unmodified: true
+  google_cloud_vision_enabled: false
+  use_detector_boxes_as_gt: false
+  tune_on_locked_test: false
