@@ -1,0 +1,1479 @@
+image,gt,pred,conf,exact_match,edit_dist,cer
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00000.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,0.9973,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00001.png,KAYE ANN,KAYE ANN,0.9828,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00002.png,LONTOK,LONTOK,0.9072,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00003.png,58922144,58922144,0.9975,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00004.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9908,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00005.png,12th day of May 2026,1th d of May 2026,0.5467,0,3,0.15
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00006.png,LAMBONAO,LAMBONAO,0.9255,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00007.png,04 Apr 2026,04 Apr 2026,0.9629,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00008.png,JOMARIE P. CANARES,FAAA  AAS,0.4189,0,12,0.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00009.png,0515566784,0515566784,0.9777,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00010.png,06329481,063294817,0.9991,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00011.png,1803299942,1803299942,0.9976,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00012.png,Dr. M: MD,Dr. Elena M. Villara D,0.7327,0,15,1.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00013.png,Fictivia,Fictivia,0.9397,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00014.png,office of the Punong,Office of Punon,0.6269,0,6,0.3
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00015.png,0500000000003124579,0500000000003124579,0.96,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00016.png,JUAN,JUAN,0.9672,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00017.png,2835-2017-3109-1270,2835-2017-3169-704,0.8866,0,4,0.2105
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00018.png,SANTIAGO,SANTIAGO,0.9942,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00019.png,R,R,0.9453,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00020.png,63213065,63213063,0.8905,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00021.png,"9,771.27","9,771.27",0.9075,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00022.png,"11,946.89","11,946.89",0.9705,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00023.png,Gilbert Florentino MD,Giber Roo,0.6285,0,13,0.619
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00024.png,INVOICE,INVOICE,0.9875,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00025.png,05/15/2025,05/15/2025,0.9984,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00026.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,0.9982,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00027.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9815,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00028.png,ALBERTO,ALBERTO,0.9769,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00029.png,PUNONG BARANGAY,PUNONG BARANGAY,0.935,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00030.png,"NOV 14, 1954","NOV 14,1954",0.96,0,1,0.0833
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00031.png,0500000000003124568,0500000000003124568,0.9716,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00032.png,20 Jan 2025,20 Jan 2025,0.9956,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00033.png,JONATHAN,NANALO JR,0.7178,0,7,0.875
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00034.png,0500000000003124568,0500000000003124568,0.9369,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00035.png,Clearance No. 163781,Clarance Nos,0.6786,0,9,0.45
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00036.png,ERLINDA AGUSTIN,ERLINDA AGUSTIN,0.979,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00037.png,VISUAL DISABILITY,VISUAL DISASUTY,0.7314,0,4,0.2353
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00038.png,"PHP 1,563.75","PHP 1,563.75",0.9564,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00039.png,QUEZON citY,QUEZON CITY,0.9855,0,3,0.2727
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00040.png,"SEPTEMBER 29, 1976","SEPTEMBER 29, 1976",0.9799,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00041.png,11 Jun 2025,11 Jun 2025,0.9735,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00042.png,F,F,0.998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00043.png,DAISY,DALSY,0.8402,0,1,0.2
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00044.png,ROMMEL F. STO. DOMINOG,ROMMEL F. STO. DOMINGO,0.9549,0,2,0.0909
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00045.png,0500000000003124568,0500000000003124568,0.9745,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00046.png,B.,B,0.9299,0,1,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00047.png,12838183,12838183,0.9969,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00048.png,N.,N.,0.8906,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00049.png,bilang: 2025-00105,Bilang: 2015-00105,0.9356,0,2,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00050.png,office of the Punong,Ooffice of e Punong,0.6888,0,3,0.15
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00051.png,15th day of July 2026,15th day of July 2026,0.6855,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00052.png,03 Jul 2025,05 Jul 2025,0.9312,0,1,0.0909
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00053.png,FIC,FIC,0.9771,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00054.png,149465,4,0.2512,0,5,0.8333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00055.png,SANTOS,SANTOS,0.9945,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00056.png,"2,916.87","2,916.87",0.9853,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00057.png,SJMC,SM,0.7725,0,2,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00058.png,"AUGUST 14, 1958","AUGUST 14, 1958",0.9822,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00059.png,MANILA WATER,MAHILA WATER,0.9422,0,1,0.0833
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00060.png,KYLE ANDREI,KYLE ANDREI,0.9663,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00061.png,"Pebrero 15, 2023","P 15, 202",0.6479,0,7,0.4375
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00062.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00063.png,ROGEL,ROGEL,0.9827,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00064.png,BARANGAY MABINI,BARANGAY MABINI,0.8732,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00065.png,Marco D. Reyes,Marco D. Reyes,0.8011,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00066.png,Gilbert Florentino MD,Giber Roo,0.6285,0,13,0.619
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00067.png,1408549927,1408549927,0.9941,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00068.png,02478207,02478207,0.9907,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00069.png,2026-04-07,2026-04-27,0.9916,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00070.png,WATER BILLING STATEMENT,WATER BILLING STATEMENT,0.9734,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00071.png,PSN-1234-5678-9012-3456,PSN-1234-5678-9012-3456,0.9926,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00072.png,E 4,E 4,0.819,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00073.png,0500000000003124568,0500000000003124568,0.9856,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00074.png,DAVAO CITY,DAVAO CITY,0.9918,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00075.png,SR-224-008351,SR-224-008351,0.994,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00076.png,11 Jun 2025,11 Jun 2025,0.9735,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00077.png,0118432,0118432,0.9548,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00078.png,BARANGAY SECRETARY,BARANGAY SECRETARY,0.9517,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00079.png,03/13/2025,2,0.3133,0,9,0.9
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00080.png,20th day of May 2025,20th day of May 2025,0.8361,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00081.png,JOSEPHINE A. MARTIN,JOSEPHIN A. MARTIN,0.8956,0,1,0.0526
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00082.png,27 years old,Marco,0.9386,0,9,0.75
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00083.png,1850323702,1850323702,0.9925,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00084.png,VALENZUELA,VALENZUELA,0.9291,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00085.png,12th day of May 2026,1th d of May 2026,0.5467,0,3,0.15
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00086.png,21 Jul 2025,21 Jul 2025,0.9966,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00087.png,BARANGAY HOLY SPIRIT,BARANGAY HOLY SPIRIT,0.9313,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00088.png,M,M,0.9987,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00089.png,06 Nov2024,06 Nov 2024,0.9186,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00090.png,RS-4827-9615-3098,RS-4827-9615-3098,0.9995,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00091.png,COLITA G. EGARGO,COLITA G. EGARGO,0.9143,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00092.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9631,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00093.png,Manila.,Manila,0.8245,0,1,0.1429
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00094.png,SAN JUAN MEDICAL CENTER,San Juan Medical Center,0.93,0,16,0.6957
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00095.png,0500000000003124568,0500000000003124568,0.9716,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00096.png,Noli Jade,Noli Jade,0.9028,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00097.png,"5,081.36","5,081.36",0.9874,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00098.png,ALBERTO M. DIZON,AL ERTO M,0.6074,0,8,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00099.png,22 Nov 2025,22 Nov 2025,0.9236,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00100.png,BERNARDO,BERNARDO,0.982,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00101.png,"2,013.16","2,013.16",0.9384,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00102.png,254.49,"254,49",0.9155,0,1,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00103.png,20th day of May 2025,20th day of May 2025,0.9393,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00104.png,17027995,17027995,0.945,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00105.png,LTO-25-0947621,LTO-25-0947631,0.9815,0,1,0.0714
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00106.png,07 Jun 2025,07 Jun 2025,0.9732,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00107.png,02478207,02478207,0.956,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00108.png,SINGLE,SINGLE,0.9506,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00109.png,PHL,PHL,0.9954,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00110.png,M,M,0.9839,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00111.png,CELSO,T.,0.8763,0,5,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00112.png,PRI-7843-2209-5631,PRI-7843-2209-5631,0.9976,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00113.png,M,M,0.9972,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00114.png,21 JULY 2023,#9AR9 82,0.4746,0,10,0.8333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00115.png,2004/11/28,2004/11/28,0.9999,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00116.png,Lic. 087374,Lic1017574,0.9071,0,4,0.3636
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00117.png,R.,D.,0.667,0,1,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00118.png,RS-2025-78341,RS-2025-78341,0.9998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00119.png,DELA PENA,DELA PENA,0.9851,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00120.png,2002/11/08,2002/11/08,0.9993,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00121.png,M,M,0.9968,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00122.png,D.,D.,0.7476,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00123.png,PHL-4827-3096-7715,PHL-4827-3096-7715,0.9998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00124.png,PTR 28477173,PTR 10477173,0.9485,0,2,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00125.png,C.,C.,0.7504,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00126.png,58922144,58922144,0.9969,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00127.png,200 Pasadena St.,FAR AP. F. AUNCIO,0.6557,0,15,0.9375
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00128.png,P.,P.,0.8756,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00129.png,"43 ___ years old,",43 years old,0.7419,0,5,0.2941
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00130.png,"11,946.89","11,946.89",0.9591,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00131.png,"11,946.89","11,946.89",0.9898,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00132.png,CEBU CITY,CEBU CITY,0.9932,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00133.png,INVOICE,INVOICE,0.9875,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00134.png,M,M,0.996,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00135.png,1408549927,1408549927,0.9423,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00136.png,1803299942,1803299942,0.9499,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00137.png,0500000000003124568,0500000000003124568,0.9369,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00138.png,25 OCT 2001,25 OCT 2001,0.9965,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00139.png,Gilbert Florentino MD,Giber Roo,0.6285,0,13,0.619
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00140.png,05/15/2025,05/15/2025,0.9989,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00141.png,DELA CRUZ,DELA CRUZ,0.9951,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00142.png,63213065,6136,0.4495,0,4,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00143.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00144.png,M,M,0.9976,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00145.png,FEMALE,F,0.9847,0,5,0.8333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00146.png,known to be an indigent,known to,0.7157,0,15,0.6522
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00147.png,B.,B,0.8832,0,1,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00148.png,"5,081.36","5,081.36",0.9938,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00149.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.991,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00150.png,"5,876.24","5,876.24",0.9789,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00151.png,LALIC,NOLASCO JR,0.856,0,8,1.6
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00152.png,6th day of October 2025,6th day of October 2025.,0.9313,0,1,0.0435
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00153.png,2030/11/28,2030/11/28,0.9999,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00154.png,Patulandong,Patulandong,0.9696,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00155.png,"Sept. 25, 2025","Sept. 25, 2025",0.9936,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00156.png,797.35,P 797.35,0.9256,0,2,0.3333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00157.png,MARVIN,MARVIN,0.9876,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00158.png,"13 July, 2026","13July, 2026",0.8608,0,1,0.0769
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00159.png,"2,496.56","2,496.56",0.9962,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00160.png,UNIT-2123 PARK AVENUE,UNIT-2123 PARK AVENUE,0.9698,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00161.png,SJMC,SM,0.6704,0,2,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00162.png,SMP-2025-73841,SMP-2025-73841,0.9996,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00163.png,MEDICAL ASSISTANCE.,,0.0,0,19,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00164.png,DELA CRUZ,DELA CRUZ,0.9843,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00165.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9908,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00166.png,TERESITA,TERESITA,0.9942,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00167.png,SANTOS,SANTOS,0.995,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00168.png,"5,876.24","5,876.24",0.9917,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00169.png,"LUCENA CITY, QUEZON","LUCENA CITY, QUEZON",0.9989,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00170.png,"Rizal, Philippines.","Rizal, Philippines.",0.9603,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00171.png,Lakeview City,Lakeview City,0.9643,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00172.png,Juan Miguel R. Santiago,Juan Miguel R. Santi,0.8383,0,3,0.1304
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00173.png,"JULY 14, 1998","JULY 14, 1998",0.962,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00174.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.991,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00175.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00176.png,2026-04-07,2026-04-27,0.9999,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00177.png,EMERITA,EMERITA,0.991,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00178.png,0500000000003124579,0500000000003124579,0.9538,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00179.png,1804567890,1804567890,0.9976,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00180.png,MATEO,MATEO,0.9872,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00181.png,M.,M.,0.7653,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00182.png,704-12-592,704-12-592,0.9896,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00183.png,Fictivia,Fictivia,0.9397,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00184.png,N.,N.,0.6782,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00185.png,ILOILO CITY,ILOILO CITY,0.9831,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00186.png,"16,635.83","16,635.83",0.753,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00187.png,0500000000003124568,0500000000003124568,0.9314,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00188.png,ADRIAN MARCO,ADRIAN MARCO,0.9892,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00189.png,"PHP 1,248.21","PHP 1,248.21",0.995,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00190.png,30987654,30987654,0.9929,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00191.png,NOLI,NOLI JADE,0.9518,0,5,1.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00192.png,INVOICE,INVOICE,0.9092,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00193.png,05/15/2025,05/15/2025,0.999,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00194.png,2124629494,2124629494,0.9968,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00195.png,27 years old,27 years old,0.7759,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00196.png,17345598,17345598,0.856,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00197.png,CELSO,T.,0.8763,0,5,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00198.png,"5,876.24","5,876.24",0.9886,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00199.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9912,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00200.png,MALE,MALE,0.9869,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00201.png,HON. DANILO S. DELESMO,HON. DANILO S. DELESMO,0.9386,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00202.png,BARANGAY SECRETARY,BARANGAY SECRETARY,0.9536,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00203.png,MARTINEZ,MARTINEZ,0.9711,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00204.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9919,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00205.png,BERNARDO,BERNARDO,0.9886,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00206.png,Punong Barangay,Punong Barangay,0.9838,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00207.png,FEMALE,FEMALE,0.9949,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00208.png,10 JAN 2034,10 JAN 2034,0.9922,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00209.png,"PHP 1,248.21","PHP 1,248.21",0.9332,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00210.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,0.9677,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00211.png,PUNONG BARANGAY,PUNONG BARANGAY,0.935,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00212.png,Barangay Kagawad,Barangay Kagawad,0.9755,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00213.png,F,F,0.9956,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00214.png,VARGAS RODOLFO JR,VARGAS RODOLFO JR,0.9592,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00215.png,"2,013.16","2,013.16",0.9489,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00216.png,ERLINDA,ERLINDA,0.954,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00217.png,BELLEZA,BELLEZA,0.9484,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00218.png,PHL,PHL,0.9924,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00219.png,2004/11/28,2004/11/28,0.9998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00220.png,# 354 F. Roman,# 354 F. Roman,0.9808,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00221.png,INVOICE,INVOICE,0.9594,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00222.png,1374-0400-0151-2460,237989 000 01549669,0.8306,0,12,0.6316
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00223.png,58933877,58933877,0.9974,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00224.png,"2,496.25",2496.25,0.966,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00225.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9924,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00226.png,MEDICAL CERTIFICATE,C,0.3676,0,18,0.9474
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00227.png,Serezo,Serezo,0.9257,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00228.png,20th day of May 2025,20th day of May 2025,0.8361,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00229.png,"2,013.16","2,013.16",0.9877,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00230.png,15th day of July 2026,15th day of July 2026,0.7792,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00231.png,DELA CRUZ,DELA CRUZ,0.9829,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00232.png,2030-06-17,2030-06-17,0.9996,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00233.png,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,0.8895,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00234.png,17 Jun 2026,17 Jun 2026,0.9933,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00235.png,2502-4591-7564-7283,2502-4591-7564-7283,0.9965,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00236.png,MAYNILAD,MAYNLAD,0.9041,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00237.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9926,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00238.png,20th day of May 2025,20th day of May 2025,0.9393,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00239.png,0500000000003124568,0500000000003124568,0.96,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00240.png,1551.50,1526.50,0.9855,0,2,0.2857
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00241.png,0500000000003124568,0500000000003124568,0.9856,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00242.png,M.,M,0.9794,0,1,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00243.png,FILIPINO,FILIPINO,0.9894,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00244.png,LONTOK,LONTOK,0.974,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00245.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9986,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00246.png,47/45 YEARS OLD,47 / 45 years of age,0.9116,0,13,0.8667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00247.png,"Montemar, Edna C.","Montemar, Edna C.",0.9525,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00248.png,JOSEPHINE A. MARTIN,JOSEPHINE A. MARTIN,0.9912,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00249.png,B6 L8 P1 P200,B6 L8 S8 P1 P2000,0.9646,0,4,0.3077
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00250.png,49 years of age,60 years,0.7486,0,9,0.6
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00251.png,0500000000003124579,0500000000003124579,0.96,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00252.png,MAYNILAD,MAYNLA,0.8883,0,2,0.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00253.png,JOSEPHINE A. MARTIN,JOSEPHIN A. MARTIN,0.8956,0,1,0.0526
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00254.png,"Do AUGUST 14, 1982","AUGUST 14, 1982",0.9921,0,3,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00255.png,66214405,66214405,0.8707,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00256.png,07 Jun 2025,07 Jun 2025,0.9962,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00257.png,06 Nov 2024,06 Nov 2024,0.9959,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00258.png,19th day of May 2025.,19th day of May 2025.,0.9641,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00259.png,21 JULY 2023,21 JULY 2023,0.9615,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00260.png,Noli Jade,Noli Jade,0.9511,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00261.png,MANUEL,MANUEL,0.9822,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00262.png,LONTOK,LONTOK,0.9072,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00263.png,"NOVEMBER 01, 1965","NOVEMBER 1, 1965",0.963,0,1,0.0588
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00264.png,FEMALE,FEMALE,0.9949,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00265.png,I MENDOZA,IMENDOZA,0.9564,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00266.png,"4,416.99","4,416.99",0.9594,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00267.png,MP-2025-739418,MP-2025-739418,0.9997,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00268.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00269.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,0.9731,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00270.png,DELA CRUZ,DELA CRUZ,0.9868,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00271.png,149465,14444S,0.5353,0,3,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00272.png,55,55,0.9698,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00273.png,06 Nov 2024,06 Nov 2024,0.9546,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00274.png,"PATULANDONG,",PATULANDONG,0.9758,0,1,0.0833
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00275.png,JHARENZ,JHARENZ,0.9758,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00276.png,NOLI,NOLI JADE,0.9518,0,5,1.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00277.png,ERLINDA,ERLINDA,0.9176,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00278.png,DURAN,LONTOK,0.9222,0,6,1.2
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00279.png,M,M,0.9941,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00280.png,ROMMEL T. AGUILAR,RONMEL T. AGUILAR,0.9899,0,1,0.0588
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00281.png,"PHP 1,248.21","PHP 1,248.21",0.9953,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00282.png,"5,081.36","5,081.36",0.9965,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00283.png,"SAN ISIDRO, PALAWAN","SAN ISIDRO, PALAWAN",0.9665,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00284.png,COLITA G. EGARGO,COLITA G. EGARGO,0.9684,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00285.png,FERNANDEZ,FERNANDEZ,0.9948,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00286.png,1408549927,1408549927,0.9655,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00287.png,2030/11/26,2030/11/26,0.9924,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00288.png,# 354 F. Roman,# 354 F. Roman,0.9549,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00289.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9987,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00290.png,01/21/2026 12/17/2025,12/1/2025,0.9303,0,12,0.5714
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00291.png,"single,","Sansidro, Quezon City",0.7429,0,18,2.5714
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00292.png,"2,868.65","2,868.65",0.9825,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00293.png,10 JAN 2024,10 JAN 2024,0.9735,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00294.png,PRI-7843-2209-5631,PRI-7843-2209-5631,0.9986,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00295.png,ELLA M. VILLANUEVA,ELLA M. VILLANUEVA,0.9585,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00296.png,"11,946.89","11,946.89",0.9705,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00297.png,Due Date : 07/16/2025,Due Date 07/16/2025,0.7153,0,2,0.0952
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00298.png,has no income,has no Incomo,0.9152,0,2,0.1538
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00299.png,0500000000003124579,0500000000003124579,0.96,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00300.png,SANTOS,SANTOS,0.9935,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00301.png,AVENIDO,AVENIDO,0.9698,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00302.png,1803299942,1803299942,0.9971,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00303.png,P.,P,0.9552,0,1,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00304.png,known to be an indigent,be an indigent,0.7942,0,9,0.3913
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00305.png,24 Mar 2026,24 Mar 2026,0.9969,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00306.png,Kgg. JEFFREY G. VELUZ,Kgg. JEFFREY G. VELUZ,0.9339,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00307.png,UMP-7845-3291-6672,UMP-7845-3291-6672,0.9989,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00308.png,02-0110007022,02-0110007022,0.9581,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00309.png,PHL,PHL,0.9977,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00310.png,M,M,0.9889,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00311.png,ARNULFO,ARNULFO,0.8641,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00312.png,"PHP 1,248.21","PHP 1,248.21",0.9332,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00313.png,"5,876.24","5,876.24",0.9774,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00314.png,PHL-4827-3096-7715,PHL-4827-3096-7715,0.9998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00315.png,"2,496.25","2,496.25",0.9342,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00316.png,Eduardo V. Gonzaga,Eduardo V. Gonzaga,0.9659,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00317.png,"'5,081.36","5,876.24",0.9636,0,6,0.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00318.png,0500000000003124579,0500000000003124579,0.9538,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00319.png,BADILLO,BADILLO,0.9668,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00320.png,00004121,00004121,0.9958,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00321.png,LUCENA CITY QUEZON,"LUCENA CITY, QUEZON",0.9882,0,1,0.0556
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00322.png,"NOV 28, 1956","NOV 28, 1956",0.9385,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00323.png,10 Jul 2025,10 Jul 2025,0.9768,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00324.png,2030/04/18,2030/04/18,0.9998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00325.png,0500000000003124568,0500000000003124568,0.9716,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00326.png,13 Jul 2025,13 Jul 2025,0.9075,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00327.png,07/18/2024,07/18/2024,0.9799,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00328.png,2201103651,220110351,0.903,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00329.png,63213065,63213065,0.9939,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00330.png,known to be an indigent,be an indigent,0.7942,0,9,0.3913
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00331.png,D.,D.,0.7476,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00332.png,PHL,PHL,0.9977,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00333.png,RODOLFO,RODOLFO,0.9794,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00334.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00335.png,MONTEMAYOR,MONTEMAYOR,0.9864,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00336.png,MANA,MARIA,0.9526,0,2,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00337.png,0500000000003124568,0500000000003124568,0.9369,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00338.png,797.35,797.35,0.998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00339.png,10th day of June 2026,10th day of June 2026,0.865,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00340.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,0.9974,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00341.png,1803299942,1803299942,0.9946,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00342.png,ILOILO CITY,ILOILO CITY,0.9482,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00343.png,SJMC,SJM,0.5494,0,1,0.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00344.png,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,0.921,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00345.png,DELA CRUZ,DELA CRUZ,0.9428,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00346.png,10th day of June 2026,10th day of June 2026,0.9399,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00347.png,01 MAR 2029,01 MAR 2029,0.9944,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00348.png,MEDICAL CERTIFICATE,MEDICAL CERTFICATE,0.9222,0,1,0.0526
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00349.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9673,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00350.png,VARGAS,VARGAS,0.9875,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00351.png,0500000000003124568,0500000000003124568,0.96,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00352.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9721,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00353.png,EASTVIEW FAMILY CLINIC,EASTVIEW FAMILY CLINIC,0.9658,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00354.png,797.35,797.35,0.9799,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00355.png,254.49,254.49,0.8971,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00356.png,0118432,0118432,0.9548,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00357.png,MALE,MALE,0.9636,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00358.png,RIVERMONT,RIVERMONT,0.996,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00359.png,"2,496.25","2,496.25",0.9631,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00360.png,St. Therese Peñafrancia,St.hra,0.4607,0,17,0.7391
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00361.png,"PHP 1,248.21","PHP 1,248.21",0.9937,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00362.png,Juan Miguel R. Santiago,Juan Miguel R. Santi,0.8383,0,3,0.1304
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00363.png,"Montemar, Edna C.","4,416.99",0.948,0,16,0.9412
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00364.png,"SANTOS, ALTHEA BIANCA","SANTOS, ALTHEA BIANCA",0.9813,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00365.png,INVOICE,INVOICE,0.9877,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00366.png,O.,0.,0.5691,0,1,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00367.png,M,M,0.9937,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00368.png,06 Nov 2024,07 Jun 2025,0.96,0,5,0.4545
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00369.png,KGD. CECILIA L. MATIAS,KGD. CECILIA L. MATIAS,0.9085,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00370.png,"5,876.24","5,876.24",0.9776,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00371.png,05 Jan 2026,05 Jan 2026,0.9141,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00372.png,A.,A.,0.7908,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00373.png,BARANGAY CLEARANCE,BARANGAY CLEARANCE,0.9344,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00374.png,1803299942,1803299942,0.9973,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00375.png,RHEA,RHEA,0.9488,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00376.png,BADILLO,BADILLO,0.9727,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00377.png,"2,089.86","2,089.86",0.9408,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00378.png,ELISEO SANTIAGO,ELISEO SANTIAGO,0.9932,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00379.png,single,single,0.8846,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00380.png,KYLE ANDREI,KYLE ANDREI,0.9352,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00381.png,UM-8742-5963-2108,UM-8742-5963-2108,0.9995,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00382.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9986,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00383.png,MEDICAL CERTIFICATE,MEDICAL CERTFICATE,0.8815,0,1,0.0526
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00384.png,PATIENT CLINICAL RECORD,PATIENT CLINICAL RECORD,0.9844,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00385.png,03/20/2025,02305,0.2309,0,6,0.6
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00386.png,"OLONGAPO CITY, ZAMBALES","OLONGAPO CITY, ZAMBALES",0.9589,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00387.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,0.974,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00388.png,LONTOK,LONTOK,0.9072,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00389.png,2025-0439,2025-0439,0.9785,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00390.png,07 Jun 2025,07 Jun 2025,0.99,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00391.png,"PHP 1,248.21","PHP 1,248.21",0.9937,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00392.png,24483140,24483140,0.9718,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00393.png,SYN,SYN,0.9812,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00394.png,1988/04/08,1988/04/08,0.98,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00395.png,KRISTINE MAE,KRISTINE MAE,0.9905,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00396.png,DR ALFREDO M. SORIANO,DR. ALFREDO M. SORIANO,0.9935,0,1,0.0476
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00397.png,05/15/2025,05/15/2025,0.9978,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00398.png,DELA CRUZ,MANALO,0.9605,0,8,0.8889
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00399.png,"March 3, 2026","March 3, 2026",0.9076,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00400.png,Marco D. Reyes,Marco D. Reyes,0.8011,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00401.png,RAMOS,RAMOS,0.9872,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00402.png,15 APR 1983,15 APR 1983,0.9654,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00403.png,R.,Reyes,0.5182,0,4,2.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00404.png,INVOICE,INVOICE,0.9856,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00405.png,SRID-2046-873512,SRID-2046-873512,0.9978,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00406.png,JOSE,JOSE,0.9923,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00407.png,ADRIAN MARCO,ADRIAN MARCO,0.9781,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00408.png,MALE,MALE,0.9805,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00409.png,medical assistance, Medical Assistance,0.9735,0,3,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00410.png,VILLAFUERTE,VILLAFUERTE,0.9976,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00411.png,57852492,57852492,0.8427,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00412.png,PHL,PHL,0.998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00413.png,10 JAN 2035,10 JAN 2035,0.9832,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00414.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00415.png,254.49,254.23,0.9255,0,2,0.3333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00416.png,"8th day of july, 2025",day OfDECEMBER2025,0.7122,0,13,0.619
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00417.png,INVOICE,INVOICE,0.9948,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00418.png,"200 Pasadena St.,",200 Pasadena St,0.8891,0,2,0.1176
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00419.png,SANTOS,SANTOS,0.9958,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00420.png,"13 July, 2026","13July,2026",0.8525,0,2,0.1538
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00421.png,Manila.,Manila,0.9034,0,1,0.1429
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00422.png,Edgardo Balaoro,Edgardo Balaoro,0.8773,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00423.png,brgy. Muzon south,Brgy. Muzon South,0.9781,0,2,0.1176
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00424.png,M,M.,0.8165,0,1,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00425.png,medical assistance,Medical Assistance.,0.9856,0,3,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00426.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9815,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00427.png,Santiago,Santiago,0.9145,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00428.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9954,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00429.png,Dela Cruz,Dela Cruz,0.8118,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00430.png,"2,916.87","2,916.87",0.9889,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00431.png,1804567890,1804567890,0.9974,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00432.png,MEDICAL CERTIFICATE,C,0.3676,0,18,0.9474
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00433.png,"5,081.36","5,081.36",0.9935,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00434.png,2025-0439,2025-0439,0.9785,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00435.png,2003/04/28,2003/04/28,0.9992,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00436.png,11-175396696-6,11-175396696-6,0.974,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00437.png,24 Jul 2025,24 Jul 2025,0.9235,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00438.png,PUNONG BARANGAY,PUNONG BARANGAY,0.9889,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00439.png,VENTURA,VENTURA,0.9917,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00440.png,12th day of May 2026,1th d of May 2026,0.5467,0,3,0.15
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00441.png,M,M,0.9799,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00442.png,"11,946.89","11,946.89",0.9905,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00443.png,19th day of march 2026,19th day of MARCH 2026,0.9073,0,5,0.2273
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00444.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9928,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00445.png,17 Jul 2025,17 Jul 2025,0.9658,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00446.png,"PHP 1,248.21","PHP 1,248.21",0.9901,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00447.png,N.,N.,0.6525,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00448.png,14 AUG 1993,14 AUG 1993,0.9781,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00449.png,O.,0,0.7433,0,2,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00450.png,07 Jun 2025,07 Jun 2025,0.9493,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00451.png,SANTOS,SANTOS,0.9917,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00452.png,no income,no income,0.8822,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00453.png,LENTE,LENTE,0.9951,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00454.png,11/25/2025,11/25/2025,0.9361,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00455.png,married,married,0.9206,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00456.png,RODOLFO,VARGAS,0.9677,0,7,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00457.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9928,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00458.png,Quezon City.,Quezon City.,0.9192,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00459.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00460.png,FEMALE,FEMALE,0.9896,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00461.png,MALE,MALE,0.9869,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00462.png,MA. ISABEL,MA. ISABEL,0.9591,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00463.png,known to be indigent,known to be indigent,0.8319,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00464.png,0500000000003124568,0500000000003124568,0.9745,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00465.png,bilang: 2025-00105,Bilang: 2015-00105,0.9356,0,2,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00466.png,CARLO R. SANTOS,CARLO R. SANTOS,0.994,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00467.png,"PHP 1,248.21","PHP 1,248.21",0.9958,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00468.png,55,55,0.9495,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00469.png,"5,080. 50","5,080.50",0.9878,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00470.png,M,M,0.9799,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00471.png,353.88,353.88,0.9887,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00472.png,1804567890,1804567890,0.9975,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00473.png,KGD. PHILIP DG DOMINGO,KGD.PHLIP DG DOMINO,0.7991,0,3,0.1364
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00474.png,E 4,E4,0.8477,0,1,0.3333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00475.png,"200 Pasadena St.,",200 Pasadena St,0.8891,0,2,0.1176
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00476.png,"March 3, 2026","March 3, 2026",0.9179,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00477.png,SANTOS,SANTOS,0.9965,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00478.png,"Montemar, Edna C.","Montemar, Edna C.",0.8844,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00479.png,SJMC,SM,0.6704,0,2,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00480.png,38,38,0.9576,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00481.png,ARNULFO,ARNULFO,0.9145,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00482.png,B.,B,0.9677,0,1,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00483.png,ERICA MAE,ERICA MAE,0.9904,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00484.png,NO property,NO property,0.9477,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00485.png,24 Oct 2025,24 Oc1 2025,0.7988,0,1,0.0909
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00486.png,05 Jan 2025,05 Jan 2025,0.9177,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00487.png,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,0.9227,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00488.png,0515566784,051584,0.9602,0,4,0.4
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00489.png,NICOLAS,NICOLAS,0.9706,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00490.png,05/15/2025,05/15/2025,0.9987,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00491.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9948,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00492.png,SR-25-084317,SR-25-084317,0.997,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00493.png,SK-CHAIRPERSON,SK-CHAIRPERSON,0.9731,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00494.png,N.,N.,0.7644,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00495.png,34-7790502-4,03-72905024,0.9876,0,4,0.3333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00496.png,"5,081.36","5,081.36",0.9948,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00497.png,ELLA M. VILLANUEVA,ELLA M. VILLANUEVA,0.982,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00498.png,"5,876.24","5,876.24",0.9911,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00499.png,"Santos,",Reyes,0.8511,0,6,0.8571
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00500.png,DIZON,DIZON,0.9642,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00501.png,"5,876.24","5,876.24",0.9941,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00502.png,"November 15, 2025","November 15, 2025",0.9778,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00503.png,has no income,has no income,0.8616,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00504.png,SRC-26-005721,SRC-26-005721,0.9999,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00505.png,149465,4,0.2512,0,5,0.8333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00506.png,SRC-26-005781,SRC-26-005781,0.9997,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00507.png,ROBERTO, ,0.4842,0,7,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00508.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9946,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00509.png,10 Jul 2025,10 Jul 2025,0.9666,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00510.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9908,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00511.png,Valenzuela,Valenzuela,0.7031,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00512.png,"AUGUST 24,1996","AUGUST 24, 1996",0.9478,0,1,0.0714
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00513.png,"LUCENA CITY, QUEZON","LUCENA CITY, QUEZON",0.9967,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00514.png,UNIT-2123 PARK AVENUE,UNIT-2123 PARK AVENUE,0.9803,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00515.png,17 Jun 2026,17 Jun 2026,0.9634,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00516.png,LTO-25-083214 E,LTO-25-083214,0.9722,0,2,0.1333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00517.png,03/20/2025,03.202025,0.5022,0,2,0.2
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00518.png,25 Sep 2025,25 Sep 2025,0.9449,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00519.png,28 Jun 2026,28 Jun 2026,0.9898,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00520.png,CITY OF ANTIPOLO,CITY OF ANTIPOLO,0.8847,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00521.png,JUAN,JUAN,0.9672,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00522.png,PHP 345.31,PHP 345.31,0.9247,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00523.png,FRANCISCA,FRANCISCA,0.9896,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00524.png,QUILALA,QUILALA,0.9528,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00525.png,09065579375,SL862999060,0.7118,0,9,0.8182
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00526.png,0500000000003124568,0500000000003124568,0.9856,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00527.png,INVOICE,INVOICE,0.8914,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00528.png,FILIPINO,FILIPINO,0.9954,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00529.png,"lmgrc Quezon City,",15th day of July 2026,0.7179,0,18,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00530.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9917,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00531.png,"2,496.25",2496.25,0.966,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00532.png,ACOSTA LUZ,ACOSTA LUZ,0.8929,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00533.png,RODOLFO,RODOLFO,0.9114,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00534.png,ATTY. ELMER T. RAMOS,ATTY. ELMER T. RAMOS,0.9513,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00535.png,Juan Miguel R. Santiago,Juan Miguel R. Santi,0.8383,0,3,0.1304
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00536.png,ERLINDA,ERLINDA,0.954,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00537.png,24 Jul 2025,24 Jul 2025,0.9764,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00538.png,65,65,0.9696,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00539.png,VARGAS,VARGAS,0.9875,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00540.png,SR-224-008351,SR-224-008351,0.994,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00541.png,SANTOS,SANTOS,0.993,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00542.png,2835-2017-3109-1270,2835-2017-3109-2704,0.9934,0,2,0.1053
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00543.png,N.,N.,0.6776,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00544.png,BAYVIEW EYE CARE,BAYVIEW EYE CARE,0.9846,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00545.png,09279313131,09279313131,0.97,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00546.png,Noli Jade,Noli Jade,0.9431,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00547.png,office of the Punong,Ooffice of e Punong,0.6888,0,3,0.15
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00548.png,VARGAS,VARGAS,0.9764,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00549.png,0500000000003124579,0500000000003124579,0.9515,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00550.png,medical assistance,Medical Assistance.,0.9511,0,3,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00551.png,01 MAR 2034,01 MAR 2034,0.9983,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00552.png,F,F,0.9973,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00553.png,OQUINDO,OQUINDO,0.9721,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00554.png,ABELARDO LAUNIO,ABELARDO LAUNIO,0.9425,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00555.png,EMERITA,EMERITA,0.962,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00556.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,0.9985,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00557.png,DELA CRUZ,DELA CRUZ,0.9856,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00558.png,"11,946.89","11,946.89",0.9426,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00559.png,11/05/2026,11/05/2026,0.9955,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00560.png,Gilbert Florentino MD,Gibrt ForenR,0.6795,0,10,0.4762
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00561.png,797.35,797.35,0.9799,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00562.png,01 MAR 2024,01 MAR 2024,0.999,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00563.png,"January 5, 2026",4tH day of FEBRUARY 2026,0.8505,0,17,1.1333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00564.png,M,M,0.9994,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00565.png,17 Nov 2025,17 Noy 2025,0.943,0,1,0.0909
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00566.png,GARCIA,GARCIA,0.9852,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00567.png,04/30/2025,04/30/2025,0.9995,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00568.png,PRONTO,PRONTO,0.9,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00569.png,17 Nov 2024,17 Nov 2024,0.9695,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00570.png,11/10/2026,11/10/2026,0.9962,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00571.png,"5,876.24","5,876.24",0.9918,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00572.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9917,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00573.png,ANGELICA MAE,ANGELICA MAE,0.985,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00574.png,10 JAN 2028,10 JAN 2028,0.9961,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00575.png,RODOLFO,VARGAS,0.9677,0,7,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00576.png,NICOLAS,AD,0.3373,0,6,0.8571
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00577.png,VALENZUELA,VALENZUELA,0.9076,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00578.png,47/45 YEARS OLD,47 / 45 years of age,0.9116,0,13,0.8667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00579.png,DE LA CRUZ,DE LA CRUZ,0.9903,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00580.png,N65-27-004561,N65-27-004561,0.9893,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00581.png,"11,946.89","11,946.89",0.9591,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00582.png,"5,354.49","5,354.49",0.9564,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00583.png,FILIPINO,FILIPINO,0.9968,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00584.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9735,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00586.png,LTO-25-083214 E,LTO-25-083214,0.9722,0,2,0.1333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00587.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.988,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00588.png,1364722973,1364722973,0.99,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00589.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9762,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00590.png,20 Jan 2025,20 Jan 2025,0.9632,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00591.png,F,F.,0.9369,0,1,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00592.png,"single,",nd ,0.4317,0,6,0.8571
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00593.png,1983/07/22,1983/07/22,0.9989,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00594.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9928,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00595.png,2031/08/14,2031/08/14,0.9997,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00596.png,M,M,0.9785,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00597.png,MAYNILAD,MAYNILAD,0.9653,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00598.png,0500000000003124568,0500000000003124568,0.96,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00599.png,SINGLE,SINGLE,0.9808,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00600.png,28 March 2026,28 March 2026,0.9766,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00601.png,"11,946.89","11,946.89",0.9979,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00602.png,"Sampaloc, Manila.","Sampaloc, Manila.",0.9237,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00603.png,SJMC,SM,0.6704,0,2,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00604.png,Kgg. CHERRY P. PINEDA,Kgg. CHERRY P. PINEDA,0.9842,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00605.png,ENGR: LUIS P. MERCADO,ENGR. LUIS P. MERCADO,0.972,0,1,0.0476
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00606.png,22 Jun 2025,22 Jun 2025,0.9705,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00607.png,CARLO R. SANTOS,CARLO R. SANTOS,0.995,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00608.png,19-050507719-2,19-050507719-2,0.9703,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00609.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9576,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00610.png,barangay,Barangay,0.9014,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00611.png,FRANCISCA,FRANCISCA,0.9896,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00612.png,1997/09/14,1997/09/14,0.9977,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00613.png,CLARONINO,EDGAR,0.9752,0,8,0.8889
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00614.png,29 years old,29 years old,0.8769,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00615.png,known to be indigent,,0.0,0,20,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00616.png,ELLA M. VILLANUEVA,ELLA M. VILLANUEVA,0.9811,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00617.png,"PHP 1,563.75","PHP 1,563.75",0.9896,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00618.png,14448911,14448911,0.9897,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00619.png,"5,081.36","5,081.36",0.9935,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00620.png,10th day of June 2026,10th day of June 2026,0.865,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00621.png,43,43,0.9704,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00622.png,office of the Punong,Office of Punon,0.6269,0,6,0.3
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00623.png,"25,806.57","25,806.57",0.9243,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00624.png,"13 July, 2026","13 July, 2026",0.8809,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00625.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9884,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00626.png,City of San Juan,"City of San Juan,",0.9379,0,1,0.0625
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00627.png,BAUTISTA_,BAUTISTA,0.9971,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00628.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9576,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00629.png,MARIAN D. OLAVIDEZ,MARIAN D.OLAVIDEZ,0.8999,0,1,0.0556
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00630.png,"Sampaloc, Manila.","Sampaloc, Manila.",0.8926,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00631.png,"PHP 1,248.21","PHP 1,248.21",0.9901,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00632.png,Juan Miguel,of Barangay,0.7511,0,11,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00633.png,"MAY 06, 1980","MAY 6, 1964",0.7268,0,3,0.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00634.png,17 Nov 2024,17 Nov 2024,0.9776,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00635.png,EDGAR,CLARONINO,0.9647,0,8,1.6
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00636.png,SPX7405293,SPX7405293,0.997,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00637.png,Valenzuela,Valenzuela,0.7857,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00638.png,Reyes,Reyes,0.6702,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00639.png,M.,M.,0.8389,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00640.png,19-050507719-2,19-050507719-2,0.9703,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00641.png,AVENIDO,AVENIDO,0.9636,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00642.png,RAMOS,RAMOS,0.9852,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00643.png,15 AUG 1978 (46),15 AUG 1978 (46),0.9901,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00644.png,SR-2025-0908,SR-2025-0908,0.9994,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00645.png,P.,P,0.9054,0,1,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00646.png,"5,876.24","5,876.24",0.976,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00647.png,ROGELIO AVENIDO,ROGELIO AVENIDO,0.9954,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00648.png,2201103651,220110351,0.903,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00649.png,"2,089.86","2,089.86",0.9408,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00650.png,58922144,58922144,0.9975,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00651.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9988,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00652.png,JONATHAN RYLE,JONATHAN RYLE,0.9718,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00653.png,"5,081.36","5,081.36",0.9918,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00654.png,425954830101,425954830101,0.9881,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00655.png,"MAY 06, 1980","MAY 6, 1964",0.7268,0,3,0.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00656.png,ANDREA MAE,ANDREA MAE,0.9437,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00657.png,37,37,0.9954,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00658.png,ENGR RONALD P SANTOS,ENGR RONALD P. SANTOS,0.9574,0,1,0.05
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00659.png,"DELA CRUZ, MICHAEL R.","DELA CRUZ, MICHAEL R.",0.9556,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00660.png,LORENZO MIGUEL,LORENZO MIGUEL,0.9965,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00661.png,06 Nov 2024,06 Nov 2024,0.9931,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00662.png,WATER BILLING STATEMENT,WATER BILLING STATEMENT,0.9734,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00663.png,"6,268.56","6,268.56",0.979,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00664.png,RSID-4827-1063-5591,RSID-4827-1063-5591,0.9874,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00665.png,28 Jun 2026,28 Jun 2026,0.9943,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00666.png,'ORTEGA,ORTEGA,0.9926,0,1,0.1429
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00667.png,"5,081.36","5,081.36",0.9922,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00668.png,04-5802-000-0006597,04-5802-000-0006697,0.9606,0,1,0.0526
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00669.png,of legal age,of legal age,0.6444,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00670.png,LORNA,ARNULFO,0.9068,0,6,1.2
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00671.png,Ingat-Yaman,Ingat-Yaman,0.9538,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00672.png,WATER BILLING STATEMENT,WATER BILLING STATEMENT,0.9742,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00673.png,PATIENT MEDICAL RECORD,PATIENT MEDICAL RECORD,0.9914,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00674.png,FILIPINO,FILIPINO,0.9959,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00675.png,12 AUG 1999,12 AUG 1999,0.992,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00676.png,2835-2017-3109-1270,2835-2017-3109-2704,0.9934,0,2,0.1053
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00677.png,797.35,797.35,0.998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00678.png,"MARCH 12, 1949","MARCH 12, 1949",0.8559,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00679.png,Reyes,Reyes,0.7876,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00680.png,DEMO PASSPORT OFFICE,DEMO PASSPORT OFFICE,0.9975,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00681.png,no income,no income,0.8822,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00682.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.988,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00683.png,FEMALE,FEMALE,0.9958,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00684.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9919,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00685.png,Gilbert Florentino MD,Gibrt ForenR,0.6795,0,10,0.4762
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00686.png,SYNTHIAN,SYNTHIAN,0.994,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00687.png,"5,876.24","5,876.24",0.9873,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00688.png,1803299942,1803299942,0.9976,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00689.png,SANTOS,SANTOS,0.9945,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00690.png,DELA CRUZ,"DELA CRUZ,",0.9545,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00691.png,"Balete, Batangas",Batangas.,0.8122,0,9,0.5625
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00692.png,SRC-26-004921,S C-26-004921,0.9337,0,1,0.0769
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00693.png,"PHP 1,563.75","PHP 1,563.75",0.9564,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00694.png,medical assistance, Medical Assistance,0.9735,0,3,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00695.png,15 JAN 2025,15 JAN 2025,0.9493,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00696.png,1804567890,1804567890,0.9537,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00697.png,"ika-25 ng sept, 2025","ka- 11 ng Marso, 2025.",0.8148,0,10,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00698.png,2030/11/08,2030/11/08,0.9994,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00699.png,Juan Miguel R. Santiago,Juan Miguel R. Santi,0.8383,0,3,0.1304
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00700.png,ATTY. LUIS P RAMOS,ATTY LUIS P. RAMOS,0.9577,0,2,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00701.png,MEDICAL CERTIFICATE,C,0.3676,0,18,0.9474
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00702.png,0500000000003124568,0500000000003124568,0.9858,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00703.png,DELA CRUZ,"DELA CRUZ,",0.8833,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00704.png,"San Isidro,", ,0.4133,0,10,0.9091
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00705.png,23-Sep-2025,23-Sep-2025,0.9551,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00706.png,797.35,P 797.35,0.9256,0,2,0.3333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00707.png,0500000000003124568,0500000000003124568,0.9944,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00708.png,MARIFI,MARIFI,0.8885,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00709.png,"5,081.,36","5,081.36",0.9386,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00710.png,Juan Miguel,Juan Miguel,0.906,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00711.png,ALJO,ALJO,0.8663,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00712.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9903,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00713.png,RODOLFO,VARGAS,0.9677,0,7,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00714.png,Serezo,Serezo,0.8476,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00715.png,R.,R.,0.6422,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00716.png,"Montemar, Edna C.","Montemar, Edna C.",0.975,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00717.png,"14th day of March, 2025","14th day of March, 2025",0.893,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00718.png,barangay dela paz main,Barangay Dela Paz Main,0.945,0,4,0.1818
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00719.png,MARIANNE JOY,MARIANNE JOY,0.9772,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00720.png,"March 3, 2026","March 3, 2026",0.9179,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00721.png,M,M,0.9876,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00722.png,F,F,0.9894,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00723.png,19th day of march 2026,19th day of MARCH 2026,0.9073,0,5,0.2273
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00724.png,03-6892195-7,03-6892195-7,0.999,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00725.png,CLARONINO,CLARONINO,0.9679,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00726.png,F,F,0.9976,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00727.png,10 JAN 2025,10 JAN 2025,0.9907,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00728.png,BLOCK 4 LOT 11 ORCHID,BLOCK 4 LOT 11 ORCHID,0.9571,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00729.png,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,0.8861,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00730.png,BADILLO,"BADILLO,",0.9001,0,1,0.1429
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00731.png,DELA CRUZ,DELA CRUZ,0.9931,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00732.png,"DECEMBER 25, 1969","DECEMBER 25, 1969",0.9914,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00733.png,10th day of June 2026,10th day of June 2026,0.865,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00734.png,ENRIQUE,ENRIQUE,0.9968,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00735.png,27 years old,27 years old,0.9055,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00736.png,0500000000003124568,0500000000003124568,0.9314,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00737.png,17 Nov 2024,17 Nov 2024,0.9926,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00738.png,20th day of May 2025,20th day of May 2025,0.9393,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00739.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9908,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00740.png,TORRES,TORRES,0.9947,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00741.png,2026-04-07,2026-04-27,0.9999,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00742.png,DELA CRUZ,DELA CRUZ,0.9912,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00743.png,SYN,SYN,0.9653,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00744.png,Dela Cruz,Dela Cruz,0.8118,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00745.png,M,M,0.9812,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00746.png,17 Jun 2026,17 Jun 2026,0.9683,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00747.png,PHL-9274-6153-4087,PHL-9274-6153-4087,0.9724,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00748.png,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,0.9138,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00749.png,10 JAN 2025,10 JAN 2025,0.9978,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00750.png,CLARONINO,CLARONINO,0.975,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00751.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,0.9972,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00752.png,2031/07/22,2031/07/22,0.9998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00753.png,no income,no income,0.8674,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00754.png,"5,876.24","5,876.24",0.9947,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00755.png,UM-8742-5963-2108,UM-8742-5963-2108,0.9995,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00756.png,00004121,00004121,0.983,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00757.png,22 Jun 2025,22 Jun 2025,0.9688,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00758.png,DIZON,DIZON,0.8973,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00759.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00760.png,PHASE 1 BLK 7 LOT 22,PHASE 1 BLK 7 LOT 22,0.9452,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00761.png,office of the Punong,Ooffice of e Punong,0.6888,0,3,0.15
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00762.png,"25,806.57","25,806.57",0.9592,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00763.png,CRN 0113-1044110-7,CRN-0113-1044110-9,0.8233,0,2,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00764.png,LAMBONAO,LAMBONAO,0.9627,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00765.png,Internal Medicine,OL,0.32,0,17,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00766.png,CATHYRINE GEA ABOGADIE,CATHYRINE GEA ABOGADIE,0.9468,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00767.png,ELLA M. VILLANUEVA,ELLA M. VILLANUEVA,0.9811,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00768.png,14448911,14448911,0.9688,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00769.png,14 APR 1991,14 APR 1991,0.9575,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00770.png,"16,635.83","16,635",0.7992,0,3,0.3333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00771.png,barangay dela paz main,Barangay Dela Paz Main,0.945,0,4,0.1818
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00772.png,SJMC,SJM,0.5494,0,1,0.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00773.png,F,F,0.9966,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00774.png,0500000000003124568,0500000000003124568,0.9314,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00775.png,Serezo,Serezo,0.9188,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00776.png,ABELARDO LAUNIO,ABELARDO LAUNIO,0.9425,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00777.png,office of the Punong,Office of Punon,0.6269,0,6,0.3
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00778.png,15 JAN 2030,15 1AN 2030,0.9255,0,1,0.0909
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00779.png,425954830101,425954830101,0.9689,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00780.png,"5,876.24","5,876.24",0.9906,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00781.png,1526.50,1551.50,0.9713,0,2,0.2857
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00782.png,L.,L.,0.9392,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00783.png,2026-04-07,2026-04-27,0.9916,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00784.png,06329481,063294817,0.9991,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00785.png,"5,080. 50","5,080.50",0.9946,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00786.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9721,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00787.png,MALE,MALE,0.9949,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00788.png,FEMALE,2025/05/29,0.7566,0,10,1.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00789.png,58922144,58922144,0.9972,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00790.png,12838183,12838183,0.9969,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00791.png,RS-7843-5629-0196,RS-7843-5629-0196,0.9979,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00792.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9588,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00793.png,M,M,0.9907,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00794.png,"2,496.25",2496.255,0.918,0,2,0.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00795.png,2026-04-07,2026-04-27,0.9916,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00796.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9804,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00797.png,25076058044,257,0.5354,0,8,0.7273
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00798.png,Kgg. DANILO M. LEBITE,Kgg. DANILO M. LEBITE,0.9428,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00799.png,05/15/2025,05/15/2025,0.9984,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00800.png,Gilbert Florentino MD,Gibrt ForenR,0.6795,0,10,0.4762
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00801.png,RS-7843-5629-0196,RS-7843-5629-0196,0.9991,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00802.png,"JULY 14, 1996","JULY 14, 1996",0.954,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00803.png,SRC-26-005781,SRC-26-005781,0.9997,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00804.png,13 Sep 2025,13 Sep 2025,0.9367,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00805.png,"March 3, 2026","March 3, 2026",0.9179,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00806.png,1804567890,1804567890,0.9977,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00807.png,"6,268.56","6,268.56",0.8837,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00808.png,Santos,Santos,0.9308,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00809.png,SYNTHIAN,SYNTHIAN,0.994,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00810.png,PHASE 1 BLK 7 LOT 22,PHASE 1 BLK 7 LOT 22,0.9663,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00811.png,02-0110007022,02-0110007022,0.9581,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00812.png,CERTIFICATION,CERTIEICATION,0.9533,0,1,0.0769
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00813.png,2026-04-07,2026-04-27,0.9999,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00814.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9794,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00815.png,11 Jun 2025,11 Jun 2025,0.9574,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00816.png,SR-25-784920,SR-25-784920,0.9977,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00817.png,5/20/1985,20/1985,0.9583,0,2,0.2222
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00818.png,"2,496.56","2,96.56",0.9646,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00819.png,"2,496.25","2,496.25",0.9342,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00820.png,27 years old,27 years old,0.9055,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00821.png,"Santos,",Marco,0.9018,0,5,0.7143
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00822.png,58922144,58922144,0.9972,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00823.png,INVOICE,INVOICE,0.9624,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00824.png,ROGELIO,ROGELIO,0.9234,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00825.png,0500000000003124568,0500000000003124568,0.9653,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00826.png,PSN-1234-5678-9012-3456,PSN-1234-5678-9012-3456,0.9926,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00827.png,"5,080. 50","5,080.50",0.9946,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00828.png,2001-10-28,2001-10-28,0.9991,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00829.png,1988-06-17,1988-06-17,0.9967,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00830.png,19th day of march 2026,19th day of MARCH 2026,0.9073,0,5,0.2273
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00831.png,SYN,SYN,0.9756,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00832.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9202,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00833.png,V.,V.,0.8149,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00834.png,07/28/2025,07/28/2025,0.9713,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00835.png,"5,081.36","5,081.36",0.9353,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00836.png,INVOICE,INVOICE,0.9877,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00837.png,DELA CRUZ,DELA CRUZ,0.9884,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00838.png,04/30/2025,04/30/2025,0.9988,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00839.png,B.,B,0.5356,0,1,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00840.png,DEMO PASSPORT OFFICE,DEMO PASSPORT OFFICE,0.982,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00841.png,"2,868.65","2,868.65",0.9202,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00842.png,ASIAN EYE,ASAN M,0.4945,0,4,0.4444
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00843.png,"JUNE 11, 2005","MNE 11, 2005",0.7568,0,2,0.1538
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00844.png,Manila.,Manila,0.9034,0,1,0.1429
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00845.png,22 Jun 2025,22 Jun 2025,0.9924,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00846.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9673,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00847.png,DE JUAN,DE JUAN,0.9267,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00848.png,no income,no income,0.8822,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00849.png,704-12-592,Account No. 704-12-592,0.9695,0,12,1.2
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00850.png,28 Jun 2026,28 Jun 2026,0.979,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00851.png,KGD. PHILIP DG DOMINGO,KGD.PHLIP DG DOMINO,0.7991,0,3,0.1364
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00852.png,DR: FELIX A. SORIANO,DR. FELIX A. SORIANO,0.9749,0,1,0.05
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00853.png,EDGAR,EDGAR,0.9814,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00854.png,03 May 2025,03 May 2025,0.925,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00855.png,no income,no income,0.8674,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00856.png,F,F,0.9962,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00857.png,986.04,986.04,0.9812,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00858.png,11/10/2026,11/10/2026,0.9962,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00859.png,RS-7843-5629-0196,RS-7843-5629-0196,0.9979,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00860.png,DAISY,DALSY,0.8402,0,1,0.2
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00861.png,DIZON,DIZON,0.9568,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00862.png,0500000000003124568,0500000000003124568,0.9745,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00863.png,9048123,9048123,0.9979,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00864.png,"1,735.94","1,735.94",0.9967,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00865.png,04-5802-000-0006597,04-5802-000-0006697,0.9606,0,1,0.0526
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00866.png,EMERITA,EMERIT,0.8761,0,1,0.1429
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00867.png,CATHYRINE GEA ABOGADIE,CATHYRINE GEA ABOGADIE,0.9468,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00868.png,KGD. PHILIP DG DOMINGO,KGD.PHLIP DG DOMINO,0.7991,0,3,0.1364
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00869.png,CATHYRINE GEA ABOGADIE,CATHYRINE GEA ABOGADIE,0.9468,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00870.png,MALE,MALE,0.9949,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00871.png,F,F,0.996,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00872.png,EASTVIEW FAMILY CLINIC,EASTVIEW FAMILY CLINIC,0.9658,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00873.png,Indigent Family,",",0.387,0,15,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00874.png,M.,M.,0.7662,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00875.png,medical purpose.,medical purpose,0.9601,0,1,0.0625
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00876.png,MEDICAL ASSISTANCE.,MEDICAL ASSISTANCE.,0.9484,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00877.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9588,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00878.png,"8th day of july, 2025","8thday of NOVEER, 2024",0.7475,0,8,0.381
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00879.png,ERLINDA,ERLINDA,0.9176,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00880.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.991,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00881.png,MA: ANGELICA,MA. ANGELICA,0.986,0,1,0.0833
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00882.png,254.49,254.23,0.9255,0,2,0.3333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00883.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,0.998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00884.png,CITY OF MANILA,CTY OF MALA,0.6835,0,3,0.2143
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00885.png,28 Jun 2026,28 Jun 2026,0.9899,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00886.png,INVOICE,INVOICE,0.9961,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00887.png,66214405,66214405,0.9597,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00888.png,"SEPTEMBER 29, 1976","SEPTEMBER 28, 1976",0.9853,0,1,0.0556
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00889.png,NOLI,NOLI JADE,0.9518,0,5,1.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00890.png,"APR 22, 2022","APR 22, 2022",0.8998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00891.png,ALJO,NTOLAS,0.8257,0,5,1.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00892.png,SANTILLAN,SANTILLAN,0.9872,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00893.png,FILIPINO,FILIPINO,0.9954,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00894.png,NO property,NO property,0.936,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00895.png,2030/11/28,2030/11/28,0.9999,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00896.png,24483140,24483140,0.9718,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00897.png,TUPT-23-1046,TUPT-23-1045,0.9903,0,1,0.0833
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00898.png,LORENZO,LORENZO,0.9549,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00899.png,SJMC,SM,0.7725,0,2,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00900.png,SANTIAGO,SANTIAGO,0.8754,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00901.png,1803299942,1803299942,0.9951,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00902.png,WATER BILLING STATEMENT,WATER BILLING STATEMENT,0.9742,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00903.png,LEA M. FERNANDEZ,LEA M. FERNANDEZ,0.997,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00904.png,FMZ-2022-007141,FMZ-2022-007141,0.9989,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00905.png,FILIPINO,FILIPINO,0.9851,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00906.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATI,0.934,0,1,0.0526
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00907.png,Lic. 087374,Lic1017574,0.9161,0,4,0.3636
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00908.png,UMP-7845-3291-6672,UMP-7845-3291-6672,0.9989,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00909.png,1408549927,1408549927,0.8977,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00910.png,"Kgg. JANET A,.ANDO",Kgg. JANET A. ANDO,0.961,0,2,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00911.png,PATRICIA MAE TIBERIO,PATRICIA MAE TIBERIO,0.9882,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00912.png,Edgardo Balaoro,Edgardo Balaoro,0.9233,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00913.png,MALE,"1U1, 2003",0.6471,0,9,2.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00914.png,5/20/1985,5/20/1985,0.8985,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00915.png,1804567890,1804567890,0.9968,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00916.png,DE GUZMAN,DE GUZMAN,0.9871,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00917.png,2030/04/28,2030/04/28,0.9998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00918.png,05 Jan 2026,05 Jan 2026,0.962,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00919.png,"PHP 1,248.21","PHP 1,248.21",0.9956,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00920.png,CLARONINO,CLARONINO,0.9618,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00921.png,SANTOS,SANTOS,0.9926,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00922.png,LEA M. FERNANDEZ,LEA M. FERNANDEZ,0.9774,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00923.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATI,0.934,0,1,0.0526
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00924.png,' SANTOS,SANTOS,0.9952,0,2,0.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00925.png,6th day of October 2025,6th day of October 2025.,0.8371,0,1,0.0435
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00926.png,single,single,0.8365,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00927.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9631,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00928.png,2002/11/26,2002/11/26,0.9991,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00929.png,27 years old,27 years old,0.8798,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00930.png,MARTINEZ,MARTIREZ,0.9559,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00931.png,17 Nov 2024,17 Nov 2024,0.948,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00932.png,VARGAS RODOLFO JR,VARGAS RODOLFO JR,0.9592,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00933.png,SANTOS,SANTOS,0.9886,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00934.png,58933877,58933877,0.9962,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00935.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9925,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00936.png,Male,Male,0.8302,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00937.png,"5,876.24","5,876.24",0.9925,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00938.png,JESUSA,JERUSA,0.4781,0,1,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00939.png,known to be an indigent,be an indigent,0.7942,0,9,0.3913
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00940.png,"5,081.36","5,081.36",0.9708,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00941.png,"5,876.24","5,876.24",0.9931,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00942.png,INVOICE,INVOICE,0.9961,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00943.png,FEMALE,FEMALE,0.9707,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00944.png,Noli Jade,Noli Jade,0.8309,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00945.png,MP-2025-739418,MP-2025-739418,0.9997,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00946.png,353.88,"353,88",0.9372,0,1,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00947.png,DELA CRUZ,DELA CRUZ,0.9905,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00948.png,58922144,58922144,0.9992,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00949.png,Dr. M: MD,Dr. Elena M. Villara D,0.7327,0,15,1.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00950.png,58922144,58922144,0.9975,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00951.png,"5,080. 50","5,080.50",0.9878,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00952.png,MAE ANN,MAE ANN,0.971,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00953.png,0500000000003124568,0500000000003124568,0.9653,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00954.png,JOSEPHINE A. MARTIN,JOSEPHIN A. MARTIN,0.8956,0,1,0.0526
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00955.png,05/15/2025,05/15/2025,0.9986,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00956.png,an INDIGENT and,an INDIGENT and,0.8872,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00957.png,BARANGAY TREASURER,BARANGAY TREASURER,0.9658,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00958.png,SAN JUAN MEDICAL CENTER,SanJuan Medical Center,0.953,0,17,0.7391
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00959.png,FICTITIA,FICTITIA,0.9989,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00960.png,PATRICIA MAE TIBERIO,PATRICIA MAE TIBERIO,0.9832,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00961.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9729,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00962.png,04/30/2025,04/30/2025,0.9991,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00963.png,F,F,0.9962,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00964.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9588,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00965.png,49 years of age,49 years of age,0.8144,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00966.png,INVOICE,INVOICE,0.9948,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00967.png,"1,735.94","1,735.94",0.9809,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00968.png,1804567890,1804567890,0.9595,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00969.png,3607-1346-0168-2569,3607-1346-8157-9569,0.9104,0,4,0.2105
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00970.png,Valenzuela,Valenzuela,0.7031,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00971.png,Punong Barangay,Punong Barangay,0.9844,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00972.png,"LUCENA CITY, QUEZON","LUCENA CITY, QUEZON",0.9762,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00973.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9576,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00974.png,DAYRIT,DAYRIT,0.9648,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00975.png,SYN,SYN,0.9756,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00976.png,LORNA,LORNA,0.9613,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00977.png,JULIUS PUNO,JULIUS PUNO,0.9849,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00978.png,Due Date : 07/16/2025,Due Dat 07/16/2025,0.6702,0,3,0.1429
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00979.png,"AUGUST 14, 1996","AUGUST 14, 1996",0.9699,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00980.png,01 MAR 2024,01 MAR 2024,0.9744,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00981.png,SR-25-019436,SR-25-019436,0.9962,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00982.png,Juan Miguel,D,0.4344,0,11,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00983.png,PHL-9876-4321-7654,PHL-9876-4321-7654,0.9969,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00984.png,bilang: 2025-00105,Bilang: 2015-00105,0.9356,0,2,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00985.png,L.,C.,0.6257,0,1,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00986.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9735,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00987.png,FALCON,FALCON,0.9934,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00988.png,"PHP 1,248.21","PHP 1,248.21",0.9953,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00989.png,11 Jun 2025,11 Jun 2025,0.9574,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00990.png,RS-4827-9615-3098,RS-4827-9615-3098,0.9984,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00991.png,medical assistance, Medical Assistance,0.9735,0,3,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00992.png,"Montemar, Edna C.","Montemar, Edna C.",0.975,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00993.png,MAGPANTAY,CHRISTOPHER,0.9913,0,11,1.2222
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00994.png,BERNARD,BERNARD,0.9556,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00995.png,DELA CRUZ,DELA CRUZ,0.9896,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00996.png,ALEXIS M. DELA VEGA,ALEXIS M. DELA VEGA,0.9825,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00997.png,barangay dela paz main,"Barangay Batis,",0.8631,0,13,0.5909
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00998.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9891,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00999.png,10th day of June 2026,10th day of June 2026,0.865,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01000.png,"PHP 1,248.21","PHP 1,248.21",0.9944,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01001.png,2026-04-07,2026-04-27,0.9916,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01002.png,"2,496.25","2,496.25",0.9601,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01003.png,BADILLO,BADILLO,0.9655,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01004.png,M,M,0.9986,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01005.png,254.49,254.23,0.9255,0,2,0.3333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01006.png,704-12-592,AccOunt No. 704-12-592,0.8916,0,12,1.2
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01007.png,"PHP 1,563.75","PHP 1,563.75",0.9896,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01008.png,Antipolo city,Antipolo Cityv,0.9401,0,2,0.1538
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01009.png,Juan Miguel,D,0.4344,0,11,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01010.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9884,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01011.png,medical assistance,Medical Assistance.,0.9856,0,3,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01012.png,"PHP 1,248.21","PHP 1,248.21",0.9956,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01013.png,CITY OF MANILA,CITY OF MANILA,0.9865,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01014.png,"ika-25 ng sept, 2025","ika-25 ng Sept, 2025,",0.8799,0,2,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01015.png,office of the Punong,Ooffice of e Punong,0.6888,0,3,0.15
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01016.png,barangay,Barangay,0.9014,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01017.png,345.31,386.31,0.4879,0,2,0.3333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01018.png,"â‚±5,214.75","â±5,214.75",0.9715,0,1,0.0909
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01019.png,EUSEBIO,EUSEBIO,0.9751,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01020.png,25 Nov 2025,25 Nov 2025,0.9464,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01021.png,02-0110007022,02-0110007022,0.9993,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01022.png,ROGELIO,ROGELIO,0.964,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01023.png,12838183,12838183,0.9862,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01024.png,Juan Miguel,of Barangay,0.7511,0,11,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01025.png,0500000000003124579,0500000000003124579,0.9538,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01026.png,"San Isidro, Quezon City","SanIido, Qezon City",0.6706,0,4,0.1739
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01027.png,"Montemar, Edna C.","Montemar, Edna C.",0.9525,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01028.png,17 Jul 2025,17 Jul 2025,0.9938,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01029.png,ALBERTO,ALBERTO,0.987,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01030.png,"6,268.56","6,268.56",0.979,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01031.png,SMP-2025-73841,SMP-2025-73841,0.9996,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01032.png,KGG. CHERRY P. PINEDA,KGG. CHERRY P. PINEDA,0.9639,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01033.png,2031/11/28,2031/11/28,0.9999,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01034.png,LEA M. FERNANDEZ,LEA M. FERNANDEZ,0.9553,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01035.png,Serezo, Serezo,0.8311,0,1,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01036.png,"2,496.25","2,496.25",0.9691,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01037.png,Male,Male,0.8958,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01038.png,"March 3, 2026","March 3, 2026",0.9179,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01039.png,27 years old T,known to be indient,0.7079,0,16,1.1429
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01040.png,"ika-25 ng sept, 2025","ika-25 ng Sept, 2025,",0.8799,0,2,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01041.png,HON. ROLANDO T. PEREZ,HON. ROLANDO T. PEREZ,0.9776,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01042.png,03-8215563-1,03-8215563-1,0.9969,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01043.png,ABELARDO LAUNIO,ABELARDO LAUNIO,0.9725,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01044.png,PS-7842901,PS-7842901,0.9987,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01045.png,ALBERTO,ALBERTO,0.9874,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01046.png,SAN JUAN MEDICAL CENTER,SanJuan Medical Center,0.953,0,17,0.7391
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01047.png,PHL,PHL,0.998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01048.png,MANUEL,MANUEL,0.9876,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01049.png,"January 5, 2026",4tH day of FEBRUARY 2026,0.8505,0,17,1.1333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01050.png,Kgg. STEVE A. ALOVERA,Kgg. STEVE A. ALOVERA,0.9641,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01051.png,797.35,Php 797.35,0.9297,0,4,0.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01052.png,986.04,986.04,0.9166,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01053.png,NICOLAS,AD,0.3373,0,6,0.8571
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01054.png,0500000000003124579,0500000000003124579,0.9515,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01055.png,1803299942,1803299942,0.9927,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01056.png,"February 9, 2026","7th day of August, 2026",0.8738,0,15,0.9375
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01057.png,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,0.8861,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01058.png,"March 3, 2026","March 3, 2026",0.9076,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01059.png,ISSUE DATE: 2021-08-10,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01060.png,13 Jul 2025,13 Jul 2025,0.9207,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01061.png,medical assistance,Medical Assistance.,0.9511,0,3,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01062.png,03/13/2025,03/132025,0.7513,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01063.png,"DELA CRUZ,","DELA CRUZ,",0.9574,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01064.png,"5,354.49","5,354.49",0.9654,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01065.png,24483140,24483140,0.9718,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01066.png,2030-06-17,2030-06-17,0.9996,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01067.png,2201103651,220110351,0.903,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01068.png,06329481,063294817,0.9991,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01069.png,27 FEB 2024,27 FEB 2024,0.979,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01070.png,"11,946.89","11,946.89",0.9108,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01071.png,"6,268.56","6,268.56",0.8837,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01072.png,02-0110007022,02-0110007022,0.9993,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01073.png,57852492,57852492,0.9435,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01074.png,03-8215563-1,03-8215563-1,0.9969,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01075.png,married,married,0.9206,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01076.png,no income,no income,0.8674,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01077.png,"MARTINEZ,","MARTINEZ,",0.9639,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01078.png,"Montemar, Edna C.","Montemar, Edna C.",0.9501,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01079.png,1954/11/03,1954/11/03,0.9994,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01080.png,"11,946.89","11,946.89",0.987,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01081.png,"11,946.89","11,946.89",0.9962,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01082.png,"PHP 1,248.21","PHP 1,248.21",0.9953,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01083.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,0.9697,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01084.png,Male,Male,0.8302,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01085.png,63213065,63213065,0.998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01086.png,ELLA M. VILLANUEVA,ELLA M. VILLANUEVA,0.9585,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01087.png,KATIGBAK,"MAGPANTAY,",0.9165,0,8,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01088.png,CITY OF ANTIPOLO,CITY OF ANTIPOLO,0.8847,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01089.png,Carlos,Carlos,0.9153,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01090.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9935,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01091.png,FEMALE,FEMALE,0.9904,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01092.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9631,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01093.png,SYN-783514,SYN-783514,0.9989,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01094.png,05 Jan 2026,05 Jan 2026,0.962,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01095.png,NOLASCO M. MANALO JR,NOLASCO M. MANALO JR,0.9418,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01096.png,2835-2017-3109-1270,2835-2017-3169-704,0.8866,0,4,0.2105
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01097.png,SJMC,SM,0.6704,0,2,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01098.png,MA. ISABEL,MA. ISABEL,0.9471,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01099.png,MONTARIN,MONTARIN,0.9857,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01100.png,"5,876.24","5,876.24",0.9839,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01101.png,barangay dela paz main,"Barangay Batis,",0.8631,0,13,0.5909
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01102.png,DIZON,DIZON,0.9642,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01103.png,Fictivia,Fictivia,0.9922,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01104.png,27,27,0.94,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01105.png,03/13/2025,2,0.3133,0,9,0.9
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01106.png,Noli Jade,Noli Jade,0.9431,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01107.png,Tagapangulo ng SK,Tagapangulo ng SK,0.9688,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01108.png,Noli Jade,Noli Jade,0.9431,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01109.png,"LIPA CITY, BATANGAS","LIPA CITY, BATANGAS",0.9927,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01110.png,office of the Punong,Office of Punon,0.6269,0,6,0.3
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01111.png,22 Jun 2025,22 Jun 2025,0.9759,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01112.png,"March 3, 2026","March 3, 2026",0.9076,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01113.png,"2,496.25","2,496.25",0.9601,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01114.png,PHL,PHL,0.9985,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01115.png,OQUINDO,OQUINDO,0.9575,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01116.png,"11,946.89","11,946.89",0.9651,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01117.png,2029/11/27,2029/11/27,0.9988,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01118.png,VARGAS,VARGAS,0.9875,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01119.png,1804567890,1804567890,0.9977,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01120.png,BAUTISTA_,BAUTISTA,0.9971,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01121.png,0500000000003124568,0500000000003124568,0.9944,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01122.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.97,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01123.png,SR-104587,SR-104587,0.9934,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01124.png,"2,868.65","2,868.65",0.9825,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01125.png,"Abril 12, 2022","Abril 12, 2022",0.8657,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01126.png,18 AUG 1966,18 AUG 1966,0.9591,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01127.png,R-25-084317,SR-25-084317,0.9973,0,1,0.0909
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01128.png,58922144,58922144,0.9981,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01129.png,"DELA CRUZ, MICHAEL R.","DELA CRUZ, MICHAEL R.",0.9556,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01130.png,1968/08/14,1968/08/14,0.9986,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01131.png,M.,M.,0.8876,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01132.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9988,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01133.png,Married,single,0.8661,0,6,0.8571
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01134.png,2030/11/03,2030/11/03,0.9998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01135.png,"Quezon City, 1",15th day of July 2026,0.7387,0,18,1.2857
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01136.png,JESUSA,JESUSA,0.9804,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01137.png,ACOSTA LUZ,ACOSTA LUZ,0.9553,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01138.png,"San Isidro,", ,0.4133,0,10,0.9091
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01139.png,SANTOS,SEREZO,0.9713,0,5,0.8333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01140.png,PHL-4827-3096-7715,PHL-4827-3096-7715,0.9997,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01141.png,"5,080. 50","5,080.50",0.9946,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01142.png,03 May 2025,03 May 2025,0.9201,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01143.png,20th day of May 2025,20th day of May 2025,0.8361,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01144.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01145.png,"MARCH 15, 1964","MARCH 15, 1964",0.9442,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01146.png,Juan Miguel,Juan Miuel,0.8381,0,1,0.0909
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01147.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9988,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01148.png,F,F,0.9744,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01149.png,12th day of May 2026,1th d of May 2026,0.5467,0,3,0.15
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01150.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9202,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01151.png,66214405,66214405,0.9597,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01152.png,JOHN MICHAEL B. EBARLE,JOHN MICHAEL B. EBARLE,0.9597,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01153.png,1804567890,1804567890,0.9972,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01154.png,"2,496.25","2,496.25",0.9941,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01155.png,1804567890,1804567890,0.9976,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01156.png,PTR 28477173,PTR 10477173,0.8414,0,2,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01157.png,2201103651,2201103651,0.9911,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01158.png,5/20/1985,20/1985,0.9583,0,2,0.2222
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01159.png,149465,14444S,0.5353,0,3,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01160.png,LEA M. FERNANDEZ,LEA M. FERNANDEZ,0.9926,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01161.png,"5,876.24","5,876.24",0.9929,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01162.png,TAYAG,TAYAG,0.9744,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01163.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01164.png,LARA ISABELLE,LARA ISABELLE,0.9974,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01165.png,M.,GAUDENCIO,0.9725,0,9,4.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01166.png,JESSIE,N.,0.783,0,6,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01167.png,07 Jun 2025,07 Jun 2025,0.9924,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01168.png,Punong Barangay,Punong Barangay,0.9698,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01169.png,KGD. PHILIP DG DOMINGO,KGD.PHLIP DG DOMINO,0.7991,0,3,0.1364
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01170.png,PHL-9876-4321-7654,PHL-9876-4321-7654,0.9416,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01171.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9902,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01172.png,INVOICE,INVOICE,0.9092,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01173.png,FEMALE,FEMALE,0.9707,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01174.png,ALBERTO,ALBERTO,0.9759,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01175.png,05 Jan 2025,05 Jan 2025,0.9697,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01176.png,ROLANDO,ROLANDO,0.9862,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01177.png,"PHP 1,563.75","PHP 1,563.75",0.9876,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01178.png,single,single,0.8265,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01179.png,22 Jun 2025,22 Jun 2025,0.9953,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01180.png,QUEZON CITY,QUEZON CITY,0.9957,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01181.png,3607-1346-0168-2569,3607-1346-8157-9569,0.9104,0,4,0.2105
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01182.png,MEDICAL ASSISTANCE.,,0.0,0,19,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01183.png,2030/11/28,2030/11/28,0.9996,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01184.png,"5,081.36","5,081.36",0.9931,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01185.png,19th day of May 2025.,19th day of May 2025.,0.8511,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01186.png,MANILA WATER,MANLA WATERR,0.8384,0,2,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01187.png,"Montemar, Edna C.","Montemar, Edna C.",0.8856,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01188.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.97,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01189.png,G.,C.,0.3544,0,1,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01190.png,"March 3, 2026","March 3, 2026",0.9179,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01191.png,1979126,19691225,0.7252,0,3,0.4286
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01192.png,LEA M. FERNANDEZ,LEA M. FERNANDEZ,0.9768,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01193.png,medical assistance,Medical Assistance.,0.9511,0,3,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01194.png,2031/08/14,2031/08/14,0.9997,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01195.png,1364722973,1364722973,0.9689,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01196.png,M,M,0.9711,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01197.png,03-6892195-7,03-6892195-7,0.999,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01198.png,10th day of June 2026,10th day of June 2026,0.8196,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01199.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,0.9709,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01200.png,"Montemar, Edna C.","Montemar, Edna C.",0.8851,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01201.png,FRANCISCA,FRANCISCA,0.9461,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01202.png,"MAY 10, 2024","MAY 10, 2024",0.9589,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01203.png,PATIENT CLINICAL RECORD,PATIENT CLINICAL RECORD,0.9844,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01204.png,10th day of June 2026,10th day of June 2026,0.9399,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01205.png,58922144,58922144,0.9978,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01206.png,PACAMARA,"PACAMARA,",0.9482,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01207.png,03/13/2025,03/132025,0.7513,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01208.png,"14th day of March, 2025","14th day of March, 2025,",0.8662,0,1,0.0435
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01209.png,17345598,17345538,0.8846,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01210.png,"5,081.36","5,081.36",0.9959,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01211.png,704-12-592,704-12-592,0.9952,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01212.png,BARANGAY SAN ISIDRO,BARANGAY SAN ISIDRO,0.8908,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01213.png,1803299942,1803299942,0.9954,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01214.png,2004/11/28,2004/11/28,0.9993,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01215.png,ANTONIO,ANTONIO,0.9777,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01216.png,"11,946.89","11,946.89",0.9177,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01217.png,"lmgrc Quezon City,",15th day of July 2026,0.7179,0,18,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01218.png,Juan Miguel,Juan Miguel,0.906,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01219.png,MEDICAL ASSISTANCE.,MEDICAL ASSISTANCE.,0.9484,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01220.png,INVOICE,INVOICE,0.9515,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01221.png,brgy. Muzon south,Brgy. Muzon South,0.9076,0,2,0.1176
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01222.png,1804567890,1804567890,0.9489,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01223.png,SPX729184,SPX729184,0.9969,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01224.png,5/20/1985,20/1985,0.9583,0,2,0.2222
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01225.png,JONATHAN,NANALO JR,0.7178,0,7,0.875
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01226.png,Meralco Phillippines,Meralco Philippines,0.9764,0,1,0.05
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01227.png,FMZ-2022-007141,FMZ-2022-007141,0.9473,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01228.png,Noli Jade,Noli Jade,0.9431,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01229.png,2003/11/27,2003/11/27,0.9998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01230.png,1408549927,1408549927,0.9018,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01231.png,DURAN,DURAN,0.9541,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01232.png,10th day of June 2026,10th day of June 2026,0.865,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01233.png,JOSEPHINE A. MARTIN,JOSEPHINE A. MARTIN,0.9912,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01234.png,22 Jun 2025,22 Jun 2025,0.9844,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01235.png,17 Jun 2026,17 Jun 2026,0.9257,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01236.png,10 JAN 2025,10 JAN 2025,0.9938,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01237.png,14448911,14448911,0.9401,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01238.png,FIC,FIC,0.9771,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01239.png,BLOCK 4 LOT 11 ORCHID,BLOCK 4 LOT 11 ORCHID,0.9831,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01240.png,RS-2025-78341,RS-2025-78341,0.9998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01241.png,1850323702,1850323702,0.995,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01242.png,"PHP 1,248.21","PHP 1,248.21",0.995,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01243.png,797.35,Php 797.35,0.9297,0,4,0.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01244.png,10 Jul 2025,10 Jul2025,0.9574,0,1,0.0909
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01245.png,ENGR: LUIS P. MERCADO,ENGR. LUIS P. MERCADO,0.972,0,1,0.0476
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01246.png,10th day of June 2026,10th day of June 2026,0.8196,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01247.png,1804567890,1804567890,0.9964,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01248.png,SRC-26-004921,S C-26-004921,0.9337,0,1,0.0769
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01249.png,E 4,E 4,0.8551,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01250.png,INVOICE,INVOICE,0.9092,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01251.png,single,single,0.8967,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01252.png,FALCON,FALCON,0.9944,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01253.png,66214405,66214405,0.8707,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01254.png,SANTIAGO,SANTIAGO,0.8754,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01255.png,15th day of July 2026,15th day of July 2026,0.6855,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01256.png,VALENZUELA,VALENZUELA,0.9957,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01257.png,05/15/2025,05/15/2025,0.9983,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01258.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9943,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01259.png,"SANTIAGO,",SANTIAGO,0.9912,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01260.png,1804567890,1804567890,0.9975,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01261.png,GAUDENCIO,PAGUIO,0.9727,0,6,0.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01262.png,"OLONGAPO CITY, ZAMBALES","OLONGAPO CITY, ZAMBALES",0.9589,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01263.png,0500000000003124568,0500000000003124568,0.9653,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01264.png,06 Nov 2024,06 Nov 2024,0.9963,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01265.png,34,34,0.9936,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01266.png,03 May 2025,03 May 2025,0.925,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01267.png,MARRIED,MARRIED,0.8802,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01268.png,1804567890,1804567890,0.9977,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01269.png,MARC KEVIN,MARC KEVIN,0.9866,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01270.png,17 Nov 2024,17 Nov 2024,0.9951,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01271.png,254.49,254.23,0.9255,0,2,0.3333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01272.png,"2,496.25","2,496.25",0.9799,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01273.png,"REYES,","REYES,",0.9544,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01274.png,FIC,FIC,0.9904,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01275.png,PATIENT CLINICAL RECORD,PATIENT CLINICAL RECORD,0.9844,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01276.png,Kgg. ALFREDO C. GO,Kgg. ALFREDO C. GO,0.9632,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01277.png,F,F,0.9968,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01278.png,FICTITIA,FICTITIA,0.9989,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01279.png,"8th day of july, 2025","8thday of NOVEER, 2024",0.7475,0,8,0.381
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01280.png,Gilbert Florentino MD,Gibrt ForenR,0.6795,0,10,0.4762
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01281.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9631,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01282.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.991,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01283.png,BALUYOT,BALUYOT,0.9212,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01284.png,"January 5, 2026",4tH day of FEBRUARY 2026,0.8505,0,17,1.1333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01285.png,JOHN PATRICK,JOHN PATRICK,0.9876,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01286.png,"2,496.25","2,496.25",0.9799,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01287.png,"4,416.99","4,416.99",0.9741,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01288.png,10 JAN 2030,10 JAN 2030,0.9958,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01289.png,D.,D.,0.7476,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01290.png,2025-0439,2025-0439,0.9785,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01291.png,0500000000003124568,0500000000003124568,0.9858,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01292.png,PHL,PHL,0.9974,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01293.png,"11,946.89","11,946.89",0.9108,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01294.png,ROXAS,ROXAS,0.9392,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01295.png,JOSHUA ANREI,JOSHUA ANREI,0.9583,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01296.png,"2,868.65","2,868.65",0.9202,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01297.png,single,single,0.8265,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01298.png,"Sampaloc, Manila.","Sampaloc, Manila.",0.8926,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01299.png,0500000000003124568,0500000000003124568,0.9944,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01300.png,ATTY. MARCO P DELA CRUZ,ATTY. MARCO P DELA CRUZ,0.9644,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01301.png,N65-27-004561,N65-27-004561,0.9893,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01302.png,MONTEMAR,MONTEMAR,0.9897,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01303.png,PHL,PHL,0.9989,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01304.png,Noli Jade,Noli Jade,0.8309,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01305.png,ERLINDA AGUSTIN,ERL INDA AGUETIN,0.7988,0,2,0.1333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01306.png,15th day of July 2026,15th day of July 2026,0.6855,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01307.png,RS-7843-5629-0196,RS-7843-5629-0196,0.9991,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01308.png,Juan Miguel,D,0.4344,0,11,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01309.png,SANTOS,SANTOS,0.9954,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01310.png,"5,081.36","5,081.36",0.9959,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01311.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9908,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01312.png,AVENIDO,AVENIDO,0.9698,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01313.png,25076058044,B 250644,0.4951,0,7,0.6364
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01314.png,INVOICE,INOICE,0.9073,0,1,0.1429
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01315.png,SANTIAGO,SANTIAGO,0.8754,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01316.png,1551.50,1526.50,0.9918,0,2,0.2857
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01317.png,27 FEB 2034,27 FEB 2034,0.9953,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01318.png,58933877,58933877,0.9973,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01319.png,MIGUEL ANTONIO,MIGUEL ANTONIO,0.9864,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01320.png,PHL,PHL,0.9974,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01321.png,MEDICAL CERTIFICATE,MEDICAL CERTIFICATE,0.9631,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01322.png,single,single,0.8265,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01323.png,G.,G.,0.7514,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01324.png,"APR 22, 2022","APR 22, 2022",0.8949,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01325.png,"VALENZUELA,","VALENZUELA,",0.9813,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01326.png,"PATULANDONG,",PATULANDONG,0.9605,0,1,0.0833
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01327.png,0500000000003124579,0500000000003124579,0.9515,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01328.png,SJMC,SM,0.7725,0,2,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01329.png,Juan Carlos,r.Juan Carlos,0.8812,0,2,0.1818
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01330.png,05/15/2025,05/15/2025,0.9983,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01331.png,medical assistance, Medical Assistance,0.9735,0,3,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01332.png,"Sampaloc, Manila.","Sampaloc, Manila.",0.9237,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01333.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9804,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01334.png,LEA M. FERNANDEZ,LEA M. FERNANDEZ,0.9665,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01335.png,0500000000003124568,0500000000003124568,0.9858,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01337.png,SANTIAGO,SANTIAGO,0.984,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01338.png,1408549927,1408549927,0.9724,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01339.png,RHEA,RHEA,0.9726,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01340.png,FEMALE,FEMALE,0.9896,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01341.png,Manila.,Manila,0.8245,0,1,0.1429
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01342.png,Kalihim,Kalihim,0.9266,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01343.png,"Brgy. Palsara,","Br. Mlabnan, BaLt",0.7122,0,12,0.8571
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01344.png,Meralco Phillippines,Meralco Philippines,0.9764,0,1,0.05
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01345.png,CLARONINO,CLARONINO,0.9645,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01346.png,65,65,0.9785,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01347.png,"2,916.87","2,916.87",0.9668,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01348.png,PHL-9274-6153-4087,PHL-9274-6153-4087,0.9994,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01349.png,PHL,PHL,0.9981,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01350.png,1364722973,136472973,0.8945,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01351.png,2031/08/21,2031/08/21,0.9994,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01352.png,"2,089.86","2,089.86",0.9408,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01353.png,Dr. M: MD,Dr. Elena M. Villara D,0.7327,0,15,1.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01354.png,FEMALE,FEMALE,0.9986,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01355.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9762,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01356.png,"5,876.24","5,876.24",0.9897,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01357.png,"Abril 12, 2022","Abril 12, 2022",0.7568,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01358.png,Marco D. Reyes,Marco D. Reyes,0.8011,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01359.png,20th day of May 2025,20th day of May 2025,0.8361,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01360.png,RHEA,RHEA,0.9791,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01361.png,1803299942,1803299942,0.9958,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01362.png,14 JUL 1995,14 JUL 1995,0.9446,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01363.png,FRANCISCA,FRANCISCA,0.9461,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01364.png,"MARCH 15, 1964","March 15, 1964",0.8867,0,4,0.2857
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01365.png,City of San Juan,"City of San Juan,",0.9368,0,1,0.0625
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01366.png,"5,081.36","5,081.36",0.9959,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01367.png,R.,R.,0.7004,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01368.png,ASIAN EYE,ASIAN EY,0.8798,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01369.png,ELLA M. VILLANUEVA,ELLA M. VILLANUEVA,0.9887,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01370.png,2002/04/18,2002/04/18,0.9998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01371.png,PAS2501-9876543210,PAS2501-9876543210,0.9859,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01372.png,STATEMENT OF ACCOUNT,STATEMENT OF ACCOUNT,0.9966,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01373.png,MARTINEZ,MARTIREZ,0.9609,0,1,0.125
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01374.png,"4,416.99","4,416.99",0.9715,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01375.png,HON. ROLANDO T. PEREZ,HON. ROLANDO T. PEREZ,0.9776,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01376.png,CARLO R. SANTOS,CARLO R. SANTOS,0.9934,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01377.png,LINDAYAG,LINDAYAG,0.7884,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01378.png,PRICELA M. OCLARIT,PRICELA M. OCLARIT,0.9654,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01379.png,ARNULFO,ARNULFO,0.9145,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01380.png,09/10/1973,09/10/1973,0.9877,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01381.png,SK-CHAIRPERSON,SK-CHAIRPERSON,0.9731,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01382.png,200 Pasadena St.,,0.0,0,16,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01383.png,1364722973,1364722973,0.93,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01384.png,1408549927,140854997,0.9359,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01385.png,Quezon City.,Quezon City.,0.9192,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01386.png,MARIO LEANDRO,MARIO LEANDRO,0.9597,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01387.png,1803299942,1803299942,0.9955,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01388.png,MANALO,MANALO,0.9849,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01389.png,BALUYOT,BALUYOT,0.9793,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01390.png,medical assistance,Medical Assistance.,0.9856,0,3,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01391.png,DELA CRUZ,DELA CRUZ,0.9921,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01392.png,"200 Pasadena St.,",200 Pasadena St,0.8891,0,2,0.1176
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01393.png,12838183,12838183,0.9862,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01394.png,"March 3, 2026","March 3, 2026",0.9076,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01395.png,1526.50,1551.50,0.9915,0,2,0.2857
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01396.png,11/05/2026,11/05/2026,0.9955,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01397.png,2004/08/21,2004/08/21,0.9998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01398.png,"PHP 1,248.21","PHP 1,248.21",0.9944,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01399.png,LENTE,LENTE,0.9974,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01400.png,M,M,0.9846,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01401.png,SJMC,SM,0.7725,0,2,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01402.png,C,C,0.2757,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01403.png,2004/08/21,2004/08/21,0.9998,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01404.png,DELA CRUZ,DELA CRUZ,0.9698,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01405.png,56 years old,56 years,0.7791,0,4,0.3333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01406.png,30987654,30987654,0.9925,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01407.png,"11,946.89","11,946.89",0.9426,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01408.png,FILIPINO,FILIPINO,0.9959,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01409.png,JERRYME,JERRYME,0.9897,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01410.png,RSID-4827-1063-5591,RSID-4827-1063-5591,0.9983,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01411.png,C,C.,0.5383,0,1,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01412.png,MALE,MALE,0.9636,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01413.png,JONATHAN,NANALO JR,0.7178,0,7,0.875
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01414.png,"ika-25 ng sept, 2025","ka- 11 ng Marso, 2025.",0.8148,0,10,0.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01415.png,0118432,0118432,0.9548,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01416.png,"1,562.68","1,562.68",0.9279,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01417.png,"PHP 1,248.21","PHP 1,248.21",0.9958,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01418.png,medical assistance, Medical Assistance,0.9735,0,3,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01419.png,11/25/2025,11/25/2025,0.9872,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01420.png,FRANCIA D.R. ANDES,FRANCIA D.R. ANDES,0.9766,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01421.png,SJMC,SJM,0.6997,0,1,0.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01422.png,130516-23,130516-23,0.9756,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01423.png,2026-04-07,2026-04-27,0.9916,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01424.png,1999/08/25,1999/08/25,0.9984,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01425.png,"Sept. 25, 2025","Sept. 25, 2025",0.9936,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01426.png,INVOICE,INVOICE,0.979,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01427.png,Marco,Marco,0.8917,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01428.png,single,single,0.8967,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01429.png,D.,D.,0.625,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01430.png,1804567890,1804567890,0.9955,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01431.png,medical purpose.,medical purpose,0.9727,0,1,0.0625
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01432.png,"PHP 1,248.21","PHP 1,248.21",0.9953,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01433.png,"Rizal, Philippines.","Rizal, Philippines.",0.9603,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01434.png,ADRIAN KYLE,ADRIAN KYLE,0.9517,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01435.png,130516-23,130516-23,0.9672,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01436.png,01/21/2026 12/17/2025,1/21/2,0.6975,0,15,0.7143
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01437.png,Dr. M: MD,Dr. Elena M. Villara D,0.7327,0,15,1.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01438.png,05 Jan 2026,05 Jan 2026,0.9339,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01439.png,B6 L8 P1 P200,B6 L8 S8 P1 P2000,0.983,0,4,0.3077
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01440.png,1408549927,1408549927,0.9809,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01441.png,2004/07/22,2004/07/22,0.9999,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01442.png,"PHP 1,563.75","PHP 1,563.75",0.9876,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01443.png,PAS2501-9876543210,PAS2501-9876543210,0.9928,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01444.png,2026-04-07,2026-04-27,0.9999,0,1,0.1
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01445.png,INVOICE,INVOICE,0.9856,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01446.png,RSID-4827-1063-5591,RSID-4827-1063-5591,0.9874,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01447.png,JAYOTAS,BAYOTAS,0.8877,0,1,0.1429
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01448.png,Patulandong,Patulandong,0.9413,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01449.png,"MAY 09, 2004","MAY 09, 2004",0.948,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01450.png,single,single,0.8846,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01451.png,"NOV 28, 1956","NOV 28, 1956",0.9775,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01452.png,42,42,0.9912,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01453.png,JULIUS PUNO,JULRUS PUNO,0.7847,0,1,0.0909
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01454.png,SR-2025-0319,SR-2025-0319,0.9975,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01455.png,FEMALE,FEMALE,0.9904,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01456.png,NOTICE OF DISCONNECTION,NOTICE OF DISCONNECTION,0.9576,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01457.png,CARLO R. SANTOS,CARLO R. SANTOS,0.991,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01458.png,"â‚±5,214.75","â±5,214.75",0.9843,0,1,0.0909
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01459.png,03 May 2025,03 May 2025,0.9201,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01460.png,Internal Medicine,2,0.4172,0,17,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01461.png,JOSHUA MIGUEL,JOSHUA MIGUEL,0.9881,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01463.png,ROGELIO AVENIDO,ROGELIO AVENIDO,0.9953,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01464.png,"1,562.68","1,562.68",0.992,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01465.png,28 AUG 1998,28 AUG 1998,0.9946,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01466.png,DIZON,DIZON,0.9192,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01467.png,"5,080. 50","5,080.50",0.9946,0,1,0.1111
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01468.png,MEDICAL CERTIFICATE,C,0.3676,0,18,0.9474
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01469.png,07/28/2025,07/28/2025,0.9828,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01470.png,KGD. PHILIP DG DOMINGO,KGD.PHLIP DG DOMINO,0.7991,0,3,0.1364
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01471.png,RHEA,RHEA,0.9747,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01472.png,"11,946.89","11,946.89",0.9924,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01473.png,12/25/1969,2030/12/25,0.9454,0,8,0.8
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01474.png,254.49,254.49,0.8971,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01475.png,KYLE ANDREI,KYLE ANDREI,0.9663,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01476.png,VISUAL DISABILITY,Visual Disability,0.914,0,14,0.8235
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01477.png,353.88,353.88,0.9182,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01478.png,0118432,0118432,0.9548,1,0,0.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01479.png,ELDWIN,ALDWIN,0.9288,0,1,0.1667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01480.png,1601590715,1601590715,0.9747,1,0,0.0

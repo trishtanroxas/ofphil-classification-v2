@@ -1,0 +1,92 @@
+{
+  "selected_checkpoint_by_val": "v4_ep04_best_acc",
+  "selected_checkpoint_path": "models/pipeline_1/stage_02_ocr/staging_v4_printed_final/best_accuracy.pdparams",
+  "validation_results_1475": {
+    "handoff_v7_baseline": {
+      "n": 1475,
+      "raw_char_acc": 0.8529,
+      "raw_cer": 0.1471,
+      "raw_wer": 0.3278,
+      "raw_exact_match": 0.6319,
+      "raw_norm_edit_sim": 0.8824,
+      "norm_char_acc": 0.8635,
+      "norm_cer": 0.1365,
+      "norm_wer": 0.3135,
+      "norm_exact_match": 0.642,
+      "norm_edit_sim": 0.891,
+      "avg_latency_ms_cpu": 742.19
+    },
+    "v4_ep04_best_acc": {
+      "n": 1475,
+      "raw_char_acc": 0.8968,
+      "raw_cer": 0.1032,
+      "raw_wer": 0.199,
+      "raw_exact_match": 0.7566,
+      "raw_norm_edit_sim": 0.9032,
+      "norm_char_acc": 0.9039,
+      "norm_cer": 0.0961,
+      "norm_wer": 0.1868,
+      "norm_exact_match": 0.7681,
+      "norm_edit_sim": 0.9096,
+      "avg_latency_ms_cpu": 681.75
+    },
+    "v4_ep18_best_ned": {
+      "n": 1475,
+      "raw_char_acc": 0.9011,
+      "raw_cer": 0.0989,
+      "raw_wer": 0.2042,
+      "raw_exact_match": 0.7376,
+      "raw_norm_edit_sim": 0.9044,
+      "norm_char_acc": 0.9109,
+      "norm_cer": 0.0891,
+      "norm_wer": 0.1914,
+      "norm_exact_match": 0.7559,
+      "norm_edit_sim": 0.9144,
+      "avg_latency_ms_cpu": 568.15
+    },
+    "v4_ep30_final": {
+      "n": 1475,
+      "raw_char_acc": 0.9015,
+      "raw_cer": 0.0985,
+      "raw_wer": 0.2032,
+      "raw_exact_match": 0.7458,
+      "raw_norm_edit_sim": 0.9035,
+      "norm_char_acc": 0.9115,
+      "norm_cer": 0.0885,
+      "norm_wer": 0.191,
+      "norm_exact_match": 0.762,
+      "norm_edit_sim": 0.913,
+      "avg_latency_ms_cpu": 567.57
+    }
+  },
+  "locked_test_results_1478": {
+    "handoff_v7_baseline": {
+      "n": 1478,
+      "raw_char_acc": 0.842,
+      "raw_cer": 0.158,
+      "raw_wer": 0.3571,
+      "raw_exact_match": 0.5859,
+      "raw_norm_edit_sim": 0.8722,
+      "norm_char_acc": 0.8538,
+      "norm_cer": 0.1462,
+      "norm_wer": 0.3351,
+      "norm_exact_match": 0.5947,
+      "norm_edit_sim": 0.8788,
+      "avg_latency_ms_cpu": 568.71
+    },
+    "v4_ep04_best_acc": {
+      "n": 1478,
+      "raw_char_acc": 0.8844,
+      "raw_cer": 0.1156,
+      "raw_wer": 0.2309,
+      "raw_exact_match": 0.7429,
+      "raw_norm_edit_sim": 0.8993,
+      "norm_char_acc": 0.8931,
+      "norm_cer": 0.1069,
+      "norm_wer": 0.2095,
+      "norm_exact_match": 0.7558,
+      "norm_edit_sim": 0.9045,
+      "avg_latency_ms_cpu": 567.56
+    }
+  }
+}

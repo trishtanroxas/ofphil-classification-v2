@@ -1,0 +1,52 @@
+# OFPHIL Pipeline 1 Stage 3 — Centralized YOLO11s-Seg V5 Production-Ready Configuration
+# Status: MODEL_READY_STAGED (not yet activated in production backend)
+# All paths are repository-relative (zero hardcoded absolute paths).
+
+stage: pipeline_1_stage_03_element_localization
+status: MODEL_READY_STAGED
+activated_in_production: false
+
+model:
+  architecture: YOLO11s-Seg
+  task: segment
+  selected_version: v5
+  checkpoint_path: models/pipeline_1/stage_03_element_localization/staging/yolo11s_seg_v5_best.pt
+  checkpoint_sha256: 4fe636ab2496a72bd545b02bb5b2b1b3854e8d1c7afde5260bbfa5ed5fdc3471
+  ultralytics_verified_version: "8.4.216"
+  num_classes: 3
+  classes:
+    0: SIGNATURE
+    1: SEAL_OR_STAMP
+    2: LOGO
+
+inference:
+  imgsz: 960
+  batch_size: 1
+  device: auto  # CUDA (device=0) when available, automatic CPU fallback
+  half_on_cuda: true
+  # Verified standard validation-aligned Ultralytics thresholds (not test-tuned)
+  conf_threshold: 0.25
+  iou_threshold: 0.70
+  max_det: 50
+  outputs:
+    bounding_boxes: true
+    segmentation_masks: true
+    original_image_coordinate_reconstruction: true
+    empty_detection_safe: true
+
+downstream_compatibility:
+  stage_4b_signature_forensics: true   # consumes class 0 (SIGNATURE) masks & crops
+  stage_4c_element_forensics: true     # consumes class 0, 1, 2 masks & crops
+  stage_5_rule_validation: true        # consumes presence/count of SIGNATURE, SEAL_OR_STAMP, LOGO
+
+experimental_references_do_not_activate:
+  v6_institutional_from_v5:
+    status: EXPERIMENTAL_SUPERSEDED_BY_V5
+    notes: "Stopped at Epoch 10 (Box mAP50 74.18%, Mask mAP50 73.26% < V5 76.79% / 74.87%)."
+  p2_enhanced_yolo11s_seg:
+    status: EXPERIMENTAL_DEFERRED
+    config_path: configs/yolo11s-seg-p2.yaml
+    notes: "Deferred (+112.4% GFLOPs, 41% random-init weights, 4 GB VRAM OOM risk at 960px)."
+  sahi_sliced_inference:
+    status: NOT_SUITABLE
+    report_path: YOLO11S_SEG_SAHI_FEASIBILITY_REPORT.md

@@ -1,0 +1,65 @@
+{
+  "exact_sha256_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "dhash64_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "excluded_3_training_images_diag": {
+    "ind_a_041.jpg": {
+      "split": "train",
+      "shape": [
+        4080,
+        2296
+      ],
+      "num_lines": 4,
+      "bad_lines": 0,
+      "oob_count": 8,
+      "oob_min": 1.224399,
+      "oob_max": 1.572679
+    },
+    "med_a_059.jpg": {
+      "split": "train",
+      "shape": [
+        2296,
+        4080
+      ],
+      "num_lines": 8,
+      "bad_lines": 0,
+      "oob_count": 12,
+      "oob_min": 1.020687,
+      "oob_max": 1.589761
+    },
+    "med_a_092.jpg": {
+      "split": "train",
+      "shape": [
+        2250,
+        4000
+      ],
+      "num_lines": 6,
+      "bad_lines": 0,
+      "oob_count": 16,
+      "oob_min": 1.021692,
+      "oob_max": 1.277518
+    }
+  },
+  "overlays_saved": [
+    "ofphil_authentic_elec_a_001.jpg",
+    "ofphil_authentic_elec_a_002.jpg",
+    "ofphil_authentic_elec_a_004.jpg",
+    "ofphil_authentic_elec_a_005.jpg",
+    "excluded_ind_a_041.jpg",
+    "excluded_med_a_059.jpg",
+    "excluded_med_a_092.jpg",
+    "public_signature_supp_pub_v5_0000_signve.jpg",
+    "public_signature_supp_pub_v5_0001_signve.jpg",
+    "public_signature_supp_pub_v5_0002_ultral.jpg",
+    "staver_public_stamp_pub_v5_staver_coherent_0000.jpg",
+    "staver_public_stamp_pub_v5_staver_coherent_0001.jpg",
+    "staver_public_stamp_pub_v5_staver_coherent_0002.jpg"
+  ]
+}

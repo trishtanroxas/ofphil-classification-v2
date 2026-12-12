@@ -1,0 +1,33 @@
+split,file,source,severity,issue_type,detail
+train,ind_a_041.jpg,ofphil_authentic,CRITICAL,out_of_bounds_coord,"line 0: min=1.2956, max=1.2956"
+train,ind_a_041.jpg,ofphil_authentic,LOW,suspected_boxy_signature_mask,fill_ratio=1.000
+train,ind_a_041.jpg,ofphil_authentic,CRITICAL,out_of_bounds_coord,"line 1: min=1.3893, max=1.3893"
+train,ind_a_041.jpg,ofphil_authentic,CRITICAL,out_of_bounds_coord,"line 3: min=1.2244, max=1.5727"
+train,med_a_059.jpg,ofphil_authentic,CRITICAL,out_of_bounds_coord,"line 2: min=1.0207, max=1.1222"
+train,med_a_059.jpg,ofphil_authentic,CRITICAL,out_of_bounds_coord,"line 3: min=1.0254, max=1.1270"
+train,med_a_059.jpg,ofphil_authentic,LOW,suspected_boxy_signature_mask,fill_ratio=1.000
+train,med_a_059.jpg,ofphil_authentic,CRITICAL,out_of_bounds_coord,"line 4: min=1.4703, max=1.5898"
+train,med_a_059.jpg,ofphil_authentic,LOW,suspected_boxy_signature_mask,fill_ratio=1.000
+train,med_a_092.jpg,ofphil_authentic,CRITICAL,out_of_bounds_coord,"line 0: min=1.0752, max=1.1651"
+train,med_a_092.jpg,ofphil_authentic,CRITICAL,out_of_bounds_coord,"line 1: min=1.0217, max=1.2217"
+train,med_a_092.jpg,ofphil_authentic,LOW,suspected_boxy_signature_mask,fill_ratio=1.000
+train,med_a_092.jpg,ofphil_authentic,CRITICAL,out_of_bounds_coord,"line 4: min=1.1136, max=1.2036"
+train,med_a_092.jpg,ofphil_authentic,CRITICAL,out_of_bounds_coord,"line 5: min=1.0816, max=1.2775"
+train,med_a_092.jpg,ofphil_authentic,LOW,suspected_boxy_signature_mask,fill_ratio=1.000
+train,pub_v5_0003_signve.jpg,public_signature_supp,LOW,suspected_boxy_signature_mask,fill_ratio=0.977
+train,pub_v5_0039_ultral.jpg,public_signature_supp,LOW,suspected_boxy_signature_mask,fill_ratio=0.998
+train,pub_v5_0061_ultral.jpg,public_signature_supp,LOW,suspected_boxy_signature_mask,fill_ratio=0.992
+train,pub_v5_0399_ultral.jpg,public_signature_supp,LOW,suspected_boxy_signature_mask,fill_ratio=0.993
+train,pub_v5_staver_coherent_0032.jpg,staver_public_stamp,MEDIUM,degenerate_tiny_poly,cls=SEAL_OR_STAMP area=0.000116
+train,pub_v5_staver_coherent_0032.jpg,staver_public_stamp,MEDIUM,degenerate_tiny_poly,cls=SEAL_OR_STAMP area=0.000148
+train,pub_v5_staver_coherent_0157.jpg,staver_public_stamp,MEDIUM,degenerate_tiny_poly,cls=SEAL_OR_STAMP area=0.000263
+val,elec_a_025.jpg,ofphil_authentic,MEDIUM,degenerate_tiny_poly,cls=LOGO area=0.000000
+val,ind_f_100.jpg,ofphil_synthetic,MEDIUM,within_split_exact_dup,dup of ind_f_097.jpg
+val,med_a_085.jpg,ofphil_authentic,MEDIUM,degenerate_tiny_poly,cls=SIGNATURE area=0.000000
+test,ind_a_009.jpg,ofphil_authentic,CRITICAL,out_of_bounds_coord,"line 0: min=1.2290, max=1.4357"
+test,ind_a_009.jpg,ofphil_authentic,LOW,suspected_boxy_signature_mask,fill_ratio=1.000
+test,ind_a_009.jpg,ofphil_authentic,CRITICAL,out_of_bounds_coord,"line 3: min=1.3134, max=1.5448"
+test,ind_f_098.jpg,ofphil_synthetic,MEDIUM,within_split_exact_dup,dup of ind_f_095.jpg
+test,ind_f_099.jpg,ofphil_synthetic,MEDIUM,within_split_exact_dup,dup of ind_f_096.jpg
+test,med_f_030.jpg,ofphil_synthetic,MEDIUM,within_split_exact_dup,dup of med_f_005.jpg
+test,photo_a_010.jpg,ofphil_authentic,MEDIUM,within_split_exact_dup,dup of photo_a_004.jpg

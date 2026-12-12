@@ -1,0 +1,5 @@
+source,train_images,SIGNATURE,SEAL_OR_STAMP,LOGO,median_laplacian_blur,median_brightness_luma
+ofphil_authentic,393,414,197,484,271.3,150.4
+ofphil_synthetic,350,284,141,165,2270.7,154.8
+public_signature_supp,500,901,0,0,5538.4,223.5
+staver_public_stamp,254,0,332,0,1613.2,228.3

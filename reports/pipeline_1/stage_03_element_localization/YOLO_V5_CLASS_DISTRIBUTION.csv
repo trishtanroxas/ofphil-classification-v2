@@ -1,0 +1,10 @@
+split,images,class_id,class_name,instances,pct_of_split
+train,1497,0,SIGNATURE,1599,54.8
+train,1497,1,SEAL_OR_STAMP,670,22.96
+train,1497,2,LOGO,649,22.24
+val,113,0,SIGNATURE,142,44.51
+val,113,1,SEAL_OR_STAMP,73,22.88
+val,113,2,LOGO,104,32.6
+test,104,0,SIGNATURE,117,42.39
+test,104,1,SEAL_OR_STAMP,62,22.46
+test,104,2,LOGO,97,35.14

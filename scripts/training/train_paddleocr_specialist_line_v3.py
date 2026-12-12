@@ -27,25 +27,27 @@ ROOT = Path(__file__).resolve().parents[2]
 V3_DIR = ROOT / "data/processed/pipeline_1_paddleocr_line_v3"
 HANDOFF_DIR = ROOT / "models/pipeline_1/stage_02_ocr/staging_en_ppocrv5_v7_clean_handoff"
 
+SUPP_DIR = ROOT / "data/processed/paddleocr_supplementary"
+
 SPECIALIST_DEFAULTS = {
     "printed": {
-        "train_manifest": V3_DIR / "printed_train_line_v3.txt",
-        "val_manifest": V3_DIR / "printed_val_line_v3.txt",
+        "train_manifest": SUPP_DIR / "printed_train_expanded_v4.txt",
+        "val_manifest": SUPP_DIR / "printed_val_ofphil_v4_verified.txt",
         "init_checkpoint": HANDOFF_DIR / "printed/best_model.pdparams",
         "dict_path": HANDOFF_DIR / "printed/ppocrv5_en_dict.txt",
-        "output_dir": ROOT / "models/pipeline_1/stage_02_ocr/staging_line_v3_printed",
+        "output_dir": ROOT / "models/pipeline_1/stage_02_ocr/staging_v4_printed_final",
         "batch_size": 16,
         "lr": 5e-5,
         "weight_decay": 1e-4,
     },
     "handwritten": {
-        "train_manifest": ROOT / "data/processed/pipeline_1_paddleocr_handwritten_expanded/handwritten_train_expanded.txt",
-        "val_manifest": ROOT / "data/processed/pipeline_1_paddleocr_handwritten_expanded/handwritten_val_locked.txt",
+        "train_manifest": SUPP_DIR / "handwritten_train_expanded_v4.txt",
+        "val_manifest": SUPP_DIR / "handwritten_val_ofphil_98_verified.txt",
         "init_checkpoint": HANDOFF_DIR / "handwritten/best_model.pdparams",
         "dict_path": HANDOFF_DIR / "handwritten/ppocrv5_en_dict.txt",
-        "output_dir": ROOT / "models/pipeline_1/stage_02_ocr/staging_line_v3_handwritten",
+        "output_dir": ROOT / "models/pipeline_1/stage_02_ocr/staging_v4_handwritten_final",
         "batch_size": 8,
-        "lr": 2e-5,  # Conservative LR to prevent catastrophic forgetting on 470 samples
+        "lr": 3e-5,
         "weight_decay": 5e-4,
     },
 }
@@ -137,8 +139,8 @@ def main() -> None:
     parser.add_argument("--init-checkpoint", type=Path, default=None)
     parser.add_argument("--dict-path", type=Path, default=None)
     parser.add_argument("--output-dir", type=Path, default=None)
-    parser.add_argument("--epochs", type=int, default=15)
-    parser.add_argument("--patience", type=int, default=4)
+    parser.add_argument("--epochs", type=int, default=30)
+    parser.add_argument("--patience", type=int, default=5)
     parser.add_argument("--batch-size", type=int, default=None)
     parser.add_argument("--num-workers", type=int, default=2)
     parser.add_argument("--lr", type=float, default=None)
@@ -181,6 +183,10 @@ def main() -> None:
     base_cfg["Global"]["save_epoch_step"] = 1
     base_cfg["Global"]["print_batch_step"] = steps_per_epoch
     base_cfg["Global"]["eval_batch_step"] = [0, steps_per_epoch]
+    base_cfg["Optimizer"].pop("regularizer", None)
+    base_cfg["Optimizer"]["name"] = "AdamW"
+    base_cfg["Optimizer"]["weight_decay"] = float(info["weight_decay"])
+    base_cfg["Optimizer"]["lr"]["name"] = "Cosine"
     base_cfg["Optimizer"]["lr"]["learning_rate"] = float(info["lr"])
     base_cfg["Optimizer"]["lr"]["warmup_epoch"] = 1
     base_cfg["Train"]["dataset"]["data_dir"] = "."
@@ -208,7 +214,31 @@ def main() -> None:
     ]
     print(f"\n[START] Fine-tuning {args.modality} specialist -> {out_dir}")
     print("[CMD]", " ".join(cmd))
-    subprocess.run(cmd, check=True)
+
+    # Stream output and enforce early stopping (patience evaluations without val norm_edit_dis/acc improvement)
+    import re
+    best_metric = -1.0
+    no_improve = 0
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    assert proc.stdout is not None
+    for line in proc.stdout:
+        print(line, end="", flush=True)
+        m = re.search(r"cur metric,.*?norm_edit_dis:([0-9.]+)", line)
+        if m:
+            val_score = float(m.group(1))
+            if val_score > best_metric + 1e-5:
+                best_metric = val_score
+                no_improve = 0
+            else:
+                no_improve += 1
+                print(f"[EARLY-STOP MONITOR] val_norm_edit_dis={val_score:.4f} (best={best_metric:.4f}, no_improve={no_improve}/{args.patience})", flush=True)
+                if no_improve >= args.patience:
+                    print(f"[EARLY STOPPING] Patience {args.patience} reached. Stopping training cleanly; best checkpoint preserved in {out_dir}.", flush=True)
+                    proc.terminate()
+                    break
+    rc = proc.wait()
+    if rc != 0 and no_improve < args.patience:
+        raise subprocess.CalledProcessError(rc, cmd)
 
 
 if __name__ == "__main__":

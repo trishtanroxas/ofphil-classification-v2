@@ -1,0 +1,51 @@
+image,gt,pred,conf,exact_match,edit_dist,cer
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01165.png,M.,GAUDENCIO,0.9725,0,9,4.5
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00291.png,"single,","Sansidro, Quezon City",0.7429,0,18,2.5714
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00913.png,MALE,"1U1, 2003",0.6471,0,9,2.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00403.png,R.,Reyes,0.5182,0,4,2.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00012.png,Dr. M: MD,Dr. Elena M. Villara D,0.7327,0,15,1.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00949.png,Dr. M: MD,Dr. Elena M. Villara D,0.7327,0,15,1.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01353.png,Dr. M: MD,Dr. Elena M. Villara D,0.7327,0,15,1.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01437.png,Dr. M: MD,Dr. Elena M. Villara D,0.7327,0,15,1.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00788.png,FEMALE,2025/05/29,0.7566,0,10,1.6667
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00151.png,LALIC,NOLASCO JR,0.856,0,8,1.6
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00635.png,EDGAR,CLARONINO,0.9647,0,8,1.6
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01135.png,"Quezon City, 1",15th day of July 2026,0.7387,0,18,1.2857
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00191.png,NOLI,NOLI JADE,0.9518,0,5,1.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00276.png,NOLI,NOLI JADE,0.9518,0,5,1.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00889.png,NOLI,NOLI JADE,0.9518,0,5,1.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00891.png,ALJO,NTOLAS,0.8257,0,5,1.25
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00993.png,MAGPANTAY,CHRISTOPHER,0.9913,0,11,1.2222
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00849.png,704-12-592,Account No. 704-12-592,0.9695,0,12,1.2
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01006.png,704-12-592,AccOunt No. 704-12-592,0.8916,0,12,1.2
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00278.png,DURAN,LONTOK,0.9222,0,6,1.2
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00670.png,LORNA,ARNULFO,0.9068,0,6,1.2
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01039.png,27 years old T,known to be indient,0.7079,0,16,1.1429
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00563.png,"January 5, 2026",4tH day of FEBRUARY 2026,0.8505,0,17,1.1333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01049.png,"January 5, 2026",4tH day of FEBRUARY 2026,0.8505,0,17,1.1333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01284.png,"January 5, 2026",4tH day of FEBRUARY 2026,0.8505,0,17,1.1333
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00062.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00143.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00175.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00268.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00334.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00414.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00459.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00759.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01059.png,ISSUE DATE: 2021-08-10,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01144.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01163.png,achsmambugan@yahoo.com,,0.0,0,22,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00615.png,known to be indigent,,0.0,0,20,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00163.png,MEDICAL ASSISTANCE.,,0.0,0,19,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01182.png,MEDICAL ASSISTANCE.,,0.0,0,19,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00529.png,"lmgrc Quezon City,",15th day of July 2026,0.7179,0,18,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01217.png,"lmgrc Quezon City,",15th day of July 2026,0.7179,0,18,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00765.png,Internal Medicine,OL,0.32,0,17,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01460.png,Internal Medicine,2,0.4172,0,17,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01382.png,200 Pasadena St.,,0.0,0,16,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00873.png,Indigent Family,",",0.387,0,15,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00632.png,Juan Miguel,of Barangay,0.7511,0,11,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_00982.png,Juan Miguel,D,0.4344,0,11,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01009.png,Juan Miguel,D,0.4344,0,11,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01024.png,Juan Miguel,of Barangay,0.7511,0,11,1.0
+data/processed/pipeline_1_paddleocr_printed/crops/test/test_01308.png,Juan Miguel,D,0.4344,0,11,1.0

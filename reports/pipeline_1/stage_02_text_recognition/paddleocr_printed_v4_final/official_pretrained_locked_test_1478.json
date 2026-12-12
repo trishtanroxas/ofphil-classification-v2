@@ -1,0 +1,14 @@
+{
+  "n": 1478,
+  "raw_char_acc": 0.8785,
+  "raw_cer": 0.1215,
+  "raw_wer": 0.271,
+  "raw_exact_match": 0.6935,
+  "raw_norm_edit_sim": 0.892,
+  "norm_char_acc": 0.889,
+  "norm_cer": 0.111,
+  "norm_wer": 0.2489,
+  "norm_exact_match": 0.7037,
+  "norm_edit_sim": 0.899,
+  "avg_latency_ms_cpu": 638.25
+}

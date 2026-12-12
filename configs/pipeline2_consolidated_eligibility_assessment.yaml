@@ -1,0 +1,42 @@
+# OFPHIL Pipeline 2 — Consolidated Patient Eligibility Assessment Configuration
+# Status: CONFIG_READY_GOVERNANCE_CONDITIONAL (no automated patient denial; human-in-the-loop MSW mandatory)
+
+stage: pipeline_2_consolidated_eligibility_assessment
+automated_denial_enabled: false
+human_in_the_loop_required: true
+
+dataset_governance:
+  total_authentic_records_retained: 503
+  provisionally_labeled_records: 415  # 228 Eligible, 187 Ineligible (pending MSW confirmation of PROMISSORY/MAX)
+  excluded_pending_records: 88
+  unique_labeled_patients: 389
+  grouping_key: patient_group_id
+  cv_protocol: StratifiedGroupKFold_10fold
+
+# Strict separation: Rule-based rubric and 16-feature ML model are NEVER merged or cross-fabricated
+tracks:
+  rule_based_rubric:
+    source_service: backend/app/services/classification_service.py
+    financial_pcpt_reference_php: 3368.40
+    financial_multipliers: {indigent_max: 1.4, b1_max: 1.8, b2_max: 2.2}
+    psychosocial_risk_score_range: [13.5, 81.0]  # Composite score, NOT percentage
+    psychosocial_populated_in_415_historical_rows: false
+    fabricate_missing_pie_scores: false
+
+  ml_eligibility_classifier:
+    models: [CatBoost, EBM]
+    ensemble: equal_soft_voting_0.5_0.5
+    feature_set: part_b_eligibility_16feat
+    num_features: 16
+    missing_document_auto_ineligible: false
+
+# 8 Separately Reported Consolidated Assessment Outputs
+consolidated_output_sections:
+  1: documentary_verification_status   # Pipeline 1 Stages 1-5 (incomplete/unverified -> workflow hold)
+  2: interview_assessment              # Pipeline 2 Part A (SBERT/RF supplementary signal)
+  3: financial_classification_tier     # INDIGENT / B1 / B2 / CAPACITATED (rule-based)
+  4: psychosocial_assessment           # DOH-PIE Severity, Coping, Composite Risk Score (13.5-81.0)
+  5: ml_eligibility_prediction         # CatBoost + EBM Soft-Voting probability (decision support only)
+  6: prediction_explanation            # EBM additive contributions + CatBoost importances
+  7: missing_or_conflicting_evidence   # Explicit flags for missing docs, missing PIE, or tier/ML discrepancy
+  8: final_institutional_decision      # MSW caseworker sign-off (ACCEPTED / REJECTED / RESUBMISSION_REQUIRED)
