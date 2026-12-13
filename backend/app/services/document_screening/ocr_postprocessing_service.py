@@ -159,7 +159,8 @@ def extract_structured_fields(
         _honorific_noise = re.compile(r"^(?:mr\.?|ms\.?|mrs\.?|ims\.?|mr\.?\s*/?\s*ms\.?|mr\s+ims\.?)\s*$", re.I)
         for pat in (
             r"(?:certify\s+that|granted\s+to|issued\s+to)\s+(?:mr\.?\s*/?\s*ms\.?|mr\s+ims\.?|mr\.?|ms\.?|mrs\.?|ims\.?)?\s*([A-Z][A-Za-z0-9.\s,'-]{4,60}?)(?:,|\s+of\s+legal|\s+is\s+a|\n)",
-            r"([A-Z]{2,}(?:\s+[A-Z0-9]\.?)?\s+[A-Z]{2,}(?:\s+[A-Z]{2,})?)\s*,?\s+of\s+legal",
+            r"(?:nagpapatunay[^\n]{0,30}?na\s+si)\s+([A-Z][A-Za-z0-9.\s,'-]{4,60}?)(?:,|\s+nasa\s+hustong|\s+ay\s+|\n)",
+            r"([A-Z]{2,}(?:\s+[A-Z0-9]\.?)?\s+[A-Z]{2,}(?:\s+[A-Z]{2,})?)\s*,?\s+(?:of\s+legal|nasa\s+hustong)",
             r"beneficiary\s*[:\-]\s*([^\n]{4,60})",
         ):
             m = re.search(pat, cleaned, re.I)
@@ -185,7 +186,7 @@ def extract_structured_fields(
                 break
 
         date_issued = None
-        m_dt = re.search(r"(?:issued|given|date\s+issued)[^\n]{0,30}?" + _DATE_RE.pattern, cleaned, re.I)
+        m_dt = re.search(r"(?:issued|given|date\s+issued|petsa)[^\n]{0,30}?" + _DATE_RE.pattern, cleaned, re.I)
         if m_dt:
             date_issued = m_dt.group(1)
 

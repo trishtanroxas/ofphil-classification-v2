@@ -764,6 +764,56 @@ export function DocumentAuthenticityModal({
                 </div>
               )}
 
+              {/* Experimental Stage 4B Element-Level Manipulation Screening (Advisory Only) */}
+              {doc?.stage4b_element_manipulation && (
+                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-bold text-slate-800 text-[12px]">
+                      Element-Level Manipulation Screening (Experimental · Advisory)
+                    </div>
+                    <span className="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                      {doc.stage4b_element_manipulation.enabled ? 'Active (Advisory)' : 'Disabled by Feature Flag'}
+                    </span>
+                  </div>
+                  {Array.isArray(doc.stage4b_element_manipulation.elements) && doc.stage4b_element_manipulation.elements.length > 0 ? (
+                    <div className="divide-y divide-slate-100">
+                      {doc.stage4b_element_manipulation.elements.map((item: any, idx: number) => {
+                        const res = String(item.screening_result || 'Unable to assess');
+                        const isFlag = res.toLowerCase().includes('potential');
+                        const isClean = res.toLowerCase().includes('no manipulation');
+                        return (
+                          <div key={idx} className="py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                            <span className="font-semibold text-slate-800">
+                              {humanizeLabel(item.element_category || 'Element')} #{idx + 1}
+                            </span>
+                            <div className="flex items-center gap-2">
+                              {typeof item.manipulation_score === 'number' && (
+                                <span className="text-slate-500 font-mono text-[10px]">
+                                  Score: {(item.manipulation_score * 100).toFixed(1)}%
+                                </span>
+                              )}
+                              <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${
+                                isClean
+                                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                  : isFlag
+                                    ? 'bg-rose-50 text-rose-800 border-rose-200'
+                                    : 'bg-amber-50 text-amber-800 border-amber-200'
+                              }`}>
+                                {isClean ? 'Unaltered (No Manipulation Detected)' : isFlag ? 'Manipulated (Potential Manipulation)' : res}
+                              </span>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <p className="text-[11px] text-slate-500 m-0">
+                      {doc.stage4b_element_manipulation.notice || 'Experimental element-level screening is disabled by default and requires authorized reviewer activation.'}
+                    </p>
+                  )}
+                </div>
+              )}
+
               {/* Expandable Technical Details */}
               <div className="rounded-xl border border-slate-200 bg-white">
                 <button
