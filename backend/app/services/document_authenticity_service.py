@@ -1064,6 +1064,18 @@ class DocumentAuthenticityService:
         stage4b_forensics["elements_analyzed"] = n_4b_eval
         doc["stage4b_element_forensics"] = stage4b_forensics
 
+        # Experimental Stage 4B Element-Level Manipulation Screening (advisory only, feature-flagged)
+        try:
+            from app.services.stage4b_element_manipulation_service import stage4b_service
+            doc["stage4b_element_manipulation"] = stage4b_service.screen_elements(img_bgr, yolo_elements)
+        except Exception as _s4b_exc:
+            doc["stage4b_element_manipulation"] = {
+                "enabled": False,
+                "status": "UNAVAILABLE",
+                "error": str(_s4b_exc),
+                "elements": [],
+            }
+
         stage4c_structural = analyze_structural_consistency(
             image_shape=(img_bgr.shape[0], img_bgr.shape[1]) if (img_bgr is not None and not is_pdf) else (0, 0),
             document_category=doc_category,

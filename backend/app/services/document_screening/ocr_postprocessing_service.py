@@ -156,14 +156,22 @@ def extract_structured_fields(
 
     elif cat == "certificate_of_indigency" or "indigency" in cat:
         beneficiary = None
+        _honorific_noise = re.compile(r"^(?:mr\.?|ms\.?|mrs\.?|ims\.?|mr\.?\s*/?\s*ms\.?|mr\s+ims\.?)\s*$", re.I)
         for pat in (
-            r"(?:certify\s+that|granted\s+to|issued\s+to)\s+(?:mr\.?/ms\.?|mr\.?|ms\.?|mrs\.?)?\s*([A-Z][A-Za-z.\s,'-]{3,60}?)(?:,|\s+of\s+legal|\s+is\s+a|\n)",
-            r"beneficiary\s*[:\-]\s*([^\n]{3,60})",
+            r"(?:certify\s+that|granted\s+to|issued\s+to)\s+(?:mr\.?\s*/?\s*ms\.?|mr\s+ims\.?|mr\.?|ms\.?|mrs\.?|ims\.?)?\s*([A-Z][A-Za-z0-9.\s,'-]{4,60}?)(?:,|\s+of\s+legal|\s+is\s+a|\n)",
+            r"([A-Z]{2,}(?:\s+[A-Z0-9]\.?)?\s+[A-Z]{2,}(?:\s+[A-Z]{2,})?)\s*,?\s+of\s+legal",
+            r"beneficiary\s*[:\-]\s*([^\n]{4,60})",
         ):
             m = re.search(pat, cleaned, re.I)
             if m and not _OFFICER_RE.search(m.group(1)):
-                beneficiary = m.group(1).strip(" ,")
-                break
+                cand = re.sub(r"^(?:mr\.?\s*/?\s*ms\.?|mr\s+ims\.?|mr\.?|ms\.?|mrs\.?|ims\.?)\s+", "", m.group(1).strip(" ,."), flags=re.I).strip(" ,.")
+                # Auto-correct common OCR digit-for-letter middle initial (e.g., "ALBERTO 0. DIZON" -> "ALBERTO O. DIZON")
+                cand = re.sub(r"\b0\.", "O.", cand)
+                cand = re.sub(r"\b1\.", "I.", cand)
+                alpha_words = [w for w in re.findall(r"[A-Za-z]{2,}", cand) if not _honorific_noise.match(w)]
+                if len(alpha_words) >= 2 and not _honorific_noise.match(cand):
+                    beneficiary = cand
+                    break
 
         purpose = None
         for pat in (
