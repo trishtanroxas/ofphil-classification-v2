@@ -1335,15 +1335,15 @@ class DocumentAuthenticityService:
 
         if self._yolo_model is not None:
             try:
-                results = self._yolo_model(img_bgr, imgsz=960, verbose=False)
+                results = self._yolo_model(img_bgr, imgsz=960, conf=0.45, iou=0.50, verbose=False)
                 for r in results:
                     for b in r.boxes:
                         cls_name = self._yolo_model.names[int(b.cls[0])].upper()
                         conf = float(b.conf[0])
                         box = [int(v) for v in b.xyxy[0].tolist()]
-                        if "SIGNATURE" in cls_name and conf >= 0.35:
+                        if "SIGNATURE" in cls_name and conf >= 0.45:
                             sig_boxes.append({"label": "signature", "confidence": round(conf, 3), "box": box})
-                        elif "STAMP" in cls_name or "SEAL" in cls_name:
+                        elif ("STAMP" in cls_name or "SEAL" in cls_name) and conf >= 0.45:
                             stamp_boxes.append({"label": "stamp_or_seal", "confidence": round(conf, 3), "box": box})
             except Exception:
                 pass
