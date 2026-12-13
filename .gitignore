@@ -161,3 +161,7 @@ reports/OFPHIL_FINAL_RESEARCH_RESULTS/
 
 # Ignore large local deployment zip bundles
 deploy/ubuntu24/*.zip
+
+# Runtime security audit logs & archived dataset zips
+backend/security/audit_logs/
+experiments/archive/colab_exports/paddleocr_unified_v1/paddleocr_unified_v1_dataset.zip
