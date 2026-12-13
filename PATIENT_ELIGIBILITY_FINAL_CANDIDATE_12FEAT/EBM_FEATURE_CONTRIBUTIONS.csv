@@ -1,0 +1,13 @@
+feature,mean_abs_score,rank
+employment_status,6.576,1
+monthly_family_income,6.2958,2
+monthly_utility_expenses,5.532,3
+housing_condition,3.5831,4
+household_size,2.2238,5
+residence_status,2.0613,6
+disability_status,1.4987,7
+monthly_household_obligations_expenses,1.3174,8
+laterality,0.8585,9
+diagnosis_severity,0.3652,10
+number_of_dependents,0.2805,11
+type_of_treatment_surgery,0.1174,12

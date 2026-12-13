@@ -1,0 +1,13 @@
+order,feature,type,imputation_or_missing_rule,dev195_missing_count,pre_decision_timing_verified
+1,household_size,Numerical,median=4.0,0,True
+2,number_of_dependents,Numerical,median=3.0,0,True
+3,monthly_family_income,Numerical,median=14500.0,0,True
+4,monthly_household_obligations_expenses,Numerical,median=18600.0,0,True
+5,monthly_utility_expenses,Numerical,median=2120.0,0,True
+6,employment_status,Categorical,MISSING token,0,True
+7,residence_status,Categorical,MISSING token,0,True
+8,housing_condition,Categorical,MISSING token,2,True
+9,disability_status,Categorical,MISSING token,3,True
+10,diagnosis_severity,Categorical,MISSING token,5,True
+11,type_of_treatment_surgery,Categorical,MISSING token,0,True
+12,laterality,Categorical,MISSING token,0,True

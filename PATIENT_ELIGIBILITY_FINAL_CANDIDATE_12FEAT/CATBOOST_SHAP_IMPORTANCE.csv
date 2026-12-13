@@ -1,0 +1,13 @@
+feature,mean_abs_shap,mean_signed_shap_eligible,mean_signed_shap_ineligible,rank
+monthly_family_income,2.5379,1.7997,-3.3038,1
+monthly_utility_expenses,2.0075,1.4184,-2.288,2
+employment_status,1.7415,0.9656,-2.0002,3
+housing_condition,0.2497,0.112,-0.2525,4
+household_size,0.243,0.1174,-0.2305,5
+disability_status,0.2044,0.1626,-0.1483,6
+monthly_household_obligations_expenses,0.1438,0.0807,-0.1216,7
+residence_status,0.116,0.0536,-0.0978,8
+number_of_dependents,0.1093,0.0238,-0.0395,9
+type_of_treatment_surgery,0.0567,0.0613,-0.0393,10
+diagnosis_severity,0.0429,-0.0074,-0.0195,11
+laterality,0.021,0.011,-0.0077,12

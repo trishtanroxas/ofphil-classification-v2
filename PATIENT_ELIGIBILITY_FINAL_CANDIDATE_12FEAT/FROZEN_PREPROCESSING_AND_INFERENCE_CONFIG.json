@@ -1,0 +1,173 @@
+{
+  "candidate_name": "OFPHIL_Eligibility_ActualOnly_12feat_Candidate_v1",
+  "status": "FROZEN_PENDING_HELD_OUT_49_APPROVAL",
+  "frozen_at_utc": "2026-12-13T09:52:34.414256+00:00",
+  "training_cohort": "dev_195 (actual records only, n=195)",
+  "held_out_49_evaluated": false,
+  "feature_order": [
+    "household_size",
+    "number_of_dependents",
+    "monthly_family_income",
+    "monthly_household_obligations_expenses",
+    "monthly_utility_expenses",
+    "employment_status",
+    "residence_status",
+    "housing_condition",
+    "disability_status",
+    "diagnosis_severity",
+    "type_of_treatment_surgery",
+    "laterality"
+  ],
+  "numerical_features": [
+    "household_size",
+    "number_of_dependents",
+    "monthly_family_income",
+    "monthly_household_obligations_expenses",
+    "monthly_utility_expenses"
+  ],
+  "categorical_features": [
+    "employment_status",
+    "residence_status",
+    "housing_condition",
+    "disability_status",
+    "diagnosis_severity",
+    "type_of_treatment_surgery",
+    "laterality"
+  ],
+  "excluded_features_vs_16feat": [
+    "assistance_type",
+    "patient_clinical_type",
+    "cost_of_treatment",
+    "sectoral_membership"
+  ],
+  "numerical_imputation_medians_dev195": {
+    "household_size": 4.0,
+    "number_of_dependents": 3.0,
+    "monthly_family_income": 14500.0,
+    "monthly_household_obligations_expenses": 18600.0,
+    "monthly_utility_expenses": 2120.0
+  },
+  "categorical_missing_token": "MISSING",
+  "categorical_canonicalization_mappings": {
+    "residence_status": {
+      "Owned": "Owner",
+      "Renting": "Renter",
+      "Rented": "Renter"
+    }
+  },
+  "observed_dev195_categorical_vocab": {
+    "employment_status": [
+      "Employed",
+      "Pensioner",
+      "Retired",
+      "Self-Employed",
+      "Student",
+      "Unemployed"
+    ],
+    "residence_status": [
+      "Informal Settler",
+      "Living with daughter",
+      "Living with niece",
+      "Living with relatives",
+      "Mortgaged",
+      "Owned by aunt",
+      "Owner",
+      "Rent-free",
+      "Renter"
+    ],
+    "housing_condition": [
+      "Apartment unit",
+      "Concrete",
+      "Informal Settlement / Resides with friend",
+      "Living with parents",
+      "MISSING",
+      "Mortgaged - Relocation Pabahay",
+      "Mortgaged owned by mother (3035.61/mo)",
+      "Owned",
+      "Owned House",
+      "Owned by great-grandmother",
+      "Rented",
+      "Rented (3000.00/mo)",
+      "Rented Apartment",
+      "Rented permanent residence",
+      "Semi-Concrete",
+      "Semi-concrete",
+      "Shared / Underground garage in mother-in-law's house",
+      "Temporary Dwelling",
+      "Wood / Light Materials"
+    ],
+    "disability_status": [
+      "MISSING",
+      "No",
+      "PWD",
+      "Physical / Visual",
+      "Physical Disability / Visual Disability",
+      "Visual Disability",
+      "Yes"
+    ],
+    "diagnosis_severity": [
+      "Controlled Type 2 Diabetes, Hypertension, CKD",
+      "MISSING",
+      "Mild",
+      "Moderate",
+      "Severe"
+    ],
+    "type_of_treatment_surgery": [
+      "Diagnostic / Consultation",
+      "Outpatient",
+      "Surgery"
+    ],
+    "laterality": [
+      "OD",
+      "OS",
+      "OU"
+    ]
+  },
+  "class_mapping": {
+    "INELIGIBLE": 0,
+    "ELIGIBLE": 1
+  },
+  "ensemble_weights": {
+    "CatBoost": 0.5,
+    "EBM": 0.5
+  },
+  "decision_threshold": 0.5,
+  "hyperparameters": {
+    "CatBoost": {
+      "iterations": 220,
+      "depth": 4,
+      "learning_rate": 0.05,
+      "random_seed": 42
+    },
+    "EBM": {
+      "max_bins": 32,
+      "interactions": 0,
+      "outer_bags": 4,
+      "n_jobs": 1,
+      "random_state": 42
+    }
+  },
+  "checkpoints": {
+    "CatBoost": {
+      "path": "PATIENT_ELIGIBILITY_FINAL_CANDIDATE_12FEAT\\checkpoints\\catboost_dev195_12feat_candidate.cbm",
+      "sha256": "912507cbb3dacccf79e4501668d8f961a87ff70b029c996049e29d759ddba711"
+    },
+    "EBM": {
+      "path": "PATIENT_ELIGIBILITY_FINAL_CANDIDATE_12FEAT\\checkpoints\\ebm_dev195_12feat_candidate.joblib",
+      "sha256": "4c225f5d51f9b2083cc3a63c541a40b80714c1a895082793cab9a91804788335"
+    }
+  },
+  "partition_verification": {
+    "actual_csv_sha256": "df1946726943c06d9bf7a8753f6b2d90a80b5f004bbc548f5edd25b2d0e95f3f",
+    "partition_source": "deterministic_patient_grouped_sgkf5_reconstructed",
+    "external_manifest_present": false,
+    "total_records": 244,
+    "dev_195_count": 195,
+    "held_out_49_count": 49,
+    "patient_group_overlap_count": 0,
+    "dev_195_eligible": 125,
+    "dev_195_ineligible": 70,
+    "held_out_49_evaluated": false,
+    "promissory_count_in_dev_195": 20
+  }
+}
