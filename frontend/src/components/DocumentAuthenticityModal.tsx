@@ -996,8 +996,8 @@ export function DocumentAuthenticityModal({
                               <td className="py-1.5 pr-2 font-medium text-slate-800">{fc.field}</td>
                               <td className="py-1.5 pr-2 text-slate-600">{fc.reference_value}</td>
                               <td className="py-1.5 pr-2 text-slate-800">{fc.extracted_value}</td>
-                              <td className="py-1.5 pr-2">
-                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                              <td className="py-1.5 pr-2 whitespace-nowrap">
+                                <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${
                                   fc.status === 'Matched'
                                     ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                                     : fc.status === 'Mismatched'

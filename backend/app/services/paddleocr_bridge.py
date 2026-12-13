@@ -23,7 +23,8 @@ _DEFAULT_PADDLE_PY = (
     if os.name == "nt"
     else ROOT / "venv_paddle/bin/python"
 )
-VENV_PADDLE_PY = Path(os.environ.get("PADDLE_PYTHON_BIN", str(_DEFAULT_PADDLE_PY)))
+_CONFIGURED_PADDLE_PY = Path(os.environ.get("PADDLE_PYTHON_BIN", str(_DEFAULT_PADDLE_PY)))
+VENV_PADDLE_PY = _CONFIGURED_PADDLE_PY if _CONFIGURED_PADDLE_PY.exists() else Path(sys.executable)
 
 FROZEN_PRINTED_CKPT = "models/pipeline_1/stage_02_ocr/staging_v4_printed_final/best_accuracy.pdparams"
 FROZEN_HANDWRITTEN_CKPT = "models/pipeline_1/stage_02_ocr/pretrained/en_PP-OCRv5_mobile_rec_pretrained.pdparams"
