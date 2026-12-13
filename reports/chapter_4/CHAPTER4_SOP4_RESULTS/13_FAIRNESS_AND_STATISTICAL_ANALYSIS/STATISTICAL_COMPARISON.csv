@@ -1,0 +1,7 @@
+Comparison,Metric,Mean Diff (M1 - M2),SD of Diff,Paired t-stat,p-value (descriptive; folds non-independent)
+CatBoost vs. EBM,accuracy,-0.0,0.02357,-0.0,1.0
+CatBoost vs. EBM,brier,-0.00516,0.024927,-0.6547,0.5291
+CatBoost vs. Equal Soft-Voting Ensemble,accuracy,-0.0,0.02357,-0.0,1.0
+CatBoost vs. Equal Soft-Voting Ensemble,brier,-0.00124,0.010571,-0.3709,0.7193
+EBM vs. Equal Soft-Voting Ensemble,accuracy,0.0,0.0,0.0,1.0
+EBM vs. Equal Soft-Voting Ensemble,brier,0.00392,0.014497,0.8552,0.4146

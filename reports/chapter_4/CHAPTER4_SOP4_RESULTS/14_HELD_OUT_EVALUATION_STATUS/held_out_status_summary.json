@@ -1,0 +1,8 @@
+{
+  "held_out_records": 49,
+  "held_out_eligible": 32,
+  "held_out_ineligible": 17,
+  "evaluated": false,
+  "status": "LOCKED_UNEVALUATED_PENDING_FORMAL_AUTHORIZATION",
+  "accessed_during_cv": false
+}

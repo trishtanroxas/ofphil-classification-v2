@@ -1,0 +1,69 @@
+{
+  "resolution_analysis": {
+    "status": "PASSED",
+    "details": "Resolution (1000x1413, 1.41 MP) meets clinical evidential standards.",
+    "metrics": {
+      "width": 1000,
+      "height": 1413,
+      "aspect_ratio": 1.41,
+      "total_pixels": 1413000,
+      "file_size_kb": 370.1
+    }
+  },
+  "metadata_analysis": {
+    "status": "PASSED",
+    "details": "Standard image metadata present without unauthorized photo-editing application markers.",
+    "metrics": {
+      "has_exif": false,
+      "detected_editing_software": [],
+      "format": "JPEG"
+    }
+  },
+  "ela_analysis": {
+    "status": "PASSED",
+    "details": "Uniform compression profile across document regions (patch ratio 2.0x, ELA std 1.16).",
+    "metrics": {
+      "ela_mean": 0.749,
+      "ela_std": 1.161,
+      "ela_max": 24.0,
+      "patch_ela_disparity_ratio": 2.0,
+      "median_patch_ela": 0.713,
+      "max_patch_ela": 1.422
+    }
+  },
+  "noise_analysis": {
+    "status": "PASSED",
+    "details": "Consistent sensor/scan noise floor across regional blocks (disparity ratio 2.27x).",
+    "metrics": {
+      "noise_mean": 3.318,
+      "noise_std": 9.67,
+      "noise_disparity_ratio": 2.27,
+      "median_block_variance": 91.526,
+      "max_block_variance": 207.845
+    }
+  },
+  "chromatic_analysis": {
+    "status": "PASSED",
+    "details": "Natural optical color balance and uniform chromatic dispersion (133.6).",
+    "metrics": {
+      "chroma_dispersion": 133.59,
+      "saturation_std": 33.32
+    }
+  },
+  "edge_analysis": {
+    "status": "SUSPICIOUS",
+    "details": "Unnaturally elevated edge sharpness (2227.3). Indicates synthetic rasterization, screenshot, or digital editing.",
+    "metrics": {
+      "laplacian_sharpness_var": 2227.29,
+      "canny_edge_density": 0.0608
+    }
+  },
+  "copy_move_analysis": {
+    "status": "PASSED",
+    "details": "Found 6 incidental matching keypoints below suspicious duplication threshold (standard repeating font/lines).",
+    "metrics": {
+      "keypoints_extracted": 2000,
+      "duplicated_pairs_count": 6
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "total_executed": 7,
+  "passed": 7,
+  "failed": 0,
+  "pass_rate_pct": 100.0,
+  "cases": [
+    {
+      "scenario": "Complete patient information",
+      "input": "All 12 pre-decision fields populated",
+      "expected": "COMPLETE (0 missing)",
+      "actual": "COMPLETE (0 missing)",
+      "status": "PASS"
+    },
+    {
+      "scenario": "Missing patient information",
+      "input": "monthly_family_income=None, residence_status=''",
+      "expected": "INCOMPLETE (2 missing)",
+      "actual": "INCOMPLETE (2 missing)",
+      "status": "PASS"
+    },
+    {
+      "scenario": "Matching document information",
+      "input": "Intake name matches OCR-extracted ID name",
+      "expected": "CONSISTENT",
+      "actual": "CONSISTENT",
+      "status": "PASS"
+    },
+    {
+      "scenario": "Conflicting document information",
+      "input": "Barangay in Indigency != Barangay in Utility Bill",
+      "expected": "DISCREPANCY_FLAGGED",
+      "actual": "DISCREPANCY_FLAGGED",
+      "status": "PASS"
+    },
+    {
+      "scenario": "Patient record discrepancy",
+      "input": "Declared income PHP 5,000 vs. document PHP 25,000",
+      "expected": "CLARIFICATION_REQUIRED",
+      "actual": "CLARIFICATION_REQUIRED",
+      "status": "PASS"
+    },
+    {
+      "scenario": "Inconsistent interview response",
+      "input": "SBERT+RF flags response as IRRELEVANT",
+      "expected": "INTERVIEW_CLARIFICATION",
+      "actual": "INTERVIEW_CLARIFICATION",
+      "status": "PASS"
+    },
+    {
+      "scenario": "Missing supporting document",
+      "input": "Certificate of Indigency not uploaded",
+      "expected": "MISSING_DOCUMENT_FLAG",
+      "actual": "MISSING_DOCUMENT_FLAG",
+      "status": "PASS"
+    }
+  ]
+}

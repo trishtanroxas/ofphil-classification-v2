@@ -1,0 +1,31 @@
+Model,Bin,Sample Count,Mean Predicted Probability,Observed Positive Frequency,Abs Calibration Gap
+CatBoost,"[0.0, 0.1)",67,0.005,0.0,0.005
+CatBoost,"[0.1, 0.2)",2,0.1684,0.0,0.1684
+CatBoost,"[0.2, 0.3)",0,,,
+CatBoost,"[0.3, 0.4)",0,,,
+CatBoost,"[0.4, 0.5)",2,0.4369,1.0,0.5631
+CatBoost,"[0.5, 0.6)",0,,,
+CatBoost,"[0.6, 0.7)",1,0.6776,1.0,0.3224
+CatBoost,"[0.7, 0.8)",2,0.7256,1.0,0.2744
+CatBoost,"[0.8, 0.9)",1,0.8537,1.0,0.1463
+CatBoost,"[0.9, 1.0]",120,0.9949,0.9917,0.0032
+EBM,"[0.0, 0.1)",70,0.0043,0.0286,0.0243
+EBM,"[0.1, 0.2)",1,0.1702,0.0,0.1702
+EBM,"[0.2, 0.3)",0,,,
+EBM,"[0.3, 0.4)",0,,,
+EBM,"[0.4, 0.5)",0,,,
+EBM,"[0.5, 0.6)",0,,,
+EBM,"[0.6, 0.7)",0,,,
+EBM,"[0.7, 0.8)",0,,,
+EBM,"[0.8, 0.9)",0,,,
+EBM,"[0.9, 1.0]",124,0.9975,0.9919,0.0055
+Equal Soft-Voting Ensemble,"[0.0, 0.1)",67,0.0042,0.0,0.0042
+Equal Soft-Voting Ensemble,"[0.1, 0.2)",2,0.1403,0.0,0.1403
+Equal Soft-Voting Ensemble,"[0.2, 0.3)",1,0.2064,1.0,0.7936
+Equal Soft-Voting Ensemble,"[0.3, 0.4)",1,0.3461,1.0,0.6539
+Equal Soft-Voting Ensemble,"[0.4, 0.5)",0,,,
+Equal Soft-Voting Ensemble,"[0.5, 0.6)",0,,,
+Equal Soft-Voting Ensemble,"[0.6, 0.7)",0,,,
+Equal Soft-Voting Ensemble,"[0.7, 0.8)",1,0.7157,1.0,0.2843
+Equal Soft-Voting Ensemble,"[0.8, 0.9)",2,0.8624,1.0,0.1376
+Equal Soft-Voting Ensemble,"[0.9, 1.0]",121,0.9957,0.9917,0.004

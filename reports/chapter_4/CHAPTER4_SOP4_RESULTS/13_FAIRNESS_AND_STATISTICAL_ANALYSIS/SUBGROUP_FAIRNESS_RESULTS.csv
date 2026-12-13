@@ -1,0 +1,24 @@
+Attribute,Variable Role,Subgroup,n,Eligible (n),Ineligible (n),Accuracy,Error Rate,FP,FN,Sample Size Note
+age_group,Fairness Audit Only (Not a Predictor),Middle-Aged (40-59),64,39,25,0.984375,0.015625,0,1,Adequate for descriptive audit
+age_group,Fairness Audit Only (Not a Predictor),Pediatric (<18),1,1,0,1.0,0.0,0,0,Small sample (n < 15)
+age_group,Fairness Audit Only (Not a Predictor),Senior (60+),119,81,38,0.9915966386554622,0.008403361344537785,0,1,Adequate for descriptive audit
+age_group,Fairness Audit Only (Not a Predictor),Young Adult (18-39),11,4,7,0.9090909090909091,0.09090909090909094,1,0,Small sample (n < 15)
+sex,Fairness Audit Only (Not a Predictor),F,106,70,36,1.0,0.0,0,0,Adequate for descriptive audit
+sex,Fairness Audit Only (Not a Predictor),M,89,55,34,0.9662921348314607,0.0337078651685393,1,2,Adequate for descriptive audit
+employment_status,Model Predictor,Employed,62,14,48,0.967741935483871,0.032258064516129004,1,1,Adequate for descriptive audit
+employment_status,Model Predictor,Pensioner,11,8,3,0.9090909090909091,0.09090909090909094,0,1,Small sample (n < 15)
+employment_status,Model Predictor,Retired,8,8,0,1.0,0.0,0,0,Small sample (n < 15)
+employment_status,Model Predictor,Self-Employed,34,15,19,1.0,0.0,0,0,Adequate for descriptive audit
+employment_status,Model Predictor,Student,1,1,0,1.0,0.0,0,0,Small sample (n < 15)
+employment_status,Model Predictor,Unemployed,79,79,0,1.0,0.0,0,0,Adequate for descriptive audit
+disability_status,Model Predictor,No,128,65,63,1.0,0.0,0,0,Adequate for descriptive audit
+disability_status,Model Predictor,PWD,1,1,0,1.0,0.0,0,0,Small sample (n < 15)
+disability_status,Model Predictor,Physical / Visual,1,1,0,1.0,0.0,0,0,Small sample (n < 15)
+disability_status,Model Predictor,Physical Disability / Visual Disability,1,1,0,1.0,0.0,0,0,Small sample (n < 15)
+disability_status,Model Predictor,Visual Disability,33,27,6,0.9696969696969697,0.030303030303030276,0,1,Adequate for descriptive audit
+disability_status,Model Predictor,Yes,28,28,0,1.0,0.0,0,0,Adequate for descriptive audit
+disability_status,Model Predictor,nan,3,2,1,0.3333333333333333,0.6666666666666667,1,1,Small sample (n < 15)
+financial_classification,Fairness Audit Only (Excluded Target Proxy),Financially Capacitated,60,0,60,1.0,0.0,0,0,Adequate for descriptive audit
+financial_classification,Fairness Audit Only (Excluded Target Proxy),Incapacitated B1,9,9,0,1.0,0.0,0,0,Small sample (n < 15)
+financial_classification,Fairness Audit Only (Excluded Target Proxy),Incapacitated B2,10,1,9,1.0,0.0,0,0,Small sample (n < 15)
+financial_classification,Fairness Audit Only (Excluded Target Proxy),Indigent,116,115,1,0.9741379310344828,0.025862068965517238,1,2,Adequate for descriptive audit

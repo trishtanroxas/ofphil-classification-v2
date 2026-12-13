@@ -1,0 +1,25 @@
+# Final Completeness Checklist (Chapter 4 — SOP 4)
+
+- [x] **01_EVALUATION_DATASET/** — `evaluation_dataset_distribution.csv` (244 total, 195 dev, 49 locked held-out)
+- [x] **02_STRATIFIED_10_FOLD_CROSS_VALIDATION/** — `fold_distribution_table.csv`, `per_fold_metrics_all_models.csv`, 3 individual 300-DPI figures
+- [x] **03_CATBOOST_EVALUATION/** — `catboost_per_fold_metrics.csv` + 8 individual 300-DPI figures (Accuracy, Precision, Recall, F1, Confusion Matrix, ROC, PR, Calibration)
+- [x] **04_EBM_EVALUATION/** — `ebm_per_fold_metrics.csv` + 8 individual 300-DPI figures
+- [x] **05_EQUAL_SOFT_VOTING_ENSEMBLE_EVALUATION/** — `ensemble_per_fold_metrics.csv` + 8 individual 300-DPI figures
+- [x] **06_MODEL_PERFORMANCE_COMPARISON/** — `mean_cv_comparison.csv`, `pooled_oof_comparison.csv`, `per_class_performance.csv` + 7 individual 300-DPI comparative figures
+- [x] **07_CONFUSION_MATRIX_AND_ERROR_ANALYSIS/** — `confusion_matrix_summary.csv`, `misclassified_cases_anonymized.csv` + 3 individual confusion matrices
+- [x] **08_ROC_AND_PRECISION_RECALL/** — `combined_roc_curves.png`, `combined_pr_curves.png`
+- [x] **09_PROBABILITY_CALIBRATION/** — `calibration_bins_summary.csv`, `combined_calibration_curves.png`, `comparison_brier_score.png`, 3 individual reliability diagrams, 3 predicted probability distributions
+- [x] **10_CONTROLLED_EXPERIMENTS/** — `EXPERIMENT_COMPARISON.csv`, `BASELINE_COMPARISON.csv`, `controlled_experiments_comparison.png`
+- [x] **11_FEATURE_ABLATION_AND_ROBUSTNESS/** — `FEATURE_ABLATION_RESULTS.csv`, `feature_ablation_comparison.png`
+- [x] **12_EVALUATION_INTEGRITY/** — Covered in `METRIC_CONSISTENCY_VERIFICATION.md` and `VERIFIED_EVALUATION_CONFIGURATIONS.md`
+- [x] **13_FAIRNESS_AND_STATISTICAL_ANALYSIS/** — `SUBGROUP_FAIRNESS_RESULTS.csv`, `FINANCIAL_SUBGROUP_RESULTS.csv`, `STATISTICAL_COMPARISON.csv`, `subgroup_fairness_accuracy.png`
+- [x] **14_HELD_OUT_EVALUATION_STATUS/** — `held_out_status_summary.json` (confirmed locked and unevaluated)
+- [x] **COMPLETE_SOP4_TABLES.xlsx** — 14 formatted Excel worksheets
+- [x] **SOP4_RESULTS_AND_DISCUSSION.md** — Manuscript-ready Chapter 4 – SOP 4 report
+- [x] **COMPLETE_FIGURE_INVENTORY.csv** — Full inventory of all 50 generated 300-DPI PNG figures
+- [x] **VERIFIED_EVALUATION_CONFIGURATIONS.md** — Exact verified parameters and hyperparameters
+- [x] **SOURCE_ARTIFACT_REFERENCES.md** — Complete artifact traceability
+- [x] **METRIC_CONSISTENCY_VERIFICATION.md** — Automated verification + documented `shuffle=False` vs. `shuffle=True` discrepancy audit
+- [x] **RESEARCH_LIMITATIONS.md** — Explicit methodological and institutional limitations
+- [x] **sop4_oof_predictions_canonical_anonymized.csv** — Anonymized canonical OOF predictions (`n = 195`)
+- [x] **CHAPTER4_SOP4_RESULTS.zip** — Complete packaged archive

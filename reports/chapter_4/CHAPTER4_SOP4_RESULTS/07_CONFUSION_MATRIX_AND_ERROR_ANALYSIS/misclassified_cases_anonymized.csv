@@ -1,0 +1,5 @@
+anon_id,fold,y_true,oof_prob_catboost,oof_prob_ebm,oof_prob_ensemble,pred_catboost,pred_ebm,pred_ensemble,household_size,number_of_dependents,monthly_family_income,monthly_household_obligations_expenses,employment_status,diagnosis_severity,financial_classification
+DEV_004,2,1,0.677605,0.014572,0.346089,1,0,0,8.0,3.0,18400,11947,Pensioner,Severe,Indigent
+DEV_115,7,1,0.467328,0.964054,0.715691,0,1,1,7.0,5.0,30000,14200,Unemployed,Severe,Indigent
+DEV_131,1,0,0.988945,0.999804,0.994375,1,1,1,4.0,2.0,12000,37200,Employed,Severe,Indigent
+DEV_195,2,1,0.406567,0.006325,0.206446,0,0,0,6.0,4.0,13312,12400,Employed,Severe,Indigent
