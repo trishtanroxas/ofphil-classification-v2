@@ -1064,6 +1064,28 @@ class DocumentAuthenticityService:
         stage4b_forensics["elements_analyzed"] = n_4b_eval
         doc["stage4b_element_forensics"] = stage4b_forensics
 
+        # Backend-only OpenCV QR Code detection (e.g., PhilSys National ID; not displayed in UI, not an ML model)
+        try:
+            qr_info: Dict[str, Any] = {"detected": False, "decoded_present": False, "bbox_xyxy": None, "engine": "opencv_qr_detector"}
+            if img_bgr is not None and not is_pdf:
+                qr_det = cv2.QRCodeDetector()
+                qr_data, qr_pts, _ = qr_det.detectAndDecode(img_bgr)
+                if qr_pts is not None and len(qr_pts) > 0:
+                    pts = qr_pts.reshape(-1, 2)
+                    qr_info["detected"] = True
+                    qr_info["bbox_xyxy"] = [
+                        int(np.min(pts[:, 0])),
+                        int(np.min(pts[:, 1])),
+                        int(np.max(pts[:, 0])),
+                        int(np.max(pts[:, 1])),
+                    ]
+                    if qr_data and str(qr_data).strip():
+                        qr_info["decoded_present"] = True
+                        qr_info["payload_length"] = len(str(qr_data).strip())
+            doc["qr_code_detection"] = qr_info
+        except Exception:
+            doc["qr_code_detection"] = {"detected": False, "decoded_present": False, "bbox_xyxy": None, "engine": "opencv_qr_detector"}
+
         # Experimental Stage 4B Element-Level Manipulation Screening (advisory only, feature-flagged)
         try:
             from app.services.stage4b_element_manipulation_service import stage4b_service
