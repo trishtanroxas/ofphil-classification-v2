@@ -1,0 +1,16 @@
+dataset,feature,metric_type,value,notes
+Actual_244,monthly_family_income,Univariate_ROC_AUC_LowerIsEligible,0.9745,Exploratory descriptive relationship with eligibility
+Actual_244,monthly_per_capita_income,Univariate_ROC_AUC_LowerIsEligible,0.9941,Exploratory descriptive relationship with eligibility
+Actual_244,monthly_utility_expenses,Univariate_ROC_AUC_LowerIsEligible,0.921,Exploratory descriptive relationship with eligibility
+Actual_244,employment_status,Cramers_V,0.719,Unemployed eligible rate = 99.0%
+Actual_244,any_missing_indicator,Cramers_V,0.1255,Eligible rate when missing=56.6% vs complete=69.7%
+Synthetic_V1_Labeled228,monthly_family_income,Univariate_ROC_AUC_LowerIsEligible,0.8626,Exploratory descriptive relationship with eligibility
+Synthetic_V1_Labeled228,monthly_per_capita_income,Univariate_ROC_AUC_LowerIsEligible,0.9879,Exploratory descriptive relationship with eligibility
+Synthetic_V1_Labeled228,monthly_utility_expenses,Univariate_ROC_AUC_LowerIsEligible,0.8133,Exploratory descriptive relationship with eligibility
+Synthetic_V1_Labeled228,employment_status,Cramers_V,0.6042,Unemployed eligible rate = 97.5%
+Synthetic_V1_Labeled228,any_missing_indicator,Cramers_V,0.03,Eligible rate when missing=62.1% vs complete=66.0%
+Synthetic_V2_Labeled228,monthly_family_income,Univariate_ROC_AUC_LowerIsEligible,0.8401,Exploratory descriptive relationship with eligibility
+Synthetic_V2_Labeled228,monthly_per_capita_income,Univariate_ROC_AUC_LowerIsEligible,0.9881,Exploratory descriptive relationship with eligibility
+Synthetic_V2_Labeled228,monthly_utility_expenses,Univariate_ROC_AUC_LowerIsEligible,0.7144,Exploratory descriptive relationship with eligibility
+Synthetic_V2_Labeled228,employment_status,Cramers_V,0.5475,Unemployed eligible rate = 94.8%
+Synthetic_V2_Labeled228,any_missing_indicator,Cramers_V,0.1391,Eligible rate when missing=55.9% vs complete=70.4%

@@ -1,0 +1,28 @@
+{
+  "model_version": "stage4b_v3_efficientnet_v2_s_unified_288",
+  "checkpoint_local": "experiments/stage_4b_element_manipulation/v3/runs_v3/all_efficientnet_v2_s_seed42/best.pt",
+  "checkpoint_azure": "/opt/ofphil/models/pipeline_1/stage_04b_experimental/stage4b_v3_effnetv2s_best.pt",
+  "env_feature_flag": "ENABLE_STAGE4B_EXPERIMENTAL=false",
+  "env_model_path": "STAGE4B_MODEL_PATH=/opt/ofphil/models/pipeline_1/stage_04b_experimental/stage4b_v3_effnetv2s_best.pt",
+  "input_size": [
+    288,
+    288
+  ],
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "decision_threshold": 0.31,
+  "uncertainty_margin": 0.05,
+  "advisory_only": true,
+  "replaces_stage4a": false,
+  "affects_eligibility_model": false
+}

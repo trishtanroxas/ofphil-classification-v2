@@ -1,0 +1,76 @@
+feature,category,actual_count,actual_pct,synthetic_count,synthetic_pct,pct_diff
+employment_status,Employed,70,28.69,72,29.51,0.82
+employment_status,Pensioner,12,4.92,19,7.79,2.87
+employment_status,Retired,9,3.69,17,6.97,3.28
+employment_status,Self-Employed,46,18.85,54,22.13,3.28
+employment_status,Student,2,0.82,2,0.82,0.0
+employment_status,Unemployed,105,43.03,80,32.79,-10.25
+residence_status,Informal Settler,18,7.38,22,9.02,1.64
+residence_status,Living with daughter,1,0.41,0,0.0,-0.41
+residence_status,Living with niece,1,0.41,0,0.0,-0.41
+residence_status,Living with parents,1,0.41,0,0.0,-0.41
+residence_status,Living with relatives,12,4.92,23,9.43,4.51
+residence_status,Mortgaged,7,2.87,12,4.92,2.05
+residence_status,Owned,7,2.87,0,0.0,-2.87
+residence_status,Owned by aunt,1,0.41,0,0.0,-0.41
+residence_status,Owner,100,40.98,94,38.52,-2.46
+residence_status,Rent-free,26,10.66,28,11.48,0.82
+residence_status,Rented,1,0.41,0,0.0,-0.41
+residence_status,Renter,65,26.64,65,26.64,0.0
+residence_status,Renting,4,1.64,0,0.0,-1.64
+housing_condition,Apartment unit,1,0.41,0,0.0,-0.41
+housing_condition,Concrete,91,37.3,85,34.84,-2.46
+housing_condition,Informal Settlement / Resides with friend,1,0.41,0,0.0,-0.41
+housing_condition,Informal Settlement / Sibling's residence,1,0.41,0,0.0,-0.41
+housing_condition,Living with parents,2,0.82,0,0.0,-0.82
+housing_condition,MISSING,3,1.23,4,1.64,0.41
+housing_condition,Mortgaged - Relocation Pabahay,1,0.41,0,0.0,-0.41
+housing_condition,Mortgaged owned by mother (3035.61/mo),1,0.41,0,0.0,-0.41
+housing_condition,Owned,3,1.23,0,0.0,-1.23
+housing_condition,Owned House,2,0.82,0,0.0,-0.82
+housing_condition,Owned by great-grandmother,1,0.41,0,0.0,-0.41
+housing_condition,Rented,3,1.23,0,0.0,-1.23
+housing_condition,Rented (3000.00/mo),2,0.82,0,0.0,-0.82
+housing_condition,Rented Apartment,1,0.41,0,0.0,-0.41
+housing_condition,Rented permanent residence,1,0.41,0,0.0,-0.41
+housing_condition,Semi-Concrete,1,0.41,0,0.0,-0.41
+housing_condition,Semi-concrete,68,27.87,70,28.69,0.82
+housing_condition,Shared / Underground garage in mother-in-law's house,1,0.41,0,0.0,-0.41
+housing_condition,Temporary Dwelling,1,0.41,0,0.0,-0.41
+housing_condition,Wood / Light Materials,59,24.18,85,34.84,10.66
+sectoral_membership,4Ps Beneficiary,4,1.64,3,1.23,-0.41
+sectoral_membership,Category C,1,0.41,0,0.0,-0.41
+sectoral_membership,Indigent,5,2.05,8,3.28,1.23
+sectoral_membership,Informal Economy,7,2.87,5,2.05,-0.82
+sectoral_membership,MISSING,87,35.66,78,31.97,-3.69
+sectoral_membership,PWD,22,9.02,24,9.84,0.82
+sectoral_membership,PWD / 4Ps Beneficiary,1,0.41,0,0.0,-0.41
+sectoral_membership,PWD / PhilHealth Yakap,1,0.41,0,0.0,-0.41
+sectoral_membership,PWD / Senior,1,0.41,0,0.0,-0.41
+sectoral_membership,Senior Citizen,99,40.57,109,44.67,4.1
+sectoral_membership,Senior Citizen / PWD,1,0.41,0,0.0,-0.41
+sectoral_membership,Senior Citizen; PWD,15,6.15,17,6.97,0.82
+disability_status,MISSING,4,1.64,4,1.64,0.0
+disability_status,No,157,64.34,143,58.61,-5.74
+disability_status,PWD,1,0.41,0,0.0,-0.41
+disability_status,Physical / Visual,1,0.41,0,0.0,-0.41
+disability_status,Physical Disability,1,0.41,0,0.0,-0.41
+disability_status,Physical Disability / Visual Disability,1,0.41,0,0.0,-0.41
+disability_status,Visual Disability,38,15.57,39,15.98,0.41
+disability_status,Yes,41,16.8,58,23.77,6.97
+diagnosis_severity,"Controlled Type 2 Diabetes, Hypertension, CKD",1,0.41,0,0.0,-0.41
+diagnosis_severity,MISSING,7,2.87,11,4.51,1.64
+diagnosis_severity,Mild,14,5.74,17,6.97,1.23
+diagnosis_severity,Moderate,123,50.41,109,44.67,-5.74
+diagnosis_severity,Severe,99,40.57,107,43.85,3.28
+type_of_treatment_surgery,Diagnostic / Consultation,1,0.41,1,0.41,0.0
+type_of_treatment_surgery,Outpatient,61,25.0,54,22.13,-2.87
+type_of_treatment_surgery,Surgery,182,74.59,189,77.46,2.87
+laterality,OD,123,50.41,127,52.05,1.64
+laterality,OS,111,45.49,103,42.21,-3.28
+laterality,OU,10,4.1,14,5.74,1.64
+patient_clinical_type,New,106,43.44,114,46.72,3.28
+patient_clinical_type,Old,138,56.56,130,53.28,-3.28
+assistance_type,FIRST ASSISTANCE,227,93.03,220,90.16,-2.87
+assistance_type,SECOND ASSISTANCE,13,5.33,22,9.02,3.69
+assistance_type,THIRD ASSISTANCE,4,1.64,2,0.82,-0.82

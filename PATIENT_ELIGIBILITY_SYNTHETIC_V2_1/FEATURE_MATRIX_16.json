@@ -1,0 +1,30 @@
+{
+  "name": "part_b_eligibility_16feat",
+  "numerical": [
+    "household_size",
+    "number_of_dependents",
+    "monthly_family_income",
+    "monthly_household_obligations_expenses",
+    "monthly_utility_expenses",
+    "cost_of_treatment"
+  ],
+  "categorical": [
+    "employment_status",
+    "residence_status",
+    "housing_condition",
+    "sectoral_membership",
+    "disability_status",
+    "diagnosis_severity",
+    "type_of_treatment_surgery",
+    "laterality",
+    "patient_clinical_type",
+    "assistance_type"
+  ],
+  "excluded_metadata": [
+    "synthetic_patient_id",
+    "monthly_per_capita_income",
+    "financial_classification",
+    "ground_truth_status",
+    "assessment_rationale"
+  ]
+}

@@ -1,9 +1,0 @@
-filename,repo_relative_path,lines_or_scope,evidence_classification,key_contents
-classification_service.py,backend/app/services/classification_service.py,"L30-L90, L141, L460, L710",Verified system implementation,"OFPHIL Financial Brackets (PHP 4,715.76 / 6,063.12 / 7,410.48), DOH-PIE Severity/Coping (1-6), MSW Risk Thresholds"
-charity-patient.csv,data/raw/tabular/samples/charity-patient.csv,244 rows x 70 cols,Official institutional evidence (sanitized cohort),Finalized 244 corroborated authentic patient records (243 unique patients)
-OFPHIL_MSW_ELIGIBILITY_VALIDATION_WORKSHEET_244.csv,reports/pipeline_2/OFPHIL_MSW_ELIGIBILITY_VALIDATION_WORKSHEET_244.csv,244 rows,Researcher-confirmed / Pending formal MSW written sign-off,159 disbursement-corroborated ELIGIBLE + 85 explicit MSW disapproval INELIGIBLE
-OFPHIL_SOP1_FEATURE_DICTIONARY.csv,reports/pipeline_2/OFPHIL_SOP1_FEATURE_DICTIONARY.csv,16 rows,Verified system implementation,Final 16 pre-decision predictors (6 numerical + 10 categorical)
-partb_dev_only_diagnostics.json,models/pipeline_2/part_b_fresh_5models/partb_dev_only_diagnostics.json,Full JSON,Model-derived finding,"Dev-only 10-fold CV (97.9%-99.5%), ablation, SMOTENC vs no-SMOTENC, permutation test (0.50-0.53 AUC)"
-evaluate_pipeline2_partb_final_locked_test.py,scripts/evaluation/evaluate_pipeline2_partb_final_locked_test.py,Full script,Verified system implementation,"Frozen 5-model one-time locked test evaluator (n=49, pending execution)"
-interview-qna-dataset.csv,data/raw/tabular/samples/interview-qna-dataset.csv,"1,500 rows",Researcher-developed methodology,"10 question categories, 210 unique English/Filipino/Taglish templates"
-MASTER_RESEARCH_AUDIT.md,MASTER_RESEARCH_AUDIT.md,Sections 1-9,Verified system implementation,Master cross-pipeline technical & manuscript alignment audit

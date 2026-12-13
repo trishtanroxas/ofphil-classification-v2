@@ -1,4 +1,0 @@
-configuration,feature_count,included_scope,status_and_exclusion_rationale,source_evidence
-31-feature legacy raw extract,31,Initial exploratory socioeconomic + demographic + administrative columns,"Superseded — included PII, demographics, and administrative status leakage",reports/chapter_4/sop_01_eligibility_information/
-23-predictor intermediate draft,23,"Included age, sex, marital_status, educational_attainment, and legacy derived fields",Superseded — panel/fairness review removed demographics from predictors,reports/pipeline_2/PIPELINE2_PARTB_SOP1_PANEL_COMPLIANCE_REPORT.md
-16-predictor finalized schema,16,6 numerical + 10 categorical strictly pre-decision predictors,"ACTIVE & FROZEN — zero PII, zero administrative status, zero post-decision fields",reports/pipeline_2/OFPHIL_SOP1_FEATURE_DICTIONARY.csv

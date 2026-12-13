@@ -1,0 +1,16 @@
+feature_1,feature_2,actual_pearson_r,v1_pearson_r,v2_pearson_r,v1_pearson_abs_err,v2_pearson_abs_err,actual_spearman_rho,v1_spearman_rho,v2_spearman_rho,v1_spearman_abs_err,v2_spearman_abs_err
+household_size,number_of_dependents,0.8836,0.9466,0.8998,0.063,0.0163,0.887,0.9324,0.8679,0.0454,0.0191
+household_size,monthly_family_income,0.1706,0.1982,0.3142,0.0276,0.1435,0.197,0.276,0.3233,0.079,0.1263
+household_size,monthly_household_obligations_expenses,0.455,0.666,0.5611,0.211,0.1061,0.461,0.7411,0.5645,0.2801,0.1035
+household_size,monthly_utility_expenses,-0.071,0.2294,-0.0875,0.3004,0.0165,-0.0705,0.3098,-0.095,0.3803,0.0245
+household_size,cost_of_treatment,-0.0026,0.0261,-0.0224,0.0287,0.0198,0.0207,0.0354,-0.0153,0.0147,0.0359
+number_of_dependents,monthly_family_income,0.1342,0.2072,0.2539,0.073,0.1198,0.1613,0.2528,0.2614,0.0915,0.1001
+number_of_dependents,monthly_household_obligations_expenses,0.4466,0.6371,0.5228,0.1905,0.0762,0.4454,0.6815,0.5086,0.236,0.0631
+number_of_dependents,monthly_utility_expenses,-0.1926,0.2323,-0.111,0.4249,0.0815,-0.1587,0.2907,-0.1344,0.4493,0.0243
+number_of_dependents,cost_of_treatment,-0.0028,0.0101,-0.0312,0.0129,0.0284,0.008,0.021,-0.0019,0.0131,0.0099
+monthly_family_income,monthly_household_obligations_expenses,0.5827,0.7606,0.5313,0.1779,0.0514,0.6803,0.7587,0.5361,0.0784,0.1442
+monthly_family_income,monthly_utility_expenses,0.3835,0.9344,0.3392,0.5509,0.0443,0.5879,0.8522,0.409,0.2642,0.1789
+monthly_family_income,cost_of_treatment,0.0687,0.0098,0.0316,0.0589,0.0372,0.143,-0.0109,0.0146,0.1538,0.1283
+monthly_household_obligations_expenses,monthly_utility_expenses,0.1262,0.7402,0.1015,0.614,0.0247,0.2211,0.7244,0.1494,0.5034,0.0717
+monthly_household_obligations_expenses,cost_of_treatment,0.0835,0.0491,-0.092,0.0344,0.1755,0.1361,0.0258,-0.0861,0.1104,0.2222
+monthly_utility_expenses,cost_of_treatment,0.0716,0.0228,-0.0303,0.0488,0.1019,0.0959,-0.0011,-0.0399,0.097,0.1358

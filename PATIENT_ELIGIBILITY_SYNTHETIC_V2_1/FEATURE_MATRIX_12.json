@@ -1,0 +1,25 @@
+{
+  "name": "reduced_12feat_timing_safe",
+  "numerical": [
+    "household_size",
+    "number_of_dependents",
+    "monthly_family_income",
+    "monthly_household_obligations_expenses",
+    "monthly_utility_expenses"
+  ],
+  "categorical": [
+    "employment_status",
+    "residence_status",
+    "housing_condition",
+    "disability_status",
+    "diagnosis_severity",
+    "type_of_treatment_surgery",
+    "laterality"
+  ],
+  "excluded_predictors": [
+    "assistance_type",
+    "patient_clinical_type",
+    "cost_of_treatment",
+    "sectoral_membership"
+  ]
+}

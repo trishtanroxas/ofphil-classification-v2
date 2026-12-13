@@ -1,0 +1,4 @@
+scenario,elements,latency_ms,ms_per_element
+model_cold_load_cpu,0,437.54,0.0
+sequential_4_elements_cpu,4,638.85,159.71
+batched_4_elements_cpu,4,512.55,128.14

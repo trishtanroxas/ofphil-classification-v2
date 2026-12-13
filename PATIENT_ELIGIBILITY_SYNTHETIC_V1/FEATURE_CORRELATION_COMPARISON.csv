@@ -1,0 +1,16 @@
+feature_1,feature_2,actual_pearson_r,synthetic_pearson_r,abs_diff
+household_size,number_of_dependents,0.8836,0.9466,0.063
+household_size,monthly_family_income,0.1706,0.1982,0.0276
+household_size,monthly_household_obligations_expenses,0.455,0.666,0.211
+household_size,monthly_utility_expenses,-0.071,0.2294,0.3004
+household_size,cost_of_treatment,-0.0026,0.0261,0.0287
+number_of_dependents,monthly_family_income,0.1342,0.2072,0.073
+number_of_dependents,monthly_household_obligations_expenses,0.4466,0.6371,0.1905
+number_of_dependents,monthly_utility_expenses,-0.1926,0.2323,0.4249
+number_of_dependents,cost_of_treatment,-0.0028,0.0101,0.0129
+monthly_family_income,monthly_household_obligations_expenses,0.5827,0.7606,0.1779
+monthly_family_income,monthly_utility_expenses,0.3835,0.9344,0.5509
+monthly_family_income,cost_of_treatment,0.0687,0.0098,0.0589
+monthly_household_obligations_expenses,monthly_utility_expenses,0.1262,0.7402,0.614
+monthly_household_obligations_expenses,cost_of_treatment,0.0835,0.0491,0.0344
+monthly_utility_expenses,cost_of_treatment,0.0716,0.0228,0.0488

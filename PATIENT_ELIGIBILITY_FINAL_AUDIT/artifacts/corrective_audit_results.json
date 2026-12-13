@@ -1,0 +1,453 @@
+{
+  "assertions_passed": true,
+  "uf_unique_groups": 243,
+  "missingness_only_baseline": {
+    "accuracy": 0.6256,
+    "balanced_accuracy": 0.5949,
+    "precision": 0.7097,
+    "recall": 0.704,
+    "specificity": 0.4857,
+    "f1": 0.7068,
+    "roc_auc": 0.5854,
+    "brier": 0.2384,
+    "pos_class_ece": 0.1348,
+    "confidence_ece": 0.1348,
+    "cm": [
+      34,
+      36,
+      37,
+      88
+    ]
+  },
+  "per_capita_lr_baseline": {
+    "accuracy": 0.9795,
+    "balanced_accuracy": 0.9777,
+    "precision": 0.984,
+    "recall": 0.984,
+    "specificity": 0.9714,
+    "f1": 0.984,
+    "roc_auc": 0.9939,
+    "brier": 0.0229,
+    "pos_class_ece": 0.0517,
+    "confidence_ece": 0.0517,
+    "cm": [
+      68,
+      2,
+      2,
+      123
+    ]
+  },
+  "cw_ebm_16": {
+    "accuracy": 0.9897,
+    "balanced_accuracy": 0.9889,
+    "precision": 0.992,
+    "recall": 0.992,
+    "specificity": 0.9857,
+    "f1": 0.992,
+    "roc_auc": 0.9967,
+    "brier": 0.0114,
+    "pos_class_ece": 0.014,
+    "confidence_ece": 0.014,
+    "cm": [
+      69,
+      1,
+      1,
+      124
+    ]
+  },
+  "cw_softvoting_16": {
+    "accuracy": 0.9897,
+    "balanced_accuracy": 0.9889,
+    "precision": 0.992,
+    "recall": 0.992,
+    "specificity": 0.9857,
+    "f1": 0.992,
+    "roc_auc": 0.9989,
+    "brier": 0.0114,
+    "pos_class_ece": 0.0196,
+    "confidence_ece": 0.0196,
+    "cm": [
+      69,
+      1,
+      1,
+      124
+    ]
+  },
+  "paired_mcnemar_ens_vs_percapita": {
+    "model_a_only_correct": 3,
+    "model_b_only_correct": 1,
+    "mcnemar_exact_p": 0.625
+  },
+  "paired_mcnemar_ebm_vs_percapita": {
+    "model_a_only_correct": 3,
+    "model_b_only_correct": 1,
+    "mcnemar_exact_p": 0.625
+  },
+  "targeted_ablations_cw_softvoting": [
+    {
+      "config": "All_16_Predictors",
+      "n_features": 16,
+      "model": "CW_SoftVoting",
+      "accuracy": 0.9897,
+      "balanced_accuracy": 0.9889,
+      "precision": 0.992,
+      "recall": 0.992,
+      "specificity": 0.9857,
+      "f1": 0.992,
+      "roc_auc": 0.9989,
+      "brier": 0.0114,
+      "pos_class_ece": 0.0196,
+      "confidence_ece": 0.0196,
+      "cm": [
+        69,
+        1,
+        1,
+        124
+      ]
+    },
+    {
+      "config": "Excl_assist_and_clinical_14",
+      "n_features": 14,
+      "model": "CW_SoftVoting",
+      "accuracy": 0.9897,
+      "balanced_accuracy": 0.9889,
+      "precision": 0.992,
+      "recall": 0.992,
+      "specificity": 0.9857,
+      "f1": 0.992,
+      "roc_auc": 0.9987,
+      "brier": 0.0113,
+      "pos_class_ece": 0.0228,
+      "confidence_ece": 0.0228,
+      "cm": [
+        69,
+        1,
+        1,
+        124
+      ]
+    },
+    {
+      "config": "Excl_assist_clinical_cost_13",
+      "n_features": 13,
+      "model": "CW_SoftVoting",
+      "accuracy": 0.9897,
+      "balanced_accuracy": 0.9889,
+      "precision": 0.992,
+      "recall": 0.992,
+      "specificity": 0.9857,
+      "f1": 0.992,
+      "roc_auc": 0.9984,
+      "brier": 0.0119,
+      "pos_class_ece": 0.0233,
+      "confidence_ece": 0.0233,
+      "cm": [
+        69,
+        1,
+        1,
+        124
+      ]
+    },
+    {
+      "config": "Excl_sectoral_15",
+      "n_features": 15,
+      "model": "CW_SoftVoting",
+      "accuracy": 0.9846,
+      "balanced_accuracy": 0.9817,
+      "precision": 0.9841,
+      "recall": 0.992,
+      "specificity": 0.9714,
+      "f1": 0.988,
+      "roc_auc": 0.9989,
+      "brier": 0.0135,
+      "pos_class_ece": 0.0156,
+      "confidence_ece": 0.0156,
+      "cm": [
+        68,
+        2,
+        1,
+        124
+      ]
+    },
+    {
+      "config": "Excl_all_4_timing_12",
+      "n_features": 12,
+      "model": "CW_SoftVoting",
+      "accuracy": 0.9897,
+      "balanced_accuracy": 0.9889,
+      "precision": 0.992,
+      "recall": 0.992,
+      "specificity": 0.9857,
+      "f1": 0.992,
+      "roc_auc": 0.9989,
+      "brier": 0.0118,
+      "pos_class_ece": 0.0216,
+      "confidence_ece": 0.0216,
+      "cm": [
+        69,
+        1,
+        1,
+        124
+      ]
+    }
+  ],
+  "cw_shap_top8": [
+    [
+      "monthly_family_income",
+      1.6086
+    ],
+    [
+      "monthly_utility_expenses",
+      1.4872
+    ],
+    [
+      "employment_status",
+      1.1429
+    ],
+    [
+      "household_size",
+      0.0931
+    ],
+    [
+      "assistance_type",
+      0.0476
+    ],
+    [
+      "number_of_dependents",
+      0.0304
+    ],
+    [
+      "disability_status",
+      0.0277
+    ],
+    [
+      "monthly_household_obligations_expenses",
+      0.0263
+    ]
+  ],
+  "cw_ebm_top8": [
+    [
+      "monthly_family_income",
+      5.6293
+    ],
+    [
+      "monthly_utility_expenses",
+      5.2981
+    ],
+    [
+      "employment_status",
+      5.1369
+    ],
+    [
+      "disability_status",
+      2.2298
+    ],
+    [
+      "housing_condition",
+      1.9292
+    ],
+    [
+      "type_of_treatment_surgery",
+      1.0184
+    ],
+    [
+      "household_size",
+      0.9399
+    ],
+    [
+      "sectoral_membership",
+      0.7756
+    ]
+  ],
+  "cw_subgroups": {
+    "sex": {
+      "F": {
+        "n": 112,
+        "n_pos": 77,
+        "n_neg": 35,
+        "acc": 1.0,
+        "sens": 1.0,
+        "spec": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      },
+      "M": {
+        "n": 83,
+        "n_pos": 48,
+        "n_neg": 35,
+        "acc": 0.9759,
+        "sens": 0.9792,
+        "spec": 0.9714,
+        "fpr": 0.0286,
+        "fnr": 0.0208
+      }
+    },
+    "age_group": {
+      "40-59": {
+        "n": 60,
+        "n_pos": 37,
+        "n_neg": 23,
+        "acc": 1.0,
+        "sens": 1.0,
+        "spec": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      },
+      "60+": {
+        "n": 119,
+        "n_pos": 78,
+        "n_neg": 41,
+        "acc": 0.9916,
+        "sens": 0.9872,
+        "spec": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0128
+      },
+      "<40": {
+        "n": 16,
+        "n_pos": 10,
+        "n_neg": 6,
+        "acc": 0.9375,
+        "sens": 1.0,
+        "spec": 0.8333,
+        "fpr": 0.1667,
+        "fnr": 0.0
+      }
+    },
+    "employment_status": {
+      "Employed": {
+        "n": 58,
+        "n_pos": 14,
+        "n_neg": 44,
+        "acc": 0.9828,
+        "sens": 1.0,
+        "spec": 0.9773,
+        "fpr": 0.0227,
+        "fnr": 0.0
+      },
+      "Pensioner": {
+        "n": 8,
+        "n_pos": 5,
+        "n_neg": 3,
+        "acc": 0.875,
+        "sens": 0.8,
+        "spec": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.2
+      },
+      "Retired": {
+        "n": 8,
+        "n_pos": 8,
+        "n_neg": 0,
+        "acc": 1.0,
+        "sens": 1.0,
+        "spec": null,
+        "fpr": null,
+        "fnr": 0.0
+      },
+      "Self-Employed": {
+        "n": 37,
+        "n_pos": 15,
+        "n_neg": 22,
+        "acc": 1.0,
+        "sens": 1.0,
+        "spec": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      },
+      "Unemployed": {
+        "n": 82,
+        "n_pos": 82,
+        "n_neg": 0,
+        "acc": 1.0,
+        "sens": 1.0,
+        "spec": null,
+        "fpr": null,
+        "fnr": 0.0
+      }
+    },
+    "disability_status": {
+      "No": {
+        "n": 129,
+        "n_pos": 65,
+        "n_neg": 64,
+        "acc": 1.0,
+        "sens": 1.0,
+        "spec": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      },
+      "Visual Disability": {
+        "n": 32,
+        "n_pos": 27,
+        "n_neg": 5,
+        "acc": 0.9688,
+        "sens": 0.963,
+        "spec": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.037
+      },
+      "Yes": {
+        "n": 29,
+        "n_pos": 29,
+        "n_neg": 0,
+        "acc": 1.0,
+        "sens": 1.0,
+        "spec": null,
+        "fpr": null,
+        "fnr": 0.0
+      }
+    },
+    "sectoral_membership": {
+      "Informal Economy": {
+        "n": 5,
+        "n_pos": 5,
+        "n_neg": 0,
+        "acc": 1.0,
+        "sens": 1.0,
+        "spec": null,
+        "fpr": null,
+        "fnr": 0.0
+      },
+      "MISSING": {
+        "n": 70,
+        "n_pos": 36,
+        "n_neg": 34,
+        "acc": 1.0,
+        "sens": 1.0,
+        "spec": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      },
+      "PWD": {
+        "n": 17,
+        "n_pos": 16,
+        "n_neg": 1,
+        "acc": 1.0,
+        "sens": 1.0,
+        "spec": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      },
+      "Senior Citizen": {
+        "n": 78,
+        "n_pos": 48,
+        "n_neg": 30,
+        "acc": 1.0,
+        "sens": 1.0,
+        "spec": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      },
+      "Senior Citizen; PWD": {
+        "n": 13,
+        "n_pos": 9,
+        "n_neg": 4,
+        "acc": 1.0,
+        "sens": 1.0,
+        "spec": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      }
+    }
+  }
+}

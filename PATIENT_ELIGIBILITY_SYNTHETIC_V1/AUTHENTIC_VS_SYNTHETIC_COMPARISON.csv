@@ -1,0 +1,18 @@
+feature,feature_type,actual_summary,synthetic_summary,similarity_metric,actual_missing_pct,synthetic_missing_pct,intentional_shift_note
+household_size,Numerical,"mean=4.07, med=4.00, std=1.54","mean=3.84, med=4.00, std=1.81",KS=0.1066 (p=0.1253),0.0,0.0,Matched to actual conditional structure
+number_of_dependents,Numerical,"mean=2.61, med=3.00, std=1.58","mean=2.48, med=2.00, std=1.86",KS=0.0779 (p=0.4509),0.0,0.0,Matched to actual conditional structure
+monthly_family_income,Numerical,"mean=19,292.88, med=15,000.00, std=15,542.51","mean=21,866.60, med=15,850.00, std=19,318.28",KS=0.0738 (p=0.5211),0.0,0.0,Intentional stress-test shift in B1/B2/Indigent proportions
+monthly_household_obligations_expenses,Numerical,"mean=19,876.61, med=18,500.00, std=10,518.58","mean=22,260.25, med=21,350.00, std=11,788.34",KS=0.1230 (p=0.0499),0.0,0.0,Matched to actual conditional structure
+monthly_utility_expenses,Numerical,"mean=2,691.57, med=2,120.00, std=1,974.05","mean=3,025.82, med=2,400.00, std=1,972.11",KS=0.1762 (p=0.0010),0.0,0.0,Matched to actual conditional structure
+cost_of_treatment,Numerical,"mean=10,945.47, med=11,000.00, std=5,535.30","mean=10,258.61, med=10,200.00, std=3,868.57",KS=0.1680 (p=0.0020),0.0,0.0,Matched to actual conditional structure
+monthly_per_capita_income,Numerical,"mean=5,219.64, med=3,425.00, std=4,422.63","mean=6,427.15, med=4,862.50, std=5,728.25",KS=0.1598 (p=0.0039),0.0,0.0,Intentional stress-test shift in B1/B2/Indigent proportions
+employment_status,Categorical,"top=Unemployed (43.0%), n_unique=6","top=Unemployed (32.8%), n_unique=6",TVD=0.1025,0.0,0.0,Canonicalized messy free-text variants while preserving core distribution
+residence_status,Categorical,"top=Owner (41.0%), n_unique=13","top=Owner (38.5%), n_unique=6",TVD=0.0902,0.0,0.0,Canonicalized messy free-text variants while preserving core distribution
+housing_condition,Categorical,"top=Concrete (37.3%), n_unique=19","top=Wood / Light Materials (34.8%), n_unique=3",TVD=0.1189,1.23,1.64,Canonicalized messy free-text variants while preserving core distribution
+sectoral_membership,Categorical,"top=Senior Citizen (40.6%), n_unique=11","top=Senior Citizen (44.7%), n_unique=6",TVD=0.0697,35.66,31.97,Canonicalized messy free-text variants while preserving core distribution
+disability_status,Categorical,"top=No (64.3%), n_unique=7","top=No (58.6%), n_unique=3",TVD=0.0738,1.64,1.64,Canonicalized messy free-text variants while preserving core distribution
+diagnosis_severity,Categorical,"top=Moderate (50.4%), n_unique=4","top=Moderate (44.7%), n_unique=3",TVD=0.0615,2.87,4.51,Canonicalized messy free-text variants while preserving core distribution
+type_of_treatment_surgery,Categorical,"top=Surgery (74.6%), n_unique=3","top=Surgery (77.5%), n_unique=3",TVD=0.0287,0.0,0.0,Canonicalized messy free-text variants while preserving core distribution
+laterality,Categorical,"top=OD (50.4%), n_unique=3","top=OD (52.0%), n_unique=3",TVD=0.0328,0.0,0.0,Canonicalized messy free-text variants while preserving core distribution
+patient_clinical_type,Categorical,"top=Old (56.6%), n_unique=2","top=Old (53.3%), n_unique=2",TVD=0.0328,0.0,0.0,Canonicalized messy free-text variants while preserving core distribution
+assistance_type,Categorical,"top=FIRST ASSISTANCE (93.0%), n_unique=3","top=FIRST ASSISTANCE (90.2%), n_unique=3",TVD=0.0369,0.0,0.0,Canonicalized messy free-text variants while preserving core distribution

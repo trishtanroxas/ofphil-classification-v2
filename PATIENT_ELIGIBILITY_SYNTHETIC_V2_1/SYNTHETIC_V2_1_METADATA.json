@@ -1,0 +1,27 @@
+{
+  "version": "V2.1",
+  "generated_at_utc": "2026-12-13T09:18:50.519315+00:00",
+  "manifest_verification": {
+    "partition_source": "deterministic_patient_grouped_sgkf5_fallback",
+    "y_exact_match": true,
+    "financial_tier_exact_match": true,
+    "dev_195_count": 195,
+    "held_out_49_count": 49
+  },
+  "full_v21_eligibility_counts": {
+    "ELIGIBLE": 146,
+    "INELIGIBLE": 81,
+    "PENDING_MSW_VALIDATION": 17
+  },
+  "dev_v21_eligibility_counts": {
+    "ELIGIBLE": 117,
+    "INELIGIBLE": 64,
+    "PENDING_MSW_VALIDATION": 14
+  },
+  "record_order_eligibility_spearman_rho": 0.1186,
+  "income_utility_pearson_r": 0.4965,
+  "rationale_treatment_mismatches": 0,
+  "actual_patient_id_leaks": 0,
+  "exact_duplicates_all_variants": 0,
+  "mixed_near_duplicates_lt_0_20": 0
+}

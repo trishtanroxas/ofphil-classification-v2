@@ -1,0 +1,18 @@
+feature,feature_type,actual_mean_med,v1_mean_med,v2_mean_med,v1_ks,v2_ks,v1_wasserstein,v2_wasserstein,v1_cohens_d,v2_cohens_d,v1_cliffs_delta,v2_cliffs_delta,v1_tvd,v2_tvd
+household_size,Numerical,4.1 / 4.0,3.8 / 4.0,3.8 / 4.0,0.1066,0.1148,0.33,0.34,-0.1368,-0.17,-0.0983,-0.1198,,
+number_of_dependents,Numerical,2.6 / 3.0,2.5 / 2.0,2.2 / 2.0,0.0779,0.1639,0.3,0.5,-0.0783,-0.2645,-0.0685,-0.1809,,
+monthly_family_income,Numerical,"19,292.9 / 15,000.0","21,866.6 / 15,850.0","20,090.2 / 17,750.0",0.0738,0.0738,2709.79,2025.16,0.1468,0.0504,0.0476,0.0307,,
+monthly_household_obligations_expenses,Numerical,"19,876.6 / 18,500.0","22,260.2 / 21,350.0","18,980.7 / 16,850.0",0.123,0.0943,2391.84,1473.89,0.2134,-0.0856,0.1164,-0.0613,,
+monthly_utility_expenses,Numerical,"2,691.6 / 2,120.0","3,025.8 / 2,400.0","3,159.6 / 2,300.0",0.1762,0.0779,365.46,498.76,0.1694,0.1887,0.1332,0.0554,,
+cost_of_treatment,Numerical,"10,945.5 / 11,000.0","10,258.6 / 10,200.0","11,136.9 / 10,500.0",0.168,0.0492,1390.18,433.63,-0.1438,0.0341,-0.046,0.0124,,
+monthly_per_capita_income,Numerical,"5,219.6 / 3,425.0","6,427.2 / 4,862.5","5,855.1 / 4,850.0",0.1598,0.1762,1287.82,828.58,0.236,0.1431,0.1266,0.1103,,
+employment_status,Categorical,top=Unemployed (43.0%),top=Unemployed (32.8%),top=Employed (34.4%),,,,,,,,,0.1025,0.1148
+residence_status,Categorical,top=Owner (41.0%),top=Owner (38.5%),top=Owner (41.4%),,,,,,,,,0.0902,0.0902
+housing_condition,Categorical,top=Concrete (37.3%),top=Wood / Light Materials (34.8%),top=Concrete (36.5%),,,,,,,,,0.1189,0.1107
+sectoral_membership,Categorical,top=Senior Citizen (40.6%),top=Senior Citizen (44.7%),top=Senior Citizen (43.0%),,,,,,,,,0.0697,0.0369
+disability_status,Categorical,top=No (64.3%),top=No (58.6%),top=No (57.8%),,,,,,,,,0.0738,0.0902
+diagnosis_severity,Categorical,top=Moderate (50.4%),top=Moderate (44.7%),top=Moderate (48.0%),,,,,,,,,0.0615,0.0615
+type_of_treatment_surgery,Categorical,top=Surgery (74.6%),top=Surgery (77.5%),top=Surgery (75.8%),,,,,,,,,0.0287,0.0164
+laterality,Categorical,top=OD (50.4%),top=OD (52.0%),top=OD (51.6%),,,,,,,,,0.0328,0.0287
+patient_clinical_type,Categorical,top=Old (56.6%),top=Old (53.3%),top=Old (59.4%),,,,,,,,,0.0328,0.0287
+assistance_type,Categorical,top=FIRST ASSISTANCE (93.0%),top=FIRST ASSISTANCE (90.2%),top=FIRST ASSISTANCE (92.6%),,,,,,,,,0.0369,0.0082

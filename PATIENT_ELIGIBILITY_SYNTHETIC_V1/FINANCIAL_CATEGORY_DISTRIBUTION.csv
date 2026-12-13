@@ -1,0 +1,5 @@
+financial_classification,actual_total,actual_eligible,actual_ineligible,proposed_total,proposed_eligible,proposed_ineligible,synthetic_total,synthetic_eligible,synthetic_ineligible,synthetic_pending_msw
+Indigent,146,145,1,118,112,6,118,112,0,6
+Incapacitated B1,9,9,0,30,22,8,30,22,0,8
+Incapacitated B2,13,2,11,30,12,18,30,12,18,0
+Financially Capacitated,76,1,75,66,3,63,66,1,63,2

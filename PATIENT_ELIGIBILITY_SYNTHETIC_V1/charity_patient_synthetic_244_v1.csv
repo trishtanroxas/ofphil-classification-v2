@@ -1,0 +1,245 @@
+synthetic_patient_id,household_size,number_of_dependents,monthly_family_income,monthly_household_obligations_expenses,monthly_utility_expenses,cost_of_treatment,employment_status,residence_status,housing_condition,sectoral_membership,disability_status,diagnosis_severity,type_of_treatment_surgery,laterality,patient_clinical_type,assistance_type,monthly_per_capita_income,financial_classification,eligibility
+SYN_PAT_001,4,2,1900.0,16200.0,1300.0,11300.0,Unemployed,Owner,Semi-concrete,Senior Citizen,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,475.0,Indigent,ELIGIBLE
+SYN_PAT_002,9,8,19400.0,35300.0,2800.0,12500.0,Self-Employed,Informal Settler,Wood / Light Materials,Senior Citizen,Yes,Severe,Surgery,OD,Old,SECOND ASSISTANCE,2155.56,Indigent,ELIGIBLE
+SYN_PAT_003,8,7,19000.0,35500.0,2000.0,12600.0,Retired,Informal Settler,Wood / Light Materials,Senior Citizen,No,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,2375.0,Indigent,ELIGIBLE
+SYN_PAT_004,3,2,6000.0,13400.0,550.0,13400.0,Unemployed,Owner,Wood / Light Materials,Senior Citizen,No,Severe,Surgery,OD,Old,FIRST ASSISTANCE,2000.0,Indigent,ELIGIBLE
+SYN_PAT_005,1,0,2950.0,4200.0,400.0,11300.0,Unemployed,Informal Settler,Wood / Light Materials,Senior Citizen,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,2950.0,Indigent,ELIGIBLE
+SYN_PAT_006,4,3,5000.0,15200.0,1800.0,12200.0,Employed,Informal Settler,Wood / Light Materials,4Ps Beneficiary,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,1250.0,Indigent,ELIGIBLE
+SYN_PAT_007,6,5,26600.0,31200.0,2850.0,4300.0,Retired,Informal Settler,Wood / Light Materials,Senior Citizen,No,Moderate,Outpatient,OS,New,FIRST ASSISTANCE,4433.33,Indigent,ELIGIBLE
+SYN_PAT_008,8,7,18250.0,33200.0,2600.0,2900.0,Self-Employed,Renter,Wood / Light Materials,Informal Economy,No,Mild,Outpatient,OS,Old,FIRST ASSISTANCE,2281.25,Indigent,ELIGIBLE
+SYN_PAT_009,2,1,0.0,5400.0,1100.0,14200.0,Self-Employed,Renter,Wood / Light Materials,PWD,Yes,Severe,Surgery,OD,New,FIRST ASSISTANCE,0.0,Indigent,ELIGIBLE
+SYN_PAT_010,3,2,11050.0,12600.0,1450.0,7400.0,Unemployed,Renter,Wood / Light Materials,,No,Moderate,Surgery,OD,New,FIRST ASSISTANCE,3683.33,Indigent,ELIGIBLE
+SYN_PAT_011,2,0,8150.0,11600.0,2150.0,7000.0,Retired,Owner,Semi-concrete,Senior Citizen,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,4075.0,Indigent,ELIGIBLE
+SYN_PAT_012,5,4,10400.0,21500.0,1950.0,8900.0,Self-Employed,Renter,Semi-concrete,,No,Moderate,Surgery,OD,New,FIRST ASSISTANCE,2080.0,Indigent,ELIGIBLE
+SYN_PAT_013,8,6,26500.0,35600.0,4400.0,10000.0,Unemployed,Renter,,Senior Citizen,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,3312.5,Indigent,ELIGIBLE
+SYN_PAT_014,5,2,0.0,18300.0,1750.0,11000.0,Unemployed,Rent-free,,Senior Citizen,No,Severe,Outpatient,OD,Old,FIRST ASSISTANCE,0.0,Indigent,ELIGIBLE
+SYN_PAT_015,5,4,4800.0,22800.0,1650.0,15700.0,Unemployed,Owner,Wood / Light Materials,Senior Citizen,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,960.0,Indigent,ELIGIBLE
+SYN_PAT_016,2,1,850.0,10900.0,400.0,11700.0,Unemployed,Living with relatives,Wood / Light Materials,PWD,Visual Disability,Severe,Surgery,OS,New,FIRST ASSISTANCE,425.0,Indigent,ELIGIBLE
+SYN_PAT_017,3,2,10250.0,9900.0,2200.0,9600.0,Unemployed,Owner,Semi-concrete,Senior Citizen,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,3416.67,Indigent,ELIGIBLE
+SYN_PAT_018,5,4,6950.0,19900.0,1450.0,11500.0,Student,Living with relatives,Wood / Light Materials,4Ps Beneficiary,Yes,Severe,Surgery,OD,Old,FIRST ASSISTANCE,1390.0,Indigent,ELIGIBLE
+SYN_PAT_019,8,6,3150.0,24600.0,2150.0,12000.0,Unemployed,Living with relatives,Wood / Light Materials,Senior Citizen,No,Moderate,Surgery,OD,Old,SECOND ASSISTANCE,393.75,Indigent,ELIGIBLE
+SYN_PAT_020,5,2,16100.0,26300.0,2400.0,5700.0,Employed,Renter,Semi-concrete,Senior Citizen,No,Moderate,Outpatient,OS,New,FIRST ASSISTANCE,3220.0,Indigent,ELIGIBLE
+SYN_PAT_021,3,1,6300.0,12300.0,1600.0,10100.0,Unemployed,Owner,Wood / Light Materials,Indigent,No,Mild,Surgery,OS,New,FIRST ASSISTANCE,2100.0,Indigent,ELIGIBLE
+SYN_PAT_022,4,2,10000.0,21900.0,1400.0,11200.0,Unemployed,Renter,Wood / Light Materials,Senior Citizen,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,2500.0,Indigent,ELIGIBLE
+SYN_PAT_023,6,5,12700.0,22700.0,2050.0,11800.0,Unemployed,Owner,Semi-concrete,Senior Citizen; PWD,Yes,Severe,Surgery,OS,Old,FIRST ASSISTANCE,2116.67,Indigent,ELIGIBLE
+SYN_PAT_024,6,4,2200.0,19900.0,1550.0,8900.0,Employed,Living with relatives,Wood / Light Materials,,No,Severe,Surgery,OS,Old,FIRST ASSISTANCE,366.67,Indigent,ELIGIBLE
+SYN_PAT_025,2,1,3350.0,9100.0,800.0,8400.0,Self-Employed,Renter,Wood / Light Materials,,No,Moderate,Outpatient,OS,Old,FIRST ASSISTANCE,1675.0,Indigent,ELIGIBLE
+SYN_PAT_026,6,4,16250.0,26400.0,2400.0,16100.0,Unemployed,Renter,Wood / Light Materials,,Yes,Severe,Surgery,OS,New,FIRST ASSISTANCE,2708.33,Indigent,ELIGIBLE
+SYN_PAT_027,2,0,7400.0,6200.0,1450.0,9800.0,Unemployed,Owner,Wood / Light Materials,Senior Citizen,No,Moderate,Surgery,OD,New,FIRST ASSISTANCE,3700.0,Indigent,ELIGIBLE
+SYN_PAT_028,8,6,15950.0,36200.0,3300.0,12100.0,Self-Employed,Rent-free,Semi-concrete,Informal Economy,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,1993.75,Indigent,ELIGIBLE
+SYN_PAT_029,5,4,3900.0,17800.0,3000.0,10600.0,Employed,Owner,Concrete,Senior Citizen,Yes,Severe,Surgery,OD,Old,FIRST ASSISTANCE,780.0,Indigent,ELIGIBLE
+SYN_PAT_030,3,2,13750.0,13400.0,1500.0,12300.0,Unemployed,Renter,Wood / Light Materials,Senior Citizen,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,4583.33,Indigent,ELIGIBLE
+SYN_PAT_031,5,3,23400.0,25300.0,3400.0,11200.0,Self-Employed,Rent-free,Semi-concrete,Senior Citizen,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,4680.0,Indigent,ELIGIBLE
+SYN_PAT_032,5,4,15100.0,21400.0,2400.0,7000.0,Pensioner,Living with relatives,Semi-concrete,Senior Citizen,No,Moderate,Surgery,OD,New,FIRST ASSISTANCE,3020.0,Indigent,ELIGIBLE
+SYN_PAT_033,3,2,6700.0,12100.0,1800.0,11500.0,Unemployed,Owner,Concrete,Senior Citizen,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,2233.33,Indigent,ELIGIBLE
+SYN_PAT_034,3,2,9700.0,15300.0,1500.0,7000.0,Self-Employed,Owner,Wood / Light Materials,Senior Citizen; PWD,Yes,Moderate,Surgery,OD,New,FIRST ASSISTANCE,3233.33,Indigent,ELIGIBLE
+SYN_PAT_035,4,3,18700.0,21100.0,2150.0,7100.0,Retired,Informal Settler,Wood / Light Materials,Senior Citizen,No,Moderate,Outpatient,OS,New,FIRST ASSISTANCE,4675.0,Indigent,ELIGIBLE
+SYN_PAT_036,3,2,4950.0,9600.0,1350.0,10700.0,Unemployed,Informal Settler,Wood / Light Materials,Informal Economy,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,1650.0,Indigent,ELIGIBLE
+SYN_PAT_037,7,5,0.0,24100.0,1800.0,10000.0,Employed,Rent-free,Wood / Light Materials,Senior Citizen; PWD,Yes,Severe,Surgery,OD,New,FIRST ASSISTANCE,0.0,Indigent,ELIGIBLE
+SYN_PAT_038,5,4,19350.0,24000.0,2050.0,6800.0,Self-Employed,Informal Settler,Wood / Light Materials,,No,Severe,Outpatient,OS,New,FIRST ASSISTANCE,3870.0,Indigent,ELIGIBLE
+SYN_PAT_039,6,5,14850.0,25200.0,2400.0,4300.0,Unemployed,Renter,Semi-concrete,Senior Citizen,Visual Disability,Mild,Outpatient,OU,Old,FIRST ASSISTANCE,2475.0,Indigent,ELIGIBLE
+SYN_PAT_040,2,0,6750.0,13000.0,450.0,16500.0,Employed,Informal Settler,Wood / Light Materials,Senior Citizen,No,Severe,Surgery,OU,Old,FIRST ASSISTANCE,3375.0,Indigent,ELIGIBLE
+SYN_PAT_041,4,2,17300.0,22000.0,2600.0,12500.0,Self-Employed,Owner,Semi-concrete,,No,,Surgery,OU,Old,FIRST ASSISTANCE,4325.0,Indigent,ELIGIBLE
+SYN_PAT_042,5,3,21950.0,29200.0,2200.0,13200.0,Retired,Informal Settler,Wood / Light Materials,Senior Citizen,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,4390.0,Indigent,ELIGIBLE
+SYN_PAT_043,2,1,3650.0,5400.0,450.0,10100.0,Self-Employed,Informal Settler,Wood / Light Materials,Senior Citizen; PWD,Visual Disability,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,1825.0,Indigent,ELIGIBLE
+SYN_PAT_044,9,8,18000.0,35400.0,2950.0,15500.0,Unemployed,Informal Settler,Wood / Light Materials,Senior Citizen,No,Severe,Surgery,OD,Old,FIRST ASSISTANCE,2000.0,Indigent,ELIGIBLE
+SYN_PAT_045,5,4,6200.0,20900.0,2350.0,9100.0,Retired,Owner,Concrete,Senior Citizen,Visual Disability,Severe,Surgery,OS,Old,FIRST ASSISTANCE,1240.0,Indigent,ELIGIBLE
+SYN_PAT_046,3,2,9950.0,8700.0,1500.0,7500.0,Unemployed,Living with relatives,Wood / Light Materials,Senior Citizen,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,3316.67,Indigent,ELIGIBLE
+SYN_PAT_047,6,5,8150.0,23500.0,2100.0,13100.0,Pensioner,Informal Settler,Wood / Light Materials,Senior Citizen,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,1358.33,Indigent,ELIGIBLE
+SYN_PAT_048,4,3,8600.0,15600.0,2450.0,8900.0,Unemployed,Owner,Semi-concrete,,No,,Surgery,OS,New,FIRST ASSISTANCE,2150.0,Indigent,ELIGIBLE
+SYN_PAT_049,2,1,3700.0,8500.0,1450.0,2400.0,Unemployed,Living with relatives,Concrete,,Yes,Mild,Outpatient,OD,New,FIRST ASSISTANCE,1850.0,Indigent,ELIGIBLE
+SYN_PAT_050,7,6,10350.0,31700.0,2200.0,12400.0,Unemployed,Renter,Wood / Light Materials,,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,1478.57,Indigent,ELIGIBLE
+SYN_PAT_051,2,1,8050.0,9600.0,1650.0,7000.0,Self-Employed,Owner,Concrete,,Visual Disability,Severe,Outpatient,OD,Old,FIRST ASSISTANCE,4025.0,Indigent,ELIGIBLE
+SYN_PAT_052,1,0,4700.0,6400.0,550.0,12500.0,Unemployed,Rent-free,Semi-concrete,,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,4700.0,Indigent,ELIGIBLE
+SYN_PAT_053,2,0,8850.0,9900.0,1400.0,10800.0,Unemployed,Informal Settler,Wood / Light Materials,,Yes,Severe,Surgery,OD,New,FIRST ASSISTANCE,4425.0,Indigent,ELIGIBLE
+SYN_PAT_054,3,2,0.0,8900.0,1050.0,5600.0,Self-Employed,Renter,Wood / Light Materials,Senior Citizen,No,Mild,Outpatient,OD,Old,FIRST ASSISTANCE,0.0,Indigent,ELIGIBLE
+SYN_PAT_055,3,2,4100.0,11300.0,2050.0,9000.0,Employed,Owner,Concrete,PWD,Yes,Severe,Surgery,OD,Old,FIRST ASSISTANCE,1366.67,Indigent,ELIGIBLE
+SYN_PAT_056,3,2,3650.0,12700.0,1900.0,12400.0,Unemployed,Renter,Semi-concrete,PWD,Yes,Severe,Surgery,OS,Old,FIRST ASSISTANCE,1216.67,Indigent,ELIGIBLE
+SYN_PAT_057,1,0,2900.0,1900.0,1550.0,9100.0,Unemployed,Living with relatives,Concrete,Indigent,No,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,2900.0,Indigent,ELIGIBLE
+SYN_PAT_058,6,5,12000.0,26700.0,2400.0,3000.0,Unemployed,Renter,Wood / Light Materials,Indigent,Visual Disability,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,2000.0,Indigent,ELIGIBLE
+SYN_PAT_059,4,3,8800.0,15800.0,1150.0,14600.0,Self-Employed,Renter,Wood / Light Materials,PWD,Yes,Severe,Surgery,OS,Old,FIRST ASSISTANCE,2200.0,Indigent,ELIGIBLE
+SYN_PAT_060,4,3,10550.0,15000.0,1650.0,13800.0,Unemployed,Informal Settler,Wood / Light Materials,Senior Citizen,No,Moderate,Surgery,OD,New,FIRST ASSISTANCE,2637.5,Indigent,ELIGIBLE
+SYN_PAT_061,5,3,18200.0,23600.0,1450.0,11400.0,Retired,Informal Settler,Wood / Light Materials,Senior Citizen,No,Severe,Surgery,OD,Old,FIRST ASSISTANCE,3640.0,Indigent,ELIGIBLE
+SYN_PAT_062,5,4,21250.0,30100.0,2150.0,2400.0,Unemployed,Informal Settler,Wood / Light Materials,Senior Citizen,Yes,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,4250.0,Indigent,ELIGIBLE
+SYN_PAT_063,6,5,10800.0,28500.0,3300.0,12600.0,Unemployed,Rent-free,Concrete,Indigent,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,1800.0,Indigent,ELIGIBLE
+SYN_PAT_064,3,1,8750.0,15300.0,1450.0,12400.0,Unemployed,Owner,Semi-concrete,Senior Citizen,Visual Disability,Severe,Surgery,OS,Old,FIRST ASSISTANCE,2916.67,Indigent,ELIGIBLE
+SYN_PAT_065,5,4,9550.0,21500.0,1800.0,15600.0,Unemployed,Owner,Wood / Light Materials,PWD,Yes,Severe,Surgery,OS,New,FIRST ASSISTANCE,1910.0,Indigent,ELIGIBLE
+SYN_PAT_066,7,6,29300.0,42800.0,3800.0,14900.0,Unemployed,Rent-free,Semi-concrete,,Visual Disability,Severe,Surgery,OU,Old,FIRST ASSISTANCE,4185.71,Indigent,ELIGIBLE
+SYN_PAT_067,3,2,7200.0,12200.0,1500.0,11900.0,Unemployed,Living with relatives,Semi-concrete,,No,Severe,Surgery,OS,New,FIRST ASSISTANCE,2400.0,Indigent,ELIGIBLE
+SYN_PAT_068,6,5,15850.0,23400.0,3300.0,5800.0,Unemployed,Rent-free,Concrete,Senior Citizen,Visual Disability,Moderate,Surgery,OS,New,FIRST ASSISTANCE,2641.67,Indigent,ELIGIBLE
+SYN_PAT_069,4,1,14100.0,21100.0,2150.0,8200.0,Employed,Owner,Semi-concrete,Senior Citizen; PWD,Visual Disability,Severe,Outpatient,OD,New,FIRST ASSISTANCE,3525.0,Indigent,ELIGIBLE
+SYN_PAT_070,8,5,6100.0,28100.0,1750.0,6400.0,Employed,Rent-free,Wood / Light Materials,Indigent,No,,Outpatient,OD,Old,FIRST ASSISTANCE,762.5,Indigent,ELIGIBLE
+SYN_PAT_071,4,2,2650.0,14800.0,1500.0,13300.0,Pensioner,Living with relatives,Wood / Light Materials,Senior Citizen; PWD,Yes,Severe,Surgery,OD,Old,FIRST ASSISTANCE,662.5,Indigent,ELIGIBLE
+SYN_PAT_072,4,3,13550.0,15100.0,1500.0,5900.0,Unemployed,Owner,Wood / Light Materials,Indigent,No,Severe,Surgery,OS,Old,FIRST ASSISTANCE,3387.5,Indigent,ELIGIBLE
+SYN_PAT_073,3,2,4150.0,9500.0,1700.0,17300.0,Unemployed,Rent-free,Semi-concrete,PWD,Visual Disability,Severe,Surgery,OS,New,SECOND ASSISTANCE,1383.33,Indigent,ELIGIBLE
+SYN_PAT_074,4,2,10400.0,20100.0,1350.0,5400.0,Retired,Owner,Wood / Light Materials,Senior Citizen,No,Mild,Outpatient,OU,Old,FIRST ASSISTANCE,2600.0,Indigent,ELIGIBLE
+SYN_PAT_075,5,3,14250.0,26900.0,1250.0,8800.0,Unemployed,Rent-free,Wood / Light Materials,,Yes,,Surgery,OS,Old,FIRST ASSISTANCE,2850.0,Indigent,ELIGIBLE
+SYN_PAT_076,4,3,15650.0,15800.0,2200.0,14900.0,Unemployed,Informal Settler,Wood / Light Materials,,No,Severe,Surgery,OS,Old,FIRST ASSISTANCE,3912.5,Indigent,ELIGIBLE
+SYN_PAT_077,5,3,14400.0,23100.0,2550.0,9900.0,Self-Employed,Rent-free,Semi-concrete,,Visual Disability,Moderate,Surgery,OS,New,FIRST ASSISTANCE,2880.0,Indigent,ELIGIBLE
+SYN_PAT_078,4,3,10300.0,19300.0,3150.0,8900.0,Retired,Informal Settler,Semi-concrete,Senior Citizen,Yes,Severe,Surgery,OD,New,FIRST ASSISTANCE,2575.0,Indigent,ELIGIBLE
+SYN_PAT_079,3,2,5850.0,11000.0,2500.0,11000.0,Unemployed,Living with relatives,Concrete,Senior Citizen,No,Severe,Surgery,OD,Old,FIRST ASSISTANCE,1950.0,Indigent,ELIGIBLE
+SYN_PAT_080,6,3,17350.0,28100.0,1650.0,5000.0,Unemployed,Owner,Wood / Light Materials,Senior Citizen,No,,Outpatient,OD,Old,SECOND ASSISTANCE,2891.67,Indigent,ELIGIBLE
+SYN_PAT_081,6,5,27350.0,33700.0,2650.0,10200.0,Unemployed,Renter,Wood / Light Materials,PWD,Yes,Moderate,Surgery,OS,New,SECOND ASSISTANCE,4558.33,Indigent,ELIGIBLE
+SYN_PAT_082,5,4,6600.0,21700.0,2300.0,15700.0,Unemployed,Renter,Semi-concrete,Senior Citizen,Visual Disability,Severe,Surgery,OD,Old,FIRST ASSISTANCE,1320.0,Indigent,ELIGIBLE
+SYN_PAT_083,4,2,14050.0,23400.0,2300.0,13300.0,Unemployed,Owner,Semi-concrete,Indigent,No,Moderate,Surgery,OD,New,FIRST ASSISTANCE,3512.5,Indigent,ELIGIBLE
+SYN_PAT_084,4,3,9400.0,14500.0,1450.0,12900.0,Employed,Living with relatives,Wood / Light Materials,Senior Citizen,Visual Disability,Severe,Surgery,OD,Old,FIRST ASSISTANCE,2350.0,Indigent,ELIGIBLE
+SYN_PAT_085,3,2,5450.0,14900.0,1550.0,11200.0,Pensioner,Renter,Semi-concrete,Senior Citizen; PWD,Yes,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,1816.67,Indigent,ELIGIBLE
+SYN_PAT_086,8,7,27300.0,40000.0,3450.0,9900.0,Self-Employed,Renter,Semi-concrete,,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,3412.5,Indigent,ELIGIBLE
+SYN_PAT_087,5,4,12200.0,24300.0,1550.0,11200.0,Unemployed,Owner,Wood / Light Materials,,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,2440.0,Indigent,ELIGIBLE
+SYN_PAT_088,5,4,17200.0,19800.0,2000.0,14000.0,Unemployed,Owner,Wood / Light Materials,Senior Citizen; PWD,Visual Disability,Severe,Surgery,OD,Old,FIRST ASSISTANCE,3440.0,Indigent,ELIGIBLE
+SYN_PAT_089,4,3,9300.0,17000.0,1050.0,11200.0,Retired,Owner,Wood / Light Materials,Senior Citizen,No,Severe,Outpatient,OD,Old,FIRST ASSISTANCE,2325.0,Indigent,ELIGIBLE
+SYN_PAT_090,6,4,14200.0,23500.0,1300.0,15100.0,Self-Employed,Informal Settler,Wood / Light Materials,,Visual Disability,Severe,Surgery,OS,Old,FIRST ASSISTANCE,2366.67,Indigent,ELIGIBLE
+SYN_PAT_091,5,3,23500.0,29400.0,2200.0,10700.0,Unemployed,Renter,Wood / Light Materials,,No,Severe,Surgery,OD,Old,FIRST ASSISTANCE,4700.0,Indigent,ELIGIBLE
+SYN_PAT_092,3,2,9950.0,13800.0,1000.0,6700.0,Pensioner,Owner,Wood / Light Materials,Senior Citizen,No,Moderate,Outpatient,OS,New,FIRST ASSISTANCE,3316.67,Indigent,ELIGIBLE
+SYN_PAT_093,4,2,17500.0,23600.0,2100.0,14800.0,Student,Living with relatives,Wood / Light Materials,Indigent,,Severe,Surgery,OD,Old,FIRST ASSISTANCE,4375.0,Indigent,ELIGIBLE
+SYN_PAT_094,3,2,4100.0,11100.0,750.0,5900.0,Unemployed,Renter,Wood / Light Materials,,Yes,Moderate,Outpatient,OS,New,FIRST ASSISTANCE,1366.67,Indigent,ELIGIBLE
+SYN_PAT_095,2,0,8800.0,6800.0,1250.0,17500.0,Unemployed,Renter,Wood / Light Materials,4Ps Beneficiary,No,Severe,Surgery,OS,Old,FIRST ASSISTANCE,4400.0,Indigent,ELIGIBLE
+SYN_PAT_096,4,3,5950.0,18500.0,2550.0,9000.0,Pensioner,Living with relatives,Concrete,Senior Citizen; PWD,Yes,Severe,Surgery,OD,New,FIRST ASSISTANCE,1487.5,Indigent,ELIGIBLE
+SYN_PAT_097,2,0,7300.0,8200.0,1500.0,14200.0,Unemployed,Living with relatives,Wood / Light Materials,Senior Citizen,No,Severe,Surgery,OD,Old,FIRST ASSISTANCE,3650.0,Indigent,ELIGIBLE
+SYN_PAT_098,2,0,4600.0,12900.0,1000.0,13800.0,Unemployed,Renter,Wood / Light Materials,PWD,Yes,Severe,Surgery,OD,Old,FIRST ASSISTANCE,2300.0,Indigent,ELIGIBLE
+SYN_PAT_099,6,4,20050.0,27000.0,2650.0,9400.0,Unemployed,Owner,Wood / Light Materials,PWD,Yes,Moderate,Surgery,OD,New,FIRST ASSISTANCE,3341.67,Indigent,ELIGIBLE
+SYN_PAT_100,4,3,8700.0,16200.0,1500.0,10600.0,Employed,Rent-free,Wood / Light Materials,,Visual Disability,Severe,Surgery,OD,Old,SECOND ASSISTANCE,2175.0,Indigent,ELIGIBLE
+SYN_PAT_101,7,5,6700.0,28100.0,1550.0,4100.0,Self-Employed,Informal Settler,Wood / Light Materials,Senior Citizen,Yes,Mild,Diagnostic / Consultation,OD,New,FIRST ASSISTANCE,957.14,Indigent,ELIGIBLE
+SYN_PAT_102,3,2,6100.0,13300.0,1900.0,7500.0,Pensioner,Rent-free,Semi-concrete,Senior Citizen,Yes,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,2033.33,Indigent,ELIGIBLE
+SYN_PAT_103,8,7,15650.0,34900.0,1850.0,13700.0,Unemployed,Renter,Wood / Light Materials,Senior Citizen,No,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,1956.25,Indigent,ELIGIBLE
+SYN_PAT_104,9,8,21450.0,42100.0,2850.0,8700.0,Unemployed,Owner,Wood / Light Materials,,Visual Disability,Moderate,Surgery,OS,New,FIRST ASSISTANCE,2383.33,Indigent,ELIGIBLE
+SYN_PAT_105,2,1,3500.0,9600.0,1400.0,7400.0,Unemployed,Living with relatives,Semi-concrete,,No,,Outpatient,OS,Old,FIRST ASSISTANCE,1750.0,Indigent,ELIGIBLE
+SYN_PAT_106,5,4,12050.0,24900.0,2050.0,12500.0,Self-Employed,Rent-free,Wood / Light Materials,,Yes,,Surgery,OD,New,FIRST ASSISTANCE,2410.0,Indigent,ELIGIBLE
+SYN_PAT_107,3,2,13000.0,15300.0,3200.0,17300.0,Employed,Renter,Concrete,Informal Economy,No,Severe,Surgery,OS,Old,FIRST ASSISTANCE,4333.33,Indigent,ELIGIBLE
+SYN_PAT_108,3,0,6450.0,11400.0,2400.0,6900.0,Employed,Living with relatives,Wood / Light Materials,,Visual Disability,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,2150.0,Indigent,ELIGIBLE
+SYN_PAT_109,5,4,8750.0,15400.0,700.0,8700.0,Unemployed,Renter,Semi-concrete,Senior Citizen,No,,Outpatient,OS,New,FIRST ASSISTANCE,1750.0,Indigent,ELIGIBLE
+SYN_PAT_110,5,4,9300.0,18200.0,1200.0,9700.0,Unemployed,Rent-free,Wood / Light Materials,Senior Citizen,Visual Disability,Severe,Outpatient,OD,New,FIRST ASSISTANCE,1860.0,Indigent,ELIGIBLE
+SYN_PAT_111,2,1,8200.0,7600.0,900.0,9600.0,Self-Employed,Renter,Wood / Light Materials,PWD,Yes,Severe,Outpatient,OD,New,FIRST ASSISTANCE,4100.0,Indigent,ELIGIBLE
+SYN_PAT_112,5,3,7700.0,19300.0,2150.0,5700.0,Unemployed,Renter,Wood / Light Materials,Senior Citizen,No,Mild,Outpatient,OD,Old,FIRST ASSISTANCE,1540.0,Indigent,ELIGIBLE
+SYN_PAT_113,1,0,2950.0,5000.0,1450.0,9100.0,Employed,Owner,Concrete,PWD,Yes,Severe,Surgery,OD,Old,FIRST ASSISTANCE,2950.0,Indigent,PENDING_MSW_VALIDATION
+SYN_PAT_114,4,1,15900.0,23600.0,1850.0,21600.0,Employed,Informal Settler,Wood / Light Materials,,No,Severe,Surgery,OD,Old,FIRST ASSISTANCE,3975.0,Indigent,PENDING_MSW_VALIDATION
+SYN_PAT_115,3,2,7550.0,11900.0,2650.0,8000.0,Employed,Renter,Semi-concrete,Senior Citizen,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,2516.67,Indigent,PENDING_MSW_VALIDATION
+SYN_PAT_116,4,3,6600.0,17100.0,950.0,9400.0,Self-Employed,Renter,Wood / Light Materials,,No,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,1650.0,Indigent,PENDING_MSW_VALIDATION
+SYN_PAT_117,6,5,0.0,20000.0,2200.0,13100.0,Self-Employed,Rent-free,Wood / Light Materials,,Yes,Severe,Surgery,OS,New,FIRST ASSISTANCE,0.0,Indigent,PENDING_MSW_VALIDATION
+SYN_PAT_118,5,4,15000.0,24200.0,2950.0,10600.0,Self-Employed,Owner,Concrete,Senior Citizen; PWD,Visual Disability,Severe,Surgery,OD,New,FIRST ASSISTANCE,3000.0,Indigent,PENDING_MSW_VALIDATION
+SYN_PAT_119,4,1,23950.0,21800.0,4200.0,17700.0,Unemployed,Rent-free,Concrete,,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,5987.5,Incapacitated B1,ELIGIBLE
+SYN_PAT_120,3,2,14350.0,10800.0,2050.0,12200.0,Self-Employed,Mortgaged,Wood / Light Materials,,No,Severe,Outpatient,OD,Old,FIRST ASSISTANCE,4783.33,Incapacitated B1,ELIGIBLE
+SYN_PAT_121,6,5,34600.0,29800.0,3650.0,10100.0,Unemployed,Owner,Semi-concrete,,No,Severe,Surgery,OD,Old,FIRST ASSISTANCE,5766.67,Incapacitated B1,ELIGIBLE
+SYN_PAT_122,3,2,16200.0,18800.0,2500.0,14300.0,Pensioner,Renter,Semi-concrete,Senior Citizen,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,5400.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_123,5,2,23950.0,30700.0,3450.0,11600.0,Self-Employed,Renter,Semi-concrete,,No,Severe,Surgery,OS,New,FIRST ASSISTANCE,4790.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_124,3,1,15850.0,11700.0,3450.0,9500.0,Pensioner,Renter,Concrete,Senior Citizen,No,Severe,Outpatient,OS,Old,THIRD ASSISTANCE,5283.33,Incapacitated B1,ELIGIBLE
+SYN_PAT_125,4,3,21700.0,23200.0,2200.0,5000.0,Employed,Rent-free,Wood / Light Materials,Senior Citizen,No,Mild,Outpatient,OS,Old,FIRST ASSISTANCE,5425.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_126,4,3,22500.0,23700.0,3050.0,9500.0,Self-Employed,Renter,Semi-concrete,,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,5625.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_127,1,0,5650.0,5700.0,1950.0,8300.0,Unemployed,Owner,Concrete,Senior Citizen,Yes,,Surgery,OD,New,FIRST ASSISTANCE,5650.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_128,5,2,26950.0,32900.0,3400.0,11600.0,Self-Employed,Owner,,,No,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,5390.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_129,2,0,12050.0,13400.0,2050.0,8900.0,Self-Employed,Rent-free,Semi-concrete,,Visual Disability,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,6025.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_130,5,4,24750.0,32300.0,3950.0,9500.0,Unemployed,Owner,Semi-concrete,,No,Moderate,Surgery,OD,New,FIRST ASSISTANCE,4950.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_131,2,1,10600.0,8900.0,3200.0,13900.0,Unemployed,Renter,Concrete,Senior Citizen,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,5300.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_132,3,1,16650.0,17400.0,4050.0,16600.0,Pensioner,Mortgaged,Concrete,Senior Citizen,Yes,Severe,Surgery,OS,Old,FIRST ASSISTANCE,5550.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_133,6,5,35850.0,30500.0,4950.0,14100.0,Employed,Living with relatives,Concrete,,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,5975.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_134,4,1,23200.0,22600.0,2300.0,7000.0,Self-Employed,Living with relatives,Semi-concrete,,No,Severe,Surgery,OS,New,FIRST ASSISTANCE,5800.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_135,3,1,14900.0,16500.0,2500.0,16700.0,Unemployed,Rent-free,Semi-concrete,,No,Severe,Surgery,OS,New,FIRST ASSISTANCE,4966.67,Incapacitated B1,ELIGIBLE
+SYN_PAT_136,5,3,24250.0,21700.0,2700.0,8800.0,Self-Employed,Mortgaged,Semi-concrete,,No,Severe,Surgery,OD,Old,FIRST ASSISTANCE,4850.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_137,4,3,23250.0,22300.0,4300.0,7400.0,Unemployed,Owner,Concrete,,Yes,Severe,Outpatient,OD,Old,SECOND ASSISTANCE,5812.5,Incapacitated B1,ELIGIBLE
+SYN_PAT_138,3,2,17750.0,21100.0,2600.0,10700.0,Unemployed,Renter,Semi-concrete,,No,Moderate,Surgery,OD,New,FIRST ASSISTANCE,5916.67,Incapacitated B1,ELIGIBLE
+SYN_PAT_139,3,1,15350.0,14100.0,2750.0,9700.0,Unemployed,Renter,Semi-concrete,,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,5116.67,Incapacitated B1,ELIGIBLE
+SYN_PAT_140,5,4,29950.0,29400.0,2150.0,14300.0,Employed,Owner,Wood / Light Materials,Informal Economy,Visual Disability,Moderate,Surgery,OU,Old,FIRST ASSISTANCE,5990.0,Incapacitated B1,ELIGIBLE
+SYN_PAT_141,5,4,29550.0,26500.0,4450.0,11000.0,Employed,Renter,Concrete,,No,Moderate,Surgery,OD,New,SECOND ASSISTANCE,5910.0,Incapacitated B1,PENDING_MSW_VALIDATION
+SYN_PAT_142,4,3,21850.0,26500.0,3450.0,10000.0,Employed,Owner,Semi-concrete,Senior Citizen; PWD,Yes,Severe,Surgery,OD,New,FIRST ASSISTANCE,5462.5,Incapacitated B1,PENDING_MSW_VALIDATION
+SYN_PAT_143,5,4,30100.0,25700.0,4400.0,13200.0,Employed,Living with relatives,Semi-concrete,Senior Citizen,Yes,Severe,Surgery,OS,New,FIRST ASSISTANCE,6020.0,Incapacitated B1,PENDING_MSW_VALIDATION
+SYN_PAT_144,2,1,9850.0,12700.0,2000.0,7700.0,Self-Employed,Renter,Semi-concrete,Senior Citizen; PWD,Yes,Moderate,Outpatient,OD,Old,FIRST ASSISTANCE,4925.0,Incapacitated B1,PENDING_MSW_VALIDATION
+SYN_PAT_145,5,4,26350.0,28400.0,4300.0,9400.0,Employed,Renter,Concrete,Senior Citizen,No,Severe,Surgery,OD,Old,FIRST ASSISTANCE,5270.0,Incapacitated B1,PENDING_MSW_VALIDATION
+SYN_PAT_146,7,6,39200.0,36800.0,3350.0,9500.0,Self-Employed,Renter,Wood / Light Materials,Senior Citizen,Visual Disability,Severe,Surgery,OS,Old,FIRST ASSISTANCE,5600.0,Incapacitated B1,PENDING_MSW_VALIDATION
+SYN_PAT_147,1,0,4800.0,6600.0,1150.0,6800.0,Employed,Renter,Semi-concrete,Senior Citizen,Yes,Severe,Outpatient,OS,Old,SECOND ASSISTANCE,4800.0,Incapacitated B1,PENDING_MSW_VALIDATION
+SYN_PAT_148,2,1,9750.0,13900.0,1050.0,7000.0,Self-Employed,Renter,Wood / Light Materials,Senior Citizen,No,Moderate,Outpatient,OS,New,SECOND ASSISTANCE,4875.0,Incapacitated B1,PENDING_MSW_VALIDATION
+SYN_PAT_149,1,0,7400.0,8800.0,1950.0,14100.0,Self-Employed,Living with relatives,Concrete,Senior Citizen; PWD,Visual Disability,Moderate,Surgery,OU,Old,FIRST ASSISTANCE,7400.0,Incapacitated B2,ELIGIBLE
+SYN_PAT_150,4,3,25800.0,31800.0,2750.0,14000.0,Pensioner,Owner,Wood / Light Materials,Senior Citizen,No,Severe,Surgery,OS,Old,SECOND ASSISTANCE,6450.0,Incapacitated B2,ELIGIBLE
+SYN_PAT_151,1,0,6800.0,8100.0,1450.0,5700.0,Unemployed,Renter,Wood / Light Materials,Senior Citizen,No,Moderate,Outpatient,OD,Old,FIRST ASSISTANCE,6800.0,Incapacitated B2,ELIGIBLE
+SYN_PAT_152,5,4,36700.0,49500.0,3450.0,7800.0,Unemployed,Owner,Semi-concrete,,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,7340.0,Incapacitated B2,ELIGIBLE
+SYN_PAT_153,2,1,12250.0,17400.0,2450.0,4000.0,Unemployed,Owner,Concrete,PWD,,Moderate,Outpatient,OD,New,FIRST ASSISTANCE,6125.0,Incapacitated B2,ELIGIBLE
+SYN_PAT_154,2,0,13100.0,19400.0,2400.0,15200.0,Unemployed,Owner,Concrete,Senior Citizen,Yes,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,6550.0,Incapacitated B2,ELIGIBLE
+SYN_PAT_155,3,2,21850.0,23100.0,2550.0,12700.0,Pensioner,Owner,Semi-concrete,Senior Citizen,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,7283.33,Incapacitated B2,ELIGIBLE
+SYN_PAT_156,1,0,6950.0,11700.0,1850.0,11100.0,Pensioner,Owner,Semi-concrete,Senior Citizen,No,Severe,Surgery,OS,New,FIRST ASSISTANCE,6950.0,Incapacitated B2,ELIGIBLE
+SYN_PAT_157,3,2,18700.0,24000.0,2950.0,8800.0,Unemployed,Rent-free,Concrete,Senior Citizen,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,6233.33,Incapacitated B2,ELIGIBLE
+SYN_PAT_158,8,7,51250.0,61700.0,6000.0,8500.0,Unemployed,Renter,Semi-concrete,Senior Citizen; PWD,Yes,Moderate,Surgery,OU,Old,FIRST ASSISTANCE,6406.25,Incapacitated B2,ELIGIBLE
+SYN_PAT_159,5,3,35500.0,49700.0,5250.0,10300.0,Unemployed,Renter,Concrete,,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,7100.0,Incapacitated B2,ELIGIBLE
+SYN_PAT_160,1,0,7250.0,9600.0,1650.0,6100.0,Unemployed,Mortgaged,Concrete,,No,Moderate,Outpatient,OD,Old,FIRST ASSISTANCE,7250.0,Incapacitated B2,ELIGIBLE
+SYN_PAT_161,3,2,19450.0,18400.0,3450.0,13800.0,Self-Employed,Owner,Concrete,PWD,Visual Disability,,Surgery,OD,Old,FIRST ASSISTANCE,6483.33,Incapacitated B2,INELIGIBLE
+SYN_PAT_162,4,3,29200.0,26800.0,4350.0,5500.0,Pensioner,Renter,Concrete,Senior Citizen,No,Moderate,Outpatient,OD,Old,SECOND ASSISTANCE,7300.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_163,4,2,27550.0,24300.0,4100.0,8400.0,Employed,Owner,Concrete,PWD,,Moderate,Surgery,OD,New,FIRST ASSISTANCE,6887.5,Incapacitated B2,INELIGIBLE
+SYN_PAT_164,1,0,6650.0,6500.0,1300.0,6900.0,Employed,Mortgaged,Wood / Light Materials,Senior Citizen,,Severe,Outpatient,OS,Old,FIRST ASSISTANCE,6650.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_165,2,1,13600.0,6000.0,2000.0,9800.0,Self-Employed,Renter,Semi-concrete,,No,Moderate,Surgery,OD,New,FIRST ASSISTANCE,6800.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_166,2,0,12500.0,9300.0,1800.0,5100.0,Employed,Renter,Semi-concrete,Senior Citizen,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,6250.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_167,4,3,28950.0,22100.0,2500.0,16400.0,Pensioner,Renter,Wood / Light Materials,Senior Citizen,Visual Disability,Severe,Surgery,OU,Old,FIRST ASSISTANCE,7237.5,Incapacitated B2,INELIGIBLE
+SYN_PAT_168,1,0,7250.0,1500.0,1150.0,4900.0,Self-Employed,Owner,Wood / Light Materials,,No,Severe,Outpatient,OD,Old,FIRST ASSISTANCE,7250.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_169,4,3,29150.0,20700.0,5000.0,5100.0,Pensioner,Owner,Concrete,Senior Citizen,Visual Disability,Moderate,Surgery,OS,New,FIRST ASSISTANCE,7287.5,Incapacitated B2,INELIGIBLE
+SYN_PAT_170,5,4,37000.0,34300.0,2750.0,10300.0,Self-Employed,Owner,Wood / Light Materials,,No,Moderate,Surgery,OD,New,FIRST ASSISTANCE,7400.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_171,2,0,14600.0,14600.0,1450.0,3200.0,Self-Employed,Rent-free,Wood / Light Materials,Senior Citizen,No,Mild,Outpatient,OS,New,FIRST ASSISTANCE,7300.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_172,5,4,32100.0,30000.0,4600.0,7100.0,Employed,Owner,Concrete,,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,6420.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_173,5,4,36050.0,30500.0,4100.0,8100.0,Self-Employed,Rent-free,Semi-concrete,,No,Severe,Surgery,OS,New,FIRST ASSISTANCE,7210.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_174,3,1,20850.0,16000.0,2950.0,8600.0,Self-Employed,Rent-free,Concrete,Senior Citizen,Yes,Moderate,Surgery,OU,New,SECOND ASSISTANCE,6950.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_175,2,1,12250.0,12300.0,1550.0,4700.0,Self-Employed,Owner,Semi-concrete,Senior Citizen,Visual Disability,Mild,Outpatient,OD,Old,FIRST ASSISTANCE,6125.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_176,5,4,33600.0,27700.0,4700.0,9700.0,Self-Employed,Owner,Concrete,,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,6720.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_177,2,0,13700.0,12700.0,1950.0,12000.0,Employed,Renter,Semi-concrete,,No,Moderate,Surgery,OD,New,FIRST ASSISTANCE,6850.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_178,1,0,6750.0,11100.0,1550.0,11800.0,Employed,Renter,Semi-concrete,Senior Citizen,No,Moderate,Surgery,OD,Old,SECOND ASSISTANCE,6750.0,Incapacitated B2,INELIGIBLE
+SYN_PAT_179,2,1,16900.0,16000.0,1900.0,12000.0,Employed,Owner,Concrete,Senior Citizen,No,Severe,Surgery,OS,Old,SECOND ASSISTANCE,8450.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_180,3,2,27650.0,18700.0,4200.0,8400.0,Employed,Owner,Concrete,,No,Severe,Outpatient,OD,New,FIRST ASSISTANCE,9216.67,Financially Capacitated,INELIGIBLE
+SYN_PAT_181,3,2,26150.0,21300.0,2550.0,5000.0,Employed,Owner,Semi-concrete,Senior Citizen,No,Mild,Outpatient,OD,Old,FIRST ASSISTANCE,8716.67,Financially Capacitated,INELIGIBLE
+SYN_PAT_182,4,3,67050.0,34900.0,7350.0,11600.0,Employed,Owner,Concrete,,Yes,Mild,Surgery,OS,Old,FIRST ASSISTANCE,16762.5,Financially Capacitated,INELIGIBLE
+SYN_PAT_183,3,2,60800.0,32900.0,6150.0,10200.0,Employed,Rent-free,Concrete,,No,Severe,Outpatient,OS,Old,FIRST ASSISTANCE,20266.67,Financially Capacitated,INELIGIBLE
+SYN_PAT_184,3,2,29350.0,20500.0,3800.0,6500.0,Employed,Owner,Concrete,Senior Citizen,No,Moderate,Surgery,OU,New,FIRST ASSISTANCE,9783.33,Financially Capacitated,INELIGIBLE
+SYN_PAT_185,3,2,54050.0,31500.0,7050.0,8000.0,Employed,Owner,Concrete,,No,Moderate,Outpatient,OS,New,FIRST ASSISTANCE,18016.67,Financially Capacitated,INELIGIBLE
+SYN_PAT_186,4,3,59750.0,34000.0,5450.0,8400.0,Employed,Mortgaged,Semi-concrete,,Yes,Moderate,Outpatient,OS,New,FIRST ASSISTANCE,14937.5,Financially Capacitated,INELIGIBLE
+SYN_PAT_187,2,0,22450.0,16200.0,3900.0,13200.0,Self-Employed,Owner,Concrete,Senior Citizen,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,11225.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_188,3,2,32400.0,24600.0,4600.0,6600.0,Employed,Owner,Concrete,,No,Moderate,Outpatient,OD,Old,FIRST ASSISTANCE,10800.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_189,5,4,84850.0,52300.0,10400.0,18200.0,Retired,Owner,Concrete,Senior Citizen; PWD,Visual Disability,Severe,Surgery,OD,Old,SECOND ASSISTANCE,16970.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_190,2,0,16800.0,15500.0,1800.0,12600.0,Self-Employed,Owner,Semi-concrete,,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,8400.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_191,3,2,51350.0,26400.0,5950.0,15500.0,Employed,Mortgaged,Concrete,PWD,Yes,Moderate,Surgery,OS,Old,THIRD ASSISTANCE,17116.67,Financially Capacitated,INELIGIBLE
+SYN_PAT_192,5,4,86850.0,52000.0,9200.0,11900.0,Employed,Owner,Concrete,,No,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,17370.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_193,4,1,42250.0,30700.0,6000.0,4900.0,Retired,Renter,Concrete,Senior Citizen,No,Mild,Surgery,OD,New,FIRST ASSISTANCE,10562.5,Financially Capacitated,INELIGIBLE
+SYN_PAT_194,2,1,17650.0,9000.0,2100.0,8300.0,Employed,Owner,Semi-concrete,,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,8825.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_195,2,1,19100.0,12700.0,1800.0,11100.0,Retired,Owner,Semi-concrete,Senior Citizen,Yes,Severe,Surgery,OS,Old,FIRST ASSISTANCE,9550.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_196,3,2,34500.0,22900.0,4450.0,2400.0,Pensioner,Owner,Concrete,Senior Citizen,Visual Disability,Mild,Outpatient,OD,New,FIRST ASSISTANCE,11500.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_197,2,0,47500.0,20600.0,6000.0,16600.0,Self-Employed,Owner,Concrete,Senior Citizen,Visual Disability,Moderate,Surgery,OD,New,FIRST ASSISTANCE,23750.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_198,3,1,51350.0,30300.0,6400.0,14500.0,Employed,Renter,Concrete,Senior Citizen,No,Severe,Surgery,OD,Old,FIRST ASSISTANCE,17116.67,Financially Capacitated,INELIGIBLE
+SYN_PAT_199,2,0,15050.0,17400.0,3250.0,11400.0,Self-Employed,Renter,Concrete,PWD,Yes,Moderate,Surgery,OD,New,SECOND ASSISTANCE,7525.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_200,2,1,43000.0,24000.0,5800.0,3800.0,Employed,Owner,Concrete,Senior Citizen; PWD,Yes,,Outpatient,OD,New,FIRST ASSISTANCE,21500.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_201,3,2,112550.0,53600.0,11650.0,8900.0,Employed,Owner,Concrete,Senior Citizen,Yes,Severe,Surgery,OS,New,SECOND ASSISTANCE,37516.67,Financially Capacitated,INELIGIBLE
+SYN_PAT_202,4,1,62800.0,40300.0,7100.0,18500.0,Unemployed,Owner,Concrete,,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,15700.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_203,3,2,24100.0,18300.0,4000.0,5800.0,Employed,Owner,Concrete,Senior Citizen,No,Moderate,Outpatient,OS,Old,FIRST ASSISTANCE,8033.33,Financially Capacitated,INELIGIBLE
+SYN_PAT_204,3,2,30700.0,24500.0,3900.0,5700.0,Employed,Owner,Concrete,,No,Moderate,Surgery,OD,New,SECOND ASSISTANCE,10233.33,Financially Capacitated,INELIGIBLE
+SYN_PAT_205,5,4,46750.0,36100.0,6250.0,2400.0,Employed,Mortgaged,Concrete,,Yes,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,9350.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_206,1,0,8400.0,6400.0,1150.0,8000.0,Employed,Owner,Semi-concrete,,No,Moderate,Surgery,OD,New,FIRST ASSISTANCE,8400.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_207,5,3,54950.0,36500.0,7050.0,2400.0,Employed,Renter,Concrete,Senior Citizen,Yes,Mild,Outpatient,OD,Old,FIRST ASSISTANCE,10990.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_208,2,1,40700.0,22000.0,3600.0,12400.0,Self-Employed,Renter,Semi-concrete,PWD,Visual Disability,Severe,Surgery,OD,New,FIRST ASSISTANCE,20350.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_209,3,2,77150.0,43100.0,8850.0,10300.0,Employed,Mortgaged,Concrete,,No,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,25716.67,Financially Capacitated,INELIGIBLE
+SYN_PAT_210,1,0,16700.0,13100.0,2200.0,9300.0,Employed,Renter,Semi-concrete,Senior Citizen,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,16700.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_211,3,2,36450.0,26200.0,5000.0,8200.0,Employed,Owner,Concrete,,Visual Disability,Severe,Surgery,OD,Old,FIRST ASSISTANCE,12150.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_212,4,3,48150.0,28800.0,6100.0,15700.0,Employed,Owner,Concrete,PWD,Visual Disability,Severe,Surgery,OD,New,FIRST ASSISTANCE,12037.5,Financially Capacitated,INELIGIBLE
+SYN_PAT_213,1,0,9150.0,9100.0,1950.0,7400.0,Employed,Renter,Concrete,Senior Citizen,Yes,Moderate,Outpatient,OD,Old,FIRST ASSISTANCE,9150.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_214,4,1,46750.0,30500.0,6000.0,6600.0,Unemployed,Owner,Concrete,Senior Citizen,No,Moderate,Surgery,OS,New,FIRST ASSISTANCE,11687.5,Financially Capacitated,INELIGIBLE
+SYN_PAT_215,4,3,40050.0,31000.0,5200.0,19300.0,Retired,Owner,Concrete,Senior Citizen,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,10012.5,Financially Capacitated,INELIGIBLE
+SYN_PAT_216,3,2,44950.0,28400.0,5850.0,12900.0,Employed,Living with relatives,Concrete,,No,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,14983.33,Financially Capacitated,INELIGIBLE
+SYN_PAT_217,1,0,13300.0,5900.0,2350.0,6700.0,Employed,Owner,Concrete,Senior Citizen,Yes,Moderate,Outpatient,OS,Old,FIRST ASSISTANCE,13300.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_218,1,0,12250.0,9600.0,1400.0,11700.0,Retired,Owner,Semi-concrete,Senior Citizen,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,12250.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_219,3,2,39000.0,26000.0,5200.0,12800.0,Employed,Owner,Concrete,PWD,Visual Disability,Moderate,Surgery,OU,Old,FIRST ASSISTANCE,13000.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_220,3,1,25050.0,17600.0,3800.0,8000.0,Employed,Owner,Concrete,Senior Citizen,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,8350.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_221,6,5,68150.0,44500.0,8000.0,13300.0,Pensioner,Owner,Concrete,Senior Citizen,Yes,Moderate,Surgery,OD,New,FIRST ASSISTANCE,11358.33,Financially Capacitated,INELIGIBLE
+SYN_PAT_222,9,8,106100.0,66000.0,11650.0,11500.0,Employed,Renter,Concrete,Senior Citizen,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,11788.89,Financially Capacitated,INELIGIBLE
+SYN_PAT_223,4,3,56850.0,38800.0,5700.0,12200.0,Employed,Rent-free,,PWD,Visual Disability,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,14212.5,Financially Capacitated,INELIGIBLE
+SYN_PAT_224,3,2,37200.0,20800.0,4500.0,12900.0,Self-Employed,Mortgaged,Concrete,Senior Citizen,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,12400.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_225,1,0,17800.0,7900.0,1450.0,15200.0,Employed,Owner,Semi-concrete,Senior Citizen,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,17800.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_226,2,0,15450.0,13900.0,2150.0,18000.0,Employed,Mortgaged,Concrete,,No,Severe,Surgery,OD,New,FIRST ASSISTANCE,7725.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_227,3,1,33800.0,26200.0,4800.0,14100.0,Self-Employed,Renter,Concrete,Senior Citizen; PWD,Visual Disability,Moderate,Surgery,OU,Old,SECOND ASSISTANCE,11266.67,Financially Capacitated,INELIGIBLE
+SYN_PAT_228,5,4,63950.0,40100.0,8100.0,10400.0,Employed,Renter,Concrete,,No,Mild,Surgery,OD,New,FIRST ASSISTANCE,12790.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_229,6,5,55650.0,40300.0,7300.0,6500.0,Self-Employed,Owner,Concrete,Senior Citizen,No,Moderate,Surgery,OU,Old,FIRST ASSISTANCE,9275.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_230,2,1,51350.0,23700.0,4300.0,4100.0,Employed,Renter,Semi-concrete,,Yes,Moderate,Outpatient,OS,New,SECOND ASSISTANCE,25675.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_231,3,0,47100.0,30500.0,4500.0,5000.0,Employed,Owner,Semi-concrete,Senior Citizen,Yes,Moderate,Surgery,OD,Old,FIRST ASSISTANCE,15700.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_232,5,4,42200.0,29700.0,5300.0,10400.0,Employed,Renter,Concrete,Senior Citizen,No,Severe,Surgery,OS,New,FIRST ASSISTANCE,8440.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_233,3,2,29600.0,20200.0,4650.0,14200.0,Employed,Owner,Concrete,Senior Citizen,No,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,9866.67,Financially Capacitated,INELIGIBLE
+SYN_PAT_234,2,1,73450.0,29800.0,5250.0,11400.0,Employed,Owner,Semi-concrete,,No,Moderate,Surgery,OD,New,FIRST ASSISTANCE,36725.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_235,2,1,28800.0,18800.0,4200.0,13800.0,Employed,Rent-free,Concrete,Senior Citizen,Yes,Severe,Surgery,OS,Old,SECOND ASSISTANCE,14400.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_236,4,3,66750.0,36300.0,5800.0,6800.0,Self-Employed,Owner,Semi-concrete,Senior Citizen,Yes,Severe,Surgery,OD,New,FIRST ASSISTANCE,16687.5,Financially Capacitated,INELIGIBLE
+SYN_PAT_237,3,0,27950.0,23100.0,4150.0,3000.0,Employed,Owner,Concrete,Senior Citizen,No,Moderate,Outpatient,OS,Old,FIRST ASSISTANCE,9316.67,Financially Capacitated,INELIGIBLE
+SYN_PAT_238,4,2,84200.0,53400.0,7100.0,11500.0,Pensioner,Owner,Semi-concrete,Senior Citizen,No,Severe,Surgery,OS,Old,FIRST ASSISTANCE,21050.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_239,1,0,8700.0,5900.0,1700.0,16300.0,Self-Employed,Owner,Concrete,PWD,Visual Disability,Severe,Surgery,OS,Old,FIRST ASSISTANCE,8700.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_240,5,4,62300.0,42000.0,7350.0,3800.0,Self-Employed,Owner,Concrete,,No,Moderate,Outpatient,OD,Old,FIRST ASSISTANCE,12460.0,Financially Capacitated,INELIGIBLE
+SYN_PAT_241,4,3,41550.0,28700.0,4750.0,2800.0,Employed,Living with relatives,Concrete,PWD,Yes,Moderate,Surgery,OS,Old,FIRST ASSISTANCE,10387.5,Financially Capacitated,INELIGIBLE
+SYN_PAT_242,4,3,43350.0,66000.0,5750.0,6200.0,Retired,Owner,Concrete,Senior Citizen,No,Moderate,Outpatient,OS,New,FIRST ASSISTANCE,10837.5,Financially Capacitated,ELIGIBLE
+SYN_PAT_243,4,3,36150.0,45500.0,5450.0,22000.0,Unemployed,Mortgaged,Concrete,PWD,Yes,Severe,Surgery,OS,Old,FIRST ASSISTANCE,9037.5,Financially Capacitated,PENDING_MSW_VALIDATION
+SYN_PAT_244,5,4,39850.0,59800.0,4600.0,17900.0,Retired,Owner,Semi-concrete,Senior Citizen,No,Severe,Surgery,OS,New,FIRST ASSISTANCE,7970.0,Financially Capacitated,PENDING_MSW_VALIDATION

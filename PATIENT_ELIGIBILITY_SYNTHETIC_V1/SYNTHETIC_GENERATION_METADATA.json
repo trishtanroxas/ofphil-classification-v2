@@ -1,0 +1,38 @@
+{
+  "dataset_name": "charity_patient_synthetic_244_v1.csv",
+  "version": "V1 (Revised)",
+  "generated_at_utc": "2026-12-13T08:51:12.517445+00:00",
+  "random_seed": 20260413,
+  "source_reference_file": "data/raw/tabular/samples/charity-patient.csv",
+  "source_record_count": 244,
+  "synthetic_record_count": 244,
+  "eligibility_counts": {
+    "ELIGIBLE": 147,
+    "INELIGIBLE": 81,
+    "PENDING_MSW_VALIDATION": 16
+  },
+  "financial_classification_counts": {
+    "Indigent": 118,
+    "Incapacitated B1": 30,
+    "Incapacitated B2": 30,
+    "Financially Capacitated": 66
+  },
+  "exact_duplicates_vs_actual": 0,
+  "near_duplicates_dist_lt_0_25": 3,
+  "mean_nearest_actual_distance": 0.8937,
+  "mean_correlation_abs_diff": 0.1878,
+  "unverified_pre_decision_predictors": [
+    "cost_of_treatment",
+    "patient_clinical_type",
+    "assistance_type"
+  ],
+  "governance_flags": {
+    "original_dataset_modified": false,
+    "production_models_modified": false,
+    "smote_applied": false,
+    "models_trained": false,
+    "pii_included": false,
+    "pending_cases_excluded_from_training": true,
+    "rationale_stored_separately": true
+  }
+}

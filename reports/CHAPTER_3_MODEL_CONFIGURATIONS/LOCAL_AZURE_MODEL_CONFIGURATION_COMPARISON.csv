@@ -1,0 +1,10 @@
+model_stage,selected_research_checkpoint,active_local_checkpoint,active_azure_checkpoint,deployment_status,feature_flag_status
+Stage 1: ResNet-50,final_v6_jpeg95_10ep,models/pipeline_1/stage_01_document_classification/,Deployed via ZIP,DEPLOYED,N/A
+Stage 2A: PaddleOCR Det,PP-OCRv5_mobile_det (Official),Official pretrained,Deployed via venv_paddle,DEPLOYED,N/A
+Stage 2C: Printed OCR,PaddleOCR Printed V4 (ep 4),models/pipeline_1/stage_02_ocr/staging_v4_printed_final/best_accuracy.pdparams,Deployed via ZIP,DEPLOYED,N/A
+Stage 2C: Handwritten OCR,Official en_PP-OCRv5_mobile_rec,models/pipeline_1/stage_02_ocr/pretrained/en_PP-OCRv5_mobile_rec_pretrained.pdparams,Deployed via ZIP,DEPLOYED,N/A
+Stage 3: YOLO11s-Seg V5,yolo11s_seg_v5_best.pt (ep 26),models/pipeline_1/stage_03_element_localization/staging/yolo11s_seg_v5_best.pt,Deployed via ZIP,DEPLOYED,N/A
+Stage 4A: EfficientNetV2-S,optionC2_v6 (Frozen) / v8 (Staging),models/pipeline_1/stage_04_authenticity/,Deployed via ZIP,DEPLOYED,N/A
+Stage 4B V3: EfficientNetV2-S,"all_efficientnet_v2_s_seed42 (ep 14, thr 0.31)",experiments/stage_4b_element_manipulation/v3/runs_v3/all_efficientnet_v2_s_seed42/best.pt,Pending manual SCP rollout,LOCAL_TESTED / AZURE_PENDING,ENABLE_STAGE4B_EXPERIMENTAL=false
+Pipeline 2 Part A: SBERT+RF,V4 Benchmark (n=253),models/pipeline_2/,Pending final freeze,PENDING,N/A
+Pipeline 2 Part B: CatBoost+EBM,Frozen 5-model config (n=49 locked test),models/pipeline_2/part_b_fresh_5models/,Pending locked test eval,PENDING,N/A

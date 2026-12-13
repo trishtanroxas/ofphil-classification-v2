@@ -1,0 +1,70 @@
+{
+  "enabled": true,
+  "model_version": "stage4b_v3_efficientnet_v2_s_unified_288",
+  "decision_threshold": 0.31,
+  "notice": "Experimental element manipulation screening (Stage 4B V3) is advisory only and requires manual Medical Social Worker (MSW) verification. Known V3 dataset semantic limitations apply.",
+  "duplicates_suppressed": 0,
+  "elements": [
+    {
+      "element_category": "LOGO",
+      "bbox": [
+        50,
+        300,
+        260,
+        420
+      ],
+      "yolo_confidence": 0.91,
+      "manipulation_score": 0.1256,
+      "screening_result": "No manipulation detected",
+      "model_version": "stage4b_v3_efficientnet_v2_s_unified_288",
+      "review_required": true,
+      "quality_note": "blur_var=21302.6"
+    },
+    {
+      "element_category": "SIGNATURE",
+      "bbox": [
+        50,
+        50,
+        220,
+        160
+      ],
+      "yolo_confidence": 0.88,
+      "manipulation_score": 0.1135,
+      "screening_result": "No manipulation detected",
+      "model_version": "stage4b_v3_efficientnet_v2_s_unified_288",
+      "review_required": true,
+      "quality_note": "blur_var=21186.5"
+    },
+    {
+      "element_category": "SEAL_OR_STAMP",
+      "bbox": [
+        300,
+        50,
+        480,
+        180
+      ],
+      "yolo_confidence": 0.82,
+      "manipulation_score": 0.1298,
+      "screening_result": "No manipulation detected",
+      "model_version": "stage4b_v3_efficientnet_v2_s_unified_288",
+      "review_required": true,
+      "quality_note": "blur_var=21353.1"
+    },
+    {
+      "element_category": "SIGNATURE",
+      "bbox": [
+        350,
+        320,
+        560,
+        440
+      ],
+      "yolo_confidence": 0.79,
+      "manipulation_score": 0.1475,
+      "screening_result": "No manipulation detected",
+      "model_version": "stage4b_v3_efficientnet_v2_s_unified_288",
+      "review_required": true,
+      "quality_note": "blur_var=21368.8"
+    }
+  ],
+  "total_inference_ms": 512.55
+}

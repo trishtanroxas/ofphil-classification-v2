@@ -1,0 +1,46 @@
+{
+  "selected_configuration": "ClassWeighted_Equal_SoftVoting",
+  "feature_order": [
+    "household_size",
+    "number_of_dependents",
+    "monthly_family_income",
+    "monthly_household_obligations_expenses",
+    "monthly_utility_expenses",
+    "cost_of_treatment",
+    "employment_status",
+    "residence_status",
+    "housing_condition",
+    "sectoral_membership",
+    "disability_status",
+    "diagnosis_severity",
+    "type_of_treatment_surgery",
+    "laterality",
+    "patient_clinical_type",
+    "assistance_type"
+  ],
+  "fitted_numeric_medians_dev195": {
+    "household_size": 4.0,
+    "number_of_dependents": 3.0,
+    "monthly_family_income": 14500.0,
+    "monthly_household_obligations_expenses": 18500.0,
+    "monthly_utility_expenses": 2120.0,
+    "cost_of_treatment": 10000.0
+  },
+  "categorical_standardization_mappings": {
+    "residence_status": {
+      "Owned": "Owner",
+      "Owned House": "Owner",
+      "Renting": "Renter"
+    }
+  },
+  "class_order": {
+    "0": "Ineligible",
+    "1": "Eligible"
+  },
+  "ensemble_weights": {
+    "CatBoost": 0.5,
+    "EBM": 0.5
+  },
+  "classification_threshold": 0.5,
+  "held_out_49_evaluated": false
+}
