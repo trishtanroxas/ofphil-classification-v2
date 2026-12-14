@@ -765,19 +765,19 @@ export function DocumentAuthenticityModal({
               )}
 
               {/* Experimental Stage 4B Element-Level Manipulation Screening (Advisory Only) */}
-              {doc?.stage4b_element_manipulation && (
+              {fullDoc?.stage4b_element_manipulation && (
                 <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="font-bold text-slate-800 text-[12px]">
                       Element-Level Manipulation Screening (Experimental · Advisory)
                     </div>
                     <span className="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-                      {doc.stage4b_element_manipulation.enabled ? 'Active (Advisory)' : 'Disabled by Feature Flag'}
+                      {fullDoc.stage4b_element_manipulation.enabled ? 'Active (Advisory)' : 'Disabled by Feature Flag'}
                     </span>
                   </div>
-                  {Array.isArray(doc.stage4b_element_manipulation.elements) && doc.stage4b_element_manipulation.elements.length > 0 ? (
+                  {Array.isArray(fullDoc.stage4b_element_manipulation.elements) && fullDoc.stage4b_element_manipulation.elements.length > 0 ? (
                     <div className="divide-y divide-slate-100">
-                      {doc.stage4b_element_manipulation.elements.map((item: any, idx: number) => {
+                      {fullDoc.stage4b_element_manipulation.elements.map((item: any, idx: number) => {
                         const res = String(item.screening_result || 'Unable to assess');
                         const isFlag = res.toLowerCase().includes('potential');
                         const isClean = res.toLowerCase().includes('no manipulation');
@@ -808,7 +808,7 @@ export function DocumentAuthenticityModal({
                     </div>
                   ) : (
                     <p className="text-[11px] text-slate-500 m-0">
-                      {doc.stage4b_element_manipulation.notice || 'Experimental element-level screening is disabled by default and requires authorized reviewer activation.'}
+                      {fullDoc.stage4b_element_manipulation.notice || 'Experimental element-level screening is disabled by default and requires authorized reviewer activation.'}
                     </p>
                   )}
                 </div>
