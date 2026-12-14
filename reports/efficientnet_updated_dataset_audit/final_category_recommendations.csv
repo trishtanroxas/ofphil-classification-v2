@@ -1,0 +1,6 @@
+category,authentic_count,synthetic_count,independent_source_groups,duplicate_count,recommended_exclusions,replacement_requirements,remaining_shortcut_risks,readiness_status
+government_id,100,100,200,0,0,Add authentic UMID to independent test; physical print-and-capture for manipulation eval,"High: raw .png (99% syn) vs .jpg (100% auth), resolution/aspect ratio, mobile photo vs digital render",SUFFICIENT for auth-vs-syn; NEEDS physical-capture for forgery
+certificate_of_indigency,100,100,169,3,3,Newly added: 47; replace remaining >5-cap cluster overflow if any,High: acquisition domain (mobile photo vs digital/synthetic render) & resolution,IMPROVED — verify exclusions before rebuild
+electricity_bill,100,100,196,0,0,Newly added: 53; replace remaining exact dups/cap overflow,High: acquisition domain & resolution,IMPROVED — verify exclusions before rebuild
+water_bill,99,100,187,0,1,Newly added: 55; replace remaining exact dups/cap overflow,High: acquisition domain & resolution,IMPROVED — verify exclusions before rebuild
+medical_certificate,100,99,199,0,0,None for auth-vs-syn (199 independent groups),High: acquisition domain (mobile photo vs digital render),READY for auth-vs-syn; NEEDS physical-capture for forgery

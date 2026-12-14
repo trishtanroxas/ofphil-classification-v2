@@ -1,0 +1,17 @@
+,Authentic,Synthetic
+proc_w,2280.0361,1085.0189
+proc_h,3470.01,1313.8803
+aspect_ratio,0.7396,0.8985
+bytes_per_pixel,0.2371,0.332
+brightness_mean,164.152,159.039
+contrast_std,42.036,35.1024
+sat_mean,31.4174,32.9692
+border_brightness,0.57,0.5537
+border_std,0.1631,0.1751
+border_interior_diff,0.1779,0.1339
+lap_var_64,960.6109,1394.9101
+hf_noise_64,6.7558,8.5606
+doc_area_ratio,0.8352,0.9681
+was_cropped,0.1603,0.0147
+has_exif_raw,0.7194,0.0
+orig_is_png,0.0,0.3908

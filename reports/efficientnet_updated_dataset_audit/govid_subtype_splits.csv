@@ -1,0 +1,9 @@
+document_subcategory,ground_truth_label,train,val,test,total
+license,authentic,17,5,8,30
+license,synthetic,21,5,4,30
+passport,authentic,16,4,5,25
+passport,synthetic,15,3,7,25
+philid,authentic,21,2,2,25
+philid,synthetic,16,6,3,25
+umid,authentic,16,4,0,20
+umid,synthetic,18,1,1,20

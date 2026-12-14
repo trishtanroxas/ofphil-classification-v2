@@ -1,0 +1,4 @@
+category,total_files,newly_added_files,exact_duplicates,prev_unique_clusters,updated_unique_clusters,recommended_cap_exclusions,png_count,jpg_count,median_w,median_h,mean_blur,mean_brightness
+certificate_of_indigency,100,47,3,20,69,0,27,73,1000,1425,1121.0,144.1
+electricity_bill,100,53,0,62,96,0,53,47,1086,1448,2521.7,156.5
+water_bill,100,55,0,73,88,1,43,57,1013,1448,1282.6,145.7

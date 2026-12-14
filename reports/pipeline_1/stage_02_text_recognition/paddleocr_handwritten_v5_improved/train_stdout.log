@@ -1,0 +1,1201 @@
+Skipping import of the encryption module.
+[2026/12/14 15:08:18] ppocr INFO: Architecture : 
+[2026/12/14 15:08:18] ppocr INFO:     Backbone : 
+[2026/12/14 15:08:18] ppocr INFO:         name : PPLCNetV3
+[2026/12/14 15:08:18] ppocr INFO:         scale : 0.95
+[2026/12/14 15:08:18] ppocr INFO:     Head : 
+[2026/12/14 15:08:18] ppocr INFO:         head_list : 
+[2026/12/14 15:08:18] ppocr INFO:             CTCHead : 
+[2026/12/14 15:08:18] ppocr INFO:                 Head : 
+[2026/12/14 15:08:18] ppocr INFO:                     fc_decay : 1e-05
+[2026/12/14 15:08:18] ppocr INFO:                 Neck : 
+[2026/12/14 15:08:18] ppocr INFO:                     depth : 2
+[2026/12/14 15:08:18] ppocr INFO:                     dims : 120
+[2026/12/14 15:08:18] ppocr INFO:                     hidden_dims : 120
+[2026/12/14 15:08:18] ppocr INFO:                     kernel_size : [1, 3]
+[2026/12/14 15:08:18] ppocr INFO:                     name : svtr
+[2026/12/14 15:08:18] ppocr INFO:                     use_guide : True
+[2026/12/14 15:08:18] ppocr INFO:             NRTRHead : 
+[2026/12/14 15:08:18] ppocr INFO:                 max_text_length : 80
+[2026/12/14 15:08:18] ppocr INFO:                 nrtr_dim : 384
+[2026/12/14 15:08:18] ppocr INFO:         name : MultiHead
+[2026/12/14 15:08:18] ppocr INFO:         out_channels_list : 
+[2026/12/14 15:08:18] ppocr INFO:             CTCLabelDecode : 438
+[2026/12/14 15:08:18] ppocr INFO:             NRTRLabelDecode : 440
+[2026/12/14 15:08:18] ppocr INFO:             SARLabelDecode : 440
+[2026/12/14 15:08:18] ppocr INFO:     Transform : None
+[2026/12/14 15:08:18] ppocr INFO:     algorithm : SVTR_LCNet
+[2026/12/14 15:08:18] ppocr INFO:     model_type : rec
+[2026/12/14 15:08:18] ppocr INFO: Eval : 
+[2026/12/14 15:08:18] ppocr INFO:     dataset : 
+[2026/12/14 15:08:18] ppocr INFO:         data_dir : C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2
+[2026/12/14 15:08:18] ppocr INFO:         label_file_list : ['C:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\processed\\paddleocr_supplementary\\handwritten_val_ofphil_98_verified.txt']
+[2026/12/14 15:08:18] ppocr INFO:         name : SimpleDataSet
+[2026/12/14 15:08:18] ppocr INFO:         transforms : 
+[2026/12/14 15:08:18] ppocr INFO:             DecodeImage : 
+[2026/12/14 15:08:18] ppocr INFO:                 channel_first : False
+[2026/12/14 15:08:18] ppocr INFO:                 img_mode : BGR
+[2026/12/14 15:08:18] ppocr INFO:             MultiLabelEncode : 
+[2026/12/14 15:08:18] ppocr INFO:                 gtc_encode : NRTRLabelEncode
+[2026/12/14 15:08:18] ppocr INFO:             RecResizeImg : 
+[2026/12/14 15:08:18] ppocr INFO:                 image_shape : [3, 48, 320]
+[2026/12/14 15:08:18] ppocr INFO:             KeepKeys : 
+[2026/12/14 15:08:18] ppocr INFO:                 keep_keys : ['image', 'label_ctc', 'label_gtc', 'length', 'valid_ratio']
+[2026/12/14 15:08:18] ppocr INFO:     loader : 
+[2026/12/14 15:08:18] ppocr INFO:         batch_size_per_card : 1
+[2026/12/14 15:08:18] ppocr INFO:         drop_last : False
+[2026/12/14 15:08:18] ppocr INFO:         num_workers : 0
+[2026/12/14 15:08:18] ppocr INFO:         shuffle : True
+[2026/12/14 15:08:18] ppocr INFO:         use_shared_memory : False
+[2026/12/14 15:08:18] ppocr INFO: Global : 
+[2026/12/14 15:08:18] ppocr INFO:     cal_metric_during_train : True
+[2026/12/14 15:08:18] ppocr INFO:     character_dict_path : C:/Users/ASUS TUF/Desktop/Project in Program/Thesis Project/ofphil-classification-v2/models/pipeline_1/stage_02_ocr/staging_en_ppocrv5_v7_clean_handoff/handwritten/ppocrv5_en_dict.txt
+[2026/12/14 15:08:18] ppocr INFO:     checkpoints : None
+[2026/12/14 15:08:18] ppocr INFO:     d2s_train_image_shape : [3, 48, 320]
+[2026/12/14 15:08:18] ppocr INFO:     debug : False
+[2026/12/14 15:08:18] ppocr INFO:     distributed : False
+[2026/12/14 15:08:18] ppocr INFO:     epoch_num : 25
+[2026/12/14 15:08:18] ppocr INFO:     eval_batch_step : [0, 60]
+[2026/12/14 15:08:18] ppocr INFO:     infer_img : None
+[2026/12/14 15:08:18] ppocr INFO:     infer_mode : False
+[2026/12/14 15:08:18] ppocr INFO:     log_smooth_window : 20
+[2026/12/14 15:08:18] ppocr INFO:     max_text_length : 80
+[2026/12/14 15:08:18] ppocr INFO:     model_name : en_PP-OCRv5_mobile_rec
+[2026/12/14 15:08:18] ppocr INFO:     pretrained_model : C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\pretrained\en_PP-OCRv5_mobile_rec_pretrained
+[2026/12/14 15:08:18] ppocr INFO:     print_batch_step : 20
+[2026/12/14 15:08:18] ppocr INFO:     save_epoch_step : 5
+[2026/12/14 15:08:18] ppocr INFO:     save_inference_dir : None
+[2026/12/14 15:08:18] ppocr INFO:     save_model_dir : C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved
+[2026/12/14 15:08:18] ppocr INFO:     save_res_path : ./output/rec/predicts_en_ppocrv5.txt
+[2026/12/14 15:08:18] ppocr INFO:     use_amp : False
+[2026/12/14 15:08:18] ppocr INFO:     use_gpu : True
+[2026/12/14 15:08:18] ppocr INFO:     use_space_char : True
+[2026/12/14 15:08:18] ppocr INFO:     use_visualdl : False
+[2026/12/14 15:08:18] ppocr INFO: Loss : 
+[2026/12/14 15:08:18] ppocr INFO:     loss_config_list : 
+[2026/12/14 15:08:18] ppocr INFO:         CTCLoss : None
+[2026/12/14 15:08:18] ppocr INFO:         NRTRLoss : None
+[2026/12/14 15:08:18] ppocr INFO:     name : MultiLoss
+[2026/12/14 15:08:18] ppocr INFO: Metric : 
+[2026/12/14 15:08:18] ppocr INFO:     ignore_space : False
+[2026/12/14 15:08:18] ppocr INFO:     main_indicator : acc
+[2026/12/14 15:08:18] ppocr INFO:     name : RecMetric
+[2026/12/14 15:08:18] ppocr INFO: Optimizer : 
+[2026/12/14 15:08:18] ppocr INFO:     beta1 : 0.9
+[2026/12/14 15:08:18] ppocr INFO:     beta2 : 0.999
+[2026/12/14 15:08:18] ppocr INFO:     lr : 
+[2026/12/14 15:08:18] ppocr INFO:         learning_rate : 5e-05
+[2026/12/14 15:08:18] ppocr INFO:         name : Cosine
+[2026/12/14 15:08:18] ppocr INFO:         warmup_epoch : 2
+[2026/12/14 15:08:18] ppocr INFO:     name : AdamW
+[2026/12/14 15:08:18] ppocr INFO:     weight_decay : 0.0001
+[2026/12/14 15:08:18] ppocr INFO: PostProcess : 
+[2026/12/14 15:08:18] ppocr INFO:     name : CTCLabelDecode
+[2026/12/14 15:08:18] ppocr INFO: Train : 
+[2026/12/14 15:08:18] ppocr INFO:     dataset : 
+[2026/12/14 15:08:18] ppocr INFO:         data_dir : C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2
+[2026/12/14 15:08:18] ppocr INFO:         ds_width : False
+[2026/12/14 15:08:18] ppocr INFO:         ext_op_transform_idx : 1
+[2026/12/14 15:08:18] ppocr INFO:         label_file_list : ['C:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\processed\\paddleocr_supplementary\\handwritten_train_ofphil_only_clean.txt']
+[2026/12/14 15:08:18] ppocr INFO:         name : MultiScaleDataSet
+[2026/12/14 15:08:18] ppocr INFO:         transforms : 
+[2026/12/14 15:08:18] ppocr INFO:             DecodeImage : 
+[2026/12/14 15:08:18] ppocr INFO:                 channel_first : False
+[2026/12/14 15:08:18] ppocr INFO:                 img_mode : BGR
+[2026/12/14 15:08:18] ppocr INFO:             MultiLabelEncode : 
+[2026/12/14 15:08:18] ppocr INFO:                 gtc_encode : NRTRLabelEncode
+[2026/12/14 15:08:18] ppocr INFO:             RecAug : None
+[2026/12/14 15:08:18] ppocr INFO:             KeepKeys : 
+[2026/12/14 15:08:18] ppocr INFO:                 keep_keys : ['image', 'label_ctc', 'label_gtc', 'length', 'valid_ratio']
+[2026/12/14 15:08:18] ppocr INFO:     loader : 
+[2026/12/14 15:08:18] ppocr INFO:         batch_size_per_card : 8
+[2026/12/14 15:08:18] ppocr INFO:         drop_last : True
+[2026/12/14 15:08:18] ppocr INFO:         num_workers : 0
+[2026/12/14 15:08:18] ppocr INFO:         shuffle : True
+[2026/12/14 15:08:18] ppocr INFO:         use_shared_memory : False
+[2026/12/14 15:08:18] ppocr INFO:     sampler : 
+[2026/12/14 15:08:18] ppocr INFO:         divided_factor : [8, 16]
+[2026/12/14 15:08:18] ppocr INFO:         first_bs : 8
+[2026/12/14 15:08:18] ppocr INFO:         fix_bs : True
+[2026/12/14 15:08:18] ppocr INFO:         is_training : True
+[2026/12/14 15:08:18] ppocr INFO:         name : MultiScaleSampler
+[2026/12/14 15:08:18] ppocr INFO:         scales : [[320, 32], [320, 48], [320, 64]]
+[2026/12/14 15:08:18] ppocr INFO: profiler_options : None
+[2026/12/14 15:08:18] ppocr INFO: train with paddle 3.0.0 and device Place(gpu:0)
+[2026/12/14 15:08:18] ppocr INFO: Initialize indexs of datasets:['C:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\processed\\paddleocr_supplementary\\handwritten_train_ofphil_only_clean.txt']
+[2026/12/14 15:08:18] ppocr INFO: Initialize indexs of datasets:['C:\\Users\\ASUS TUF\\Desktop\\Project in Program\\Thesis Project\\ofphil-classification-v2\\data\\processed\\paddleocr_supplementary\\handwritten_val_ofphil_98_verified.txt']
+[2026/12/14 15:08:19] ppocr INFO: train dataloader has 63 iters
+[2026/12/14 15:08:19] ppocr INFO: valid dataloader has 98 iters
+[2026/12/14 15:08:19] ppocr INFO: load pretrain successful from C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\pretrained\en_PP-OCRv5_mobile_rec_pretrained
+[2026/12/14 15:08:19] ppocr INFO: During the training process, after the 0th iteration, an evaluation is run every 60 iterations
+[2026/12/14 15:08:33] ppocr INFO: epoch: [1/25], global_step: 20, lr: 0.000004, acc: 0.125000, norm_edit_dis: 0.430851, CTCLoss: 43.807173, NRTRLoss: 3.414740, loss: 47.163090, avg_reader_cost: 0.14175 s, avg_batch_cost: 0.69118 s, avg_samples: 8.0, ips: 11.57443 samples/s, eta: 0:17:54, max_mem_reserved: 2712 MB, max_mem_allocated: 2227 MB
+[2026/12/14 15:08:51] ppocr INFO: epoch: [1/25], global_step: 40, lr: 0.000012, acc: 0.125000, norm_edit_dis: 0.425601, CTCLoss: 60.837250, NRTRLoss: 2.987847, loss: 64.133446, avg_reader_cost: 0.36979 s, avg_batch_cost: 0.88257 s, avg_samples: 8.0, ips: 9.06439 samples/s, eta: 0:20:07, max_mem_reserved: 2712 MB, max_mem_allocated: 2227 MB
+[2026/12/14 15:09:29] ppocr INFO: epoch: [1/25], global_step: 60, lr: 0.000020, acc: 0.125000, norm_edit_dis: 0.398760, CTCLoss: 38.254433, NRTRLoss: 3.001797, loss: 41.156101, avg_reader_cost: 0.00331 s, avg_batch_cost: 1.94321 s, avg_samples: 8.0, ips: 4.11690 samples/s, eta: 0:29:36, max_mem_reserved: 2712 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:09:43] ppocr INFO: cur metric, acc: 0.13402060474014385, norm_edit_dis: 0.38896395637268, fps: 7.310655994234959
+[2026/12/14 15:09:49] ppocr INFO: save best model is to C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\best_accuracy
+[2026/12/14 15:09:49] ppocr INFO: best metric, acc: 0.13402060474014385, is_float16: False, norm_edit_dis: 0.38896395637268, fps: 7.310655994234959, best_epoch: 1
+[2026/12/14 15:09:53] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:10:16] ppocr INFO: epoch: [2/25], global_step: 80, lr: 0.000028, acc: 0.250000, norm_edit_dis: 0.548824, CTCLoss: 41.522427, NRTRLoss: 2.530156, loss: 44.101097, avg_reader_cost: 0.00829 s, avg_batch_cost: 1.18210 s, avg_samples: 8.0, ips: 6.76759 samples/s, eta: 0:29:15, max_mem_reserved: 2712 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:10:39] ppocr INFO: epoch: [2/25], global_step: 100, lr: 0.000036, acc: 0.125000, norm_edit_dis: 0.435463, CTCLoss: 45.863256, NRTRLoss: 2.647627, loss: 48.237749, avg_reader_cost: 0.00318 s, avg_batch_cost: 1.17855 s, avg_samples: 8.0, ips: 6.78801 samples/s, eta: 0:28:52, max_mem_reserved: 2712 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:11:05] ppocr INFO: epoch: [2/25], global_step: 120, lr: 0.000043, acc: 0.125000, norm_edit_dis: 0.471235, CTCLoss: 45.373793, NRTRLoss: 2.424440, loss: 48.024734, avg_reader_cost: 0.00296 s, avg_batch_cost: 1.31139 s, avg_samples: 8.0, ips: 6.10042 samples/s, eta: 0:29:02, max_mem_reserved: 2712 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:11:16] ppocr INFO: cur metric, acc: 0.11340205016473709, norm_edit_dis: 0.429864733398995, fps: 9.231344689511669
+[2026/12/14 15:11:16] ppocr INFO: best metric, acc: 0.13402060474014385, is_float16: False, norm_edit_dis: 0.38896395637268, fps: 7.310655994234959, best_epoch: 1
+[2026/12/14 15:11:22] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:11:46] ppocr INFO: epoch: [3/25], global_step: 140, lr: 0.000050, acc: 0.125000, norm_edit_dis: 0.519052, CTCLoss: 30.628870, NRTRLoss: 2.430443, loss: 32.813196, avg_reader_cost: 0.02236 s, avg_batch_cost: 1.34258 s, avg_samples: 8.0, ips: 5.95869 samples/s, eta: 0:29:06, max_mem_reserved: 2712 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:12:09] ppocr INFO: epoch: [3/25], global_step: 160, lr: 0.000050, acc: 0.125000, norm_edit_dis: 0.504278, CTCLoss: 39.871298, NRTRLoss: 2.300781, loss: 42.352983, avg_reader_cost: 0.00274 s, avg_batch_cost: 1.18580 s, avg_samples: 8.0, ips: 6.74647 samples/s, eta: 0:28:36, max_mem_reserved: 2712 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:12:33] ppocr INFO: epoch: [3/25], global_step: 180, lr: 0.000050, acc: 0.250000, norm_edit_dis: 0.582730, CTCLoss: 19.363350, NRTRLoss: 1.968756, loss: 20.965449, avg_reader_cost: 0.00311 s, avg_batch_cost: 1.20089 s, avg_samples: 8.0, ips: 6.66170 samples/s, eta: 0:28:09, max_mem_reserved: 2712 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:12:47] ppocr INFO: cur metric, acc: 0.10309277287703372, norm_edit_dis: 0.40823147647542846, fps: 7.2342620178575086
+[2026/12/14 15:12:47] ppocr INFO: best metric, acc: 0.13402060474014385, is_float16: False, norm_edit_dis: 0.38896395637268, fps: 7.310655994234959, best_epoch: 1
+[2026/12/14 15:12:54] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:13:14] ppocr INFO: epoch: [4/25], global_step: 200, lr: 0.000050, acc: 0.250000, norm_edit_dis: 0.621267, CTCLoss: 25.501760, NRTRLoss: 1.940186, loss: 27.617046, avg_reader_cost: 0.00752 s, avg_batch_cost: 1.32458 s, avg_samples: 8.0, ips: 6.03964 samples/s, eta: 0:27:59, max_mem_reserved: 2712 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:13:41] ppocr INFO: epoch: [4/25], global_step: 220, lr: 0.000050, acc: 0.250000, norm_edit_dis: 0.539442, CTCLoss: 23.800414, NRTRLoss: 2.115407, loss: 25.967386, avg_reader_cost: 0.00374 s, avg_batch_cost: 1.36653 s, avg_samples: 8.0, ips: 5.85424 samples/s, eta: 0:27:52, max_mem_reserved: 2712 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:14:08] ppocr INFO: epoch: [4/25], global_step: 240, lr: 0.000049, acc: 0.187500, norm_edit_dis: 0.592849, CTCLoss: 32.182186, NRTRLoss: 1.927289, loss: 34.153181, avg_reader_cost: 0.00349 s, avg_batch_cost: 1.35714 s, avg_samples: 8.0, ips: 5.89474 samples/s, eta: 0:27:41, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:14:25] ppocr INFO: cur metric, acc: 0.11340205016473709, norm_edit_dis: 0.4495709185312804, fps: 5.9725067456272605
+[2026/12/14 15:14:25] ppocr INFO: best metric, acc: 0.13402060474014385, is_float16: False, norm_edit_dis: 0.38896395637268, fps: 7.310655994234959, best_epoch: 1
+[2026/12/14 15:14:35] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:14:51] ppocr INFO: epoch: [5/25], global_step: 260, lr: 0.000049, acc: 0.250000, norm_edit_dis: 0.550771, CTCLoss: 17.568046, NRTRLoss: 1.829943, loss: 19.301204, avg_reader_cost: 0.01778 s, avg_batch_cost: 1.17481 s, avg_samples: 8.0, ips: 6.80958 samples/s, eta: 0:27:07, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:15:18] ppocr INFO: epoch: [5/25], global_step: 280, lr: 0.000049, acc: 0.250000, norm_edit_dis: 0.586059, CTCLoss: 27.018653, NRTRLoss: 2.040766, loss: 28.807441, avg_reader_cost: 0.00316 s, avg_batch_cost: 1.33164 s, avg_samples: 8.0, ips: 6.00765 samples/s, eta: 0:26:51, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:15:42] ppocr INFO: epoch: [5/25], global_step: 300, lr: 0.000049, acc: 0.250000, norm_edit_dis: 0.590510, CTCLoss: 25.957778, NRTRLoss: 1.728756, loss: 27.751081, avg_reader_cost: 0.00292 s, avg_batch_cost: 1.20409 s, avg_samples: 8.0, ips: 6.64401 samples/s, eta: 0:26:22, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:15:55] ppocr INFO: cur metric, acc: 0.09278349558933034, norm_edit_dis: 0.4181214330629034, fps: 7.360038785843891
+[2026/12/14 15:15:55] ppocr INFO: best metric, acc: 0.13402060474014385, is_float16: False, norm_edit_dis: 0.38896395637268, fps: 7.310655994234959, best_epoch: 1
+[2026/12/14 15:16:09] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:16:09] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\iter_epoch_5
+[2026/12/14 15:16:25] ppocr INFO: epoch: [6/25], global_step: 320, lr: 0.000048, acc: 0.250000, norm_edit_dis: 0.621014, CTCLoss: 21.913459, NRTRLoss: 1.794811, loss: 24.075622, avg_reader_cost: 0.03049 s, avg_batch_cost: 1.31138 s, avg_samples: 8.0, ips: 6.10043 samples/s, eta: 0:26:01, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:16:49] ppocr INFO: epoch: [6/25], global_step: 340, lr: 0.000048, acc: 0.187500, norm_edit_dis: 0.578378, CTCLoss: 20.973421, NRTRLoss: 1.901946, loss: 22.856895, avg_reader_cost: 0.00341 s, avg_batch_cost: 1.19970 s, avg_samples: 8.0, ips: 6.66831 samples/s, eta: 0:25:33, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:17:16] ppocr INFO: epoch: [6/25], global_step: 360, lr: 0.000048, acc: 0.250000, norm_edit_dis: 0.685192, CTCLoss: 18.745358, NRTRLoss: 1.644329, loss: 20.240025, avg_reader_cost: 0.00333 s, avg_batch_cost: 1.32196 s, avg_samples: 8.0, ips: 6.05161 samples/s, eta: 0:25:13, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:17:26] ppocr INFO: cur metric, acc: 0.14432988202784722, norm_edit_dis: 0.4999220604732809, fps: 9.042246856085702
+[2026/12/14 15:17:30] ppocr INFO: save best model is to C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\best_accuracy
+[2026/12/14 15:17:30] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4999220604732809, fps: 9.042246856085702, best_epoch: 6
+[2026/12/14 15:17:46] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:17:59] ppocr INFO: epoch: [7/25], global_step: 380, lr: 0.000047, acc: 0.250000, norm_edit_dis: 0.613189, CTCLoss: 25.406099, NRTRLoss: 1.555643, loss: 26.879276, avg_reader_cost: 0.03372 s, avg_batch_cost: 1.32206 s, avg_samples: 8.0, ips: 6.05116 samples/s, eta: 0:24:51, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:18:24] ppocr INFO: epoch: [7/25], global_step: 400, lr: 0.000047, acc: 0.250000, norm_edit_dis: 0.619998, CTCLoss: 20.457349, NRTRLoss: 1.840083, loss: 21.998620, avg_reader_cost: 0.00309 s, avg_batch_cost: 1.22849 s, avg_samples: 8.0, ips: 6.51204 samples/s, eta: 0:24:24, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:18:51] ppocr INFO: epoch: [7/25], global_step: 420, lr: 0.000046, acc: 0.250000, norm_edit_dis: 0.653319, CTCLoss: 16.622423, NRTRLoss: 1.489822, loss: 18.143113, avg_reader_cost: 0.00315 s, avg_batch_cost: 1.33652 s, avg_samples: 8.0, ips: 5.98570 samples/s, eta: 0:24:04, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:19:07] ppocr INFO: cur metric, acc: 0.061855663726220235, norm_edit_dis: 0.41169513532314395, fps: 6.136809322432788
+[2026/12/14 15:19:07] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4999220604732809, fps: 9.042246856085702, best_epoch: 6
+[2026/12/14 15:19:24] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:19:34] ppocr INFO: epoch: [8/25], global_step: 440, lr: 0.000046, acc: 0.375000, norm_edit_dis: 0.670276, CTCLoss: 17.326683, NRTRLoss: 1.634117, loss: 19.048615, avg_reader_cost: 0.03823 s, avg_batch_cost: 1.31393 s, avg_samples: 8.0, ips: 6.08860 samples/s, eta: 0:23:40, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:19:58] ppocr INFO: epoch: [8/25], global_step: 460, lr: 0.000045, acc: 0.375000, norm_edit_dis: 0.678568, CTCLoss: 17.378366, NRTRLoss: 1.411024, loss: 19.263201, avg_reader_cost: 0.00320 s, avg_batch_cost: 1.20272 s, avg_samples: 8.0, ips: 6.65159 samples/s, eta: 0:23:12, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:20:24] ppocr INFO: epoch: [8/25], global_step: 480, lr: 0.000044, acc: 0.250000, norm_edit_dis: 0.655285, CTCLoss: 17.401069, NRTRLoss: 1.544617, loss: 19.354470, avg_reader_cost: 0.00298 s, avg_batch_cost: 1.34127 s, avg_samples: 8.0, ips: 5.96450 samples/s, eta: 0:22:51, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:20:38] ppocr INFO: cur metric, acc: 0.07216494101392361, norm_edit_dis: 0.42627594500129506, fps: 7.216404939928845
+[2026/12/14 15:20:38] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4999220604732809, fps: 9.042246856085702, best_epoch: 6
+[2026/12/14 15:21:01] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:21:08] ppocr INFO: epoch: [9/25], global_step: 500, lr: 0.000044, acc: 0.250000, norm_edit_dis: 0.629699, CTCLoss: 21.621991, NRTRLoss: 1.547929, loss: 23.215866, avg_reader_cost: 0.01388 s, avg_batch_cost: 1.33307 s, avg_samples: 8.0, ips: 6.00118 samples/s, eta: 0:22:28, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:21:34] ppocr INFO: epoch: [9/25], global_step: 520, lr: 0.000043, acc: 0.312500, norm_edit_dis: 0.650534, CTCLoss: 16.650071, NRTRLoss: 1.546219, loss: 18.124031, avg_reader_cost: 0.00307 s, avg_batch_cost: 1.23302 s, avg_samples: 8.0, ips: 6.48811 samples/s, eta: 0:22:01, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:22:01] ppocr INFO: epoch: [9/25], global_step: 540, lr: 0.000042, acc: 0.250000, norm_edit_dis: 0.634773, CTCLoss: 19.159866, NRTRLoss: 1.441794, loss: 20.440125, avg_reader_cost: 0.00318 s, avg_batch_cost: 1.32603 s, avg_samples: 8.0, ips: 6.03306 samples/s, eta: 0:21:38, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:22:15] ppocr INFO: cur metric, acc: 0.11340205016473709, norm_edit_dis: 0.4653211356562854, fps: 7.0235083463393195
+[2026/12/14 15:22:15] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4999220604732809, fps: 9.042246856085702, best_epoch: 6
+[2026/12/14 15:22:38] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:22:42] ppocr INFO: epoch: [10/25], global_step: 560, lr: 0.000042, acc: 0.250000, norm_edit_dis: 0.682363, CTCLoss: 15.123892, NRTRLoss: 1.506597, loss: 16.630489, avg_reader_cost: 0.01834 s, avg_batch_cost: 1.31098 s, avg_samples: 8.0, ips: 6.10232 samples/s, eta: 0:21:13, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:23:09] ppocr INFO: epoch: [10/25], global_step: 580, lr: 0.000041, acc: 0.250000, norm_edit_dis: 0.596167, CTCLoss: 24.036294, NRTRLoss: 1.520132, loss: 25.518425, avg_reader_cost: 0.00331 s, avg_batch_cost: 1.33977 s, avg_samples: 8.0, ips: 5.97118 samples/s, eta: 0:20:51, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:23:36] ppocr INFO: epoch: [10/25], global_step: 600, lr: 0.000040, acc: 0.250000, norm_edit_dis: 0.684969, CTCLoss: 13.388675, NRTRLoss: 1.319439, loss: 14.910090, avg_reader_cost: 0.00349 s, avg_batch_cost: 1.36102 s, avg_samples: 8.0, ips: 5.87793 samples/s, eta: 0:20:28, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:23:52] ppocr INFO: cur metric, acc: 0.11340205016473709, norm_edit_dis: 0.46357244270400044, fps: 6.108488017590392
+[2026/12/14 15:23:52] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4999220604732809, fps: 9.042246856085702, best_epoch: 6
+[2026/12/14 15:24:16] ppocr INFO: epoch: [10/25], global_step: 620, lr: 0.000039, acc: 0.312500, norm_edit_dis: 0.697533, CTCLoss: 14.041723, NRTRLoss: 1.579862, loss: 15.503619, avg_reader_cost: 0.00334 s, avg_batch_cost: 1.20502 s, avg_samples: 8.0, ips: 6.63889 samples/s, eta: 0:20:01, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:24:19] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:24:22] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\iter_epoch_10
+[2026/12/14 15:24:49] ppocr INFO: epoch: [11/25], global_step: 640, lr: 0.000038, acc: 0.375000, norm_edit_dis: 0.685315, CTCLoss: 16.795020, NRTRLoss: 1.401960, loss: 18.045381, avg_reader_cost: 0.02244 s, avg_batch_cost: 1.34875 s, avg_samples: 8.0, ips: 5.93143 samples/s, eta: 0:19:36, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:25:12] ppocr INFO: epoch: [11/25], global_step: 660, lr: 0.000038, acc: 0.375000, norm_edit_dis: 0.639473, CTCLoss: 19.967227, NRTRLoss: 1.454043, loss: 21.301357, avg_reader_cost: 0.00281 s, avg_batch_cost: 1.16655 s, avg_samples: 8.0, ips: 6.85783 samples/s, eta: 0:19:08, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:25:26] ppocr INFO: cur metric, acc: 0.14432988202784722, norm_edit_dis: 0.48400659177913385, fps: 7.053286858037497
+[2026/12/14 15:25:30] ppocr INFO: save best model is to C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\best_accuracy
+[2026/12/14 15:25:30] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.48400659177913385, fps: 7.053286858037497, best_epoch: 11
+[2026/12/14 15:25:54] ppocr INFO: epoch: [11/25], global_step: 680, lr: 0.000037, acc: 0.312500, norm_edit_dis: 0.720967, CTCLoss: 11.198251, NRTRLoss: 1.316331, loss: 12.215685, avg_reader_cost: 0.00332 s, avg_batch_cost: 1.20482 s, avg_samples: 8.0, ips: 6.64000 samples/s, eta: 0:18:41, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:26:00] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:26:27] ppocr INFO: epoch: [12/25], global_step: 700, lr: 0.000036, acc: 0.375000, norm_edit_dis: 0.659806, CTCLoss: 15.280490, NRTRLoss: 1.421275, loss: 16.739361, avg_reader_cost: 0.04884 s, avg_batch_cost: 1.50277 s, avg_samples: 8.0, ips: 5.32351 samples/s, eta: 0:18:20, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:26:53] ppocr INFO: epoch: [12/25], global_step: 720, lr: 0.000035, acc: 0.375000, norm_edit_dis: 0.696094, CTCLoss: 12.214802, NRTRLoss: 1.298804, loss: 13.543119, avg_reader_cost: 0.00322 s, avg_batch_cost: 1.32310 s, avg_samples: 8.0, ips: 6.04643 samples/s, eta: 0:17:56, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:27:04] ppocr INFO: cur metric, acc: 0.13402060474014385, norm_edit_dis: 0.46442530611215205, fps: 9.096118134677262
+[2026/12/14 15:27:04] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.48400659177913385, fps: 7.053286858037497, best_epoch: 11
+[2026/12/14 15:27:30] ppocr INFO: epoch: [12/25], global_step: 740, lr: 0.000034, acc: 0.312500, norm_edit_dis: 0.708265, CTCLoss: 22.580042, NRTRLoss: 1.277160, loss: 23.718871, avg_reader_cost: 0.00306 s, avg_batch_cost: 1.32498 s, avg_samples: 8.0, ips: 6.03781 samples/s, eta: 0:17:31, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:27:37] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:27:58] ppocr INFO: epoch: [13/25], global_step: 760, lr: 0.000033, acc: 0.312500, norm_edit_dis: 0.711422, CTCLoss: 14.474512, NRTRLoss: 1.273189, loss: 15.707886, avg_reader_cost: 0.03056 s, avg_batch_cost: 1.21741 s, avg_samples: 8.0, ips: 6.57130 samples/s, eta: 0:17:03, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:28:25] ppocr INFO: epoch: [13/25], global_step: 780, lr: 0.000032, acc: 0.375000, norm_edit_dis: 0.675111, CTCLoss: 19.171471, NRTRLoss: 1.310749, loss: 20.703789, avg_reader_cost: 0.00338 s, avg_batch_cost: 1.34690 s, avg_samples: 8.0, ips: 5.93955 samples/s, eta: 0:16:39, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:28:38] ppocr INFO: cur metric, acc: 0.08247421830162698, norm_edit_dis: 0.4230351560637583, fps: 7.433215168507835
+[2026/12/14 15:28:38] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.48400659177913385, fps: 7.053286858037497, best_epoch: 11
+[2026/12/14 15:29:02] ppocr INFO: epoch: [13/25], global_step: 800, lr: 0.000031, acc: 0.375000, norm_edit_dis: 0.779985, CTCLoss: 13.467001, NRTRLoss: 1.136952, loss: 14.475620, avg_reader_cost: 0.00292 s, avg_batch_cost: 1.20023 s, avg_samples: 8.0, ips: 6.66537 samples/s, eta: 0:16:12, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:29:12] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:29:29] ppocr INFO: epoch: [14/25], global_step: 820, lr: 0.000030, acc: 0.312500, norm_edit_dis: 0.657731, CTCLoss: 16.321939, NRTRLoss: 1.282868, loss: 17.435983, avg_reader_cost: 0.02133 s, avg_batch_cost: 1.07977 s, avg_samples: 8.0, ips: 7.40900 samples/s, eta: 0:15:42, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:29:55] ppocr INFO: epoch: [14/25], global_step: 840, lr: 0.000029, acc: 0.437499, norm_edit_dis: 0.791064, CTCLoss: 8.131521, NRTRLoss: 1.133210, loss: 9.199095, avg_reader_cost: 0.00351 s, avg_batch_cost: 1.31239 s, avg_samples: 8.0, ips: 6.09576 samples/s, eta: 0:15:17, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:30:09] ppocr INFO: cur metric, acc: 0.07216494101392361, norm_edit_dis: 0.4426430174976441, fps: 7.3229878025106965
+[2026/12/14 15:30:09] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.48400659177913385, fps: 7.053286858037497, best_epoch: 11
+[2026/12/14 15:30:33] ppocr INFO: epoch: [14/25], global_step: 860, lr: 0.000028, acc: 0.250000, norm_edit_dis: 0.627986, CTCLoss: 24.384920, NRTRLoss: 1.420946, loss: 26.025149, avg_reader_cost: 0.00303 s, avg_batch_cost: 1.22231 s, avg_samples: 8.0, ips: 6.54496 samples/s, eta: 0:14:51, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:30:46] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:31:00] ppocr INFO: epoch: [15/25], global_step: 880, lr: 0.000027, acc: 0.375000, norm_edit_dis: 0.698515, CTCLoss: 16.396041, NRTRLoss: 1.171983, loss: 17.492393, avg_reader_cost: 0.01413 s, avg_batch_cost: 1.19431 s, avg_samples: 8.0, ips: 6.69843 samples/s, eta: 0:14:23, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:31:27] ppocr INFO: epoch: [15/25], global_step: 900, lr: 0.000026, acc: 0.312500, norm_edit_dis: 0.685486, CTCLoss: 18.832609, NRTRLoss: 1.275712, loss: 20.092403, avg_reader_cost: 0.00331 s, avg_batch_cost: 1.34353 s, avg_samples: 8.0, ips: 5.95448 samples/s, eta: 0:13:59, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:31:40] ppocr INFO: cur metric, acc: 0.12371132745244047, norm_edit_dis: 0.46030866789658975, fps: 8.85510979010964
+[2026/12/14 15:31:40] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.48400659177913385, fps: 7.053286858037497, best_epoch: 11
+[2026/12/14 15:32:07] ppocr INFO: epoch: [15/25], global_step: 920, lr: 0.000025, acc: 0.375000, norm_edit_dis: 0.733388, CTCLoss: 8.740745, NRTRLoss: 1.241137, loss: 10.029323, avg_reader_cost: 0.00316 s, avg_batch_cost: 1.32545 s, avg_samples: 8.0, ips: 6.03566 samples/s, eta: 0:13:34, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:32:20] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:32:23] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\iter_epoch_15
+[2026/12/14 15:32:40] ppocr INFO: epoch: [16/25], global_step: 940, lr: 0.000024, acc: 0.375000, norm_edit_dis: 0.656115, CTCLoss: 20.529533, NRTRLoss: 1.319618, loss: 21.735324, avg_reader_cost: 0.08026 s, avg_batch_cost: 1.49137 s, avg_samples: 8.0, ips: 5.36421 samples/s, eta: 0:13:11, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:33:04] ppocr INFO: epoch: [16/25], global_step: 960, lr: 0.000023, acc: 0.250000, norm_edit_dis: 0.685356, CTCLoss: 13.443197, NRTRLoss: 1.286159, loss: 14.628155, avg_reader_cost: 0.00293 s, avg_batch_cost: 1.19423 s, avg_samples: 8.0, ips: 6.69888 samples/s, eta: 0:12:44, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:33:18] ppocr INFO: cur metric, acc: 0.14432988202784722, norm_edit_dis: 0.4668917004981157, fps: 6.778121451658167
+[2026/12/14 15:33:24] ppocr INFO: save best model is to C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\best_accuracy
+[2026/12/14 15:33:24] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4668917004981157, fps: 6.778121451658167, best_epoch: 16
+[2026/12/14 15:33:48] ppocr INFO: epoch: [16/25], global_step: 980, lr: 0.000022, acc: 0.312500, norm_edit_dis: 0.721281, CTCLoss: 16.460052, NRTRLoss: 1.153862, loss: 17.687290, avg_reader_cost: 0.00300 s, avg_batch_cost: 1.19677 s, avg_samples: 8.0, ips: 6.68468 samples/s, eta: 0:12:18, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:34:05] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:34:18] ppocr INFO: epoch: [17/25], global_step: 1000, lr: 0.000021, acc: 0.375000, norm_edit_dis: 0.753633, CTCLoss: 15.078553, NRTRLoss: 1.084815, loss: 16.077145, avg_reader_cost: 0.02018 s, avg_batch_cost: 1.46143 s, avg_samples: 8.0, ips: 5.47410 samples/s, eta: 0:11:53, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:34:45] ppocr INFO: epoch: [17/25], global_step: 1020, lr: 0.000020, acc: 0.499999, norm_edit_dis: 0.743866, CTCLoss: 9.990009, NRTRLoss: 1.186288, loss: 11.083084, avg_reader_cost: 0.00331 s, avg_batch_cost: 1.33515 s, avg_samples: 8.0, ips: 5.99182 samples/s, eta: 0:11:28, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:34:58] ppocr INFO: cur metric, acc: 0.030927831863110117, norm_edit_dis: 0.40906568702236035, fps: 7.187660234932736
+[2026/12/14 15:34:58] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4668917004981157, fps: 6.778121451658167, best_epoch: 16
+[2026/12/14 15:35:25] ppocr INFO: epoch: [17/25], global_step: 1040, lr: 0.000019, acc: 0.312500, norm_edit_dis: 0.663363, CTCLoss: 16.955811, NRTRLoss: 1.173137, loss: 18.207682, avg_reader_cost: 0.00314 s, avg_batch_cost: 1.33632 s, avg_samples: 8.0, ips: 5.98658 samples/s, eta: 0:11:03, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:35:45] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:35:53] ppocr INFO: epoch: [18/25], global_step: 1060, lr: 0.000018, acc: 0.375000, norm_edit_dis: 0.743159, CTCLoss: 11.877166, NRTRLoss: 1.039278, loss: 13.311845, avg_reader_cost: 0.01470 s, avg_batch_cost: 1.21028 s, avg_samples: 8.0, ips: 6.61006 samples/s, eta: 0:10:36, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:36:19] ppocr INFO: epoch: [18/25], global_step: 1080, lr: 0.000017, acc: 0.375000, norm_edit_dis: 0.658805, CTCLoss: 17.735815, NRTRLoss: 1.261823, loss: 18.771590, avg_reader_cost: 0.00331 s, avg_batch_cost: 1.34166 s, avg_samples: 8.0, ips: 5.96275 samples/s, eta: 0:10:11, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:36:35] ppocr INFO: cur metric, acc: 0.13402060474014385, norm_edit_dis: 0.47612390256195236, fps: 6.1516369034568825
+[2026/12/14 15:36:35] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4668917004981157, fps: 6.778121451658167, best_epoch: 16
+[2026/12/14 15:37:02] ppocr INFO: epoch: [18/25], global_step: 1100, lr: 0.000016, acc: 0.375000, norm_edit_dis: 0.733429, CTCLoss: 12.929498, NRTRLoss: 1.200819, loss: 14.018704, avg_reader_cost: 0.00314 s, avg_batch_cost: 1.33828 s, avg_samples: 8.0, ips: 5.97782 samples/s, eta: 0:09:46, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:37:20] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:37:26] ppocr INFO: epoch: [19/25], global_step: 1120, lr: 0.000015, acc: 0.499999, norm_edit_dis: 0.738265, CTCLoss: 15.224874, NRTRLoss: 1.130269, loss: 16.607119, avg_reader_cost: 0.02935 s, avg_batch_cost: 1.17311 s, avg_samples: 8.0, ips: 6.81946 samples/s, eta: 0:09:18, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:37:53] ppocr INFO: epoch: [19/25], global_step: 1140, lr: 0.000015, acc: 0.375000, norm_edit_dis: 0.718413, CTCLoss: 12.329462, NRTRLoss: 1.194121, loss: 13.578981, avg_reader_cost: 0.00322 s, avg_batch_cost: 1.32820 s, avg_samples: 8.0, ips: 6.02317 samples/s, eta: 0:08:53, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:38:06] ppocr INFO: cur metric, acc: 0.061855663726220235, norm_edit_dis: 0.4262871730970176, fps: 7.1606580510256315
+[2026/12/14 15:38:06] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4668917004981157, fps: 6.778121451658167, best_epoch: 16
+[2026/12/14 15:38:30] ppocr INFO: epoch: [19/25], global_step: 1160, lr: 0.000014, acc: 0.375000, norm_edit_dis: 0.711580, CTCLoss: 11.984805, NRTRLoss: 1.192764, loss: 13.262729, avg_reader_cost: 0.00331 s, avg_batch_cost: 1.19034 s, avg_samples: 8.0, ips: 6.72077 samples/s, eta: 0:08:27, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:38:53] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:38:57] ppocr INFO: epoch: [20/25], global_step: 1180, lr: 0.000013, acc: 0.375000, norm_edit_dis: 0.679594, CTCLoss: 15.634805, NRTRLoss: 1.272162, loss: 16.866062, avg_reader_cost: 0.05839 s, avg_batch_cost: 1.21960 s, avg_samples: 8.0, ips: 6.55951 samples/s, eta: 0:07:59, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:39:24] ppocr INFO: epoch: [20/25], global_step: 1200, lr: 0.000012, acc: 0.375000, norm_edit_dis: 0.724935, CTCLoss: 14.475243, NRTRLoss: 1.203192, loss: 15.841719, avg_reader_cost: 0.00303 s, avg_batch_cost: 1.32342 s, avg_samples: 8.0, ips: 6.04497 samples/s, eta: 0:07:34, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:39:37] ppocr INFO: cur metric, acc: 0.020618554575406744, norm_edit_dis: 0.3667088071713305, fps: 7.386492466493694
+[2026/12/14 15:39:37] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4668917004981157, fps: 6.778121451658167, best_epoch: 16
+[2026/12/14 15:40:03] ppocr INFO: epoch: [20/25], global_step: 1220, lr: 0.000011, acc: 0.375000, norm_edit_dis: 0.729518, CTCLoss: 15.052542, NRTRLoss: 1.190241, loss: 16.158155, avg_reader_cost: 0.00302 s, avg_batch_cost: 1.32016 s, avg_samples: 8.0, ips: 6.05985 samples/s, eta: 0:07:09, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:40:27] ppocr INFO: epoch: [20/25], global_step: 1240, lr: 0.000010, acc: 0.375000, norm_edit_dis: 0.724222, CTCLoss: 9.820893, NRTRLoss: 1.132080, loss: 11.153428, avg_reader_cost: 0.00303 s, avg_batch_cost: 1.18308 s, avg_samples: 8.0, ips: 6.76203 samples/s, eta: 0:06:43, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:40:28] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:40:31] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\iter_epoch_20
+[2026/12/14 15:41:01] ppocr INFO: epoch: [21/25], global_step: 1260, lr: 0.000009, acc: 0.375000, norm_edit_dis: 0.701557, CTCLoss: 16.759689, NRTRLoss: 1.241114, loss: 18.010326, avg_reader_cost: 0.08283 s, avg_batch_cost: 1.49241 s, avg_samples: 8.0, ips: 5.36045 samples/s, eta: 0:06:17, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:41:14] ppocr INFO: cur metric, acc: 0.05154638643851686, norm_edit_dis: 0.4333454808499644, fps: 7.177166263324544
+[2026/12/14 15:41:14] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4668917004981157, fps: 6.778121451658167, best_epoch: 16
+[2026/12/14 15:41:38] ppocr INFO: epoch: [21/25], global_step: 1280, lr: 0.000009, acc: 0.375000, norm_edit_dis: 0.749258, CTCLoss: 10.730126, NRTRLoss: 1.030919, loss: 11.791963, avg_reader_cost: 0.00348 s, avg_batch_cost: 0.96355 s, avg_samples: 8.0, ips: 8.30260 samples/s, eta: 0:05:50, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:42:04] ppocr INFO: epoch: [21/25], global_step: 1300, lr: 0.000008, acc: 0.375000, norm_edit_dis: 0.710043, CTCLoss: 14.217818, NRTRLoss: 1.205522, loss: 15.209465, avg_reader_cost: 0.00354 s, avg_batch_cost: 1.31112 s, avg_samples: 8.0, ips: 6.10167 samples/s, eta: 0:05:25, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:42:08] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:42:32] ppocr INFO: epoch: [22/25], global_step: 1320, lr: 0.000007, acc: 0.375000, norm_edit_dis: 0.696064, CTCLoss: 15.557757, NRTRLoss: 1.165139, loss: 16.744226, avg_reader_cost: 0.02144 s, avg_batch_cost: 1.22010 s, avg_samples: 8.0, ips: 6.55685 samples/s, eta: 0:04:58, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:42:45] ppocr INFO: cur metric, acc: 0.13402060474014385, norm_edit_dis: 0.46472287087798236, fps: 7.135921418891978
+[2026/12/14 15:42:45] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4668917004981157, fps: 6.778121451658167, best_epoch: 16
+[2026/12/14 15:43:11] ppocr INFO: epoch: [22/25], global_step: 1340, lr: 0.000007, acc: 0.437499, norm_edit_dis: 0.787909, CTCLoss: 11.608571, NRTRLoss: 1.044700, loss: 12.769273, avg_reader_cost: 0.00310 s, avg_batch_cost: 1.30878 s, avg_samples: 8.0, ips: 6.11258 samples/s, eta: 0:04:32, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:43:36] ppocr INFO: epoch: [22/25], global_step: 1360, lr: 0.000006, acc: 0.375000, norm_edit_dis: 0.686118, CTCLoss: 13.803019, NRTRLoss: 1.229617, loss: 14.915484, avg_reader_cost: 0.00413 s, avg_batch_cost: 1.21777 s, avg_samples: 8.0, ips: 6.56936 samples/s, eta: 0:04:07, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:43:42] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:44:02] ppocr INFO: epoch: [23/25], global_step: 1380, lr: 0.000005, acc: 0.375000, norm_edit_dis: 0.716338, CTCLoss: 13.749500, NRTRLoss: 1.148588, loss: 15.068892, avg_reader_cost: 0.00847 s, avg_batch_cost: 1.26503 s, avg_samples: 8.0, ips: 6.32394 samples/s, eta: 0:03:40, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:44:12] ppocr INFO: cur metric, acc: 0.04123710915081349, norm_edit_dis: 0.40863008444109516, fps: 9.09914503963481
+[2026/12/14 15:44:12] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4668917004981157, fps: 6.778121451658167, best_epoch: 16
+[2026/12/14 15:44:36] ppocr INFO: epoch: [23/25], global_step: 1400, lr: 0.000005, acc: 0.375000, norm_edit_dis: 0.710053, CTCLoss: 10.880709, NRTRLoss: 1.173986, loss: 12.118893, avg_reader_cost: 0.00443 s, avg_batch_cost: 1.17209 s, avg_samples: 8.0, ips: 6.82539 samples/s, eta: 0:03:14, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:45:02] ppocr INFO: epoch: [23/25], global_step: 1420, lr: 0.000004, acc: 0.375000, norm_edit_dis: 0.713164, CTCLoss: 15.453126, NRTRLoss: 1.097724, loss: 16.427588, avg_reader_cost: 0.00288 s, avg_batch_cost: 1.29791 s, avg_samples: 8.0, ips: 6.16374 samples/s, eta: 0:02:49, max_mem_reserved: 2721 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:45:09] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:45:29] ppocr INFO: epoch: [24/25], global_step: 1440, lr: 0.000004, acc: 0.375000, norm_edit_dis: 0.706873, CTCLoss: 12.170393, NRTRLoss: 1.234284, loss: 13.330791, avg_reader_cost: 0.01450 s, avg_batch_cost: 1.31624 s, avg_samples: 8.0, ips: 6.07791 samples/s, eta: 0:02:22, max_mem_reserved: 2731 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:45:39] ppocr INFO: cur metric, acc: 0.05154638643851686, norm_edit_dis: 0.3992687530999972, fps: 9.37192830187558
+[2026/12/14 15:45:39] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4668917004981157, fps: 6.778121451658167, best_epoch: 16
+[2026/12/14 15:46:05] ppocr INFO: epoch: [24/25], global_step: 1460, lr: 0.000003, acc: 0.375000, norm_edit_dis: 0.685341, CTCLoss: 15.577407, NRTRLoss: 1.064286, loss: 16.714616, avg_reader_cost: 0.00305 s, avg_batch_cost: 1.30642 s, avg_samples: 8.0, ips: 6.12363 samples/s, eta: 0:01:57, max_mem_reserved: 2731 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:46:29] ppocr INFO: epoch: [24/25], global_step: 1480, lr: 0.000003, acc: 0.375000, norm_edit_dis: 0.735914, CTCLoss: 13.879177, NRTRLoss: 1.194704, loss: 14.872649, avg_reader_cost: 0.00293 s, avg_batch_cost: 1.19288 s, avg_samples: 8.0, ips: 6.70647 samples/s, eta: 0:01:31, max_mem_reserved: 2731 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:46:40] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:46:56] ppocr INFO: epoch: [25/25], global_step: 1500, lr: 0.000002, acc: 0.375000, norm_edit_dis: 0.745949, CTCLoss: 14.700546, NRTRLoss: 1.052018, loss: 15.899137, avg_reader_cost: 0.07558 s, avg_batch_cost: 1.31384 s, avg_samples: 8.0, ips: 6.08903 samples/s, eta: 0:01:04, max_mem_reserved: 2731 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:47:09] ppocr INFO: cur metric, acc: 0.05154638643851686, norm_edit_dis: 0.42135026474207793, fps: 7.378825872744475
+[2026/12/14 15:47:09] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4668917004981157, fps: 6.778121451658167, best_epoch: 16
+[2026/12/14 15:47:30] ppocr INFO: epoch: [25/25], global_step: 1520, lr: 0.000002, acc: 0.499999, norm_edit_dis: 0.780645, CTCLoss: 7.390575, NRTRLoss: 1.013484, loss: 8.593339, avg_reader_cost: 0.00319 s, avg_batch_cost: 1.04705 s, avg_samples: 8.0, ips: 7.64055 samples/s, eta: 0:00:39, max_mem_reserved: 2731 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:47:57] ppocr INFO: epoch: [25/25], global_step: 1540, lr: 0.000001, acc: 0.375000, norm_edit_dis: 0.662797, CTCLoss: 15.649567, NRTRLoss: 1.254239, loss: 16.905290, avg_reader_cost: 0.00311 s, avg_batch_cost: 1.30803 s, avg_samples: 8.0, ips: 6.11607 samples/s, eta: 0:00:13, max_mem_reserved: 2731 MB, max_mem_allocated: 2228 MB
+[2026/12/14 15:48:10] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\latest
+[2026/12/14 15:48:13] ppocr INFO: save model in C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\models\pipeline_1\stage_02_ocr\staging_v5_handwritten_improved\iter_epoch_25
+[2026/12/14 15:48:13] ppocr INFO: best metric, acc: 0.14432988202784722, is_float16: False, norm_edit_dis: 0.4668917004981157, fps: 6.778121451658167, best_epoch: 16
+
+INFO: Could not find files for the given pattern(s).
+C:\Users\ASUS TUF\Desktop\Project in Program\Thesis Project\ofphil-classification-v2\venv_paddle\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:711: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+W1214 15:08:18.599130 14508 gpu_resources.cc:119] Please NOTE: device: 0, GPU Compute Capability: 8.6, Driver API Version: 13.4, Runtime API Version: 12.6
+W1214 15:08:18.601132 14508 gpu_resources.cc:164] device: 0, cuDNN Version: 9.5.
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   2%|▏         | 2/98 [00:00<00:07, 13.37it/s]
+eval model::   4%|▍         | 4/98 [00:02<01:09,  1.36it/s]
+eval model::   6%|▌         | 6/98 [00:02<00:39,  2.35it/s]
+eval model::   9%|▉         | 9/98 [00:02<00:21,  4.21it/s]
+eval model::  11%|█         | 11/98 [00:02<00:15,  5.53it/s]
+eval model::  14%|█▍        | 14/98 [00:03<00:10,  7.99it/s]
+eval model::  17%|█▋        | 17/98 [00:03<00:07, 10.79it/s]
+eval model::  20%|██        | 20/98 [00:03<00:05, 13.69it/s]
+eval model::  23%|██▎       | 23/98 [00:03<00:04, 16.33it/s]
+eval model::  27%|██▋       | 26/98 [00:03<00:03, 19.00it/s]
+eval model::  30%|██▉       | 29/98 [00:05<00:19,  3.47it/s]
+eval model::  33%|███▎      | 32/98 [00:05<00:13,  4.76it/s]
+eval model::  36%|███▌      | 35/98 [00:06<00:09,  6.39it/s]
+eval model::  39%|███▉      | 38/98 [00:06<00:07,  8.36it/s]
+eval model::  42%|████▏     | 41/98 [00:06<00:05, 10.66it/s]
+eval model::  45%|████▍     | 44/98 [00:06<00:04, 13.05it/s]
+eval model::  48%|████▊     | 47/98 [00:06<00:03, 15.42it/s]
+eval model::  52%|█████▏    | 51/98 [00:06<00:02, 18.78it/s]
+eval model::  55%|█████▌    | 54/98 [00:06<00:02, 19.69it/s]
+eval model::  58%|█████▊    | 57/98 [00:09<00:10,  3.73it/s]
+eval model::  61%|██████    | 60/98 [00:09<00:07,  4.97it/s]
+eval model::  64%|██████▍   | 63/98 [00:09<00:05,  6.53it/s]
+eval model::  67%|██████▋   | 66/98 [00:09<00:03,  8.48it/s]
+eval model::  70%|███████   | 69/98 [00:09<00:02, 10.57it/s]
+eval model::  73%|███████▎  | 72/98 [00:09<00:02, 12.94it/s]
+eval model::  77%|███████▋  | 75/98 [00:09<00:01, 14.91it/s]
+eval model::  80%|███████▉  | 78/98 [00:10<00:01, 16.05it/s]
+eval model::  83%|████████▎ | 81/98 [00:12<00:04,  3.55it/s]
+eval model::  85%|████████▍ | 83/98 [00:12<00:03,  4.35it/s]
+eval model::  87%|████████▋ | 85/98 [00:12<00:02,  5.22it/s]
+eval model::  89%|████████▉ | 87/98 [00:12<00:01,  6.41it/s]
+eval model::  91%|█████████ | 89/98 [00:12<00:01,  7.71it/s]
+eval model::  93%|█████████▎| 91/98 [00:13<00:00,  9.04it/s]
+eval model::  95%|█████████▍| 93/98 [00:13<00:00, 10.34it/s]
+eval model::  98%|█████████▊| 96/98 [00:13<00:00, 13.35it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.28it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   3%|▎         | 3/98 [00:00<00:04, 21.80it/s]
+eval model::   6%|▌         | 6/98 [00:00<00:04, 22.72it/s]
+eval model::   9%|▉         | 9/98 [00:00<00:03, 24.84it/s]
+eval model::  12%|█▏        | 12/98 [00:00<00:03, 24.03it/s]
+eval model::  15%|█▌        | 15/98 [00:00<00:03, 24.11it/s]
+eval model::  18%|█▊        | 18/98 [00:00<00:03, 24.13it/s]
+eval model::  21%|██▏       | 21/98 [00:00<00:03, 22.91it/s]
+eval model::  24%|██▍       | 24/98 [00:03<00:20,  3.53it/s]
+eval model::  28%|██▊       | 27/98 [00:03<00:14,  4.85it/s]
+eval model::  31%|███       | 30/98 [00:03<00:10,  6.52it/s]
+eval model::  34%|███▎      | 33/98 [00:03<00:07,  8.56it/s]
+eval model::  38%|███▊      | 37/98 [00:03<00:05, 11.58it/s]
+eval model::  41%|████      | 40/98 [00:03<00:04, 13.15it/s]
+eval model::  44%|████▍     | 43/98 [00:04<00:03, 15.45it/s]
+eval model::  48%|████▊     | 47/98 [00:04<00:02, 18.71it/s]
+eval model::  51%|█████     | 50/98 [00:04<00:02, 20.36it/s]
+eval model::  54%|█████▍    | 53/98 [00:06<00:11,  3.76it/s]
+eval model::  57%|█████▋    | 56/98 [00:06<00:08,  4.98it/s]
+eval model::  60%|██████    | 59/98 [00:06<00:06,  6.48it/s]
+eval model::  63%|██████▎   | 62/98 [00:07<00:04,  8.35it/s]
+eval model::  66%|██████▋   | 65/98 [00:07<00:03, 10.45it/s]
+eval model::  69%|██████▉   | 68/98 [00:07<00:02, 12.80it/s]
+eval model::  72%|███████▏  | 71/98 [00:07<00:01, 15.13it/s]
+eval model::  76%|███████▌  | 74/98 [00:07<00:01, 17.50it/s]
+eval model::  79%|███████▊  | 77/98 [00:07<00:01, 19.83it/s]
+eval model::  82%|████████▏ | 80/98 [00:09<00:04,  3.65it/s]
+eval model::  85%|████████▍ | 83/98 [00:10<00:03,  4.92it/s]
+eval model::  88%|████████▊ | 86/98 [00:10<00:01,  6.54it/s]
+eval model::  92%|█████████▏| 90/98 [00:10<00:00,  9.15it/s]
+eval model::  96%|█████████▌| 94/98 [00:10<00:00, 12.06it/s]
+eval model::  99%|█████████▉| 97/98 [00:10<00:00,  9.18it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   2%|▏         | 2/98 [00:00<00:06, 13.74it/s]
+eval model::   4%|▍         | 4/98 [00:00<00:05, 16.62it/s]
+eval model::   7%|▋         | 7/98 [00:00<00:04, 19.93it/s]
+eval model::  10%|█         | 10/98 [00:02<00:34,  2.59it/s]
+eval model::  13%|█▎        | 13/98 [00:02<00:21,  3.96it/s]
+eval model::  16%|█▋        | 16/98 [00:03<00:14,  5.59it/s]
+eval model::  19%|█▉        | 19/98 [00:03<00:10,  7.68it/s]
+eval model::  22%|██▏       | 22/98 [00:03<00:07,  9.74it/s]
+eval model::  26%|██▌       | 25/98 [00:03<00:05, 12.23it/s]
+eval model::  29%|██▊       | 28/98 [00:03<00:04, 14.43it/s]
+eval model::  32%|███▏      | 31/98 [00:03<00:04, 16.35it/s]
+eval model::  35%|███▍      | 34/98 [00:03<00:03, 18.46it/s]
+eval model::  38%|███▊      | 37/98 [00:06<00:17,  3.47it/s]
+eval model::  41%|████      | 40/98 [00:06<00:12,  4.73it/s]
+eval model::  44%|████▍     | 43/98 [00:06<00:08,  6.16it/s]
+eval model::  47%|████▋     | 46/98 [00:06<00:06,  7.99it/s]
+eval model::  50%|█████     | 49/98 [00:06<00:04,  9.99it/s]
+eval model::  53%|█████▎    | 52/98 [00:06<00:03, 12.31it/s]
+eval model::  56%|█████▌    | 55/98 [00:06<00:02, 14.46it/s]
+eval model::  59%|█████▉    | 58/98 [00:07<00:02, 16.69it/s]
+eval model::  62%|██████▏   | 61/98 [00:09<00:10,  3.54it/s]
+eval model::  64%|██████▍   | 63/98 [00:09<00:08,  4.31it/s]
+eval model::  67%|██████▋   | 66/98 [00:09<00:05,  5.89it/s]
+eval model::  70%|███████   | 69/98 [00:09<00:03,  7.74it/s]
+eval model::  73%|███████▎  | 72/98 [00:09<00:02,  9.61it/s]
+eval model::  77%|███████▋  | 75/98 [00:10<00:01, 11.76it/s]
+eval model::  80%|███████▉  | 78/98 [00:10<00:01, 13.91it/s]
+eval model::  83%|████████▎ | 81/98 [00:10<00:01, 15.82it/s]
+eval model::  86%|████████▌ | 84/98 [00:12<00:04,  3.39it/s]
+eval model::  89%|████████▉ | 87/98 [00:13<00:02,  4.54it/s]
+eval model::  91%|█████████ | 89/98 [00:13<00:01,  5.36it/s]
+eval model::  94%|█████████▍| 92/98 [00:13<00:00,  7.19it/s]
+eval model::  97%|█████████▋| 95/98 [00:13<00:00,  9.35it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.20it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   1%|          | 1/98 [00:02<03:55,  2.43s/it]
+eval model::   3%|▎         | 3/98 [00:02<01:05,  1.45it/s]
+eval model::   5%|▌         | 5/98 [00:02<00:34,  2.69it/s]
+eval model::   7%|▋         | 7/98 [00:02<00:22,  4.07it/s]
+eval model::   9%|▉         | 9/98 [00:03<00:16,  5.41it/s]
+eval model::  11%|█         | 11/98 [00:03<00:12,  7.09it/s]
+eval model::  13%|█▎        | 13/98 [00:03<00:09,  8.91it/s]
+eval model::  15%|█▌        | 15/98 [00:03<00:07, 10.69it/s]
+eval model::  17%|█▋        | 17/98 [00:05<00:36,  2.21it/s]
+eval model::  19%|█▉        | 19/98 [00:05<00:25,  3.06it/s]
+eval model::  22%|██▏       | 22/98 [00:06<00:16,  4.72it/s]
+eval model::  26%|██▌       | 25/98 [00:06<00:10,  6.74it/s]
+eval model::  29%|██▊       | 28/98 [00:06<00:07,  9.04it/s]
+eval model::  32%|███▏      | 31/98 [00:06<00:05, 11.34it/s]
+eval model::  35%|███▍      | 34/98 [00:06<00:04, 13.64it/s]
+eval model::  38%|███▊      | 37/98 [00:06<00:04, 14.96it/s]
+eval model::  41%|████      | 40/98 [00:06<00:03, 17.34it/s]
+eval model::  44%|████▍     | 43/98 [00:09<00:16,  3.43it/s]
+eval model::  47%|████▋     | 46/98 [00:09<00:11,  4.66it/s]
+eval model::  50%|█████     | 49/98 [00:09<00:07,  6.22it/s]
+eval model::  53%|█████▎    | 52/98 [00:09<00:05,  8.13it/s]
+eval model::  56%|█████▌    | 55/98 [00:09<00:04, 10.23it/s]
+eval model::  59%|█████▉    | 58/98 [00:09<00:03, 12.03it/s]
+eval model::  62%|██████▏   | 61/98 [00:10<00:02, 14.04it/s]
+eval model::  65%|██████▌   | 64/98 [00:10<00:02, 14.91it/s]
+eval model::  68%|██████▊   | 67/98 [00:12<00:09,  3.25it/s]
+eval model::  71%|███████▏  | 70/98 [00:12<00:06,  4.39it/s]
+eval model::  74%|███████▍  | 73/98 [00:13<00:04,  5.82it/s]
+eval model::  78%|███████▊  | 76/98 [00:13<00:02,  7.60it/s]
+eval model::  81%|████████  | 79/98 [00:13<00:01,  9.69it/s]
+eval model::  84%|████████▎ | 82/98 [00:13<00:01, 12.03it/s]
+eval model::  87%|████████▋ | 85/98 [00:13<00:00, 13.78it/s]
+eval model::  90%|████████▉ | 88/98 [00:13<00:00, 15.74it/s]
+eval model::  93%|█████████▎| 91/98 [00:16<00:01,  3.53it/s]
+eval model::  95%|█████████▍| 93/98 [00:16<00:01,  4.31it/s]
+eval model::  97%|█████████▋| 95/98 [00:16<00:00,  5.25it/s]
+eval model::  99%|█████████▉| 97/98 [00:16<00:00,  5.94it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   2%|▏         | 2/98 [00:00<00:06, 15.73it/s]
+eval model::   5%|▌         | 5/98 [00:00<00:04, 21.91it/s]
+eval model::   8%|▊         | 8/98 [00:00<00:03, 24.71it/s]
+eval model::  11%|█         | 11/98 [00:02<00:30,  2.84it/s]
+eval model::  14%|█▍        | 14/98 [00:02<00:19,  4.24it/s]
+eval model::  17%|█▋        | 17/98 [00:02<00:13,  5.99it/s]
+eval model::  20%|██        | 20/98 [00:03<00:09,  7.95it/s]
+eval model::  23%|██▎       | 23/98 [00:03<00:07,  9.76it/s]
+eval model::  27%|██▋       | 26/98 [00:03<00:05, 12.03it/s]
+eval model::  30%|██▉       | 29/98 [00:03<00:04, 14.57it/s]
+eval model::  33%|███▎      | 32/98 [00:03<00:04, 15.83it/s]
+eval model::  36%|███▌      | 35/98 [00:06<00:18,  3.40it/s]
+eval model::  39%|███▉      | 38/98 [00:06<00:12,  4.64it/s]
+eval model::  42%|████▏     | 41/98 [00:06<00:09,  6.09it/s]
+eval model::  45%|████▍     | 44/98 [00:06<00:06,  7.85it/s]
+eval model::  48%|████▊     | 47/98 [00:06<00:05,  9.96it/s]
+eval model::  51%|█████     | 50/98 [00:06<00:03, 12.30it/s]
+eval model::  54%|█████▍    | 53/98 [00:06<00:03, 14.82it/s]
+eval model::  57%|█████▋    | 56/98 [00:06<00:02, 17.02it/s]
+eval model::  60%|██████    | 59/98 [00:09<00:11,  3.48it/s]
+eval model::  63%|██████▎   | 62/98 [00:09<00:07,  4.61it/s]
+eval model::  65%|██████▌   | 64/98 [00:09<00:06,  5.55it/s]
+eval model::  68%|██████▊   | 67/98 [00:09<00:04,  7.46it/s]
+eval model::  71%|███████▏  | 70/98 [00:09<00:02,  9.61it/s]
+eval model::  74%|███████▍  | 73/98 [00:09<00:02, 11.95it/s]
+eval model::  78%|███████▊  | 76/98 [00:10<00:01, 14.51it/s]
+eval model::  81%|████████  | 79/98 [00:10<00:01, 16.76it/s]
+eval model::  84%|████████▎ | 82/98 [00:10<00:00, 18.81it/s]
+eval model::  87%|████████▋ | 85/98 [00:12<00:03,  3.45it/s]
+eval model::  90%|████████▉ | 88/98 [00:12<00:02,  4.69it/s]
+eval model::  93%|█████████▎| 91/98 [00:13<00:01,  6.25it/s]
+eval model::  97%|█████████▋| 95/98 [00:13<00:00,  8.80it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.33it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   3%|▎         | 3/98 [00:00<00:03, 28.39it/s]
+eval model::   7%|▋         | 7/98 [00:00<00:03, 30.26it/s]
+eval model::  11%|█         | 11/98 [00:00<00:02, 29.91it/s]
+eval model::  14%|█▍        | 14/98 [00:00<00:03, 26.60it/s]
+eval model::  17%|█▋        | 17/98 [00:00<00:03, 25.34it/s]
+eval model::  20%|██        | 20/98 [00:00<00:03, 22.99it/s]
+eval model::  24%|██▍       | 24/98 [00:00<00:02, 25.04it/s]
+eval model::  28%|██▊       | 27/98 [00:03<00:18,  3.83it/s]
+eval model::  31%|███       | 30/98 [00:03<00:13,  5.09it/s]
+eval model::  34%|███▎      | 33/98 [00:03<00:09,  6.64it/s]
+eval model::  37%|███▋      | 36/98 [00:03<00:07,  8.51it/s]
+eval model::  40%|███▉      | 39/98 [00:03<00:05, 10.42it/s]
+eval model::  43%|████▎     | 42/98 [00:03<00:04, 12.74it/s]
+eval model::  46%|████▌     | 45/98 [00:04<00:03, 15.15it/s]
+eval model::  49%|████▉     | 48/98 [00:04<00:02, 17.51it/s]
+eval model::  52%|█████▏    | 51/98 [00:04<00:02, 19.35it/s]
+eval model::  55%|█████▌    | 54/98 [00:06<00:12,  3.55it/s]
+eval model::  58%|█████▊    | 57/98 [00:06<00:08,  4.80it/s]
+eval model::  61%|██████    | 60/98 [00:07<00:06,  6.25it/s]
+eval model::  64%|██████▍   | 63/98 [00:07<00:04,  8.04it/s]
+eval model::  67%|██████▋   | 66/98 [00:07<00:03, 10.10it/s]
+eval model::  70%|███████   | 69/98 [00:07<00:02, 12.42it/s]
+eval model::  73%|███████▎  | 72/98 [00:07<00:01, 14.79it/s]
+eval model::  77%|███████▋  | 75/98 [00:07<00:01, 17.12it/s]
+eval model::  80%|███████▉  | 78/98 [00:10<00:05,  3.52it/s]
+eval model::  83%|████████▎ | 81/98 [00:10<00:03,  4.67it/s]
+eval model::  86%|████████▌ | 84/98 [00:10<00:02,  6.14it/s]
+eval model::  89%|████████▉ | 87/98 [00:10<00:01,  7.94it/s]
+eval model::  92%|█████████▏| 90/98 [00:10<00:00,  9.94it/s]
+eval model::  95%|█████████▍| 93/98 [00:10<00:00, 12.29it/s]
+eval model::  98%|█████████▊| 96/98 [00:10<00:00, 14.91it/s]
+eval model::  99%|█████████▉| 97/98 [00:10<00:00,  9.00it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   1%|          | 1/98 [00:02<03:49,  2.37s/it]
+eval model::   3%|▎         | 3/98 [00:02<01:01,  1.53it/s]
+eval model::   5%|▌         | 5/98 [00:02<00:31,  2.92it/s]
+eval model::   7%|▋         | 7/98 [00:02<00:19,  4.56it/s]
+eval model::  10%|█         | 10/98 [00:02<00:12,  7.24it/s]
+eval model::  12%|█▏        | 12/98 [00:02<00:09,  8.84it/s]
+eval model::  15%|█▌        | 15/98 [00:03<00:07, 11.63it/s]
+eval model::  18%|█▊        | 18/98 [00:03<00:05, 14.21it/s]
+eval model::  21%|██▏       | 21/98 [00:03<00:04, 16.57it/s]
+eval model::  24%|██▍       | 24/98 [00:05<00:22,  3.27it/s]
+eval model::  28%|██▊       | 27/98 [00:05<00:15,  4.50it/s]
+eval model::  31%|███       | 30/98 [00:06<00:11,  6.00it/s]
+eval model::  33%|███▎      | 32/98 [00:06<00:09,  7.08it/s]
+eval model::  36%|███▌      | 35/98 [00:06<00:06,  9.44it/s]
+eval model::  39%|███▉      | 38/98 [00:06<00:05, 11.74it/s]
+eval model::  42%|████▏     | 41/98 [00:06<00:04, 13.68it/s]
+eval model::  45%|████▍     | 44/98 [00:06<00:03, 16.08it/s]
+eval model::  48%|████▊     | 47/98 [00:06<00:02, 18.64it/s]
+eval model::  51%|█████     | 50/98 [00:09<00:13,  3.44it/s]
+eval model::  54%|█████▍    | 53/98 [00:09<00:09,  4.66it/s]
+eval model::  57%|█████▋    | 56/98 [00:09<00:06,  6.15it/s]
+eval model::  60%|██████    | 59/98 [00:09<00:04,  7.86it/s]
+eval model::  63%|██████▎   | 62/98 [00:09<00:03,  9.98it/s]
+eval model::  66%|██████▋   | 65/98 [00:09<00:02, 12.22it/s]
+eval model::  69%|██████▉   | 68/98 [00:09<00:02, 14.48it/s]
+eval model::  72%|███████▏  | 71/98 [00:10<00:01, 16.85it/s]
+eval model::  76%|███████▌  | 74/98 [00:12<00:06,  3.46it/s]
+eval model::  78%|███████▊  | 76/98 [00:12<00:05,  4.21it/s]
+eval model::  80%|███████▉  | 78/98 [00:12<00:03,  5.19it/s]
+eval model::  83%|████████▎ | 81/98 [00:12<00:02,  7.02it/s]
+eval model::  86%|████████▌ | 84/98 [00:12<00:01,  9.18it/s]
+eval model::  89%|████████▉ | 87/98 [00:13<00:00, 11.60it/s]
+eval model::  92%|█████████▏| 90/98 [00:13<00:00, 12.94it/s]
+eval model::  95%|█████████▍| 93/98 [00:13<00:00, 15.40it/s]
+eval model::  98%|█████████▊| 96/98 [00:15<00:00,  3.41it/s]
+eval model::  99%|█████████▉| 97/98 [00:15<00:00,  6.12it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   1%|          | 1/98 [00:00<00:09,  9.99it/s]
+eval model::   2%|▏         | 2/98 [00:00<00:11,  8.60it/s]
+eval model::   3%|▎         | 3/98 [00:02<01:49,  1.15s/it]
+eval model::   6%|▌         | 6/98 [00:02<00:38,  2.40it/s]
+eval model::   9%|▉         | 9/98 [00:02<00:20,  4.32it/s]
+eval model::  12%|█▏        | 12/98 [00:02<00:13,  6.58it/s]
+eval model::  15%|█▌        | 15/98 [00:03<00:09,  9.14it/s]
+eval model::  18%|█▊        | 18/98 [00:03<00:06, 11.85it/s]
+eval model::  21%|██▏       | 21/98 [00:03<00:05, 14.54it/s]
+eval model::  24%|██▍       | 24/98 [00:03<00:04, 15.87it/s]
+eval model::  28%|██▊       | 27/98 [00:03<00:04, 16.96it/s]
+eval model::  31%|███       | 30/98 [00:06<00:20,  3.40it/s]
+eval model::  34%|███▎      | 33/98 [00:06<00:14,  4.64it/s]
+eval model::  37%|███▋      | 36/98 [00:06<00:09,  6.21it/s]
+eval model::  40%|███▉      | 39/98 [00:06<00:07,  7.84it/s]
+eval model::  43%|████▎     | 42/98 [00:06<00:05,  9.48it/s]
+eval model::  46%|████▌     | 45/98 [00:06<00:04, 11.55it/s]
+eval model::  49%|████▉     | 48/98 [00:06<00:03, 14.17it/s]
+eval model::  52%|█████▏    | 51/98 [00:06<00:02, 16.52it/s]
+eval model::  55%|█████▌    | 54/98 [00:09<00:12,  3.54it/s]
+eval model::  58%|█████▊    | 57/98 [00:09<00:08,  4.78it/s]
+eval model::  61%|██████    | 60/98 [00:09<00:05,  6.36it/s]
+eval model::  64%|██████▍   | 63/98 [00:09<00:04,  7.81it/s]
+eval model::  67%|██████▋   | 66/98 [00:09<00:03,  9.65it/s]
+eval model::  70%|███████   | 69/98 [00:09<00:02, 11.82it/s]
+eval model::  73%|███████▎  | 72/98 [00:10<00:01, 13.90it/s]
+eval model::  77%|███████▋  | 75/98 [00:10<00:01, 16.34it/s]
+eval model::  80%|███████▉  | 78/98 [00:12<00:05,  3.44it/s]
+eval model::  82%|████████▏ | 80/98 [00:12<00:04,  4.18it/s]
+eval model::  85%|████████▍ | 83/98 [00:12<00:02,  5.74it/s]
+eval model::  88%|████████▊ | 86/98 [00:13<00:01,  7.59it/s]
+eval model::  91%|█████████ | 89/98 [00:13<00:00,  9.62it/s]
+eval model::  94%|█████████▍| 92/98 [00:13<00:00, 11.74it/s]
+eval model::  97%|█████████▋| 95/98 [00:13<00:00, 13.95it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.18it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   2%|▏         | 2/98 [00:00<00:05, 17.69it/s]
+eval model::   4%|▍         | 4/98 [00:00<00:05, 18.15it/s]
+eval model::   6%|▌         | 6/98 [00:00<00:04, 18.77it/s]
+eval model::   9%|▉         | 9/98 [00:00<00:04, 21.35it/s]
+eval model::  12%|█▏        | 12/98 [00:00<00:03, 23.76it/s]
+eval model::  15%|█▌        | 15/98 [00:00<00:03, 23.59it/s]
+eval model::  18%|█▊        | 18/98 [00:03<00:25,  3.17it/s]
+eval model::  21%|██▏       | 21/98 [00:03<00:17,  4.48it/s]
+eval model::  24%|██▍       | 24/98 [00:03<00:12,  6.03it/s]
+eval model::  28%|██▊       | 27/98 [00:03<00:09,  7.86it/s]
+eval model::  31%|███       | 30/98 [00:03<00:06, 10.10it/s]
+eval model::  34%|███▎      | 33/98 [00:03<00:05, 12.29it/s]
+eval model::  37%|███▋      | 36/98 [00:03<00:04, 13.77it/s]
+eval model::  40%|███▉      | 39/98 [00:04<00:03, 15.38it/s]
+eval model::  43%|████▎     | 42/98 [00:06<00:16,  3.43it/s]
+eval model::  46%|████▌     | 45/98 [00:06<00:11,  4.66it/s]
+eval model::  49%|████▉     | 48/98 [00:06<00:08,  6.15it/s]
+eval model::  52%|█████▏    | 51/98 [00:06<00:05,  8.04it/s]
+eval model::  55%|█████▌    | 54/98 [00:07<00:04,  9.66it/s]
+eval model::  58%|█████▊    | 57/98 [00:07<00:03, 11.85it/s]
+eval model::  61%|██████    | 60/98 [00:07<00:02, 13.79it/s]
+eval model::  64%|██████▍   | 63/98 [00:07<00:02, 15.45it/s]
+eval model::  67%|██████▋   | 66/98 [00:09<00:09,  3.31it/s]
+eval model::  69%|██████▉   | 68/98 [00:10<00:07,  3.99it/s]
+eval model::  71%|███████▏  | 70/98 [00:10<00:05,  4.78it/s]
+eval model::  73%|███████▎  | 72/98 [00:10<00:04,  5.91it/s]
+eval model::  76%|███████▌  | 74/98 [00:10<00:03,  7.16it/s]
+eval model::  78%|███████▊  | 76/98 [00:10<00:02,  8.32it/s]
+eval model::  80%|███████▉  | 78/98 [00:10<00:02,  9.58it/s]
+eval model::  82%|████████▏ | 80/98 [00:13<00:07,  2.37it/s]
+eval model::  85%|████████▍ | 83/98 [00:13<00:04,  3.62it/s]
+eval model::  87%|████████▋ | 85/98 [00:13<00:02,  4.60it/s]
+eval model::  90%|████████▉ | 88/98 [00:13<00:01,  6.65it/s]
+eval model::  93%|█████████▎| 91/98 [00:13<00:00,  8.79it/s]
+eval model::  96%|█████████▌| 94/98 [00:13<00:00, 11.25it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00, 13.95it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  6.99it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   1%|          | 1/98 [00:02<03:59,  2.47s/it]
+eval model::   4%|▍         | 4/98 [00:02<00:46,  2.02it/s]
+eval model::   7%|▋         | 7/98 [00:02<00:22,  4.04it/s]
+eval model::  10%|█         | 10/98 [00:02<00:13,  6.43it/s]
+eval model::  14%|█▍        | 14/98 [00:02<00:08,  9.99it/s]
+eval model::  17%|█▋        | 17/98 [00:03<00:06, 12.51it/s]
+eval model::  20%|██        | 20/98 [00:03<00:05, 15.18it/s]
+eval model::  23%|██▎       | 23/98 [00:03<00:04, 17.63it/s]
+eval model::  27%|██▋       | 26/98 [00:03<00:03, 19.39it/s]
+eval model::  30%|██▉       | 29/98 [00:05<00:19,  3.47it/s]
+eval model::  32%|███▏      | 31/98 [00:05<00:15,  4.25it/s]
+eval model::  34%|███▎      | 33/98 [00:06<00:12,  5.21it/s]
+eval model::  36%|███▌      | 35/98 [00:06<00:09,  6.40it/s]
+eval model::  38%|███▊      | 37/98 [00:06<00:07,  7.81it/s]
+eval model::  41%|████      | 40/98 [00:06<00:05, 10.29it/s]
+eval model::  44%|████▍     | 43/98 [00:06<00:04, 12.17it/s]
+eval model::  46%|████▌     | 45/98 [00:06<00:03, 13.37it/s]
+eval model::  48%|████▊     | 47/98 [00:06<00:03, 14.43it/s]
+eval model::  50%|█████     | 49/98 [00:09<00:18,  2.64it/s]
+eval model::  53%|█████▎    | 52/98 [00:09<00:11,  3.94it/s]
+eval model::  56%|█████▌    | 55/98 [00:09<00:07,  5.60it/s]
+eval model::  59%|█████▉    | 58/98 [00:09<00:05,  7.58it/s]
+eval model::  62%|██████▏   | 61/98 [00:09<00:03,  9.75it/s]
+eval model::  65%|██████▌   | 64/98 [00:09<00:02, 12.03it/s]
+eval model::  68%|██████▊   | 67/98 [00:09<00:02, 14.33it/s]
+eval model::  71%|███████▏  | 70/98 [00:10<00:01, 16.51it/s]
+eval model::  74%|███████▍  | 73/98 [00:10<00:01, 18.48it/s]
+eval model::  78%|███████▊  | 76/98 [00:12<00:06,  3.56it/s]
+eval model::  81%|████████  | 79/98 [00:12<00:03,  4.79it/s]
+eval model::  84%|████████▎ | 82/98 [00:12<00:02,  6.24it/s]
+eval model::  86%|████████▌ | 84/98 [00:12<00:01,  7.20it/s]
+eval model::  88%|████████▊ | 86/98 [00:13<00:01,  8.32it/s]
+eval model::  91%|█████████ | 89/98 [00:13<00:00, 10.69it/s]
+eval model::  93%|█████████▎| 91/98 [00:13<00:00, 11.84it/s]
+eval model::  96%|█████████▌| 94/98 [00:13<00:00, 14.42it/s]
+eval model::  99%|█████████▉| 97/98 [00:15<00:00,  3.09it/s]
+eval model::  99%|█████████▉| 97/98 [00:15<00:00,  6.09it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   3%|▎         | 3/98 [00:00<00:03, 24.79it/s]
+eval model::   6%|▌         | 6/98 [00:00<00:04, 22.60it/s]
+eval model::   9%|▉         | 9/98 [00:00<00:03, 22.39it/s]
+eval model::  12%|█▏        | 12/98 [00:00<00:03, 23.31it/s]
+eval model::  15%|█▌        | 15/98 [00:00<00:03, 24.84it/s]
+eval model::  19%|█▉        | 19/98 [00:00<00:03, 24.38it/s]
+eval model::  22%|██▏       | 22/98 [00:00<00:03, 23.92it/s]
+eval model::  26%|██▌       | 25/98 [00:03<00:20,  3.61it/s]
+eval model::  28%|██▊       | 27/98 [00:03<00:16,  4.34it/s]
+eval model::  30%|██▉       | 29/98 [00:03<00:13,  4.94it/s]
+eval model::  32%|███▏      | 31/98 [00:04<00:12,  5.34it/s]
+eval model::  34%|███▎      | 33/98 [00:04<00:10,  6.47it/s]
+eval model::  37%|███▋      | 36/98 [00:04<00:06,  8.88it/s]
+eval model::  40%|███▉      | 39/98 [00:06<00:21,  2.81it/s]
+eval model::  42%|████▏     | 41/98 [00:06<00:16,  3.53it/s]
+eval model::  45%|████▍     | 44/98 [00:07<00:10,  4.99it/s]
+eval model::  47%|████▋     | 46/98 [00:07<00:08,  6.08it/s]
+eval model::  50%|█████     | 49/98 [00:07<00:05,  8.32it/s]
+eval model::  53%|█████▎    | 52/98 [00:07<00:04, 10.71it/s]
+eval model::  56%|█████▌    | 55/98 [00:07<00:03, 12.38it/s]
+eval model::  59%|█████▉    | 58/98 [00:07<00:02, 14.79it/s]
+eval model::  62%|██████▏   | 61/98 [00:10<00:11,  3.31it/s]
+eval model::  65%|██████▌   | 64/98 [00:10<00:07,  4.54it/s]
+eval model::  68%|██████▊   | 67/98 [00:10<00:05,  6.12it/s]
+eval model::  72%|███████▏  | 71/98 [00:10<00:03,  8.52it/s]
+eval model::  76%|███████▌  | 74/98 [00:10<00:02, 10.67it/s]
+eval model::  79%|███████▊  | 77/98 [00:10<00:01, 12.52it/s]
+eval model::  82%|████████▏ | 80/98 [00:10<00:01, 14.32it/s]
+eval model::  85%|████████▍ | 83/98 [00:10<00:00, 16.89it/s]
+eval model::  88%|████████▊ | 86/98 [00:11<00:00, 18.99it/s]
+eval model::  91%|█████████ | 89/98 [00:13<00:02,  3.57it/s]
+eval model::  94%|█████████▍| 92/98 [00:13<00:01,  4.80it/s]
+eval model::  97%|█████████▋| 95/98 [00:13<00:00,  6.29it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.02it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   2%|▏         | 2/98 [00:00<00:05, 16.50it/s]
+eval model::   5%|▌         | 5/98 [00:00<00:04, 21.11it/s]
+eval model::   8%|▊         | 8/98 [00:00<00:03, 22.81it/s]
+eval model::  11%|█         | 11/98 [00:00<00:03, 24.01it/s]
+eval model::  14%|█▍        | 14/98 [00:00<00:03, 24.67it/s]
+eval model::  17%|█▋        | 17/98 [00:00<00:03, 25.02it/s]
+eval model::  20%|██        | 20/98 [00:00<00:03, 25.69it/s]
+eval model::  23%|██▎       | 23/98 [00:00<00:02, 25.83it/s]
+eval model::  27%|██▋       | 26/98 [00:03<00:20,  3.52it/s]
+eval model::  30%|██▉       | 29/98 [00:03<00:14,  4.80it/s]
+eval model::  33%|███▎      | 32/98 [00:03<00:10,  6.32it/s]
+eval model::  36%|███▌      | 35/98 [00:03<00:07,  8.28it/s]
+eval model::  39%|███▉      | 38/98 [00:03<00:05, 10.32it/s]
+eval model::  42%|████▏     | 41/98 [00:04<00:04, 12.29it/s]
+eval model::  45%|████▍     | 44/98 [00:04<00:03, 14.80it/s]
+eval model::  48%|████▊     | 47/98 [00:04<00:03, 17.00it/s]
+eval model::  51%|█████     | 50/98 [00:06<00:13,  3.44it/s]
+eval model::  55%|█████▌    | 54/98 [00:06<00:08,  5.09it/s]
+eval model::  58%|█████▊    | 57/98 [00:06<00:06,  6.62it/s]
+eval model::  62%|██████▏   | 61/98 [00:07<00:04,  9.09it/s]
+eval model::  65%|██████▌   | 64/98 [00:07<00:03, 11.07it/s]
+eval model::  68%|██████▊   | 67/98 [00:07<00:02, 13.16it/s]
+eval model::  71%|███████▏  | 70/98 [00:07<00:01, 15.51it/s]
+eval model::  74%|███████▍  | 73/98 [00:07<00:01, 17.94it/s]
+eval model::  78%|███████▊  | 76/98 [00:07<00:01, 20.04it/s]
+eval model::  81%|████████  | 79/98 [00:10<00:05,  3.69it/s]
+eval model::  84%|████████▎ | 82/98 [00:10<00:03,  4.96it/s]
+eval model::  87%|████████▋ | 85/98 [00:10<00:01,  6.55it/s]
+eval model::  90%|████████▉ | 88/98 [00:10<00:01,  8.51it/s]
+eval model::  93%|█████████▎| 91/98 [00:10<00:00, 10.69it/s]
+eval model::  96%|█████████▌| 94/98 [00:10<00:00, 13.00it/s]
+eval model::  99%|█████████▉| 97/98 [00:10<00:00, 15.27it/s]
+eval model::  99%|█████████▉| 97/98 [00:10<00:00,  9.05it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   3%|▎         | 3/98 [00:00<00:03, 25.44it/s]
+eval model::   7%|▋         | 7/98 [00:00<00:03, 29.41it/s]
+eval model::  11%|█         | 11/98 [00:00<00:02, 29.67it/s]
+eval model::  14%|█▍        | 14/98 [00:00<00:02, 29.15it/s]
+eval model::  17%|█▋        | 17/98 [00:00<00:02, 29.31it/s]
+eval model::  20%|██        | 20/98 [00:03<00:22,  3.49it/s]
+eval model::  23%|██▎       | 23/98 [00:03<00:15,  4.76it/s]
+eval model::  27%|██▋       | 26/98 [00:03<00:11,  6.35it/s]
+eval model::  30%|██▉       | 29/98 [00:03<00:08,  8.35it/s]
+eval model::  33%|███▎      | 32/98 [00:03<00:06, 10.54it/s]
+eval model::  36%|███▌      | 35/98 [00:03<00:04, 12.82it/s]
+eval model::  39%|███▉      | 38/98 [00:03<00:03, 15.13it/s]
+eval model::  42%|████▏     | 41/98 [00:03<00:03, 17.32it/s]
+eval model::  45%|████▍     | 44/98 [00:06<00:15,  3.52it/s]
+eval model::  47%|████▋     | 46/98 [00:06<00:12,  4.31it/s]
+eval model::  50%|█████     | 49/98 [00:06<00:08,  5.87it/s]
+eval model::  53%|█████▎    | 52/98 [00:06<00:06,  7.66it/s]
+eval model::  56%|█████▌    | 55/98 [00:06<00:04,  9.58it/s]
+eval model::  59%|█████▉    | 58/98 [00:06<00:03, 11.89it/s]
+eval model::  62%|██████▏   | 61/98 [00:07<00:02, 13.93it/s]
+eval model::  65%|██████▌   | 64/98 [00:07<00:02, 15.73it/s]
+eval model::  68%|██████▊   | 67/98 [00:09<00:09,  3.38it/s]
+eval model::  71%|███████▏  | 70/98 [00:09<00:06,  4.60it/s]
+eval model::  74%|███████▍  | 73/98 [00:09<00:04,  6.11it/s]
+eval model::  78%|███████▊  | 76/98 [00:10<00:02,  7.99it/s]
+eval model::  81%|████████  | 79/98 [00:10<00:01, 10.21it/s]
+eval model::  84%|████████▎ | 82/98 [00:10<00:01, 11.98it/s]
+eval model::  87%|████████▋ | 85/98 [00:10<00:00, 13.94it/s]
+eval model::  90%|████████▉ | 88/98 [00:10<00:00, 16.28it/s]
+eval model::  94%|█████████▍| 92/98 [00:10<00:00, 19.59it/s]
+eval model::  97%|█████████▋| 95/98 [00:13<00:00,  3.83it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.40it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   3%|▎         | 3/98 [00:00<00:05, 17.54it/s]
+eval model::   5%|▌         | 5/98 [00:00<00:05, 15.53it/s]
+eval model::   7%|▋         | 7/98 [00:00<00:06, 13.95it/s]
+eval model::   9%|▉         | 9/98 [00:00<00:06, 14.62it/s]
+eval model::  11%|█         | 11/98 [00:00<00:05, 14.89it/s]
+eval model::  13%|█▎        | 13/98 [00:03<00:37,  2.28it/s]
+eval model::  17%|█▋        | 17/98 [00:03<00:19,  4.14it/s]
+eval model::  19%|█▉        | 19/98 [00:03<00:15,  5.14it/s]
+eval model::  23%|██▎       | 23/98 [00:03<00:09,  7.97it/s]
+eval model::  28%|██▊       | 27/98 [00:03<00:06, 11.02it/s]
+eval model::  31%|███       | 30/98 [00:03<00:05, 13.42it/s]
+eval model::  34%|███▎      | 33/98 [00:03<00:04, 15.94it/s]
+eval model::  38%|███▊      | 37/98 [00:03<00:03, 19.29it/s]
+eval model::  42%|████▏     | 41/98 [00:04<00:02, 22.17it/s]
+eval model::  45%|████▍     | 44/98 [00:06<00:13,  3.91it/s]
+eval model::  49%|████▉     | 48/98 [00:06<00:09,  5.53it/s]
+eval model::  53%|█████▎    | 52/98 [00:06<00:06,  7.52it/s]
+eval model::  56%|█████▌    | 55/98 [00:07<00:04,  9.09it/s]
+eval model::  59%|█████▉    | 58/98 [00:07<00:03, 11.12it/s]
+eval model::  62%|██████▏   | 61/98 [00:07<00:02, 13.33it/s]
+eval model::  65%|██████▌   | 64/98 [00:07<00:02, 15.62it/s]
+eval model::  68%|██████▊   | 67/98 [00:07<00:01, 18.08it/s]
+eval model::  72%|███████▏  | 71/98 [00:09<00:06,  3.91it/s]
+eval model::  76%|███████▌  | 74/98 [00:10<00:04,  5.10it/s]
+eval model::  79%|███████▊  | 77/98 [00:10<00:03,  6.60it/s]
+eval model::  82%|████████▏ | 80/98 [00:10<00:02,  8.23it/s]
+eval model::  85%|████████▍ | 83/98 [00:10<00:01, 10.26it/s]
+eval model::  88%|████████▊ | 86/98 [00:10<00:00, 12.35it/s]
+eval model::  91%|█████████ | 89/98 [00:10<00:00, 14.63it/s]
+eval model::  94%|█████████▍| 92/98 [00:10<00:00, 16.95it/s]
+eval model::  97%|█████████▋| 95/98 [00:10<00:00, 19.07it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.29it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   1%|          | 1/98 [00:00<00:09,  9.97it/s]
+eval model::   2%|▏         | 2/98 [00:02<02:19,  1.45s/it]
+eval model::   5%|▌         | 5/98 [00:02<00:40,  2.27it/s]
+eval model::   7%|▋         | 7/98 [00:02<00:25,  3.53it/s]
+eval model::  10%|█         | 10/98 [00:02<00:15,  5.80it/s]
+eval model::  13%|█▎        | 13/98 [00:02<00:10,  8.29it/s]
+eval model::  16%|█▋        | 16/98 [00:03<00:07, 11.09it/s]
+eval model::  19%|█▉        | 19/98 [00:03<00:05, 13.70it/s]
+eval model::  22%|██▏       | 22/98 [00:03<00:04, 15.88it/s]
+eval model::  26%|██▌       | 25/98 [00:03<00:04, 17.63it/s]
+eval model::  29%|██▊       | 28/98 [00:05<00:20,  3.37it/s]
+eval model::  32%|███▏      | 31/98 [00:06<00:14,  4.63it/s]
+eval model::  35%|███▍      | 34/98 [00:06<00:10,  6.24it/s]
+eval model::  38%|███▊      | 37/98 [00:06<00:07,  8.21it/s]
+eval model::  41%|████      | 40/98 [00:06<00:05, 10.30it/s]
+eval model::  45%|████▍     | 44/98 [00:06<00:03, 13.57it/s]
+eval model::  48%|████▊     | 47/98 [00:06<00:03, 15.84it/s]
+eval model::  51%|█████     | 50/98 [00:06<00:02, 17.47it/s]
+eval model::  54%|█████▍    | 53/98 [00:09<00:12,  3.55it/s]
+eval model::  56%|█████▌    | 55/98 [00:09<00:09,  4.32it/s]
+eval model::  59%|█████▉    | 58/98 [00:09<00:06,  5.86it/s]
+eval model::  62%|██████▏   | 61/98 [00:09<00:04,  7.71it/s]
+eval model::  65%|██████▌   | 64/98 [00:09<00:03,  9.84it/s]
+eval model::  68%|██████▊   | 67/98 [00:09<00:02, 11.61it/s]
+eval model::  71%|███████▏  | 70/98 [00:09<00:01, 14.06it/s]
+eval model::  74%|███████▍  | 73/98 [00:10<00:01, 16.65it/s]
+eval model::  78%|███████▊  | 76/98 [00:10<00:01, 18.27it/s]
+eval model::  81%|████████  | 79/98 [00:12<00:05,  3.55it/s]
+eval model::  84%|████████▎ | 82/98 [00:12<00:03,  4.80it/s]
+eval model::  87%|████████▋ | 85/98 [00:12<00:02,  6.26it/s]
+eval model::  90%|████████▉ | 88/98 [00:12<00:01,  8.09it/s]
+eval model::  93%|█████████▎| 91/98 [00:13<00:00, 10.08it/s]
+eval model::  96%|█████████▌| 94/98 [00:13<00:00, 12.15it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00, 14.23it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.26it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   2%|▏         | 2/98 [00:00<00:05, 16.67it/s]
+eval model::   6%|▌         | 6/98 [00:00<00:03, 25.53it/s]
+eval model::   9%|▉         | 9/98 [00:00<00:03, 26.40it/s]
+eval model::  12%|█▏        | 12/98 [00:00<00:03, 26.51it/s]
+eval model::  15%|█▌        | 15/98 [00:00<00:03, 26.14it/s]
+eval model::  18%|█▊        | 18/98 [00:03<00:24,  3.24it/s]
+eval model::  20%|██        | 20/98 [00:03<00:19,  4.05it/s]
+eval model::  23%|██▎       | 23/98 [00:03<00:13,  5.61it/s]
+eval model::  27%|██▋       | 26/98 [00:03<00:09,  7.43it/s]
+eval model::  30%|██▉       | 29/98 [00:03<00:07,  9.41it/s]
+eval model::  33%|███▎      | 32/98 [00:03<00:05, 11.53it/s]
+eval model::  36%|███▌      | 35/98 [00:03<00:04, 13.72it/s]
+eval model::  39%|███▉      | 38/98 [00:04<00:03, 15.88it/s]
+eval model::  42%|████▏     | 41/98 [00:06<00:18,  3.13it/s]
+eval model::  44%|████▍     | 43/98 [00:06<00:14,  3.84it/s]
+eval model::  46%|████▌     | 45/98 [00:06<00:11,  4.76it/s]
+eval model::  48%|████▊     | 47/98 [00:07<00:08,  5.85it/s]
+eval model::  50%|█████     | 49/98 [00:07<00:07,  6.93it/s]
+eval model::  52%|█████▏    | 51/98 [00:07<00:05,  8.06it/s]
+eval model::  54%|█████▍    | 53/98 [00:07<00:04,  9.04it/s]
+eval model::  56%|█████▌    | 55/98 [00:07<00:04, 10.19it/s]
+eval model::  58%|█████▊    | 57/98 [00:10<00:17,  2.33it/s]
+eval model::  61%|██████    | 60/98 [00:10<00:10,  3.58it/s]
+eval model::  63%|██████▎   | 62/98 [00:10<00:07,  4.54it/s]
+eval model::  66%|██████▋   | 65/98 [00:10<00:05,  6.45it/s]
+eval model::  69%|██████▉   | 68/98 [00:10<00:03,  8.36it/s]
+eval model::  72%|███████▏  | 71/98 [00:10<00:02, 10.51it/s]
+eval model::  76%|███████▌  | 74/98 [00:10<00:01, 12.70it/s]
+eval model::  79%|███████▊  | 77/98 [00:11<00:01, 14.68it/s]
+eval model::  82%|████████▏ | 80/98 [00:13<00:05,  3.30it/s]
+eval model::  85%|████████▍ | 83/98 [00:13<00:03,  4.50it/s]
+eval model::  87%|████████▋ | 85/98 [00:13<00:02,  5.44it/s]
+eval model::  89%|████████▉ | 87/98 [00:13<00:01,  6.30it/s]
+eval model::  92%|█████████▏| 90/98 [00:14<00:00,  8.32it/s]
+eval model::  94%|█████████▍| 92/98 [00:14<00:00,  9.23it/s]
+eval model::  97%|█████████▋| 95/98 [00:14<00:00, 11.67it/s]
+eval model::  99%|█████████▉| 97/98 [00:14<00:00,  6.75it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   2%|▏         | 2/98 [00:00<00:05, 19.17it/s]
+eval model::   5%|▌         | 5/98 [00:00<00:04, 22.49it/s]
+eval model::   8%|▊         | 8/98 [00:00<00:04, 22.15it/s]
+eval model::  11%|█         | 11/98 [00:00<00:03, 23.01it/s]
+eval model::  14%|█▍        | 14/98 [00:00<00:03, 22.53it/s]
+eval model::  17%|█▋        | 17/98 [00:00<00:03, 24.10it/s]
+eval model::  20%|██        | 20/98 [00:00<00:03, 23.75it/s]
+eval model::  23%|██▎       | 23/98 [00:00<00:03, 23.41it/s]
+eval model::  27%|██▋       | 26/98 [00:03<00:20,  3.50it/s]
+eval model::  30%|██▉       | 29/98 [00:03<00:14,  4.77it/s]
+eval model::  32%|███▏      | 31/98 [00:03<00:11,  5.68it/s]
+eval model::  35%|███▍      | 34/98 [00:03<00:08,  7.74it/s]
+eval model::  38%|███▊      | 37/98 [00:03<00:06, 10.06it/s]
+eval model::  41%|████      | 40/98 [00:04<00:04, 12.52it/s]
+eval model::  44%|████▍     | 43/98 [00:04<00:03, 14.66it/s]
+eval model::  47%|████▋     | 46/98 [00:04<00:03, 16.88it/s]
+eval model::  50%|█████     | 49/98 [00:06<00:14,  3.36it/s]
+eval model::  52%|█████▏    | 51/98 [00:06<00:11,  4.09it/s]
+eval model::  54%|█████▍    | 53/98 [00:07<00:09,  4.99it/s]
+eval model::  56%|█████▌    | 55/98 [00:07<00:06,  6.17it/s]
+eval model::  58%|█████▊    | 57/98 [00:07<00:05,  7.53it/s]
+eval model::  61%|██████    | 60/98 [00:07<00:03,  9.60it/s]
+eval model::  63%|██████▎   | 62/98 [00:07<00:03, 10.90it/s]
+eval model::  66%|██████▋   | 65/98 [00:07<00:02, 13.52it/s]
+eval model::  68%|██████▊   | 67/98 [00:09<00:10,  2.83it/s]
+eval model::  70%|███████   | 69/98 [00:10<00:08,  3.62it/s]
+eval model::  73%|███████▎  | 72/98 [00:10<00:04,  5.22it/s]
+eval model::  77%|███████▋  | 75/98 [00:10<00:03,  6.99it/s]
+eval model::  80%|███████▉  | 78/98 [00:10<00:02,  9.07it/s]
+eval model::  83%|████████▎ | 81/98 [00:10<00:01, 11.38it/s]
+eval model::  86%|████████▌ | 84/98 [00:10<00:01, 13.48it/s]
+eval model::  89%|████████▉ | 87/98 [00:10<00:00, 15.40it/s]
+eval model::  92%|█████████▏| 90/98 [00:13<00:02,  3.50it/s]
+eval model::  95%|█████████▍| 93/98 [00:13<00:01,  4.73it/s]
+eval model::  98%|█████████▊| 96/98 [00:13<00:00,  6.22it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.15it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   1%|          | 1/98 [00:02<03:50,  2.37s/it]
+eval model::   3%|▎         | 3/98 [00:02<01:02,  1.52it/s]
+eval model::   5%|▌         | 5/98 [00:02<00:32,  2.87it/s]
+eval model::   8%|▊         | 8/98 [00:02<00:17,  5.29it/s]
+eval model::  11%|█         | 11/98 [00:02<00:11,  7.88it/s]
+eval model::  14%|█▍        | 14/98 [00:02<00:07, 10.67it/s]
+eval model::  17%|█▋        | 17/98 [00:03<00:06, 13.38it/s]
+eval model::  20%|██        | 20/98 [00:03<00:04, 15.85it/s]
+eval model::  23%|██▎       | 23/98 [00:05<00:23,  3.20it/s]
+eval model::  27%|██▋       | 26/98 [00:05<00:16,  4.37it/s]
+eval model::  29%|██▊       | 28/98 [00:05<00:13,  5.29it/s]
+eval model::  31%|███       | 30/98 [00:06<00:10,  6.45it/s]
+eval model::  34%|███▎      | 33/98 [00:06<00:07,  8.65it/s]
+eval model::  37%|███▋      | 36/98 [00:06<00:05, 10.97it/s]
+eval model::  40%|███▉      | 39/98 [00:06<00:04, 13.17it/s]
+eval model::  43%|████▎     | 42/98 [00:06<00:03, 15.11it/s]
+eval model::  46%|████▌     | 45/98 [00:06<00:03, 17.32it/s]
+eval model::  49%|████▉     | 48/98 [00:09<00:14,  3.44it/s]
+eval model::  52%|█████▏    | 51/98 [00:09<00:09,  4.71it/s]
+eval model::  55%|█████▌    | 54/98 [00:09<00:07,  6.20it/s]
+eval model::  58%|█████▊    | 57/98 [00:09<00:05,  8.10it/s]
+eval model::  61%|██████    | 60/98 [00:09<00:03, 10.25it/s]
+eval model::  64%|██████▍   | 63/98 [00:09<00:02, 12.59it/s]
+eval model::  67%|██████▋   | 66/98 [00:09<00:02, 14.18it/s]
+eval model::  70%|███████   | 69/98 [00:10<00:01, 15.87it/s]
+eval model::  73%|███████▎  | 72/98 [00:12<00:07,  3.47it/s]
+eval model::  76%|███████▌  | 74/98 [00:12<00:05,  4.19it/s]
+eval model::  79%|███████▊  | 77/98 [00:12<00:03,  5.69it/s]
+eval model::  82%|████████▏ | 80/98 [00:12<00:02,  7.57it/s]
+eval model::  85%|████████▍ | 83/98 [00:12<00:01,  9.72it/s]
+eval model::  88%|████████▊ | 86/98 [00:13<00:01, 11.61it/s]
+eval model::  91%|█████████ | 89/98 [00:13<00:00, 13.76it/s]
+eval model::  94%|█████████▍| 92/98 [00:13<00:00, 16.24it/s]
+eval model::  97%|█████████▋| 95/98 [00:13<00:00, 18.67it/s]
+eval model::  99%|█████████▉| 97/98 [00:15<00:00,  6.13it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   2%|▏         | 2/98 [00:00<00:07, 12.35it/s]
+eval model::   4%|▍         | 4/98 [00:00<00:08, 10.76it/s]
+eval model::   6%|▌         | 6/98 [00:00<00:07, 12.12it/s]
+eval model::   8%|▊         | 8/98 [00:00<00:06, 13.71it/s]
+eval model::  10%|█         | 10/98 [00:03<00:42,  2.08it/s]
+eval model::  13%|█▎        | 13/98 [00:03<00:24,  3.49it/s]
+eval model::  16%|█▋        | 16/98 [00:03<00:15,  5.16it/s]
+eval model::  18%|█▊        | 18/98 [00:03<00:12,  6.35it/s]
+eval model::  20%|██        | 20/98 [00:03<00:10,  7.79it/s]
+eval model::  23%|██▎       | 23/98 [00:03<00:07, 10.47it/s]
+eval model::  27%|██▋       | 26/98 [00:03<00:05, 13.36it/s]
+eval model::  30%|██▉       | 29/98 [00:03<00:04, 15.37it/s]
+eval model::  33%|███▎      | 32/98 [00:03<00:03, 16.93it/s]
+eval model::  36%|███▌      | 35/98 [00:06<00:19,  3.28it/s]
+eval model::  39%|███▉      | 38/98 [00:06<00:13,  4.47it/s]
+eval model::  42%|████▏     | 41/98 [00:06<00:09,  5.94it/s]
+eval model::  45%|████▍     | 44/98 [00:06<00:07,  7.64it/s]
+eval model::  48%|████▊     | 47/98 [00:07<00:05,  9.64it/s]
+eval model::  51%|█████     | 50/98 [00:07<00:04, 11.97it/s]
+eval model::  54%|█████▍    | 53/98 [00:07<00:03, 14.03it/s]
+eval model::  57%|█████▋    | 56/98 [00:07<00:02, 16.31it/s]
+eval model::  60%|██████    | 59/98 [00:09<00:11,  3.45it/s]
+eval model::  63%|██████▎   | 62/98 [00:09<00:07,  4.66it/s]
+eval model::  66%|██████▋   | 65/98 [00:10<00:05,  6.22it/s]
+eval model::  69%|██████▉   | 68/98 [00:10<00:03,  8.14it/s]
+eval model::  72%|███████▏  | 71/98 [00:10<00:02, 10.20it/s]
+eval model::  76%|███████▌  | 74/98 [00:10<00:01, 12.63it/s]
+eval model::  79%|███████▊  | 77/98 [00:10<00:01, 15.13it/s]
+eval model::  82%|████████▏ | 80/98 [00:10<00:01, 17.35it/s]
+eval model::  85%|████████▍ | 83/98 [00:10<00:00, 19.60it/s]
+eval model::  88%|████████▊ | 86/98 [00:13<00:03,  3.60it/s]
+eval model::  91%|█████████ | 89/98 [00:13<00:01,  4.83it/s]
+eval model::  94%|█████████▍| 92/98 [00:13<00:00,  6.38it/s]
+eval model::  97%|█████████▋| 95/98 [00:13<00:00,  8.26it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.13it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   1%|          | 1/98 [00:00<00:15,  6.20it/s]
+eval model::   4%|▍         | 4/98 [00:00<00:05, 16.20it/s]
+eval model::   7%|▋         | 7/98 [00:00<00:04, 20.36it/s]
+eval model::  10%|█         | 10/98 [00:02<00:34,  2.58it/s]
+eval model::  13%|█▎        | 13/98 [00:03<00:21,  3.91it/s]
+eval model::  16%|█▋        | 16/98 [00:03<00:14,  5.60it/s]
+eval model::  19%|█▉        | 19/98 [00:03<00:10,  7.51it/s]
+eval model::  22%|██▏       | 22/98 [00:03<00:07,  9.69it/s]
+eval model::  26%|██▌       | 25/98 [00:03<00:06, 11.84it/s]
+eval model::  29%|██▊       | 28/98 [00:03<00:04, 14.26it/s]
+eval model::  32%|███▏      | 31/98 [00:03<00:04, 16.47it/s]
+eval model::  35%|███▍      | 34/98 [00:03<00:03, 18.88it/s]
+eval model::  38%|███▊      | 37/98 [00:06<00:16,  3.59it/s]
+eval model::  41%|████      | 40/98 [00:06<00:12,  4.79it/s]
+eval model::  44%|████▍     | 43/98 [00:06<00:08,  6.36it/s]
+eval model::  47%|████▋     | 46/98 [00:06<00:06,  8.22it/s]
+eval model::  50%|█████     | 49/98 [00:06<00:04, 10.50it/s]
+eval model::  53%|█████▎    | 52/98 [00:06<00:03, 12.80it/s]
+eval model::  56%|█████▌    | 55/98 [00:06<00:02, 14.93it/s]
+eval model::  59%|█████▉    | 58/98 [00:07<00:02, 16.69it/s]
+eval model::  62%|██████▏   | 61/98 [00:09<00:10,  3.46it/s]
+eval model::  65%|██████▌   | 64/98 [00:09<00:07,  4.69it/s]
+eval model::  68%|██████▊   | 67/98 [00:09<00:04,  6.24it/s]
+eval model::  71%|███████▏  | 70/98 [00:09<00:03,  8.19it/s]
+eval model::  74%|███████▍  | 73/98 [00:09<00:02, 10.38it/s]
+eval model::  78%|███████▊  | 76/98 [00:10<00:01, 12.77it/s]
+eval model::  81%|████████  | 79/98 [00:10<00:01, 15.01it/s]
+eval model::  84%|████████▎ | 82/98 [00:10<00:00, 17.17it/s]
+eval model::  87%|████████▋ | 85/98 [00:10<00:00, 17.76it/s]
+eval model::  90%|████████▉ | 88/98 [00:12<00:02,  3.56it/s]
+eval model::  93%|█████████▎| 91/98 [00:12<00:01,  4.83it/s]
+eval model::  96%|█████████▌| 94/98 [00:13<00:00,  6.44it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.36it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   2%|▏         | 2/98 [00:00<00:05, 16.14it/s]
+eval model::   5%|▌         | 5/98 [00:00<00:04, 20.98it/s]
+eval model::   8%|▊         | 8/98 [00:00<00:04, 22.17it/s]
+eval model::  11%|█         | 11/98 [00:00<00:04, 20.15it/s]
+eval model::  14%|█▍        | 14/98 [00:00<00:03, 22.59it/s]
+eval model::  17%|█▋        | 17/98 [00:00<00:03, 23.71it/s]
+eval model::  20%|██        | 20/98 [00:00<00:03, 23.92it/s]
+eval model::  23%|██▎       | 23/98 [00:03<00:21,  3.52it/s]
+eval model::  27%|██▋       | 26/98 [00:03<00:14,  4.84it/s]
+eval model::  30%|██▉       | 29/98 [00:03<00:10,  6.52it/s]
+eval model::  33%|███▎      | 32/98 [00:03<00:07,  8.57it/s]
+eval model::  36%|███▌      | 35/98 [00:03<00:05, 10.60it/s]
+eval model::  40%|███▉      | 39/98 [00:03<00:04, 13.91it/s]
+eval model::  43%|████▎     | 42/98 [00:03<00:03, 16.16it/s]
+eval model::  46%|████▌     | 45/98 [00:04<00:02, 18.28it/s]
+eval model::  49%|████▉     | 48/98 [00:04<00:02, 20.00it/s]
+eval model::  52%|█████▏    | 51/98 [00:06<00:12,  3.62it/s]
+eval model::  55%|█████▌    | 54/98 [00:06<00:09,  4.78it/s]
+eval model::  58%|█████▊    | 57/98 [00:06<00:06,  6.18it/s]
+eval model::  61%|██████    | 60/98 [00:07<00:04,  8.02it/s]
+eval model::  64%|██████▍   | 63/98 [00:07<00:03,  9.99it/s]
+eval model::  67%|██████▋   | 66/98 [00:07<00:02, 11.81it/s]
+eval model::  70%|███████   | 69/98 [00:07<00:02, 14.17it/s]
+eval model::  74%|███████▍  | 73/98 [00:07<00:01, 17.52it/s]
+eval model::  78%|███████▊  | 76/98 [00:10<00:05,  3.73it/s]
+eval model::  81%|████████  | 79/98 [00:10<00:03,  4.94it/s]
+eval model::  84%|████████▎ | 82/98 [00:10<00:02,  6.25it/s]
+eval model::  86%|████████▌ | 84/98 [00:10<00:01,  7.26it/s]
+eval model::  88%|████████▊ | 86/98 [00:10<00:01,  8.12it/s]
+eval model::  91%|█████████ | 89/98 [00:10<00:00, 10.00it/s]
+eval model::  93%|█████████▎| 91/98 [00:10<00:00, 11.16it/s]
+eval model::  96%|█████████▌| 94/98 [00:10<00:00, 13.28it/s]
+eval model::  98%|█████████▊| 96/98 [00:13<00:00,  2.78it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.14it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   2%|▏         | 2/98 [00:00<00:11,  8.68it/s]
+eval model::   4%|▍         | 4/98 [00:02<01:12,  1.30it/s]
+eval model::   7%|▋         | 7/98 [00:02<00:33,  2.75it/s]
+eval model::  10%|█         | 10/98 [00:02<00:19,  4.54it/s]
+eval model::  13%|█▎        | 13/98 [00:03<00:12,  6.61it/s]
+eval model::  16%|█▋        | 16/98 [00:03<00:09,  8.94it/s]
+eval model::  19%|█▉        | 19/98 [00:03<00:06, 11.39it/s]
+eval model::  22%|██▏       | 22/98 [00:03<00:05, 13.67it/s]
+eval model::  26%|██▌       | 25/98 [00:03<00:04, 16.44it/s]
+eval model::  29%|██▊       | 28/98 [00:03<00:03, 18.28it/s]
+eval model::  32%|███▏      | 31/98 [00:06<00:19,  3.52it/s]
+eval model::  35%|███▍      | 34/98 [00:06<00:13,  4.80it/s]
+eval model::  39%|███▉      | 38/98 [00:06<00:08,  6.94it/s]
+eval model::  42%|████▏     | 41/98 [00:06<00:06,  8.77it/s]
+eval model::  45%|████▍     | 44/98 [00:06<00:04, 10.85it/s]
+eval model::  48%|████▊     | 47/98 [00:06<00:04, 12.42it/s]
+eval model::  51%|█████     | 50/98 [00:06<00:03, 13.57it/s]
+eval model::  54%|█████▍    | 53/98 [00:06<00:02, 15.58it/s]
+eval model::  57%|█████▋    | 56/98 [00:09<00:12,  3.42it/s]
+eval model::  60%|██████    | 59/98 [00:09<00:08,  4.58it/s]
+eval model::  62%|██████▏   | 61/98 [00:09<00:06,  5.45it/s]
+eval model::  64%|██████▍   | 63/98 [00:09<00:05,  6.54it/s]
+eval model::  66%|██████▋   | 65/98 [00:09<00:04,  7.64it/s]
+eval model::  68%|██████▊   | 67/98 [00:10<00:03,  9.11it/s]
+eval model::  71%|███████▏  | 70/98 [00:10<00:02, 11.43it/s]
+eval model::  74%|███████▍  | 73/98 [00:10<00:01, 13.69it/s]
+eval model::  77%|███████▋  | 75/98 [00:12<00:07,  2.88it/s]
+eval model::  80%|███████▉  | 78/98 [00:12<00:04,  4.16it/s]
+eval model::  83%|████████▎ | 81/98 [00:12<00:02,  5.68it/s]
+eval model::  86%|████████▌ | 84/98 [00:13<00:01,  7.41it/s]
+eval model::  89%|████████▉ | 87/98 [00:13<00:01,  9.39it/s]
+eval model::  92%|█████████▏| 90/98 [00:13<00:00, 11.63it/s]
+eval model::  95%|█████████▍| 93/98 [00:13<00:00, 13.93it/s]
+eval model::  98%|█████████▊| 96/98 [00:13<00:00, 16.36it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.10it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   3%|▎         | 3/98 [00:00<00:03, 28.81it/s]
+eval model::   6%|▌         | 6/98 [00:00<00:03, 25.23it/s]
+eval model::  10%|█         | 10/98 [00:00<00:03, 25.64it/s]
+eval model::  13%|█▎        | 13/98 [00:00<00:03, 22.93it/s]
+eval model::  16%|█▋        | 16/98 [00:00<00:03, 22.80it/s]
+eval model::  19%|█▉        | 19/98 [00:00<00:03, 23.82it/s]
+eval model::  22%|██▏       | 22/98 [00:03<00:21,  3.48it/s]
+eval model::  27%|██▋       | 26/98 [00:03<00:13,  5.24it/s]
+eval model::  31%|███       | 30/98 [00:03<00:09,  7.41it/s]
+eval model::  35%|███▍      | 34/98 [00:03<00:06,  9.95it/s]
+eval model::  39%|███▉      | 38/98 [00:03<00:04, 12.80it/s]
+eval model::  42%|████▏     | 41/98 [00:03<00:03, 15.01it/s]
+eval model::  45%|████▍     | 44/98 [00:03<00:03, 16.44it/s]
+eval model::  48%|████▊     | 47/98 [00:04<00:02, 18.62it/s]
+eval model::  51%|█████     | 50/98 [00:06<00:13,  3.64it/s]
+eval model::  55%|█████▌    | 54/98 [00:06<00:08,  5.29it/s]
+eval model::  58%|█████▊    | 57/98 [00:06<00:06,  6.74it/s]
+eval model::  62%|██████▏   | 61/98 [00:06<00:04,  9.18it/s]
+eval model::  65%|██████▌   | 64/98 [00:07<00:03, 11.27it/s]
+eval model::  69%|██████▉   | 68/98 [00:07<00:02, 14.34it/s]
+eval model::  72%|███████▏  | 71/98 [00:07<00:01, 16.58it/s]
+eval model::  76%|███████▌  | 74/98 [00:07<00:01, 18.82it/s]
+eval model::  79%|███████▊  | 77/98 [00:07<00:01, 20.20it/s]
+eval model::  82%|████████▏ | 80/98 [00:09<00:04,  3.67it/s]
+eval model::  85%|████████▍ | 83/98 [00:10<00:03,  4.85it/s]
+eval model::  88%|████████▊ | 86/98 [00:10<00:01,  6.19it/s]
+eval model::  90%|████████▉ | 88/98 [00:10<00:01,  7.26it/s]
+eval model::  94%|█████████▍| 92/98 [00:10<00:00, 10.22it/s]
+eval model::  97%|█████████▋| 95/98 [00:10<00:00, 12.39it/s]
+eval model::  99%|█████████▉| 97/98 [00:10<00:00,  9.07it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   3%|▎         | 3/98 [00:00<00:03, 26.77it/s]
+eval model::   6%|▌         | 6/98 [00:00<00:03, 26.60it/s]
+eval model::   9%|▉         | 9/98 [00:00<00:03, 27.30it/s]
+eval model::  12%|█▏        | 12/98 [00:00<00:03, 27.62it/s]
+eval model::  15%|█▌        | 15/98 [00:00<00:03, 27.66it/s]
+eval model::  18%|█▊        | 18/98 [00:00<00:02, 27.91it/s]
+eval model::  21%|██▏       | 21/98 [00:03<00:22,  3.44it/s]
+eval model::  24%|██▍       | 24/98 [00:03<00:15,  4.75it/s]
+eval model::  28%|██▊       | 27/98 [00:03<00:11,  6.26it/s]
+eval model::  31%|███       | 30/98 [00:03<00:08,  8.24it/s]
+eval model::  35%|███▍      | 34/98 [00:03<00:05, 11.37it/s]
+eval model::  39%|███▉      | 38/98 [00:03<00:04, 14.55it/s]
+eval model::  42%|████▏     | 41/98 [00:03<00:03, 16.88it/s]
+eval model::  45%|████▍     | 44/98 [00:03<00:02, 18.37it/s]
+eval model::  48%|████▊     | 47/98 [00:04<00:02, 20.18it/s]
+eval model::  51%|█████     | 50/98 [00:06<00:12,  3.76it/s]
+eval model::  55%|█████▌    | 54/98 [00:06<00:08,  5.46it/s]
+eval model::  58%|█████▊    | 57/98 [00:06<00:05,  7.01it/s]
+eval model::  61%|██████    | 60/98 [00:06<00:04,  8.79it/s]
+eval model::  65%|██████▌   | 64/98 [00:06<00:02, 11.68it/s]
+eval model::  68%|██████▊   | 67/98 [00:07<00:02, 13.85it/s]
+eval model::  71%|███████▏  | 70/98 [00:07<00:01, 16.16it/s]
+eval model::  74%|███████▍  | 73/98 [00:07<00:01, 17.93it/s]
+eval model::  78%|███████▊  | 76/98 [00:09<00:05,  3.69it/s]
+eval model::  81%|████████  | 79/98 [00:09<00:03,  4.94it/s]
+eval model::  85%|████████▍ | 83/98 [00:09<00:02,  7.06it/s]
+eval model::  88%|████████▊ | 86/98 [00:10<00:01,  8.90it/s]
+eval model::  91%|█████████ | 89/98 [00:10<00:00, 11.01it/s]
+eval model::  95%|█████████▍| 93/98 [00:10<00:00, 14.16it/s]
+eval model::  99%|█████████▉| 97/98 [00:10<00:00, 17.22it/s]
+eval model::  99%|█████████▉| 97/98 [00:10<00:00,  9.33it/s]
+
+eval model::   0%|          | 0/98 [00:00<?, ?it/s]
+eval model::   2%|▏         | 2/98 [00:00<00:13,  7.22it/s]
+eval model::   4%|▍         | 4/98 [00:02<01:14,  1.27it/s]
+eval model::   7%|▋         | 7/98 [00:02<00:33,  2.70it/s]
+eval model::  10%|█         | 10/98 [00:02<00:19,  4.50it/s]
+eval model::  13%|█▎        | 13/98 [00:03<00:12,  6.61it/s]
+eval model::  16%|█▋        | 16/98 [00:03<00:08,  9.12it/s]
+eval model::  19%|█▉        | 19/98 [00:03<00:06, 11.62it/s]
+eval model::  22%|██▏       | 22/98 [00:03<00:05, 14.38it/s]
+eval model::  26%|██▌       | 25/98 [00:03<00:04, 17.03it/s]
+eval model::  29%|██▊       | 28/98 [00:03<00:03, 19.09it/s]
+eval model::  32%|███▏      | 31/98 [00:03<00:03, 20.91it/s]
+eval model::  35%|███▍      | 34/98 [00:06<00:18,  3.52it/s]
+eval model::  38%|███▊      | 37/98 [00:06<00:12,  4.79it/s]
+eval model::  41%|████      | 40/98 [00:06<00:09,  6.36it/s]
+eval model::  44%|████▍     | 43/98 [00:06<00:06,  8.23it/s]
+eval model::  47%|████▋     | 46/98 [00:06<00:05, 10.38it/s]
+eval model::  50%|█████     | 49/98 [00:06<00:03, 12.79it/s]
+eval model::  53%|█████▎    | 52/98 [00:06<00:03, 15.01it/s]
+eval model::  56%|█████▌    | 55/98 [00:07<00:02, 17.18it/s]
+eval model::  59%|█████▉    | 58/98 [00:07<00:02, 19.07it/s]
+eval model::  62%|██████▏   | 61/98 [00:09<00:10,  3.63it/s]
+eval model::  65%|██████▌   | 64/98 [00:09<00:06,  4.92it/s]
+eval model::  68%|██████▊   | 67/98 [00:09<00:04,  6.52it/s]
+eval model::  71%|███████▏  | 70/98 [00:09<00:03,  8.38it/s]
+eval model::  74%|███████▍  | 73/98 [00:09<00:02, 10.64it/s]
+eval model::  78%|███████▊  | 76/98 [00:10<00:01, 12.99it/s]
+eval model::  81%|████████  | 79/98 [00:10<00:01, 15.38it/s]
+eval model::  84%|████████▎ | 82/98 [00:10<00:00, 17.92it/s]
+eval model::  87%|████████▋ | 85/98 [00:10<00:00, 19.97it/s]
+eval model::  90%|████████▉ | 88/98 [00:12<00:02,  3.50it/s]
+eval model::  94%|█████████▍| 92/98 [00:13<00:01,  5.16it/s]
+eval model::  98%|█████████▊| 96/98 [00:13<00:00,  7.24it/s]
+eval model::  99%|█████████▉| 97/98 [00:13<00:00,  7.35it/s]

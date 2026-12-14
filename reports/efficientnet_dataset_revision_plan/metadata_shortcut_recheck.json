@@ -1,0 +1,23 @@
+{
+  "train_n_after_cap": 497,
+  "val_n_unchanged": 149,
+  "features_used": [
+    "width",
+    "height",
+    "doc_area_ratio",
+    "blur_var"
+  ],
+  "logreg_val": {
+    "accuracy": 0.9262,
+    "balanced_accuracy": 0.9263,
+    "macro_f1": 0.9262,
+    "roc_auc": 0.9483
+  },
+  "random_forest_val": {
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "roc_auc": 1.0
+  },
+  "conclusion": "YES \u2014 Metadata-only classification STILL achieves near-100% separation after applying the 5-sample template cap to training data, because template capping does not eliminate the fundamental acquisition-domain gap (mobile-camera authentic photos vs. digitally rendered synthetic files). Eliminating the shortcut requires matched physical/digital acquisition and paired controlled manipulation samples."
+}

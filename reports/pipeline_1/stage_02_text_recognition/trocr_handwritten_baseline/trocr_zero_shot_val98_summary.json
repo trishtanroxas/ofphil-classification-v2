@@ -1,0 +1,55 @@
+{
+  "model_id": "microsoft/trocr-base-handwritten",
+  "eval_split": "handwritten_val_ofphil_98_verified.txt (n=98)",
+  "locked_test_touched": false,
+  "peak_vram_mb": 2024.1,
+  "elapsed_seconds": 23.3,
+  "dataset_audit": {
+    "splits": {
+      "train_ofphil": {
+        "count": 485,
+        "missing_files": 0,
+        "unique_sha256": 485,
+        "internal_exact_dups": 0
+      },
+      "train_supp": {
+        "count": 3500,
+        "missing_files": 0,
+        "unique_sha256": 3500,
+        "internal_exact_dups": 0
+      },
+      "val_98": {
+        "count": 98,
+        "missing_files": 0,
+        "unique_sha256": 98,
+        "internal_exact_dups": 0
+      },
+      "test_83": {
+        "count": 83,
+        "missing_files": 0,
+        "unique_sha256": 83,
+        "internal_exact_dups": 0
+      }
+    },
+    "sha256_overlaps": {
+      "train_ofphil_vs_val98": 0,
+      "train_ofphil_vs_test83": 0,
+      "train_supp_vs_val98": 0,
+      "train_supp_vs_test83": 0,
+      "val98_vs_test83": 0
+    }
+  },
+  "trocr_zero_shot_val98": {
+    "n": 98,
+    "raw_char_acc": 0.2364,
+    "raw_cer": 0.7636,
+    "raw_wer": 1.0651,
+    "raw_exact_match": 0.0408,
+    "raw_ned": 0.3098,
+    "norm_char_acc": 0.2968,
+    "norm_cer": 0.7032,
+    "norm_wer": 1.0038,
+    "norm_exact_match": 0.102,
+    "norm_ned": 0.3949
+  }
+}

@@ -1,0 +1,6 @@
+experiment,accuracy,balanced_accuracy,macro_f1,roc_auc
+Metadata & Image Stats Only (LogReg),0.9933,0.9932,0.9933,0.9993
+Metadata & Image Stats Only (RandomForest),1.0,1.0,1.0,1.0
+Low-Res 32x32 RGB (LogReg),0.8523,0.8519,0.8515,0.9582
+Low-Res 64x64 RGB (LogReg),0.9128,0.9125,0.9126,0.9726
+Background/Border-Only 10% Frame (LogReg),0.8389,0.8383,0.8373,0.9452
