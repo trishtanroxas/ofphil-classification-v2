@@ -1,0 +1,69 @@
+{
+  "val_n": 132,
+  "locked_test_touched": false,
+  "patch_aggregation_aucs": {
+    "patch_max": 0.7886,
+    "patch_top2": 0.7048,
+    "patch_mean": 0.6482
+  },
+  "selected_patch_aggregation": "patch_max",
+  "selected_fusion": "0.85*Full(V1) + 0.15*Patch(patch_max)",
+  "models": {
+    "Corrective_V1": {
+      "val_threshold": 0.49,
+      "accuracy": 0.8258,
+      "precision": 0.8772,
+      "recall": 0.7576,
+      "f1_score": 0.813,
+      "roc_auc": 0.8774,
+      "cm": {
+        "tn": 59,
+        "fp": 7,
+        "fn": 16,
+        "tp": 50
+      }
+    },
+    "Corrective_V2": {
+      "val_threshold": 0.35,
+      "accuracy": 0.8106,
+      "precision": 0.902,
+      "recall": 0.697,
+      "f1_score": 0.7863,
+      "roc_auc": 0.8542,
+      "cm": {
+        "tn": 61,
+        "fp": 5,
+        "fn": 20,
+        "tp": 46
+      }
+    },
+    "Patch_Based": {
+      "val_threshold": 0.8,
+      "accuracy": 0.6061,
+      "precision": 0.5648,
+      "recall": 0.9242,
+      "f1_score": 0.7011,
+      "roc_auc": 0.7886,
+      "cm": {
+        "tn": 19,
+        "fp": 47,
+        "fn": 5,
+        "tp": 61
+      }
+    },
+    "Combined_Fusion": {
+      "val_threshold": 0.57,
+      "accuracy": 0.8258,
+      "precision": 0.8772,
+      "recall": 0.7576,
+      "f1_score": 0.813,
+      "roc_auc": 0.8926,
+      "cm": {
+        "tn": 59,
+        "fp": 7,
+        "fn": 16,
+        "tp": 50
+      }
+    }
+  }
+}
