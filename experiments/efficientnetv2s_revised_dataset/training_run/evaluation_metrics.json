@@ -1,0 +1,48 @@
+{
+  "experiment_type": "authentic_vs_synthetic_document_classification",
+  "device": "cuda",
+  "train_seconds": 2860.1,
+  "completed_epochs": 15,
+  "best_epoch": 12,
+  "uniform_384_shortcut_cv_auc": 0.9095,
+  "test_n": 160,
+  "accuracy": 1.0,
+  "balanced_accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "roc_auc": 1.0,
+  "confusion_matrix": {
+    "tn": 66,
+    "fp": 0,
+    "fn": 0,
+    "tp": 94
+  },
+  "per_category": {
+    "certificate_of_indigency": {
+      "n": 26,
+      "accuracy": 1.0,
+      "f1": 1.0
+    },
+    "electricity_bill": {
+      "n": 23,
+      "accuracy": 1.0,
+      "f1": 1.0
+    },
+    "government_id": {
+      "n": 28,
+      "accuracy": 1.0,
+      "f1": 1.0
+    },
+    "medical_certificate": {
+      "n": 24,
+      "accuracy": 1.0,
+      "f1": 1.0
+    },
+    "water_bill": {
+      "n": 59,
+      "accuracy": 1.0,
+      "f1": 1.0
+    }
+  }
+}

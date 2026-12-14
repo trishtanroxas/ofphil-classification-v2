@@ -1,0 +1,21 @@
+subgroup_feature,subgroup_value,config_id,n,eligible_rate,accuracy,tpr,fpr
+educational_attainment,College Graduate,current_12,45,0.0222,1.0,1.0,0.0
+educational_attainment,College Graduate,alt_16,45,0.0222,0.9778,0.0,0.0
+educational_attainment,College Level,current_12,19,0.6842,1.0,1.0,0.0
+educational_attainment,College Level,alt_16,19,0.6842,1.0,1.0,0.0
+educational_attainment,Elementary Graduate,current_12,17,1.0,1.0,1.0,
+educational_attainment,Elementary Graduate,alt_16,17,1.0,1.0,1.0,
+educational_attainment,Elementary Level,current_12,15,1.0,1.0,1.0,
+educational_attainment,Elementary Level,alt_16,15,1.0,1.0,1.0,
+educational_attainment,High School Graduate,current_12,43,0.7209,1.0,1.0,0.0
+educational_attainment,High School Graduate,alt_16,43,0.7209,1.0,1.0,0.0
+educational_attainment,High School Level,current_12,32,0.9688,0.9688,1.0,1.0
+educational_attainment,High School Level,alt_16,32,0.9688,0.9688,1.0,1.0
+educational_attainment,MISSING,current_12,9,0.7778,1.0,1.0,0.0
+educational_attainment,MISSING,alt_16,9,0.7778,1.0,1.0,0.0
+educational_attainment,Vocational,current_12,15,0.6667,1.0,1.0,0.0
+educational_attainment,Vocational,alt_16,15,0.6667,0.9333,1.0,0.2
+patient_clinical_type,New,current_12,83,0.5783,1.0,1.0,0.0
+patient_clinical_type,New,alt_16,83,0.5783,0.988,1.0,0.0286
+patient_clinical_type,Old,current_12,112,0.6875,0.9911,1.0,0.0286
+patient_clinical_type,Old,alt_16,112,0.6875,0.9821,0.987,0.0286

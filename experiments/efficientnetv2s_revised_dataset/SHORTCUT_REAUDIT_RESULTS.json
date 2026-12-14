@@ -1,0 +1,30 @@
+{
+  "dev_samples": 833,
+  "dev_groups": 641,
+  "newly_added_in_manifest": 0,
+  "exact_dups_excluded": 7,
+  "cross_split_group_overlap": 0,
+  "cross_split_sha256_overlap": 0,
+  "raw_metadata_shortcut_cv": {
+    "fold_aucs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mean_auc": 1.0,
+    "std_auc": 0.0
+  },
+  "processed_image_shortcut_cv": {
+    "fold_aucs": [
+      0.9984,
+      0.9999,
+      0.9976,
+      1.0,
+      1.0
+    ],
+    "mean_auc": 0.9992,
+    "std_auc": 0.001
+  }
+}

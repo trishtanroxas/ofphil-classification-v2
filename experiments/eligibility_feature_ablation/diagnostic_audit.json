@@ -1,0 +1,76 @@
+{
+  "rule_audit": {
+    "dev_n": 195,
+    "group_overlap_across_folds": 0,
+    "mpci_eligible_median": 2260.0,
+    "mpci_eligible_p95": 4720.0,
+    "mpci_eligible_max": 6500.0,
+    "mpci_ineligible_min": 3000.0,
+    "mpci_ineligible_p05": 6673.333333333334,
+    "mpci_ineligible_median": 9400.0,
+    "crosstab_status_vs_eligibility": {
+      "ELIGIBLE": {
+        "APPROVED": 2,
+        "DISAPPROVED": 0,
+        "FIRST-TIME": 86,
+        "MAX": 37,
+        "PROMISSORY": 0
+      },
+      "INELIGIBLE": {
+        "APPROVED": 0,
+        "DISAPPROVED": 50,
+        "FIRST-TIME": 0,
+        "MAX": 0,
+        "PROMISSORY": 20
+      }
+    },
+    "crosstab_assistance_type_vs_eligibility": {
+      "ELIGIBLE": {
+        "FIRST ASSISTANCE": 119,
+        "SECOND ASSISTANCE": 5,
+        "THIRD ASSISTANCE": 1
+      },
+      "INELIGIBLE": {
+        "FIRST ASSISTANCE": 62,
+        "SECOND ASSISTANCE": 5,
+        "THIRD ASSISTANCE": 3
+      }
+    },
+    "best_single_mpci_threshold_php": 6000.0,
+    "best_single_mpci_threshold_acc": 0.9794871794871794
+  },
+  "ebm_saturation_audit": {
+    "ebm_pct_below_0_01": 31.794871794871792,
+    "ebm_pct_above_0_99": 62.05128205128205,
+    "ebm_pct_extreme_01_99": 93.84615384615384,
+    "cb_pct_extreme_01_99": 77.43589743589745,
+    "ebm_abs_logodds_median": 17.273003672274694,
+    "ebm_abs_logodds_max": 27.63104323789236
+  },
+  "pat_163_audit": {
+    "anon_id": "PAT_163",
+    "fold": 6,
+    "y_true": 0,
+    "eligibility_label": "INELIGIBLE",
+    "mpci": 3000.0,
+    "features_12": {
+      "household_size": 4.0,
+      "number_of_dependents": 2.0,
+      "monthly_family_income": 12000.0,
+      "monthly_household_obligations_expenses": 37200.0,
+      "monthly_utility_expenses": 3500.0,
+      "employment_status": "Employed",
+      "residence_status": "Renter",
+      "housing_condition": "Rented",
+      "disability_status": null,
+      "diagnosis_severity": "Severe",
+      "type_of_treatment_surgery": "Surgery",
+      "laterality": "OD"
+    },
+    "oof_baseline_catboost": 0.9363353177604892,
+    "oof_baseline_ebm": 0.9637949107945845,
+    "oof_baseline_ensemble": 0.9500651142775368,
+    "oof_logreg_12": 0.8454074332514365,
+    "oof_mpci_only_ensemble": 0.9732940805343382
+  }
+}

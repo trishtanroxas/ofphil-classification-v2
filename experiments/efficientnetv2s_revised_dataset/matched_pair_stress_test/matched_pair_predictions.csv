@@ -1,0 +1,133 @@
+pair_id,sample_id,category,y_true,manipulation_type,provenance_detail,y_prob,y_pred
+PAIR_001,AUTH_GOVE_0005_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01723,0
+PAIR_001,AUTH_GOVE_0005_manipulated,government_id,1,copy_move_splice,"copy_move_patch(164x44) from (247,153) to (318,234)",0.01812,0
+PAIR_002,AUTH_GOVE_0022_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.05476,0
+PAIR_002,AUTH_GOVE_0022_manipulated,government_id,1,localized_field_erasure,"localized_field_erasure(436x536) at (1009,978)",0.06328,0
+PAIR_003,AUTH_GOVE_0023_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.03658,0
+PAIR_003,AUTH_GOVE_0023_manipulated,government_id,1,localized_blur_tamper,"localized_blur_tamper(403x330) at (546,1247)",0.03638,0
+PAIR_004,AUTH_GOVE_0026_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.03834,0
+PAIR_004,AUTH_GOVE_0026_manipulated,government_id,1,localized_text_overlay,"localized_text_substitution(323x512) at (1025,1207)",0.03944,0
+PAIR_005,AUTH_GOVE_0036_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.03348,0
+PAIR_005,AUTH_GOVE_0036_manipulated,government_id,1,copy_move_splice,"copy_move_patch(432x544) from (1257,1739) to (880,1251)",0.03632,0
+PAIR_006,AUTH_GOVE_0046_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.02318,0
+PAIR_006,AUTH_GOVE_0046_manipulated,government_id,1,localized_field_erasure,"localized_field_erasure(453x322) at (1276,1126)",0.02283,0
+PAIR_007,AUTH_GOVE_0071_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.03627,0
+PAIR_007,AUTH_GOVE_0071_manipulated,government_id,1,localized_blur_tamper,"localized_blur_tamper(204x74) at (294,248)",0.03207,0
+PAIR_008,AUTH_GOVE_0081_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.06861,0
+PAIR_008,AUTH_GOVE_0081_manipulated,government_id,1,localized_text_overlay,"localized_text_substitution(486x427) at (545,1578)",0.06599,0
+PAIR_009,AUTH_GOVE_0082_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.02135,0
+PAIR_009,AUTH_GOVE_0082_manipulated,government_id,1,copy_move_splice,"copy_move_patch(119x97) from (550,120) to (492,266)",0.01764,0
+PAIR_010,AUTH_GOVE_0083_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01253,0
+PAIR_010,AUTH_GOVE_0083_manipulated,government_id,1,localized_field_erasure,"localized_field_erasure(175x82) at (375,174)",0.0127,0
+PAIR_011,AUTH_GOVE_0084_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.02571,0
+PAIR_011,AUTH_GOVE_0084_manipulated,government_id,1,localized_blur_tamper,"localized_blur_tamper(201x108) at (545,333)",0.03251,0
+PAIR_012,AUTH_GOVE_0085_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.03131,0
+PAIR_012,AUTH_GOVE_0085_manipulated,government_id,1,localized_text_overlay,"localized_text_substitution(221x122) at (272,517)",0.02353,0
+PAIR_013,AUTH_GOVE_0094_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01944,0
+PAIR_013,AUTH_GOVE_0094_manipulated,government_id,1,copy_move_splice,"copy_move_patch(322x412) from (814,1013) to (532,2551)",0.02033,0
+PAIR_014,AUTH_GOVE_0097_unaltered,government_id,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.03882,0
+PAIR_014,AUTH_GOVE_0097_manipulated,government_id,1,localized_field_erasure,"localized_field_erasure(356x465) at (1305,1547)",0.04272,0
+PAIR_015,AUTH_CERT_0138_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.0482,0
+PAIR_015,AUTH_CERT_0138_manipulated,certificate_of_indigency,1,localized_blur_tamper,"localized_blur_tamper(312x442) at (1145,1362)",0.04641,0
+PAIR_016,AUTH_CERT_0140_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.04396,0
+PAIR_016,AUTH_CERT_0140_manipulated,certificate_of_indigency,1,localized_text_overlay,"localized_text_substitution(436x549) at (532,2063)",0.02235,0
+PAIR_017,AUTH_CERT_0142_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.14128,0
+PAIR_017,AUTH_CERT_0142_manipulated,certificate_of_indigency,1,copy_move_splice,"copy_move_patch(421x500) from (1290,2166) to (709,1150)",0.1399,0
+PAIR_018,AUTH_CERT_0143_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.08469,0
+PAIR_018,AUTH_CERT_0143_manipulated,certificate_of_indigency,1,localized_field_erasure,"localized_field_erasure(337x628) at (1163,1956)",0.08714,0
+PAIR_019,AUTH_CERT_0150_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.04923,0
+PAIR_019,AUTH_CERT_0150_manipulated,certificate_of_indigency,1,localized_blur_tamper,"localized_blur_tamper(319x423) at (1236,2389)",0.04979,0
+PAIR_020,AUTH_CERT_0155_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.02078,0
+PAIR_020,AUTH_CERT_0155_manipulated,certificate_of_indigency,1,localized_text_overlay,"localized_text_substitution(311x461) at (1142,1453)",0.02283,0
+PAIR_021,AUTH_CERT_0157_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.04079,0
+PAIR_021,AUTH_CERT_0157_manipulated,certificate_of_indigency,1,copy_move_splice,"copy_move_patch(991x837) from (1883,5385) to (3674,4305)",0.04134,0
+PAIR_022,AUTH_CERT_0160_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.03129,0
+PAIR_022,AUTH_CERT_0160_manipulated,certificate_of_indigency,1,localized_field_erasure,"localized_field_erasure(954x1167) at (3075,2109)",0.03275,0
+PAIR_023,AUTH_CERT_0165_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01442,0
+PAIR_023,AUTH_CERT_0165_manipulated,certificate_of_indigency,1,localized_blur_tamper,"localized_blur_tamper(363x315) at (1034,1829)",0.01449,0
+PAIR_024,AUTH_CERT_0170_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01424,0
+PAIR_024,AUTH_CERT_0170_manipulated,certificate_of_indigency,1,localized_text_overlay,"localized_text_substitution(119x121) at (331,303)",0.0159,0
+PAIR_025,AUTH_CERT_0193_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01099,0
+PAIR_025,AUTH_CERT_0193_manipulated,certificate_of_indigency,1,copy_move_splice,"copy_move_patch(277x176) from (237,513) to (504,479)",0.01216,0
+PAIR_026,AUTH_CERT_0194_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.02224,0
+PAIR_026,AUTH_CERT_0194_manipulated,certificate_of_indigency,1,localized_field_erasure,"localized_field_erasure(178x164) at (695,965)",0.02284,0
+PAIR_027,AUTH_CERT_0195_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01762,0
+PAIR_027,AUTH_CERT_0195_manipulated,certificate_of_indigency,1,localized_blur_tamper,"localized_blur_tamper(176x232) at (758,960)",0.01813,0
+PAIR_028,AUTH_CERT_0197_unaltered,certificate_of_indigency,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.02001,0
+PAIR_028,AUTH_CERT_0197_manipulated,certificate_of_indigency,1,localized_text_overlay,"localized_text_substitution(181x229) at (261,1065)",0.02089,0
+PAIR_029,AUTH_MEDI_0203_unaltered,medical_certificate,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01844,0
+PAIR_029,AUTH_MEDI_0203_manipulated,medical_certificate,1,copy_move_splice,"copy_move_patch(580x542) from (999,1997) to (1703,2343)",0.02383,0
+PAIR_030,AUTH_MEDI_0207_unaltered,medical_certificate,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.03927,0
+PAIR_030,AUTH_MEDI_0207_manipulated,medical_certificate,1,localized_field_erasure,"localized_field_erasure(396x462) at (1533,812)",0.04002,0
+PAIR_031,AUTH_MEDI_0210_unaltered,medical_certificate,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.02193,0
+PAIR_031,AUTH_MEDI_0210_manipulated,medical_certificate,1,localized_blur_tamper,"localized_blur_tamper(651x605) at (1143,1831)",0.02216,0
+PAIR_032,AUTH_MEDI_0216_unaltered,medical_certificate,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.03839,0
+PAIR_032,AUTH_MEDI_0216_manipulated,medical_certificate,1,localized_text_overlay,"localized_text_substitution(450x492) at (567,2598)",0.06396,0
+PAIR_033,AUTH_MEDI_0229_unaltered,medical_certificate,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01536,0
+PAIR_033,AUTH_MEDI_0229_manipulated,medical_certificate,1,copy_move_splice,"copy_move_patch(1224x1272) from (1820,2548) to (3420,4222)",0.01641,0
+PAIR_034,AUTH_MEDI_0239_unaltered,medical_certificate,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.03352,0
+PAIR_034,AUTH_MEDI_0239_manipulated,medical_certificate,1,localized_field_erasure,"localized_field_erasure(259x204) at (873,442)",0.03449,0
+PAIR_035,AUTH_MEDI_0242_unaltered,medical_certificate,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.03644,0
+PAIR_035,AUTH_MEDI_0242_manipulated,medical_certificate,1,localized_blur_tamper,"localized_blur_tamper(470x391) at (751,1400)",0.03633,0
+PAIR_036,AUTH_MEDI_0277_unaltered,medical_certificate,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01505,0
+PAIR_036,AUTH_MEDI_0277_manipulated,medical_certificate,1,localized_text_overlay,"localized_text_substitution(467x586) at (764,1290)",0.01684,0
+PAIR_037,AUTH_MEDI_0286_unaltered,medical_certificate,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.02062,0
+PAIR_037,AUTH_MEDI_0286_manipulated,medical_certificate,1,copy_move_splice,"copy_move_patch(283x600) from (512,2098) to (1419,961)",0.02651,0
+PAIR_038,AUTH_MEDI_0293_unaltered,medical_certificate,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.02455,0
+PAIR_038,AUTH_MEDI_0293_manipulated,medical_certificate,1,localized_field_erasure,"localized_field_erasure(379x342) at (1228,1890)",0.03041,0
+PAIR_039,AUTH_ELEC_0301_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.03615,0
+PAIR_039,AUTH_ELEC_0301_manipulated,electricity_bill,1,localized_blur_tamper,"localized_blur_tamper(451x368) at (945,2755)",0.03896,0
+PAIR_040,AUTH_ELEC_0307_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01125,0
+PAIR_040,AUTH_ELEC_0307_manipulated,electricity_bill,1,localized_text_overlay,"localized_text_substitution(529x408) at (1470,1239)",0.01129,0
+PAIR_041,AUTH_ELEC_0320_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01174,0
+PAIR_041,AUTH_ELEC_0320_manipulated,electricity_bill,1,copy_move_splice,"copy_move_patch(479x561) from (1067,1238) to (1156,1211)",0.01543,0
+PAIR_042,AUTH_ELEC_0322_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01373,0
+PAIR_042,AUTH_ELEC_0322_manipulated,electricity_bill,1,localized_field_erasure,"localized_field_erasure(367x545) at (841,1713)",0.01492,0
+PAIR_043,AUTH_ELEC_0333_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01963,0
+PAIR_043,AUTH_ELEC_0333_manipulated,electricity_bill,1,localized_blur_tamper,"localized_blur_tamper(472x464) at (703,1260)",0.01927,0
+PAIR_044,AUTH_ELEC_0347_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.02355,0
+PAIR_044,AUTH_ELEC_0347_manipulated,electricity_bill,1,localized_text_overlay,"localized_text_substitution(218x185) at (913,924)",0.02289,0
+PAIR_045,AUTH_ELEC_0351_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01842,0
+PAIR_045,AUTH_ELEC_0351_manipulated,electricity_bill,1,copy_move_splice,"copy_move_patch(175x196) from (264,503) to (558,607)",0.01953,0
+PAIR_046,AUTH_ELEC_0353_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01331,0
+PAIR_046,AUTH_ELEC_0353_manipulated,electricity_bill,1,localized_field_erasure,"localized_field_erasure(278x252) at (300,866)",0.01232,0
+PAIR_047,AUTH_ELEC_0363_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.02018,0
+PAIR_047,AUTH_ELEC_0363_manipulated,electricity_bill,1,localized_blur_tamper,"localized_blur_tamper(432x487) at (1039,1834)",0.02007,0
+PAIR_048,AUTH_ELEC_0364_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01503,0
+PAIR_048,AUTH_ELEC_0364_manipulated,electricity_bill,1,localized_text_overlay,"localized_text_substitution(365x518) at (1718,1849)",0.0168,0
+PAIR_049,AUTH_ELEC_0369_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01492,0
+PAIR_049,AUTH_ELEC_0369_manipulated,electricity_bill,1,copy_move_splice,"copy_move_patch(183x262) from (358,372) to (632,784)",0.01745,0
+PAIR_050,AUTH_ELEC_0387_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.0456,0
+PAIR_050,AUTH_ELEC_0387_manipulated,electricity_bill,1,localized_field_erasure,"localized_field_erasure(292x457) at (884,1641)",0.03406,0
+PAIR_051,AUTH_ELEC_0390_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.04668,0
+PAIR_051,AUTH_ELEC_0390_manipulated,electricity_bill,1,localized_blur_tamper,"localized_blur_tamper(376x553) at (1140,2138)",0.04655,0
+PAIR_052,AUTH_ELEC_0399_unaltered,electricity_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01931,0
+PAIR_052,AUTH_ELEC_0399_manipulated,electricity_bill,1,localized_text_overlay,"localized_text_substitution(492x351) at (863,2291)",0.01738,0
+PAIR_053,AUTH_WATE_0401_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.02668,0
+PAIR_053,AUTH_WATE_0401_manipulated,water_bill,1,copy_move_splice,"copy_move_patch(353x607) from (733,1710) to (713,1208)",0.03299,0
+PAIR_054,AUTH_WATE_0430_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.0829,0
+PAIR_054,AUTH_WATE_0430_manipulated,water_bill,1,localized_field_erasure,"localized_field_erasure(1099x982) at (2473,3622)",0.08097,0
+PAIR_055,AUTH_WATE_0432_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.05453,0
+PAIR_055,AUTH_WATE_0432_manipulated,water_bill,1,localized_blur_tamper,"localized_blur_tamper(989x1329) at (3179,5037)",0.05472,0
+PAIR_056,AUTH_WATE_0445_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.04004,0
+PAIR_056,AUTH_WATE_0445_manipulated,water_bill,1,localized_text_overlay,"localized_text_substitution(270x240) at (287,1055)",0.04109,0
+PAIR_057,AUTH_WATE_0449_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01664,0
+PAIR_057,AUTH_WATE_0449_manipulated,water_bill,1,copy_move_splice,"copy_move_patch(575x460) from (732,1302) to (618,1111)",0.01702,0
+PAIR_058,AUTH_WATE_0452_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01898,0
+PAIR_058,AUTH_WATE_0452_manipulated,water_bill,1,localized_field_erasure,"localized_field_erasure(204x184) at (447,440)",0.01779,0
+PAIR_059,AUTH_WATE_0454_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01625,0
+PAIR_059,AUTH_WATE_0454_manipulated,water_bill,1,localized_blur_tamper,"localized_blur_tamper(169x151) at (647,649)",0.01693,0
+PAIR_060,AUTH_WATE_0465_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01696,0
+PAIR_060,AUTH_WATE_0465_manipulated,water_bill,1,localized_text_overlay,"localized_text_substitution(479x571) at (743,1666)",0.01665,0
+PAIR_061,AUTH_WATE_0466_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01162,0
+PAIR_061,AUTH_WATE_0466_manipulated,water_bill,1,copy_move_splice,"copy_move_patch(427x553) from (1334,1234) to (1253,1938)",0.01255,0
+PAIR_062,AUTH_WATE_0470_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01691,0
+PAIR_062,AUTH_WATE_0470_manipulated,water_bill,1,localized_field_erasure,"localized_field_erasure(313x389) at (510,1986)",0.01532,0
+PAIR_063,AUTH_WATE_0477_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01982,0
+PAIR_063,AUTH_WATE_0477_manipulated,water_bill,1,localized_blur_tamper,"localized_blur_tamper(436x339) at (772,917)",0.01961,0
+PAIR_064,AUTH_WATE_0480_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01899,0
+PAIR_064,AUTH_WATE_0480_manipulated,water_bill,1,localized_text_overlay,"localized_text_substitution(282x472) at (773,916)",0.02095,0
+PAIR_065,AUTH_WATE_0483_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.02495,0
+PAIR_065,AUTH_WATE_0483_manipulated,water_bill,1,copy_move_splice,"copy_move_patch(487x345) from (947,878) to (641,940)",0.02696,0
+PAIR_066,AUTH_WATE_0490_unaltered,water_bill,0,none_unaltered,Unseen authentic test image re-encoded at JPEG-92,0.01112,0
+PAIR_066,AUTH_WATE_0490_manipulated,water_bill,1,localized_field_erasure,"localized_field_erasure(423x395) at (573,2623)",0.00928,0

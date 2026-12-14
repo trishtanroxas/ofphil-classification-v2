@@ -1,0 +1,72 @@
+{
+  "dataset": "dev_195 (195 authentic development records; 49 held-out records strictly untouched)",
+  "cv_protocol": "StratifiedGroupKFold(n_splits=10, shuffle=True, random_state=42)",
+  "current_12_num": [
+    "household_size",
+    "number_of_dependents",
+    "monthly_family_income",
+    "monthly_household_obligations_expenses",
+    "monthly_utility_expenses"
+  ],
+  "current_12_cat": [
+    "employment_status",
+    "residence_status",
+    "housing_condition",
+    "disability_status",
+    "diagnosis_severity",
+    "type_of_treatment_surgery",
+    "laterality"
+  ],
+  "alt_16_num": [
+    "household_size",
+    "number_of_dependents",
+    "monthly_family_income",
+    "monthly_household_obligations_expenses",
+    "monthly_utility_expenses",
+    "cost_of_treatment"
+  ],
+  "alt_16_cat": [
+    "employment_status",
+    "residence_status",
+    "housing_condition",
+    "disability_status",
+    "diagnosis_severity",
+    "type_of_treatment_surgery",
+    "laterality",
+    "educational_attainment",
+    "occupational_category",
+    "patient_clinical_type"
+  ],
+  "occupational_category_dev195_distribution": {
+    "Unemployed_or_Homemaker": 52,
+    "Retired_or_Pensioner": 40,
+    "Informal_Elementary_Service": 35,
+    "Professional_Technical_Public": 31,
+    "Clerical_Sales_Business": 24,
+    "Other_Unspecified": 12,
+    "MISSING": 1
+  },
+  "hyperparameters": {
+    "CatBoost": {
+      "iterations": 220,
+      "depth": 4,
+      "learning_rate": 0.05,
+      "random_seed": 42,
+      "thread_count": 2
+    },
+    "EBM": {
+      "max_bins": 32,
+      "interactions": 0,
+      "outer_bags": 4,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "Ensemble": {
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "threshold": 0.5
+    }
+  }
+}
