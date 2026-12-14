@@ -19,6 +19,12 @@ import {
   ChevronDown,
   ChevronRight,
   Info,
+  Maximize2,
+  Minimize2,
+  ScanText,
+  Layers,
+  ClipboardCheck,
+  ShieldCheck,
 } from 'lucide-react';
 
 export interface DocumentAuthenticityModalProps {
@@ -32,7 +38,16 @@ export interface DocumentAuthenticityModalProps {
   onClose: () => void;
 }
 
-type ModalTab = 'overview' | 'elements' | 'forensics' | 'validation';
+type ModalTab =
+  | 'classification'
+  | 'ocr'
+  | 'elements'
+  | 'element_binary'
+  | 'manipulation'
+  | 'forensics'
+  | 'requirements'
+  | 'validation'
+  | 'summary';
 
 const FORENSIC_ARTIFACTS = [
   { key: 'ela', label: 'Error Level Analysis (ELA)', desc: 'Compression residual map' },
@@ -223,7 +238,8 @@ export function DocumentAuthenticityModal({
   apiBase = API_BASE_URL,
   onClose,
 }: DocumentAuthenticityModalProps) {
-  const [activeTab, setActiveTab] = useState<ModalTab>('overview');
+  const [activeTab, setActiveTab] = useState<ModalTab>('classification');
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [progressData, setProgressData] = useState<any>(null);
   const [fullDoc, setFullDoc] = useState<any>(doc);
   const [lightbox, setLightbox] = useState<{ url: string; title: string } | null>(null);
@@ -413,10 +429,15 @@ export function DocumentAuthenticityModal({
   const totalAnalyzedElements = stage4b?.elements_analyzed ?? stage4b?.elements_evaluated ?? 0;
 
   const tabs: { id: ModalTab; label: string; icon: React.ReactNode }[] = [
-    { id: 'overview', label: 'Overview', icon: <FileText className="w-3.5 h-3.5" /> },
-    { id: 'elements', label: 'Elements', icon: <FileSignature className="w-3.5 h-3.5" /> },
-    { id: 'forensics', label: 'Forensic Analysis', icon: <ShieldAlert className="w-3.5 h-3.5" /> },
-    { id: 'validation', label: 'Validation', icon: <Scale className="w-3.5 h-3.5" /> },
+    { id: 'classification', label: '1. Classification', icon: <FileText className="w-3.5 h-3.5" /> },
+    { id: 'ocr', label: '2. OCR & Text', icon: <ScanText className="w-3.5 h-3.5" /> },
+    { id: 'elements', label: '3. Element Detection', icon: <FileSignature className="w-3.5 h-3.5" /> },
+    { id: 'element_binary', label: '4. Element Binary', icon: <Layers className="w-3.5 h-3.5" /> },
+    { id: 'manipulation', label: '5. Manipulation', icon: <ShieldAlert className="w-3.5 h-3.5" /> },
+    { id: 'forensics', label: '6. Forensics', icon: <Info className="w-3.5 h-3.5" /> },
+    { id: 'requirements', label: '7. Requirements', icon: <ClipboardCheck className="w-3.5 h-3.5" /> },
+    { id: 'validation', label: '8. Validation', icon: <Scale className="w-3.5 h-3.5" /> },
+    { id: 'summary', label: '9. Overall Result', icon: <ShieldCheck className="w-3.5 h-3.5" /> },
   ];
 
   const renderArtifactCard = (key: string, title: string, subtitle?: string, customUrl?: string) => {
@@ -466,8 +487,8 @@ export function DocumentAuthenticityModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+    <div className={`fixed inset-0 z-50 bg-black/60 flex items-center justify-center ${isFullscreen ? 'p-0' : 'p-4'}`}>
+      <div className={`bg-white shadow-2xl border border-slate-200 w-full flex flex-col overflow-hidden ${isFullscreen ? 'h-screen max-w-none rounded-none' : 'rounded-2xl max-w-6xl max-h-[92vh]'}`}>
         {/* Header */}
         <div className="px-5 py-3.5 bg-[#0B6B3A] text-white flex items-center justify-between shrink-0 gap-3">
           <div className="min-w-0">
@@ -482,6 +503,15 @@ export function DocumentAuthenticityModal({
             <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${badgeColor}`}>
               {headerStatusLabel}
             </span>
+            <button
+              type="button"
+              onClick={() => setIsFullscreen((v) => !v)}
+              className="p-1.5 rounded-lg hover:bg-white/15 transition"
+              aria-label={isFullscreen ? 'Exit full screen' : 'Expand full screen'}
+              title={isFullscreen ? 'Exit full screen' : 'Full-screen view (for Chapter 4 screenshots)'}
+            >
+              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+            </button>
             <button
               type="button"
               onClick={onClose}
@@ -514,8 +544,8 @@ export function DocumentAuthenticityModal({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs bg-white">
-          {/* TAB 1: OVERVIEW */}
-          {activeTab === 'overview' && (
+          {/* TAB 1: DOCUMENT CLASSIFICATION (ResNet-50) */}
+          {activeTab === 'classification' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-4">
                 {/* Document Category */}
@@ -836,6 +866,217 @@ export function DocumentAuthenticityModal({
                     </div>
                   </div>
                 )}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 2: TEXT DETECTION & RECOGNITION (PaddleOCR) */}
+          {activeTab === 'ocr' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="space-y-4">
+                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                  <div className="flex items-center justify-between">
+                    <div className="font-bold text-slate-800 text-xs">1. Text Detection &amp; Recognition Status (PaddleOCR)</div>
+                    <span className="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                      {rawOcrText ? 'Text Extracted' : 'No Text Extracted'}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 text-[11px]">
+                    <div className="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="text-slate-500">Recognition Confidence</div>
+                      <div className="font-semibold text-slate-800">
+                        {typeof ocr?.confidence === 'number' ? `${(ocr.confidence * 100).toFixed(1)}%` : 'Unavailable'}
+                      </div>
+                    </div>
+                    <div className="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="text-slate-500">Detected Text Regions</div>
+                      <div className="font-semibold text-slate-800">
+                        {Array.isArray(ocr?.boxes) ? ocr.boxes.length : 'N/A'}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                  <div className="font-bold text-slate-800 text-xs">2. Important Extracted Information ({detectedCategory})</div>
+                  <div className="divide-y divide-slate-100">
+                    {structuredFields.map((f, i) => (
+                      <div key={i} className="py-1.5 flex items-center justify-between gap-3 text-xs">
+                        <span className="text-slate-500">{f.label}</span>
+                        <span className={f.value === 'Not Extracted' || f.value === 'Not extracted' ? 'text-amber-700 italic font-medium' : 'font-semibold text-slate-800 text-right'}>
+                          {f.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                  <div className="font-bold text-slate-800 text-xs">3. Full Recognized Text</div>
+                  <pre className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700 whitespace-pre-wrap max-h-56 overflow-y-auto font-mono">
+                    {rawOcrText || 'No text extracted from document.'}
+                  </pre>
+                </div>
+              </div>
+              <div className="space-y-4">
+                {renderArtifactCard('original', 'Original Submitted Document', fullDoc?.filename)}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 4: ELEMENT BINARY CLASSIFICATION (Experimental EfficientNetV2-S) */}
+          {activeTab === 'element_binary' && (
+            <div className="space-y-4">
+              <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/50 space-y-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-bold text-amber-900 text-xs">
+                    Document Element Binary Classification (Experimental · Advisory Only)
+                  </div>
+                  <span className="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white text-amber-800 border border-amber-300">
+                    {fullDoc?.stage4b_element_manipulation?.enabled ? 'Enabled (Experimental)' : 'Disabled in Production (Feature-Flagged)'}
+                  </span>
+                </div>
+                <p className="text-[11px] text-amber-900 m-0">
+                  Flow: <strong>YOLO11s-Seg Element Detection → Element Cropping → Element Binary Classification (Unaltered vs. Manipulated, Threshold 0.31) → Element-Level Assessment → Overall Verification</strong>.
+                  Outputs are strictly advisory and do not establish legal authenticity; known experimental crop contamination limitations apply.
+                </p>
+              </div>
+              {Array.isArray(fullDoc?.stage4b_element_manipulation?.elements) && fullDoc.stage4b_element_manipulation.elements.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {fullDoc.stage4b_element_manipulation.elements.map((item: any, idx: number) => {
+                    const res = String(item.screening_result || 'Unable to assess');
+                    const isFlag = res.toLowerCase().includes('potential');
+                    const isClean = res.toLowerCase().includes('no manipulation');
+                    return (
+                      <div key={idx} className="p-3.5 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-3">
+                        <div>
+                          <div className="font-bold text-slate-800 text-xs">{humanizeLabel(item.element_category || 'Element')} #{idx + 1}</div>
+                          <div className="text-[11px] text-slate-500">
+                            Manipulation Probability: {typeof item.manipulation_score === 'number' ? `${(item.manipulation_score * 100).toFixed(1)}%` : 'N/A'} · Threshold: 31.0%
+                          </div>
+                        </div>
+                        <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-semibold border ${
+                          isClean ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : isFlag ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-amber-50 text-amber-800 border-amber-200'
+                        }`}>
+                          {isClean ? 'Unaltered' : isFlag ? 'Manipulated (Risk Flag)' : res}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 text-center text-slate-600 text-xs">
+                  {fullDoc?.stage4b_element_manipulation?.notice || 'Element Binary Classification is currently disabled by default (ENABLE_STAGE4B_EXPERIMENTAL=false). Enable for authorized reviewer evaluation to display per-element Unaltered / Manipulated scores.'}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 5: WHOLE-DOCUMENT MANIPULATION DETECTION (EfficientNetV2-S) */}
+          {activeTab === 'manipulation' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="space-y-4">
+                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
+                  <div className="font-bold text-slate-800 text-xs">Whole-Document Manipulation Detection (EfficientNetV2-S)</div>
+                  <div className="grid grid-cols-2 gap-2 text-[11px]">
+                    <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="text-slate-500">Model Assessment</div>
+                      <div className="font-bold text-slate-800">{headerStatusLabel}</div>
+                    </div>
+                    <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="text-slate-500">Manipulation Probability</div>
+                      <div className="font-bold text-slate-800">
+                        {typeof stage4a?.manipulation_probability === 'number'
+                          ? `${(stage4a.manipulation_probability * 100).toFixed(1)}%`
+                          : typeof stage4a?.forgery_probability === 'number'
+                            ? `${(stage4a.forgery_probability * 100).toFixed(1)}%`
+                            : 'Unavailable'}
+                      </div>
+                    </div>
+                    <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="text-slate-500">Applied Threshold</div>
+                      <div className="font-semibold text-slate-800">{stage4a?.threshold ?? '0.28 (frozen)'}</div>
+                    </div>
+                    <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="text-slate-500">Scope</div>
+                      <div className="font-semibold text-slate-800">Whole-Document Image</div>
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-slate-600 m-0">
+                    Whole-document manipulation screening is distinct from localized element-level analysis and serves strictly as an advisory risk indicator for Medical Social Worker review.
+                  </p>
+                </div>
+                {renderArtifactCard('anomaly_heatmap', 'Suspicious Regions / Anomaly Heatmap', 'ELA + Noise + Edge Gradient')}
+              </div>
+              <div className="space-y-4">
+                {renderArtifactCard('original', 'Original Submitted Document', fullDoc?.filename)}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 7: DOCUMENT REQUIREMENTS & LEGITIMACY ASSESSMENT */}
+          {activeTab === 'requirements' && (
+            <div className="space-y-4">
+              <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                <div className="font-bold text-slate-800 text-xs">Document Requirements &amp; Consistency Assessment ({detectedCategory})</div>
+                <p className="text-[11px] text-slate-600 m-0">
+                  Compares extracted fields and localized elements against OFPHIL institutional supporting document requirements.
+                  <strong> Note:</strong> Automated consistency assessment does <em>not</em> confirm official government legitimacy or issuing authority authenticity; final verification remains with authorized Medical Social Workers.
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2 pt-2 text-[11px]">
+                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <div className="text-slate-500">Extracted Fields Present</div>
+                    <div className="font-bold text-slate-800">
+                      {structuredFields.filter((f) => f.value && f.value !== 'Not Extracted' && f.value !== 'Not extracted').length} / {structuredFields.length}
+                    </div>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <div className="text-slate-500">Localized Visual Elements</div>
+                    <div className="font-bold text-slate-800">{totalDetectedElements} detected</div>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <div className="text-slate-500">Manipulation Screening</div>
+                    <div className="font-bold text-slate-800">{headerStatusLabel}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 9: OVERALL DOCUMENT VERIFICATION RESULT */}
+          {activeTab === 'summary' && (
+            <div className="space-y-4">
+              <div className="p-4 rounded-xl border border-[#0B6B3A]/30 bg-[#E8F5EC]/50 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-bold text-[#0B6B3A] text-xs">Overall Document Verification Summary</div>
+                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeColor}`}>
+                    {headerStatusLabel}
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-700 m-0">
+                  Automated screening consolidates classification, OCR extraction, element detection, manipulation screening, forensic analysis, and rule-based validation.
+                  Final document acceptance and charity eligibility decisions remain strictly under authorized Medical Social Worker review.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
+                  <div className="text-slate-500 text-[11px]">1. Document Classification (ResNet-50)</div>
+                  <div className="font-semibold text-slate-800">{detectedCategory} ({categoryMismatch ? 'Category Mismatch' : 'Matched'})</div>
+                </div>
+                <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
+                  <div className="text-slate-500 text-[11px]">2. Text Extraction (PaddleOCR)</div>
+                  <div className="font-semibold text-slate-800">
+                    {structuredFields.filter((f) => f.value && f.value !== 'Not Extracted' && f.value !== 'Not extracted').length}/{structuredFields.length} required fields extracted
+                  </div>
+                </div>
+                <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
+                  <div className="text-slate-500 text-[11px]">3. Element Detection (YOLO11s-Seg)</div>
+                  <div className="font-semibold text-slate-800">{totalDetectedElements} element(s) localized (Presence only)</div>
+                </div>
+                <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
+                  <div className="text-slate-500 text-[11px]">4. Manipulation &amp; Forensic Screening</div>
+                  <div className="font-semibold text-slate-800">{headerStatusLabel} · {reliableIndicators.length} indicator(s) flagged</div>
+                </div>
               </div>
             </div>
           )}
