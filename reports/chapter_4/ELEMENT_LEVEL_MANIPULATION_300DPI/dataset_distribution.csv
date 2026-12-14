@@ -1,0 +1,4 @@
+partition,total,pct_of_total,unaltered,manipulated,signature,seal_or_stamp,logo
+train,1475,69.28,723,752,626,333,516
+val,339,15.92,167,172,150,76,113
+test,315,14.8,155,160,129,78,108
