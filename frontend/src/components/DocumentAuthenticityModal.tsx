@@ -448,7 +448,7 @@ export function DocumentAuthenticityModal({
       ensureAuthorizedImage(url);
     }
     return (
-      <div key={key} className="border border-slate-200 rounded-xl bg-white overflow-hidden flex flex-col">
+      <div key={key} className={`border border-slate-200 rounded-xl bg-white overflow-hidden flex flex-col ${key === 'original' ? 'max-w-md mx-auto w-full' : ''}`}>
         <div className="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <div>
             <div className="text-xs font-semibold text-slate-800">{title}</div>
@@ -464,7 +464,7 @@ export function DocumentAuthenticityModal({
             </button>
           )}
         </div>
-        <div className="p-2 flex-1 flex items-center justify-center bg-slate-50/50 min-h-[150px]">
+        <div className="p-2 flex-1 flex items-center justify-center bg-slate-50/50 min-h-[130px]">
           {isBroken ? (
             <div className="text-center text-slate-400 text-xs py-6 px-3 flex flex-col items-center gap-1.5">
               <ImageIcon className="w-5 h-5 opacity-50" />
@@ -478,7 +478,7 @@ export function DocumentAuthenticityModal({
               alt={title}
               onClick={() => openAuthorizedLightbox(resolvedSrc, title)}
               onError={() => setBrokenImages((prev) => ({ ...prev, [url]: true }))}
-              className="max-h-52 object-contain rounded cursor-zoom-in"
+              className="max-h-44 object-contain rounded cursor-zoom-in"
             />
           )}
         </div>
@@ -488,7 +488,7 @@ export function DocumentAuthenticityModal({
 
   return (
     <div className={`fixed inset-0 z-50 bg-black/60 flex items-center justify-center ${isFullscreen ? 'p-0' : 'p-4'}`}>
-      <div className={`bg-white shadow-2xl border border-slate-200 w-full flex flex-col overflow-hidden ${isFullscreen ? 'h-screen max-w-none rounded-none' : 'rounded-2xl max-w-4xl max-h-[90vh]'}`}>
+      <div className={`bg-white shadow-2xl border border-slate-200 w-full flex flex-col overflow-hidden ${isFullscreen ? 'h-screen max-w-none rounded-none' : 'rounded-2xl max-w-6xl max-h-[92vh]'}`}>
         {/* Header */}
         <div className="px-5 py-3.5 bg-[#0B6B3A] text-white flex items-center justify-between shrink-0 gap-3">
           <div className="min-w-0">
@@ -543,8 +543,7 @@ export function DocumentAuthenticityModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5 text-xs bg-white">
-          <div className="max-w-3xl mx-auto space-y-4">
+        <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs bg-white">
           {/* TAB 1: DOCUMENT CLASSIFICATION (ResNet-50) */}
           {activeTab === 'classification' && (
             <div className="space-y-4">
@@ -1397,7 +1396,6 @@ export function DocumentAuthenticityModal({
               </div>
             </div>
           )}
-          </div>
         </div>
       </div>
 
