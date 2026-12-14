@@ -1,0 +1,7 @@
+{
+  "train_images": 734,
+  "val_images": 132,
+  "locked_test_images": 132,
+  "cross_split_source_doc_overlap": 0,
+  "recommended_init": "IMAGENET1K_V1 (avoids synthetic-domain shortcut bias from authentic-vs-synthetic checkpoint)"
+}

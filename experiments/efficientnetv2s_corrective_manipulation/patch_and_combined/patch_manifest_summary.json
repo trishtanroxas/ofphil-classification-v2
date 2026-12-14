@@ -1,0 +1,8 @@
+{
+  "train_patches": 2560,
+  "train_pos_patches": 726,
+  "train_neg_patches": 1834,
+  "train_ambiguous_excluded": 65,
+  "val_patches": 2104,
+  "val_docs": 132
+}

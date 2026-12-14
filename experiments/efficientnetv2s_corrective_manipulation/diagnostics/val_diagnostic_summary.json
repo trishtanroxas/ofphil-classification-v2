@@ -1,0 +1,150 @@
+{
+  "source_overlaps": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "val_n": 132,
+  "val_median_res": [
+    2256,
+    4000
+  ],
+  "v1": {
+    "val_acc": 0.8258,
+    "val_auc": 0.8774,
+    "cm": {
+      "tn": 59,
+      "fp": 7,
+      "fn": 16,
+      "tp": 50
+    },
+    "by_category": {
+      "certificate_of_indigency": {
+        "n": 28,
+        "acc": 0.8214,
+        "fn": 4,
+        "fp": 1
+      },
+      "electricity_bill": {
+        "n": 28,
+        "acc": 0.7857,
+        "fn": 3,
+        "fp": 3
+      },
+      "government_id": {
+        "n": 28,
+        "acc": 0.8929,
+        "fn": 3,
+        "fp": 0
+      },
+      "medical_certificate": {
+        "n": 20,
+        "acc": 0.85,
+        "fn": 2,
+        "fp": 1
+      },
+      "water_bill": {
+        "n": 28,
+        "acc": 0.7857,
+        "fn": 4,
+        "fp": 2
+      }
+    },
+    "by_manipulation_type": {
+      "copy_move_splice": {
+        "n": 18,
+        "recall": 0.7222,
+        "fn": 5,
+        "median_area_pct": 0.96
+      },
+      "localized_blur_tamper": {
+        "n": 13,
+        "recall": 0.1538,
+        "fn": 11,
+        "median_area_pct": 0.2
+      },
+      "localized_field_erasure": {
+        "n": 18,
+        "recall": 1.0,
+        "fn": 0,
+        "median_area_pct": 0.49
+      },
+      "localized_text_overlay": {
+        "n": 17,
+        "recall": 1.0,
+        "fn": 0,
+        "median_area_pct": 0.76
+      }
+    }
+  },
+  "v2": {
+    "val_acc": 0.7955,
+    "val_auc": 0.8542,
+    "cm": {
+      "tn": 65,
+      "fp": 1,
+      "fn": 26,
+      "tp": 40
+    },
+    "by_category": {
+      "certificate_of_indigency": {
+        "n": 28,
+        "acc": 0.8214,
+        "fn": 5,
+        "fp": 0
+      },
+      "electricity_bill": {
+        "n": 28,
+        "acc": 0.75,
+        "fn": 7,
+        "fp": 0
+      },
+      "government_id": {
+        "n": 28,
+        "acc": 0.8929,
+        "fn": 3,
+        "fp": 0
+      },
+      "medical_certificate": {
+        "n": 20,
+        "acc": 0.85,
+        "fn": 3,
+        "fp": 0
+      },
+      "water_bill": {
+        "n": 28,
+        "acc": 0.6786,
+        "fn": 8,
+        "fp": 1
+      }
+    },
+    "by_manipulation_type": {
+      "copy_move_splice": {
+        "n": 18,
+        "recall": 0.3889,
+        "fn": 11,
+        "median_area_pct": 0.96
+      },
+      "localized_blur_tamper": {
+        "n": 13,
+        "recall": 0.0,
+        "fn": 13,
+        "median_area_pct": 0.2
+      },
+      "localized_field_erasure": {
+        "n": 18,
+        "recall": 0.8889,
+        "fn": 2,
+        "median_area_pct": 0.49
+      },
+      "localized_text_overlay": {
+        "n": 17,
+        "recall": 1.0,
+        "fn": 0,
+        "median_area_pct": 0.76
+      }
+    }
+  },
+  "v2_area_tp_median_pct": 0.74,
+  "v2_area_fn_median_pct": 0.27
+}
