@@ -488,7 +488,7 @@ export function DocumentAuthenticityModal({
 
   return (
     <div className={`fixed inset-0 z-50 bg-black/60 flex items-center justify-center ${isFullscreen ? 'p-0' : 'p-4'}`}>
-      <div className={`bg-white shadow-2xl border border-slate-200 w-full flex flex-col overflow-hidden ${isFullscreen ? 'h-screen max-w-none rounded-none' : 'rounded-2xl max-w-6xl max-h-[92vh]'}`}>
+      <div className={`bg-white shadow-2xl border border-slate-200 w-full flex flex-col overflow-hidden ${isFullscreen ? 'h-screen max-w-none rounded-none' : 'rounded-2xl max-w-4xl max-h-[90vh]'}`}>
         {/* Header */}
         <div className="px-5 py-3.5 bg-[#0B6B3A] text-white flex items-center justify-between shrink-0 gap-3">
           <div className="min-w-0">
@@ -543,7 +543,8 @@ export function DocumentAuthenticityModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs bg-white">
+        <div className="flex-1 overflow-y-auto p-5 text-xs bg-white">
+          <div className="max-w-3xl mx-auto space-y-4">
           {/* TAB 1: DOCUMENT CLASSIFICATION (ResNet-50) */}
           {activeTab === 'classification' && (
             <div className="space-y-4">
@@ -1396,6 +1397,7 @@ export function DocumentAuthenticityModal({
               </div>
             </div>
           )}
+          </div>
         </div>
       </div>
 
