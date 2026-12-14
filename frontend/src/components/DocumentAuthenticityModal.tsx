@@ -452,13 +452,13 @@ export function DocumentAuthenticityModal({
         <div className="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <div>
             <div className="text-xs font-semibold text-slate-800">{title}</div>
-            {subtitle && <div className="text-[11px] text-slate-500">{subtitle}</div>}
+            {subtitle && <div className="text-sm text-slate-500">{subtitle}</div>}
           </div>
           {!isBroken && resolvedSrc && (
             <button
               type="button"
               onClick={() => openAuthorizedLightbox(resolvedSrc, title)}
-              className="text-[11px] font-semibold text-[#0B6B3A] hover:underline flex items-center gap-1"
+              className="text-sm font-semibold text-[#0B6B3A] hover:underline flex items-center gap-1"
             >
               <ZoomIn className="w-3.5 h-3.5" /> Zoom
             </button>
@@ -495,12 +495,12 @@ export function DocumentAuthenticityModal({
             <h2 className="text-sm font-bold tracking-tight truncate">
               Document Verification — {fullDoc?.filename || docId}
             </h2>
-            <p className="text-[11px] text-emerald-100 truncate">
+            <p className="text-sm text-emerald-100 truncate">
               Patient: {fullDoc?.patient_id || 'N/A'} · Submitted: {submittedCategory}
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${badgeColor}`}>
+            <span className={`px-2.5 py-1 rounded-full text-sm font-semibold border ${badgeColor}`}>
               {headerStatusLabel}
             </span>
             <button
@@ -555,21 +555,21 @@ export function DocumentAuthenticityModal({
                     <button
                       type="button"
                       onClick={() => setEditingCategory((v) => !v)}
-                      className="text-[11px] font-semibold text-[#0B6B3A] hover:underline"
+                      className="text-sm font-semibold text-[#0B6B3A] hover:underline"
                     >
                       {editingCategory ? 'Cancel' : 'Correct Category'}
                     </button>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div>
-                      <div className="text-[11px] text-slate-500">Submitted Category</div>
+                      <div className="text-sm text-slate-500">Submitted Category</div>
                       <div className="font-semibold text-slate-800">
                         {submittedCategory}
                         {fullDoc?.document_subtype ? ` (${fullDoc.document_subtype})` : ''}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11px] text-slate-500">AI-Detected Category</div>
+                      <div className="text-sm text-slate-500">AI-Detected Category</div>
                       <div className="font-semibold text-[#0B6B3A]">{detectedCategory}</div>
                     </div>
                   </div>
@@ -597,14 +597,14 @@ export function DocumentAuthenticityModal({
                     </div>
                   )}
                   {categoryMismatch && (
-                    <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 flex items-start gap-1.5">
+                    <div className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 flex items-start gap-1.5">
                       <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                       <span>
                         Submitted category differs from the AI-detected document type. Please verify before approval.
                       </span>
                     </div>
                   )}
-                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-sm">
                     <div className="p-2 rounded-lg bg-slate-50 border border-slate-200">
                       <div className="text-slate-500">ResNet-50 Confidence</div>
                       <div className="font-bold text-slate-800">
@@ -635,7 +635,7 @@ export function DocumentAuthenticityModal({
                       )}
                       <span className="font-semibold text-slate-800">Overall Processing Status</span>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-sm font-semibold">
                       {humanizeLabel(
                         progressData?.processing_status ||
                           fullDoc?.processing_state?.processing_status ||
@@ -652,7 +652,7 @@ export function DocumentAuthenticityModal({
                         { label: 'Manipulation & Forensic Screening', status: stage4a?.status || 'Completed' },
                         { label: 'Information Validation', status: validation?.status || 'Completed' },
                       ]).map((st: any, idx: number) => (
-                        <div key={idx} className="flex items-center justify-between text-[11px]">
+                        <div key={idx} className="flex items-center justify-between text-sm">
                           <span className="text-slate-600">{st.label || st.stage || st.name}</span>
                           <span className="font-medium text-slate-800">{humanizeLabel(st.status)}</span>
                         </div>
@@ -671,19 +671,19 @@ export function DocumentAuthenticityModal({
             <div className="space-y-4">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="p-3 rounded-xl border border-slate-200 bg-white">
-                  <div className="text-[11px] text-slate-500">Signatures Detected</div>
+                  <div className="text-sm text-slate-500">Signatures Detected</div>
                   <div className="text-lg font-bold text-slate-800">{sig?.signatures_detected_count ?? 0}</div>
                 </div>
                 <div className="p-3 rounded-xl border border-slate-200 bg-white">
-                  <div className="text-[11px] text-slate-500">Seals / Stamps Detected</div>
+                  <div className="text-sm text-slate-500">Seals / Stamps Detected</div>
                   <div className="text-lg font-bold text-slate-800">{stamp?.stamps_detected_count ?? 0}</div>
                 </div>
                 <div className="p-3 rounded-xl border border-slate-200 bg-white">
-                  <div className="text-[11px] text-slate-500">Logos Detected</div>
+                  <div className="text-sm text-slate-500">Logos Detected</div>
                   <div className="text-lg font-bold text-slate-800">{logo?.logos_detected_count ?? 0}</div>
                 </div>
                 <div className="p-3 rounded-xl border border-slate-200 bg-white">
-                  <div className="text-[11px] text-slate-500">Elements Analyzed (Forensics)</div>
+                  <div className="text-sm text-slate-500">Elements Analyzed (Forensics)</div>
                   <div className="text-lg font-bold text-[#0B6B3A]">
                     {totalAnalyzedElements} / {stage4b?.elements_detected ?? totalDetectedElements}
                   </div>
@@ -759,7 +759,7 @@ export function DocumentAuthenticityModal({
                       }
 
                       return (
-                        <div key={idx} className="py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <div key={idx} className="py-2 flex flex-wrap items-center justify-between gap-2 text-sm">
                           <span className="font-semibold text-slate-800">
                             {humanizeLabel(el.element_type)} #{idx + 1}
                           </span>
@@ -778,7 +778,7 @@ export function DocumentAuthenticityModal({
                     <div className="font-bold text-slate-800 text-[12px]">
                       Element-Level Manipulation Screening (Experimental · Advisory)
                     </div>
-                    <span className="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                    <span className="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
                       {fullDoc.stage4b_element_manipulation.enabled ? 'Active (Advisory)' : 'Disabled by Feature Flag'}
                     </span>
                   </div>
@@ -789,17 +789,17 @@ export function DocumentAuthenticityModal({
                         const isFlag = res.toLowerCase().includes('potential');
                         const isClean = res.toLowerCase().includes('no manipulation');
                         return (
-                          <div key={idx} className="py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                          <div key={idx} className="py-2 flex flex-wrap items-center justify-between gap-2 text-sm">
                             <span className="font-semibold text-slate-800">
                               {humanizeLabel(item.element_category || 'Element')} #{idx + 1}
                             </span>
                             <div className="flex items-center gap-2">
                               {typeof item.manipulation_score === 'number' && (
-                                <span className="text-slate-500 font-mono text-[10px]">
+                                <span className="text-slate-500 font-mono text-xs">
                                   Score: {(item.manipulation_score * 100).toFixed(1)}%
                                 </span>
                               )}
-                              <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${
+                              <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
                                 isClean
                                   ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                                   : isFlag
@@ -814,7 +814,7 @@ export function DocumentAuthenticityModal({
                       })}
                     </div>
                   ) : (
-                    <p className="text-[11px] text-slate-500 m-0">
+                    <p className="text-sm text-slate-500 m-0">
                       {fullDoc.stage4b_element_manipulation.notice || 'Experimental element-level screening is disabled by default and requires authorized reviewer activation.'}
                     </p>
                   )}
@@ -826,14 +826,14 @@ export function DocumentAuthenticityModal({
                 <button
                   type="button"
                   onClick={() => setShowElementTech((v) => !v)}
-                  className="w-full px-4 py-2.5 flex items-center gap-2 text-left text-[11px] font-semibold text-slate-600 hover:bg-slate-50"
+                  className="w-full px-4 py-2.5 flex items-center gap-2 text-left text-sm font-semibold text-slate-600 hover:bg-slate-50"
                 >
                   {showElementTech ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
                   Technical Details &amp; Annotated Full-Page Boxes
                 </button>
                 {showElementTech && (
                   <div className="p-4 pt-2 border-t border-slate-100 space-y-3">
-                    <div className="text-[11px] text-slate-600">
+                    <div className="text-sm text-slate-600">
                       Localization Engine: <span className="font-mono">{sig?.localization_source || 'YOLO11s'}</span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -854,11 +854,11 @@ export function DocumentAuthenticityModal({
                 <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="font-bold text-slate-800 text-xs">1. Text Detection &amp; Recognition Status (PaddleOCR)</div>
-                    <span className="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span className="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
                       {rawOcrText ? 'Text Extracted' : 'No Text Extracted'}
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-[11px]">
+                  <div className="grid grid-cols-2 gap-2 text-sm">
                     <div className="p-2 rounded-lg bg-slate-50 border border-slate-200">
                       <div className="text-slate-500">Recognition Confidence</div>
                       <div className="font-semibold text-slate-800">
@@ -890,7 +890,7 @@ export function DocumentAuthenticityModal({
 
                 <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
                   <div className="font-bold text-slate-800 text-xs">3. Full Recognized Text</div>
-                  <pre className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700 whitespace-pre-wrap max-h-56 overflow-y-auto font-mono">
+                  <pre className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-sm text-slate-700 whitespace-pre-wrap max-h-56 overflow-y-auto font-mono">
                     {rawOcrText || 'No text extracted from document.'}
                   </pre>
                 </div>
@@ -909,11 +909,11 @@ export function DocumentAuthenticityModal({
                   <div className="font-bold text-amber-900 text-xs">
                     Document Element Binary Classification (Experimental · Advisory Only)
                   </div>
-                  <span className="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white text-amber-800 border border-amber-300">
+                  <span className="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white text-amber-800 border border-amber-300">
                     {fullDoc?.stage4b_element_manipulation?.enabled ? 'Enabled (Experimental)' : 'Disabled in Production (Feature-Flagged)'}
                   </span>
                 </div>
-                <p className="text-[11px] text-amber-900 m-0">
+                <p className="text-sm text-amber-900 m-0">
                   Flow: <strong>YOLO11s-Seg Element Detection → Element Cropping → Element Binary Classification (Unaltered vs. Manipulated, Threshold 0.31) → Element-Level Assessment → Overall Verification</strong>.
                   Outputs are strictly advisory and do not establish legal authenticity; known experimental crop contamination limitations apply.
                 </p>
@@ -928,11 +928,11 @@ export function DocumentAuthenticityModal({
                       <div key={idx} className="p-3.5 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-3">
                         <div>
                           <div className="font-bold text-slate-800 text-xs">{humanizeLabel(item.element_category || 'Element')} #{idx + 1}</div>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="text-sm text-slate-500">
                             Manipulation Probability: {typeof item.manipulation_score === 'number' ? `${(item.manipulation_score * 100).toFixed(1)}%` : 'N/A'} · Threshold: 31.0%
                           </div>
                         </div>
-                        <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-semibold border ${
+                        <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold border ${
                           isClean ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : isFlag ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-amber-50 text-amber-800 border-amber-200'
                         }`}>
                           {isClean ? 'Unaltered' : isFlag ? 'Manipulated (Risk Flag)' : res}
@@ -955,7 +955,7 @@ export function DocumentAuthenticityModal({
               <div className="space-y-4">
                 <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
                   <div className="font-bold text-slate-800 text-xs">Whole-Document Manipulation Detection (EfficientNetV2-S)</div>
-                  <div className="grid grid-cols-2 gap-2 text-[11px]">
+                  <div className="grid grid-cols-2 gap-2 text-sm">
                     <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
                       <div className="text-slate-500">Model Assessment</div>
                       <div className="font-bold text-slate-800">
@@ -977,11 +977,11 @@ export function DocumentAuthenticityModal({
                       </div>
                     </div>
                   </div>
-                  <p className="text-[11px] text-slate-600 m-0">
+                  <p className="text-sm text-slate-600 m-0">
                     Whole-document manipulation screening is distinct from localized element-level analysis and never establishes legal document authenticity.
                     The anomaly heatmap below is a <strong>forensic visualization</strong> (ELA + Noise + Edge Gradient), not a neural network explanation.
                   </p>
-                  <details className="pt-1 border-t border-slate-100 text-[11px] text-slate-600">
+                  <details className="pt-1 border-t border-slate-100 text-sm text-slate-600">
                     <summary className="cursor-pointer font-semibold text-[#0B6B3A]">Technical Details</summary>
                     <div className="pt-2 space-y-1">
                       <div>Applied Threshold: <span className="font-mono">{stage4a?.threshold ?? '0.28'}</span></div>
@@ -1003,12 +1003,12 @@ export function DocumentAuthenticityModal({
             <div className="space-y-4">
               <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
                 <div className="font-bold text-slate-800 text-xs">Institutional Document Requirements &amp; Consistency Assessment ({detectedCategory})</div>
-                <p className="text-[11px] text-slate-600 m-0">
+                <p className="text-sm text-slate-600 m-0">
                   Compares extracted fields and localized elements against OFPHIL institutional supporting document requirements.
                   <strong> Note:</strong> This is an institutional consistency check only and does <em>not</em> confirm official government legitimacy or issuing-authority authenticity.
                 </p>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-[11px] border-collapse">
+                  <table className="w-full text-left text-sm border-collapse">
                     <thead>
                       <tr className="border-b border-slate-200 text-slate-500">
                         <th className="py-1.5 pr-3 font-semibold">Requirement</th>
@@ -1024,7 +1024,7 @@ export function DocumentAuthenticityModal({
                             <td className="py-1.5 pr-3 font-medium text-slate-800">{f.label} (Information)</td>
                             <td className="py-1.5 pr-3 text-slate-600">{isMissing ? 'Not Extracted' : f.value}</td>
                             <td className="py-1.5 whitespace-nowrap">
-                              <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${isMissing ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}`}>
+                              <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold border ${isMissing ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}`}>
                                 {isMissing ? 'Missing' : 'Present'}
                               </span>
                             </td>
@@ -1040,7 +1040,7 @@ export function DocumentAuthenticityModal({
                           <td className="py-1.5 pr-3 font-medium text-slate-800">{el.label}</td>
                           <td className="py-1.5 pr-3 text-slate-600">{el.count > 0 ? `${el.count} region(s) localized` : 'None localized'}</td>
                           <td className="py-1.5 whitespace-nowrap">
-                            <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${el.count > 0 ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}`}>
+                            <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold border ${el.count > 0 ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}`}>
                               {el.count > 0 ? 'Detected' : 'Not Detected'}
                             </span>
                           </td>
@@ -1075,11 +1075,11 @@ export function DocumentAuthenticityModal({
                 <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="font-bold text-slate-800 text-xs">Overall Document Verification Result</div>
-                    <span className={`inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold border ${overallBadgeCls}`}>
+                    <span className={`inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-sm font-semibold border ${overallBadgeCls}`}>
                       {overallStatus}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-700 m-0">
+                  <p className="text-sm text-slate-700 m-0">
                     {overallStatus === 'Requires Manual Review'
                       ? `Manual Medical Social Worker review is required (${missingFieldsCount} missing field(s), ${mismatchedFieldsCount} mismatched field(s)${categoryMismatch ? ', category mismatch' : ''}).`
                       : overallStatus === 'Potential Manipulation Flagged'
@@ -1089,19 +1089,19 @@ export function DocumentAuthenticityModal({
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                   <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
-                    <div className="text-slate-500 text-[11px]">1. Document Category</div>
+                    <div className="text-slate-500 text-sm">1. Document Category</div>
                     <div className="font-semibold text-slate-800">{detectedCategory} ({categoryMismatch ? 'Category Mismatch' : 'Correct Category'})</div>
                   </div>
                   <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
-                    <div className="text-slate-500 text-[11px]">2. Text Extraction Completeness</div>
+                    <div className="text-slate-500 text-sm">2. Text Extraction Completeness</div>
                     <div className="font-semibold text-slate-800">{structuredFields.length - missingFieldsCount} / {structuredFields.length} required fields extracted</div>
                   </div>
                   <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
-                    <div className="text-slate-500 text-[11px]">3. Required Document Elements</div>
+                    <div className="text-slate-500 text-sm">3. Required Document Elements</div>
                     <div className="font-semibold text-slate-800">{totalDetectedElements} visual element(s) localized (Presence only)</div>
                   </div>
                   <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
-                    <div className="text-slate-500 text-[11px]">4. Information Consistency</div>
+                    <div className="text-slate-500 text-sm">4. Information Consistency</div>
                     <div className="font-semibold text-slate-800">{mismatchedFieldsCount} discrepancy(ies) detected against patient record</div>
                   </div>
                 </div>
@@ -1117,7 +1117,7 @@ export function DocumentAuthenticityModal({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-bold text-slate-800">Document Manipulation Screening</div>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                    className={`px-2.5 py-0.5 rounded-full text-sm font-semibold border ${
                       isManipFlagged
                         ? 'bg-amber-50 text-amber-900 border-amber-300'
                         : 'bg-emerald-50 text-emerald-800 border-emerald-200'
@@ -1129,12 +1129,12 @@ export function DocumentAuthenticityModal({
                   </span>
                 </div>
                 {acquisition?.display_label && (
-                  <div className="text-[11px] text-slate-600">
+                  <div className="text-sm text-slate-600">
                     Document Acquisition:{' '}
                     <span className="font-semibold text-slate-800">{acquisition.display_label}</span>
                   </div>
                 )}
-                <div className="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex items-start gap-2">
+                <div className="text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex items-start gap-2">
                   <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#0B6B3A]" />
                   <span>
                     {isManipFlagged
@@ -1151,7 +1151,7 @@ export function DocumentAuthenticityModal({
                   <div className="font-bold text-slate-800">Forensic Reliability Breakdown</div>
                   <div className="divide-y divide-slate-100">
                     {reliabilityFindings.map((f: any, idx: number) => (
-                      <div key={idx} className="py-2 flex flex-wrap items-start justify-between gap-2 text-[11px]">
+                      <div key={idx} className="py-2 flex flex-wrap items-start justify-between gap-2 text-sm">
                         <div className="space-y-0.5 max-w-2xl">
                           <div className="font-semibold text-slate-800">{f.module}</div>
                           <div className="text-slate-600">{f.explanation}</div>
@@ -1175,7 +1175,7 @@ export function DocumentAuthenticityModal({
                       {humanizeLabel(forensics?.metadata_analysis?.status || 'Not evaluated')}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600 m-0">
+                  <p className="text-sm text-slate-600 m-0">
                     {forensics?.metadata_analysis?.details || 'No metadata anomalies recorded.'}
                   </p>
                 </div>
@@ -1187,7 +1187,7 @@ export function DocumentAuthenticityModal({
                       {humanizeLabel(stage4cStruct?.status || 'Completed')}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600 m-0">
+                  <p className="text-sm text-slate-600 m-0">
                     {stage4cStruct?.summary || 'Structural layout checks completed.'}
                   </p>
                 </div>
@@ -1217,13 +1217,13 @@ export function DocumentAuthenticityModal({
                 <button
                   type="button"
                   onClick={() => setShowForensicTech((v) => !v)}
-                  className="w-full px-4 py-2.5 flex items-center gap-2 text-left text-[11px] font-semibold text-slate-600 hover:bg-slate-50"
+                  className="w-full px-4 py-2.5 flex items-center gap-2 text-left text-sm font-semibold text-slate-600 hover:bg-slate-50"
                 >
                   {showForensicTech ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
                   Technical Model Details
                 </button>
                 {showForensicTech && (
-                  <div className="p-4 pt-2 border-t border-slate-100 text-[11px] text-slate-600 space-y-1 font-mono">
+                  <div className="p-4 pt-2 border-t border-slate-100 text-sm text-slate-600 space-y-1 font-mono">
                     <div>Status: {stage4a?.status || 'NOT_EVALUATED'}</div>
                     <div>Model Loading: {stage4a?.model_loading_status || 'NOT_LOADED'}</div>
                     {typeof stage4a?.manipulation_probability === 'number' && (
@@ -1248,14 +1248,14 @@ export function DocumentAuthenticityModal({
               <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-bold text-slate-800">Consolidated Document Evidence Summary</div>
-                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeColor}`}>
+                  <span className={`px-2.5 py-0.5 rounded-full text-sm font-semibold border ${badgeColor}`}>
                     {headerStatusLabel}
                   </span>
                 </div>
                 <p className="text-slate-700 leading-relaxed m-0">
                   {auth?.assessment_explanation || auth?.reason || 'Automated screening completed for caseworker review.'}
                 </p>
-                <p className="text-[11px] text-slate-500 italic m-0">
+                <p className="text-sm text-slate-500 italic m-0">
                   {auth?.disclaimer ||
                     'Automated screening provides supporting evidence only and never automatically rejects a patient.'}
                 </p>
@@ -1265,7 +1265,7 @@ export function DocumentAuthenticityModal({
               {validation?.status && (
                 <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
                   <div className="font-bold text-slate-800">Required Information &amp; Consistency Checks</div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-sm">
                     <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
                       <div className="text-slate-500">Extracted Text Check</div>
                       <div className="font-semibold text-slate-800">
@@ -1296,10 +1296,10 @@ export function DocumentAuthenticityModal({
                       </div>
                     </div>
                   </div>
-                  {validation?.details && <p className="text-[11px] text-slate-600 m-0">{validation.details}</p>}
+                  {validation?.details && <p className="text-sm text-slate-600 m-0">{validation.details}</p>}
                   {Array.isArray(validation?.field_comparisons) && validation.field_comparisons.length > 0 && (
                     <div className="overflow-x-auto pt-2">
-                      <table className="w-full text-left text-[11px] border-collapse">
+                      <table className="w-full text-left text-sm border-collapse">
                         <thead>
                           <tr className="border-b border-slate-200 text-slate-500">
                             <th className="py-1.5 pr-2 font-semibold">Field</th>
@@ -1316,7 +1316,7 @@ export function DocumentAuthenticityModal({
                               <td className="py-1.5 pr-2 text-slate-600">{fc.reference_value}</td>
                               <td className="py-1.5 pr-2 text-slate-800">{fc.extracted_value}</td>
                               <td className="py-1.5 pr-2 whitespace-nowrap">
-                                <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${
+                                <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
                                   fc.status === 'Matched'
                                     ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                                     : fc.status === 'Mismatched'
@@ -1342,7 +1342,7 @@ export function DocumentAuthenticityModal({
                   <div className="font-bold text-amber-900 flex items-center gap-1.5 mb-1.5">
                     <AlertTriangle className="w-3.5 h-3.5" /> Potential Manipulation Indicators ({reliableIndicators.length})
                   </div>
-                  <ul className="list-disc pl-4 space-y-0.5 text-amber-950 text-[11px]">
+                  <ul className="list-disc pl-4 space-y-0.5 text-amber-950 text-sm">
                     {reliableIndicators.length === 0 ? (
                       <li>None flagged</li>
                     ) : (
@@ -1357,7 +1357,7 @@ export function DocumentAuthenticityModal({
                   <div className="font-bold text-slate-800 flex items-center gap-1.5 mb-1.5">
                     <HelpCircle className="w-3.5 h-3.5" /> Uncertain Forensic Findings ({uncertainFindings.length})
                   </div>
-                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700 text-[11px]">
+                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700 text-sm">
                     {uncertainFindings.length === 0 ? (
                       <li>None</li>
                     ) : (
@@ -1372,7 +1372,7 @@ export function DocumentAuthenticityModal({
                   <div className="font-bold text-slate-800 flex items-center gap-1.5 mb-1.5">
                     <Info className="w-3.5 h-3.5" /> Document Information Discrepancies ({categoryMismatch ? 1 : 0})
                   </div>
-                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700 text-[11px]">
+                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700 text-sm">
                     {categoryMismatch ? (
                       <li>Submitted category ({submittedCategory}) differs from AI-detected category ({detectedCategory})</li>
                     ) : (
@@ -1385,7 +1385,7 @@ export function DocumentAuthenticityModal({
                   <div className="font-bold text-slate-800 flex items-center gap-1.5 mb-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#0B6B3A]" /> Image Quality Warnings ({qualityWarnings.length})
                   </div>
-                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700 text-[11px]">
+                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700 text-sm">
                     {qualityWarnings.length === 0 ? (
                       <li>None recorded (quality warnings never constitute proof of manipulation)</li>
                     ) : (
