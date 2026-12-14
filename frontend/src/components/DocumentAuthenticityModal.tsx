@@ -546,7 +546,7 @@ export function DocumentAuthenticityModal({
         <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs bg-white">
           {/* TAB 1: DOCUMENT CLASSIFICATION (ResNet-50) */}
           {activeTab === 'classification' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="space-y-4">
               <div className="space-y-4">
                 {/* Document Category */}
                 <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
@@ -849,7 +849,7 @@ export function DocumentAuthenticityModal({
 
           {/* TAB 2: TEXT DETECTION & RECOGNITION (PaddleOCR) */}
           {activeTab === 'ocr' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="space-y-4">
               <div className="space-y-4">
                 <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
                   <div className="flex items-center justify-between">
@@ -951,7 +951,7 @@ export function DocumentAuthenticityModal({
 
           {/* TAB 5: WHOLE-DOCUMENT MANIPULATION DETECTION (EfficientNetV2-S) */}
           {activeTab === 'manipulation' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="space-y-4">
               <div className="space-y-4">
                 <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
                   <div className="font-bold text-slate-800 text-xs">Whole-Document Manipulation Detection (EfficientNetV2-S)</div>
