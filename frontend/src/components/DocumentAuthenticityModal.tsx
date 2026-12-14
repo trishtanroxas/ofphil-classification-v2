@@ -604,43 +604,20 @@ export function DocumentAuthenticityModal({
                       </span>
                     </div>
                   )}
-                </div>
-
-                {/* Important Extracted Information */}
-                <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <div className="font-bold text-slate-800 text-xs">Important Extracted Information</div>
-                    <span className="text-[11px] text-slate-500">
-                      {ocr?.status ? humanizeLabel(ocr.status) : 'Not evaluated'}
-                    </span>
-                  </div>
-                  <div className="divide-y divide-slate-100">
-                    {structuredFields.map((f) => (
-                      <div key={f.label} className="py-1.5 flex justify-between gap-3">
-                        <span className="text-slate-500">{f.label}</span>
-                        <span
-                          className={`font-medium text-right ${
-                            f.value === 'Not extracted' ? 'text-slate-400 italic' : 'text-slate-800'
-                          }`}
-                        >
-                          {f.value}
-                        </span>
+                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                    <div className="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="text-slate-500">ResNet-50 Confidence</div>
+                      <div className="font-bold text-slate-800">
+                        {typeof cls?.confidence === 'number' ? `${(cls.confidence * 100).toFixed(1)}%` : 'Unavailable'}
                       </div>
-                    ))}
+                    </div>
+                    <div className="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                      <div className="text-slate-500">Category Comparison</div>
+                      <div className={`font-bold ${categoryMismatch ? 'text-amber-700' : 'text-emerald-700'}`}>
+                        {categoryMismatch ? 'Category Mismatch' : cls?.category_name ? 'Correct Category' : 'Inconclusive Classification'}
+                      </div>
+                    </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowRawOcr((v) => !v)}
-                    className="text-[11px] font-semibold text-[#0B6B3A] hover:underline flex items-center gap-1 pt-1"
-                  >
-                    {showRawOcr ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
-                    View Full Extracted Text
-                  </button>
-                  {showRawOcr && (
-                    <pre className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-[11px] whitespace-pre-wrap max-h-48 overflow-y-auto font-mono">
-                      {rawOcrText || 'No text extracted.'}
-                    </pre>
-                  )}
                 </div>
 
                 {/* Compact Expandable Processing Status */}
@@ -981,7 +958,13 @@ export function DocumentAuthenticityModal({
                   <div className="grid grid-cols-2 gap-2 text-[11px]">
                     <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
                       <div className="text-slate-500">Model Assessment</div>
-                      <div className="font-bold text-slate-800">{headerStatusLabel}</div>
+                      <div className="font-bold text-slate-800">
+                        {headerStatusLabel.toLowerCase().includes('authentic')
+                          ? 'No Manipulation Indicator Flagged'
+                          : headerStatusLabel.toLowerCase().includes('manip') || headerStatusLabel.toLowerCase().includes('forg')
+                            ? 'Potential Manipulation Detected'
+                            : headerStatusLabel}
+                      </div>
                     </div>
                     <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
                       <div className="text-slate-500">Manipulation Probability</div>
@@ -993,20 +976,21 @@ export function DocumentAuthenticityModal({
                             : 'Unavailable'}
                       </div>
                     </div>
-                    <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                      <div className="text-slate-500">Applied Threshold</div>
-                      <div className="font-semibold text-slate-800">{stage4a?.threshold ?? '0.28 (frozen)'}</div>
-                    </div>
-                    <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                      <div className="text-slate-500">Scope</div>
-                      <div className="font-semibold text-slate-800">Whole-Document Image</div>
-                    </div>
                   </div>
                   <p className="text-[11px] text-slate-600 m-0">
-                    Whole-document manipulation screening is distinct from localized element-level analysis and serves strictly as an advisory risk indicator for Medical Social Worker review.
+                    Whole-document manipulation screening is distinct from localized element-level analysis and never establishes legal document authenticity.
+                    The anomaly heatmap below is a <strong>forensic visualization</strong> (ELA + Noise + Edge Gradient), not a neural network explanation.
                   </p>
+                  <details className="pt-1 border-t border-slate-100 text-[11px] text-slate-600">
+                    <summary className="cursor-pointer font-semibold text-[#0B6B3A]">Technical Details</summary>
+                    <div className="pt-2 space-y-1">
+                      <div>Applied Threshold: <span className="font-mono">{stage4a?.threshold ?? '0.28'}</span></div>
+                      <div>Temperature Scaling: <span className="font-mono">{stage4a?.temperature ?? '1.35'}</span></div>
+                      <div>Scope: Whole-Document RGB Image (384 × 384)</div>
+                    </div>
+                  </details>
                 </div>
-                {renderArtifactCard('anomaly_heatmap', 'Suspicious Regions / Anomaly Heatmap', 'ELA + Noise + Edge Gradient')}
+                {renderArtifactCard('anomaly_heatmap', 'Forensic Anomaly Heatmap (Supplementary)', 'ELA + Noise + Edge Gradient')}
               </div>
               <div className="space-y-4">
                 {renderArtifactCard('original', 'Original Submitted Document', fullDoc?.filename)}
@@ -1017,69 +1001,113 @@ export function DocumentAuthenticityModal({
           {/* TAB 7: DOCUMENT REQUIREMENTS & LEGITIMACY ASSESSMENT */}
           {activeTab === 'requirements' && (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
-                <div className="font-bold text-slate-800 text-xs">Document Requirements &amp; Consistency Assessment ({detectedCategory})</div>
+              <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
+                <div className="font-bold text-slate-800 text-xs">Institutional Document Requirements &amp; Consistency Assessment ({detectedCategory})</div>
                 <p className="text-[11px] text-slate-600 m-0">
                   Compares extracted fields and localized elements against OFPHIL institutional supporting document requirements.
-                  <strong> Note:</strong> Automated consistency assessment does <em>not</em> confirm official government legitimacy or issuing authority authenticity; final verification remains with authorized Medical Social Workers.
+                  <strong> Note:</strong> This is an institutional consistency check only and does <em>not</em> confirm official government legitimacy or issuing-authority authenticity.
                 </p>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-2 pt-2 text-[11px]">
-                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                    <div className="text-slate-500">Extracted Fields Present</div>
-                    <div className="font-bold text-slate-800">
-                      {structuredFields.filter((f) => f.value && f.value !== 'Not Extracted' && f.value !== 'Not extracted').length} / {structuredFields.length}
-                    </div>
-                  </div>
-                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                    <div className="text-slate-500">Localized Visual Elements</div>
-                    <div className="font-bold text-slate-800">{totalDetectedElements} detected</div>
-                  </div>
-                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                    <div className="text-slate-500">Manipulation Screening</div>
-                    <div className="font-bold text-slate-800">{headerStatusLabel}</div>
-                  </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-[11px] border-collapse">
+                    <thead>
+                      <tr className="border-b border-slate-200 text-slate-500">
+                        <th className="py-1.5 pr-3 font-semibold">Requirement</th>
+                        <th className="py-1.5 pr-3 font-semibold">Detected or Extracted Evidence</th>
+                        <th className="py-1.5 font-semibold">Assessment</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {structuredFields.map((f, idx) => {
+                        const isMissing = !f.value || f.value === 'Not Extracted' || f.value === 'Not extracted';
+                        return (
+                          <tr key={`req-f-${idx}`}>
+                            <td className="py-1.5 pr-3 font-medium text-slate-800">{f.label} (Information)</td>
+                            <td className="py-1.5 pr-3 text-slate-600">{isMissing ? 'Not Extracted' : f.value}</td>
+                            <td className="py-1.5 whitespace-nowrap">
+                              <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${isMissing ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}`}>
+                                {isMissing ? 'Missing' : 'Present'}
+                              </span>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                      {[
+                        { label: 'Signature (Visual Element)', count: sig?.signatures_detected_count ?? 0 },
+                        { label: 'Seal or Stamp (Visual Element)', count: stamp?.stamps_detected_count ?? 0 },
+                        { label: 'Institutional Logo (Visual Element)', count: logo?.logos_detected_count ?? 0 },
+                      ].map((el, idx) => (
+                        <tr key={`req-e-${idx}`}>
+                          <td className="py-1.5 pr-3 font-medium text-slate-800">{el.label}</td>
+                          <td className="py-1.5 pr-3 text-slate-600">{el.count > 0 ? `${el.count} region(s) localized` : 'None localized'}</td>
+                          <td className="py-1.5 whitespace-nowrap">
+                            <span className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${el.count > 0 ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}`}>
+                              {el.count > 0 ? 'Detected' : 'Not Detected'}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </div>
           )}
 
           {/* TAB 9: OVERALL DOCUMENT VERIFICATION RESULT */}
-          {activeTab === 'summary' && (
-            <div className="space-y-4">
-              <div className="p-4 rounded-xl border border-[#0B6B3A]/30 bg-[#E8F5EC]/50 space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-bold text-[#0B6B3A] text-xs">Overall Document Verification Summary</div>
-                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeColor}`}>
-                    {headerStatusLabel}
-                  </span>
+          {activeTab === 'summary' && (() => {
+            const missingFieldsCount = structuredFields.filter((f) => !f.value || f.value === 'Not Extracted' || f.value === 'Not extracted').length;
+            const mismatchedFieldsCount = Array.isArray(validation?.field_comparisons)
+              ? validation.field_comparisons.filter((fc: any) => fc.status === 'Mismatched').length
+              : 0;
+            const hasManipFlag = reliableIndicators.length > 0 || headerStatusLabel.toLowerCase().includes('manip') || headerStatusLabel.toLowerCase().includes('forg');
+            const overallStatus = hasManipFlag
+              ? 'Potential Manipulation Flagged'
+              : (mismatchedFieldsCount > 0 || categoryMismatch || missingFieldsCount > 0)
+                ? 'Requires Manual Review'
+                : 'No Issues Flagged in Evaluated Checks';
+            const overallBadgeCls = hasManipFlag
+              ? 'bg-rose-50 text-rose-800 border-rose-200'
+              : overallStatus === 'Requires Manual Review'
+                ? 'bg-amber-50 text-amber-800 border-amber-200'
+                : 'bg-emerald-50 text-emerald-800 border-emerald-200';
+            return (
+              <div className="space-y-4">
+                <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-bold text-slate-800 text-xs">Overall Document Verification Result</div>
+                    <span className={`inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold border ${overallBadgeCls}`}>
+                      {overallStatus}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-700 m-0">
+                    {overallStatus === 'Requires Manual Review'
+                      ? `Manual Medical Social Worker review is required (${missingFieldsCount} missing field(s), ${mismatchedFieldsCount} mismatched field(s)${categoryMismatch ? ', category mismatch' : ''}).`
+                      : overallStatus === 'Potential Manipulation Flagged'
+                        ? 'Potential manipulation indicators were flagged; manual Medical Social Worker inspection is required.'
+                        : 'No issues were flagged across evaluated checks. Final document acceptance remains under authorized Medical Social Worker review.'}
+                  </p>
                 </div>
-                <p className="text-[11px] text-slate-700 m-0">
-                  Automated screening consolidates classification, OCR extraction, element detection, manipulation screening, forensic analysis, and rule-based validation.
-                  Final document acceptance and charity eligibility decisions remain strictly under authorized Medical Social Worker review.
-                </p>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
-                  <div className="text-slate-500 text-[11px]">1. Document Classification (ResNet-50)</div>
-                  <div className="font-semibold text-slate-800">{detectedCategory} ({categoryMismatch ? 'Category Mismatch' : 'Matched'})</div>
-                </div>
-                <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
-                  <div className="text-slate-500 text-[11px]">2. Text Extraction (PaddleOCR)</div>
-                  <div className="font-semibold text-slate-800">
-                    {structuredFields.filter((f) => f.value && f.value !== 'Not Extracted' && f.value !== 'Not extracted').length}/{structuredFields.length} required fields extracted
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                  <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
+                    <div className="text-slate-500 text-[11px]">1. Document Category</div>
+                    <div className="font-semibold text-slate-800">{detectedCategory} ({categoryMismatch ? 'Category Mismatch' : 'Correct Category'})</div>
+                  </div>
+                  <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
+                    <div className="text-slate-500 text-[11px]">2. Text Extraction Completeness</div>
+                    <div className="font-semibold text-slate-800">{structuredFields.length - missingFieldsCount} / {structuredFields.length} required fields extracted</div>
+                  </div>
+                  <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
+                    <div className="text-slate-500 text-[11px]">3. Required Document Elements</div>
+                    <div className="font-semibold text-slate-800">{totalDetectedElements} visual element(s) localized (Presence only)</div>
+                  </div>
+                  <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
+                    <div className="text-slate-500 text-[11px]">4. Information Consistency</div>
+                    <div className="font-semibold text-slate-800">{mismatchedFieldsCount} discrepancy(ies) detected against patient record</div>
                   </div>
                 </div>
-                <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
-                  <div className="text-slate-500 text-[11px]">3. Element Detection (YOLO11s-Seg)</div>
-                  <div className="font-semibold text-slate-800">{totalDetectedElements} element(s) localized (Presence only)</div>
-                </div>
-                <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
-                  <div className="text-slate-500 text-[11px]">4. Manipulation &amp; Forensic Screening</div>
-                  <div className="font-semibold text-slate-800">{headerStatusLabel} · {reliableIndicators.length} indicator(s) flagged</div>
-                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {/* TAB 3: FORENSIC ANALYSIS */}
           {activeTab === 'forensics' && (

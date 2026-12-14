@@ -166,6 +166,8 @@ def extract_structured_fields(
             m = re.search(pat, cleaned, re.I)
             if m and not _OFFICER_RE.search(m.group(1)):
                 cand = re.sub(r"^(?:mr\.?\s*/?\s*ms\.?|mr\s+ims\.?|mr\.?|ms\.?|mrs\.?|ims\.?)\s+", "", m.group(1).strip(" ,."), flags=re.I).strip(" ,.")
+                # Strip trailing narrative phrases (e.g. "a resident", "residing at", "with postal address")
+                cand = re.sub(r"\b(?:a\s+bonafide\s+resident|a\s+resident|resident\s+of|residing\s+at|with\s+postal|of\s+legal|nasa\s+hustong).*$", "", cand, flags=re.I).strip(" ,.-")
                 # Auto-correct common OCR digit-for-letter middle initial (e.g., "ALBERTO 0. DIZON" -> "ALBERTO O. DIZON")
                 cand = re.sub(r"\b0\.", "O.", cand)
                 cand = re.sub(r"\b1\.", "I.", cand)
