@@ -1,9 +1,0 @@
-experiment,train_n,val_n,accuracy,balanced_accuracy,macro_f1,roc_auc
-1a. Metadata & Image Stats Only (LogReg),609,149,0.9799,0.9798,0.9799,0.9995
-1b. Metadata & Image Stats Only (RandomForest),609,149,1.0,1.0,1.0,1.0
-2a. Low-Res 32x32 RGB (LogReg),609,149,0.8523,0.8519,0.8515,0.9577
-2b. Low-Res 64x64 RGB (LogReg),609,149,0.9128,0.9125,0.9126,0.9723
-3. Background/Border-Only 10% Frame (LogReg),609,149,0.8389,0.8383,0.8373,0.9449
-4. Grayscale 32x32 (LogReg),609,149,0.8054,0.8048,0.8036,0.9279
-5. Document-Interior 60% Crop 32x32 (LogReg),609,149,0.8188,0.8187,0.8188,0.8829
-6. Template-Disjoint 32x32 RGB (1/group),581,135,0.8963,0.8933,0.8946,0.9647
